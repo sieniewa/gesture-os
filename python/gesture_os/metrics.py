@@ -172,6 +172,9 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
         raise ValueError("reference and prediction must have the same number of frames")
     if ref.handedness != pred.handedness:
         raise ValueError("handedness mismatch between reference and prediction")
+    rc, pc = (ref.joint_conventions or {}).get("mcp_abd"), (pred.joint_conventions or {}).get("mcp_abd")
+    if rc != pc:
+        raise ValueError(f"MCP abduction conventions differ ({rc} vs {pc}); convert explicitly with gesture_os.conventions")
     rid, pid = (ref.model or {}).get("id"), (pred.model or {}).get("id")
     if rid and pid and rid != pid:
         raise ValueError(f"incompatible model/frame definitions: {rid!r} vs {pid!r}")

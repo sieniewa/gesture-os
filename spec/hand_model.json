@@ -1,7 +1,7 @@
 {
  "schema": "gesture-os/hand-model@1",
  "model_id": "gos-handlab-kinematic",
- "model_version": "0.4.1",
+ "model_version": "0.5.0",
  "status": "GOS-Hand-1 simplified 20+2 DOF baseline. Segment lengths and base positions are LEGACY v0.2 SDK defaults (coordinate-converted, uncalibrated, NOT anatomically approved). Anatomical ROM and calibrated thumb CMC axes are UNDECIDED. Finger rest splay directions are v0.3 reconstructions.",
  "units": {
   "length": "m",
@@ -469,7 +469,7 @@
       {
        "axis": "z",
        "joint": "index_mcp_abd",
-       "sign": -1
+       "sign": 1
       },
       {
        "axis": "x",
@@ -529,7 +529,7 @@
       {
        "axis": "z",
        "joint": "middle_mcp_abd",
-       "sign": -1
+       "sign": 1
       },
       {
        "axis": "x",
@@ -882,11 +882,11 @@
    "thumb_mcp_flex": 0.0,
    "thumb_ip_flex": 0.0,
    "index_mcp_flex": 0.0,
-   "index_mcp_abd": 0.314159,
+   "index_mcp_abd": -0.314159,
    "index_pip_flex": 0.0,
    "index_dip_flex": 0.0,
    "middle_mcp_flex": 0.0,
-   "middle_mcp_abd": 0.05236,
+   "middle_mcp_abd": -0.05236,
    "middle_pip_flex": 0.0,
    "middle_dip_flex": 0.0,
    "ring_mcp_flex": 0.0,
@@ -976,5 +976,20 @@
   "pinch": "Thumb+index angles solved numerically for geometric tip coincidence (<0.001 mm). NOT anatomically proven contact: the index tip hooks proximal of its DIP and thumb CMC abduction is 63 deg (near the 65 deg visualization bound). No natural tip-to-tip pinch exists in the 4-DOF thumb with legacy geometry; see docs/reports/m1-thumb-opposition.md.",
   "fist": "Thumb angles solved to rest the thumb tip ~12 mm palmar of the index/middle middle phalanges.",
   "point": "Thumb angles solved to rest the thumb tip ~10 mm palmar of the middle finger middle/distal phalanx."
+ },
+ "joint_conventions": {
+  "mcp_abd": "signed_ulnar_positive",
+  "description": "Stored MCP abduction q05/q09/q13/q17 is the LEGACY v0.2 signed lateral rotation: positive rotates the finger toward the little-finger (ulnar) side for every long finger, both hands (verified from v0.2 kinematics.py: R = Rz(splay + q_abd) @ Rx(-q_flex)). It is NOT anatomical abduction. Use the derived finger_spread for 'outward from the middle-finger ray'.",
+  "finger_spread": {
+   "definition": "spread_f = sign_f * q_mcp_abd_f (outward from the middle-finger ray is positive)",
+   "sign": {
+    "index": -1,
+    "middle": -1,
+    "ring": 1,
+    "pinky": 1
+   },
+   "middle_note": "The middle finger has no outward direction; its spread is defined as RADIAL-positive (sign -1). Claude's explicit choice, needs confirmation."
+  },
+  "history": "model <= 0.4.x stored spread semantics (index/middle radial-positive). Convert explicitly with gesture_os.conventions.convert_sequence; never invert silently."
  }
 }

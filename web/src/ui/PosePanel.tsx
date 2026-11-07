@@ -86,7 +86,8 @@ export function PosePanel(p: Props) {
         )}
       </section>
 
-      <p className="hint bounds-note">Slider ranges are legacy visualization bounds, not anatomical range of motion (undecided).</p>
+      <p className="hint bounds-note">Slider ranges are legacy visualization bounds, not anatomical range of motion (undecided).
+        Finger "MCP abd ±" is the legacy signed rotation: positive = toward the little finger for every finger.</p>
       {GROUPS.map((g) => (
         <section className="section" key={g.id}>
           <div className="section-head"><h3>{g.title}</h3></div>

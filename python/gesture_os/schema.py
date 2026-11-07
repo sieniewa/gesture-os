@@ -69,15 +69,17 @@ class PoseSequence:
     frames: list[PoseFrame]
     wrist_enabled: bool = False
     calibration: dict = field(default_factory=lambda: {"scale": 1.0})
-    model: dict = field(default_factory=lambda: {"id": "gos-handlab-kinematic", "version": "0.3.0"})
+    model: dict = field(default_factory=lambda: {"id": "gos-handlab-kinematic", "version": "0.5.0"})
     label: str = ""
+    joint_conventions: dict = field(default_factory=lambda: {"mcp_abd": "signed_ulnar_positive"})
     participant_id: str | None = None   # for GOS-Bench-1 (proposed v1) participant-macro aggregation
     session_id: str | None = None
 
     def to_json(self) -> dict:
         extra = {k: v for k, v in (("participant_id", self.participant_id), ("session_id", self.session_id)) if v}
         return {"schema": SEQ_SCHEMA, "units": UNITS, "label": self.label, **extra, "handedness": self.handedness,
-                "wrist_enabled": self.wrist_enabled, "model": self.model, "calibration": self.calibration,
+                "wrist_enabled": self.wrist_enabled, "model": self.model, "joint_conventions": self.joint_conventions,
+                "calibration": self.calibration,
                 "provenance": asdict(self.provenance), "frames": [f.to_json() for f in self.frames]}
 
     @staticmethod
@@ -88,7 +90,9 @@ class PoseSequence:
             raise ValueError(f"units must be {UNITS}")
         if d.get("handedness") not in ("left", "right"):
             raise ValueError("handedness must be left or right")
+        from .conventions import sequence_convention
         return PoseSequence(handedness=d["handedness"], provenance=Provenance(**d["provenance"]),
+                            joint_conventions={"mcp_abd": sequence_convention(d)},
                             frames=[PoseFrame.from_json(f) for f in d["frames"]],
                             wrist_enabled=bool(d.get("wrist_enabled", False)),
                             calibration=d.get("calibration", {"scale": 1.0}), model=d.get("model", {}),
