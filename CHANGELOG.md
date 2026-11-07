@@ -2,6 +2,30 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M5] — 2026-11-07 — real-data semantics, contact-v1 normal opposition, BHaM thumb axes, Phase-A tooling (canonical model unchanged)
+Implements "M4 Review / M5 Authorization". Model 0.5.0 unchanged; opposition revision 6; Ec not promoted.
+### Fixed (semantics)
+- RGB-HJK adapter v2 (`rgbhjk-adapter@2`): values are publication §2.5 **3D included angles**, kept verbatim
+  (`included_angle_3d_deg`) with original Trial_ID/Grasp_ID, landmark triplets, validity masks and uncertainty; comparison
+  only in the measurement space; thumb CMC decomposition, MCP abduction and DIP are not inferred. Trial_ID/Grasp_ID: the
+  publication's Table 5 wording conflicts with the recorded values (resolved by data, flagged); grasp names unresolved.
+- M4 RGB-HJK outputs kept unchanged and marked `PRE_SEMANTIC_AUDIT` (frozen `rgbhjk_v1.py`, `tools/import_rgbhjk_m4.py`).
+- M4 BHaM audit corrected: the missing markers are whole long-finger markers, not thumb markers; B002 recorded hand is the left
+  hand; the filtered trajectories are rotated 180° relative to the originals.
+### Changed
+- Contact-v1 angular check = `contact-v1/normal-opposition@1` (owner definition; exact patch projections, potential-compatibility
+  labelling off-patch); revision-5 `patch-centre-offset@1` kept as a diagnostic and pinned in `tools/m4_contact_migration.py`
+  (stored M4 values reproduce 34/34). Python + TS, 41 parity cases (29 off-patch).
+- Hand Lab Real data tab: observation-space view; optional, explicitly labelled conditional display.
+### Added
+- `tools/import_rgbhjk.py` (M5): semantics evidence, leakage audit, observation-space MCP investigation, held-out templates;
+  reports `m5-rgbhjk-semantics.md`, `m5-rgbhjk.md`.
+- `gesture_os/datasets/bham_thumb.py` + `tools/m5_bham_thumb.py`: marker-cluster rigid bodies with masks, functional hinge axes
+  and SCoRE centres, CMC structure fits (K0/K/Free/FreeK), rotation-space hinge models (C/Beff/Eeff), dropout sensitivity,
+  IK artefact screening; report `m5-bham-thumb.md` (participant B002).
+- `gesture_os/capture.py` + `tools/process_capture.py` (Phase-A MediaPipe pipeline) and `docs/reports/m5-phase-a.md`.
+- Tests: 6 RGB-HJK v2, 5 normal-opposition, 8 synthetic thumb-axis, 2 capture (Python); real-data browser test updated.
+
 ## [M4] — 2026-11-07 — unified contact geometry, effective thumb axes, first real-data integration (canonical model unchanged)
 Implements "M3b Review and M4 Authorization". Model 0.5.0 unchanged; opposition revision 5.
 ### Changed

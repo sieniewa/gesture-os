@@ -173,11 +173,14 @@ def opposition_contact_cases():
                 for f, res in st.get(cid, {}).get(v, {}).items():
                     out.append({"variant": v, "q": res["best"]["q"], "finger": f, "pinch_type": pt, "id": f"m3a:{cid}:{v}:{f}",
                                 "bounds": ["visualization", [-30, -30] if cid == "ext_stress" else None]})
+    # revision-5 reproduction cases (historical angular check contact-v1/patch-centre-offset@1)
+    out += [dict(c, id=c["id"] + ":rev5", checks={"alignment_check": {"metric": "contact-v1/patch-centre-offset@1"}})
+            for c in out if c["id"] in ("preset:pinch:index", "preset:pinch:tip", "preset:pinch:lateral")]
     for c in out:
         m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
         c["q"] = {k: r(v) for k, v in c["q"].items()}
-        c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None])
-        c["expected"] = evaluate_pinch_v1(m, c["q"], c["finger"], c["pinch_type"], solver_bounds(m, *c["bounds"]), c["relax"])
+        c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None]); c.setdefault("checks", None)
+        c["expected"] = evaluate_pinch_v1(m, c["q"], c["finger"], c["pinch_type"], solver_bounds(m, *c["bounds"]), c["relax"], c["checks"])
     return out
 
 

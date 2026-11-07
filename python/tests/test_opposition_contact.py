@@ -219,3 +219,87 @@ def test_constraint_vector_signs_on_a_known_pose():
     assert e["contact_state"] == "no_contact" and min(gi for gi, lab in zip(g, labels) if lab == "surface_contact") < 0
     ck = effective_checks_v1("tip")
     assert ck["patch_alignment"]["max_rad"] == pytest.approx(math.radians(45))
+
+
+# ------------------------------------------------------------- M5: contact-v1/normal-opposition@1 (revision 6)
+from gesture_os.opposition_contact import (normal_opposition, project_to_patch, nearest_patch_points,  # noqa: E402
+                                           NORMAL_OPPOSITION_METRIC, PATCH_CENTRE_METRIC)
+
+
+def _dense(S, f, n=161):
+    old = dict(con.CFG["sampling"])
+    try:
+        con.CFG["sampling"].update(side_axial=n, side_angular=n, cap_polar=n, cap_azimuth=2 * n)
+        return S.sample(f)
+    finally:
+        con.CFG["sampling"].clear(); con.CFG["sampling"].update(old)
+
+
+def test_normal_opposition_zero_at_in_patch_contact():
+    sel = contact_geometry(pulp_frames(0.0005, cross=0.6), "index", "pulp")["sel"]
+    r = normal_opposition(sel)
+    assert r["basis"] == "capsule_contact" and r["error_rad"] == pytest.approx(0.0, abs=1e-12)
+    assert np.allclose(r["thumb_normal"], -r["target_normal"], atol=1e-12)
+    assert r["patch_distance_m"] == pytest.approx(0.0005, abs=1e-12)
+
+
+def test_normal_opposition_off_patch_matches_dense_brute_force():
+    half = con.CFG["patches"]["finger_pulp"]["phi_half_width"]
+    sel = contact_geometry(pulp_frames(0.001, half + math.radians(25)), "index", "pulp")["sel"]
+    assert not sel["in_patch"][1]
+    r = normal_opposition(sel)
+    assert r["basis"] == "nearest_allowed_patch_points" and r["error_rad"] > math.radians(5)
+    S1, S2 = sel["S"]; f1, f2 = sel["f"]
+    P1 = _dense(S1, f1, 81)                                             # dense grid on patch 1, exact projection onto patch 2
+    dmin = min(float(np.linalg.norm(project_to_patch(S2, f2, p)[0] - p)) for p in P1)
+    assert r["patch_distance_m"] <= dmin + 1e-9                         # at least as close as the dense search
+    assert r["patch_distance_m"] >= dmin - 1e-4                         # and agrees with it to grid resolution
+    for p, n, S, f in ((r["thumb_point"], r["thumb_normal"], S1, f1), (r["target_point"], r["target_normal"], S2, f2)):
+        q, nn = project_to_patch(S, f, p)
+        assert np.allclose(q, p, atol=1e-12) and np.allclose(nn, n, atol=1e-12)    # points lie on their patches
+        assert abs(np.linalg.norm(n) - 1) < 1e-12
+
+
+def test_cap_normals_are_curved_surface_normals():
+    fr = tip_frames(0.0)
+    f = fr[("index", 2)]
+    S = con.ContactSurface.from_config("finger_tip", "index")
+    for x in (f.B + np.array([-0.01, 0.003, 0.002]), f.B + np.array([0.0, 0.02, 0.0])):
+        p, n = project_to_patch(S, f, x)
+        assert np.allclose(n, (p - f.B) / f.r, atol=1e-12)
+        assert math.acos(min(1.0, float(np.dot(n, f.t)))) <= S.params["cone_half_angle"] + 1e-12
+    # lateral offset beyond the caps: nearest cap points with non-opposed normals, error = analytic angle
+    fr2 = tip_frames(0.0)
+    g = fr2[("index", 2)]
+    shift = np.array([0.0, 0.0, 0.03])
+    fr2[("index", 2)] = _frame("index", 2, g.A + shift, g.B + shift, g.n)
+    sel = contact_geometry(fr2, "index", "tip")["sel"]
+    r = normal_opposition(sel)
+    assert r["error_rad"] == pytest.approx(math.acos(max(-1, min(1, -float(np.dot(r["thumb_normal"], r["target_normal"]))))), abs=1e-12)
+
+
+def test_projection_is_exact_against_dense_samples():
+    rng = np.random.default_rng(3)
+    fr = pulp_frames(0.0)
+    for name, key in (("thumb_pulp", ("thumb", 2)), ("finger_tip", ("index", 2)), ("index_radial_proximal", ("index", 0))):
+        S = con.ContactSurface.from_config(name, "index")
+        f = fr[key]
+        P = _dense(S, f, 61)
+        for _ in range(10):
+            x = f.B + rng.normal(0, 0.02, 3)
+            p, _ = project_to_patch(S, f, x)
+            assert np.linalg.norm(p - x) <= np.min(np.linalg.norm(P - x, axis=1)) + 1e-12
+
+
+def test_metric_ids_and_revision_5_reproduction():
+    m = HandModel(load_spec(variant="Bc"))
+    q = m.preset("pinch")
+    new = evaluate_pinch_v1(m, q, "index")
+    old = evaluate_pinch_v1(m, q, "index", checks={"alignment_check": {"metric": PATCH_CENTRE_METRIC}})
+    assert opp.PARAMS["revision"] == 6
+    assert new["alignment_check_metric"] == NORMAL_OPPOSITION_METRIC and "normal_opposition" in new["checks"]
+    assert old["alignment_check_metric"] == PATCH_CENTRE_METRIC and "patch_alignment" in old["checks"]
+    assert "normal_opposition" not in old["checks"] and "patch_alignment" not in new["checks"]
+    assert new["patch_alignment_rad"] == old["patch_alignment_rad"]      # diagnostic kept identical
+    for k in ("normal_opposition_error_rad", "normal_opposition_basis", "nearest_allowed_patch_distance_m"):
+        assert k in new

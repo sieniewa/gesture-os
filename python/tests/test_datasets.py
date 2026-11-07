@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from gesture_os import HandModel
-from gesture_os.datasets import rgbhjk as R
+from gesture_os.datasets import rgbhjk_v1 as R          # historical M4 adapter (PRE_SEMANTIC_AUDIT) regression
 from gesture_os.datasets import bham as B
 from gesture_os.reference_schema import validate
 

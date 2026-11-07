@@ -1,6 +1,6 @@
 {
  "schema": "gesture-os/opposition-params@2",
- "revision": 5,
+ "revision": 6,
  "status": "ILLUSTRATIVE / EXPLORATORY. Radii are not measured anthropometry. Check thresholds are provisional or explicitly undecided (see per-check status). Passing all checks is NOT a validated natural pinch. Revision 5 (M4): active pass/fail uses the unified capsule + contact-patch geometry 'contact-v1'; the pad/tip-sphere geometry is retained as LEGACY 'sphere-v0'.",
  "units": {
   "length": "m",
@@ -11,7 +11,7 @@
   "active": "contact-v1",
   "available": {
    "sphere-v0": "LEGACY (revisions 1-4): contact = pad/tip spheres (pad, checks.normal_mismatch, checks.facing, checks_by_pinch_type). Retained verbatim ONLY to reproduce historical results (M2-M3b studies, opposition_cases fixtures). Never used for new pass/fail.",
-   "contact-v1": "ACTIVE (revision 5, M4): bones = capsules (capsules.radius_m); contact locations = patches of spec/contact_surfaces.json v1; exact segment-segment contacts; checks = checks_contact_v1 + the geometry-independent checks (no_hook, curl, sideways_tilt, self_intersection, limit_margin, thumb_palmar). The same geometry is used by the solver, the evaluation and the Hand Lab rendering."
+   "contact-v1": "ACTIVE (revision 5, M4): bones = capsules (capsules.radius_m); contact locations = patches of spec/contact_surfaces.json v1; exact segment-segment contacts; checks = checks_contact_v1 + the geometry-independent checks (no_hook, curl, sideways_tilt, self_intersection, limit_margin, thumb_palmar). The same geometry is used by the solver, the evaluation and the Hand Lab rendering. Revision 6: angular check = normal-opposition@1."
   },
   "note": "Rigid capsules: no soft-tissue / pad deformation model. Contact is inferred from geometry, never measured."
  },
@@ -251,7 +251,7 @@
   }
  },
  "checks_contact_v1": {
-  "status": "PROVISIONAL (M4). surface_contact keeps the revision-4 tolerance; patch_alignment re-uses the 30/45/40 deg RESEARCH PLACEHOLDERS on a new, capsule-consistent definition (they are not anatomical acceptance criteria).",
+  "status": "PROVISIONAL. Revision 6 (M5): the pass/fail angular check is contact-v1/normal-opposition@1 (owner-approved definition); 30/45/40 deg are provisional diagnostic placeholders for THIS metric only, not equivalent to sphere-v0 metrics. Revision 5 (M4) used contact-v1/patch-centre-offset@1 as the check; it is kept as a diagnostic and selectable for historical reproduction via checks={'alignment_check': {'metric': 'contact-v1/patch-centre-offset@1'}}.",
   "contact_on_permitted_patches": {
    "definition": "contact_state == allowed_contact (spec/contact_surfaces.json): the nearest thumb x target bone pair is a permitted pair, both exact capsule contact points lie on their patches, and the gap is within [-excessive_penetration_m, contact_tolerance_m]"
   },
@@ -265,8 +265,20 @@
     "tip": 0.7853981633974483,
     "lateral": 0.6981317007977318
    },
-   "definition": "max(angle(d, centre normal of the thumb patch), angle(-d, centre normal of the target patch)); d = unit vector from the thumb capsule axis to the target capsule axis at their exact closest points (the shared contact normal). Centre normals: side patch cos(phi_c) n + sin(phi_c) b; cap patch t."
+   "definition": "max(angle(d, centre normal of the thumb patch), angle(-d, centre normal of the target patch)); d = unit vector from the thumb capsule axis to the target capsule axis at their exact closest points (the shared contact normal). Centre normals: side patch cos(phi_c) n + sin(phi_c) b; cap patch t.",
+   "metric_id": "contact-v1/patch-centre-offset@1"
   },
-  "not_applicable": "normal_mismatch and facing (sphere-v0) are undefined for touching capsules: at a capsule contact the two surface normals are exactly opposed and the contact direction is the line between closest points."
+  "not_applicable": "normal_mismatch and facing (sphere-v0) are undefined for touching capsules: at a capsule contact the two surface normals are exactly opposed and the contact direction is the line between closest points.",
+  "alignment_check_metric": "contact-v1/normal-opposition@1",
+  "normal_opposition": {
+   "metric_id": "contact-v1/normal-opposition@1",
+   "max_rad_by_pinch_type": {
+    "pulp": 0.5235987755982988,
+    "tip": 0.7853981633974483,
+    "lateral": 0.6981317007977318
+   },
+   "definition": "alignment_error = acos(clamp(-dot(n_thumb, n_target), -1, 1)); n = OUTWARD unit surface normals (side: radial; cap: (p - B)/r) at the modelled contact points: the exact capsule contact points when both lie on their allowed patches, otherwise the nearest allowed-patch points (then reported as potential contact compatibility, not proof of contact). 0 deg = exactly opposed.",
+   "note": "With exact capsule contact on both patches the outward normals are +d and -d, so the error is 0 by construction; the metric discriminates only configurations whose closest points leave the allowed patches."
+  }
  }
 }

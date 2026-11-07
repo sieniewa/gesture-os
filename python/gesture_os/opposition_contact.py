@@ -30,6 +30,8 @@ from . import opposition as opp
 from . import contact as con
 
 GEOMETRY = "contact-v1"
+NORMAL_OPPOSITION_METRIC = "contact-v1/normal-opposition@1"     # revision 6 (M5, approved): acos(clamp(-n_t . n_f))
+PATCH_CENTRE_METRIC = "contact-v1/patch-centre-offset@1"        # revision 5 (M4): angle to the patch centre normals
 SAFETY_MARGIN = 1e-8          # solver constraints are g >= 1e-8 (m or rad) so float noise cannot flip a boundary result
 
 
@@ -45,7 +47,11 @@ def effective_checks_v1(pinch_type: str, checks: dict | None = None) -> dict:
     c1 = P["checks_contact_v1"]
     ck["surface_contact"] = copy.deepcopy(c1["surface_contact"])
     ck["patch_alignment"] = {"max_rad": c1["patch_alignment"]["max_rad_by_pinch_type"][pinch_type],
-                             "definition": c1["patch_alignment"]["definition"]}
+                             "definition": c1["patch_alignment"]["definition"], "metric_id": PATCH_CENTRE_METRIC}
+    no = c1["normal_opposition"]
+    ck["normal_opposition"] = {"max_rad": no["max_rad_by_pinch_type"][pinch_type], "definition": no["definition"],
+                               "metric_id": NORMAL_OPPOSITION_METRIC}
+    ck["alignment_check"] = {"metric": c1["alignment_check_metric"]}          # which metric is the pass/fail check
     for k, v in (checks or {}).items():
         if k in ("normal_mismatch", "facing"):
             continue                                                  # sphere-v0 only; not meaningful for capsules
@@ -87,6 +93,82 @@ def contact_geometry(frames: dict, finger: str, pinch_type: str, pair_index: int
     others = [c["gap_m"] for kk, c in allc.items() if kk != sel["bones"]]
     return {"all": allc, "pairs": pairs, "sel": sel, "whole_gap": min(c["gap_m"] for c in allc.values()),
             "other_min_gap": min(others) if others else math.inf}
+
+
+def _wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def project_to_patch(S: con.ContactSurface, f: con.BoneFrame, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Exact closest point of patch S (on bone frame f) to point x, and the outward surface normal there.
+    Side patch (cylinder of radius r): axial and angular coordinates separate, so clamping each is exact.
+    Cap patch (hemisphere about the distal end B): clamp the direction to the cone about t (exact on a sphere)."""
+    p, r = S.params, f.r
+    if S.kind == "side":
+        L = f.B - f.A
+        Ln = float(np.linalg.norm(L))
+        s = min(max(float(np.dot(x - f.A, L)) / (Ln * Ln), p["s_min"]), p["s_max"])
+        axis = f.A + s * L
+        v = x - axis
+        v = v - np.dot(v, f.t) * f.t
+        phi = math.atan2(float(np.dot(v, f.b)), float(np.dot(v, f.n))) if np.linalg.norm(v) > 1e-15 else p["phi_center"]
+        dphi = _wrap(phi - p["phi_center"])
+        phi = p["phi_center"] + max(-p["phi_half_width"], min(p["phi_half_width"], dphi))
+        nrm = math.cos(phi) * f.n + math.sin(phi) * f.b
+        return axis + r * nrm, nrm
+    u = x - f.B
+    nu = float(np.linalg.norm(u))
+    u = f.t if nu < 1e-15 else u / nu
+    ang = math.acos(max(-1.0, min(1.0, float(np.dot(u, f.t)))))
+    cone = p["cone_half_angle"]
+    if ang > cone:
+        w = u - np.dot(u, f.t) * f.t
+        w = f.n if np.linalg.norm(w) < 1e-15 else w / np.linalg.norm(w)
+        u = math.cos(cone) * f.t + math.sin(cone) * w
+    return f.B + r * u, u
+
+
+def nearest_patch_points(S1, f1, S2, f2, iters: int = 200, tol: float = 1e-13) -> dict:
+    """Local nearest points between two patches by alternating exact projections, started from the best pair of the
+    (deterministic) sample grids. Returns points, outward normals, distance and the number of iterations."""
+    P1, P2 = S1.sample(f1), S2.sample(f2)
+    D = np.linalg.norm(P1[:, None, :] - P2[None, :, :], axis=2)
+    i, j = np.unravel_index(int(np.argmin(D)), D.shape)
+    p2 = P2[j]
+    p1, n1 = project_to_patch(S1, f1, p2)
+    k = 0
+    for k in range(1, iters + 1):
+        p2n, n2 = project_to_patch(S2, f2, p1)
+        p1n, n1 = project_to_patch(S1, f1, p2n)
+        done = np.linalg.norm(p1n - p1) < tol and np.linalg.norm(p2n - p2) < tol
+        p1, p2 = p1n, p2n
+        if done:
+            break
+    p2, n2 = project_to_patch(S2, f2, p1)
+    return {"p1": p1, "p2": p2, "n1": n1, "n2": n2, "distance_m": float(np.linalg.norm(p2 - p1)), "iterations": k}
+
+
+def normal_opposition(sel: dict) -> dict:
+    """contact-v1/normal-opposition@1: alignment_error = acos(clamp(-dot(n_thumb, n_target), -1, 1)) with OUTWARD unit
+    normals at the modelled contact points (0 = exactly opposed). Basis:
+      'capsule_contact' — both exact capsule contact points lie on their allowed patches: the points are those contact
+                          points and the normals the outward surface normals there (for touching or interpenetrating
+                          capsules these are +d and -d, so the error is 0 by construction);
+      'nearest_allowed_patch_points' — otherwise: nearest points of the two allowed patches (alternating exact projection;
+                          a local minimum). Reported as POTENTIAL contact compatibility, not proof of contact."""
+    S1, S2 = sel["S"]
+    f1, f2 = sel["f"]
+    c = sel["c"]
+    if sel["in_patch"][0] and sel["in_patch"][1]:
+        n1, n2 = c["dir"], -c["dir"]
+        p1, p2, basis, dist, it = c["point1"], c["point2"], "capsule_contact", float(c["gap_m"]), 0
+    else:
+        r = nearest_patch_points(S1, f1, S2, f2)
+        n1, n2, p1, p2, dist, it = r["n1"], r["n2"], r["p1"], r["p2"], r["distance_m"], r["iterations"]
+        basis = "nearest_allowed_patch_points"
+    err = math.acos(max(-1.0, min(1.0, -float(np.dot(n1, n2)))))
+    return {"error_rad": err, "basis": basis, "thumb_point": p1, "target_point": p2, "thumb_normal": n1, "target_normal": n2,
+            "patch_distance_m": dist, "iterations": it}
 
 
 def patch_constraints(S: con.ContactSurface, loc: dict) -> list[tuple[float, float]]:
@@ -153,6 +235,7 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
     pts1, pts2 = S1.sample(f1), S2.sample(f2)
     sampled = float(np.min(np.linalg.norm(pts1[:, None, :] - pts2[None, :, :], axis=2)))
     align = max(sel["alignment"])
+    nop = normal_opposition(sel)
     hyper_thr = opp.PARAMS["solver_bounds"]["hyperextension_report_threshold_rad"]
     out = {
         "geometry": GEOMETRY, "opposition_revision": opp.PARAMS["revision"], "provenance": "inferred_from_geometry_model",
@@ -171,6 +254,15 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
         "thumb_contact_local": sel["local"][0], "target_contact_local": sel["local"][1],
         "patch_alignment_rad": float(align), "thumb_alignment_rad": float(sel["alignment"][0]),
         "target_alignment_rad": float(sel["alignment"][1]),
+        "patch_alignment_metric_id": PATCH_CENTRE_METRIC,
+        "normal_opposition_error_rad": float(nop["error_rad"]), "normal_opposition_metric_id": NORMAL_OPPOSITION_METRIC,
+        "normal_opposition_basis": nop["basis"],
+        "normal_opposition_note": ("evaluated at the exact contact points" if nop["basis"] == "capsule_contact" else
+                                   "nearest allowed-patch points (local minimum by alternating projection): POTENTIAL contact compatibility, not proof of contact"),
+        "normal_opposition_points_m": [nop["thumb_point"].tolist(), nop["target_point"].tolist()],
+        "normal_opposition_normals": [nop["thumb_normal"].tolist(), nop["target_normal"].tolist()],
+        "nearest_allowed_patch_distance_m": nop["patch_distance_m"],
+        "alignment_check_metric": ck["alignment_check"]["metric"],
         "contact_point_m": ((sel["c"]["point1"] + sel["c"]["point2"]) / 2).tolist(),
         "contact_direction": sel["c"]["dir"].tolist(),
         "target_flexion_rad": flex, "curl_rad": float(curl), "dip_minus_pip_rad": float(hook), "sideways_tilt_rad": float(tilt),
@@ -185,7 +277,9 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
     out["checks"] = {k: bool(v) for k, v in {
         "contact_on_permitted_patches": st["contact_state"] == "allowed_contact",
         "surface_contact": abs(gap - ck["surface_contact"].get("target_m", 0.0)) <= ck["surface_contact"]["abs_max_m"],
-        "patch_alignment": align <= ck["patch_alignment"]["max_rad"],
+        **({"normal_opposition": nop["error_rad"] <= ck["normal_opposition"]["max_rad"]}
+           if ck["alignment_check"]["metric"] == NORMAL_OPPOSITION_METRIC else
+           {"patch_alignment": align <= ck["patch_alignment"]["max_rad"]}),
         "no_hook": hook <= ck["no_hook"]["dip_minus_pip_max_rad"],
         "curl_within_limit": curl <= ck["curl"]["max_rad"],
         "sideways_tilt_within_limit": abs(tilt) <= ck["sideways_tilt"]["abs_max_rad"],
@@ -195,7 +289,7 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
     }.items()}
     out["passes_provisional_checks"] = all(out["checks"].values())
     if _internal:
-        out["_G"], out["_pen"], out["_L"], out["_ck"] = G, pen, L, ck
+        out["_G"], out["_pen"], out["_L"], out["_ck"], out["_nop"] = G, pen, L, ck, nop
     return out
 
 
@@ -214,7 +308,10 @@ def constraint_vector_v1(m: dict, finger: str, q: dict, relax: str) -> tuple[np.
     for side, (S, loc) in enumerate(zip(sel["S"], sel["local"])):
         for v, s_ in patch_constraints(S, loc):
             add(v, "contact_on_permitted_patches", s_)
-        add(ck["patch_alignment"]["max_rad"] - sel["alignment"][side], "patch_alignment", D10)
+        if ck["alignment_check"]["metric"] == PATCH_CENTRE_METRIC:
+            add(ck["patch_alignment"]["max_rad"] - sel["alignment"][side], "patch_alignment", D10)
+    if ck["alignment_check"]["metric"] == NORMAL_OPPOSITION_METRIC:
+        add(ck["normal_opposition"]["max_rad"] - m["_nop"]["error_rad"], "normal_opposition", D10)
     add(G["other_min_gap"] - sel["c"]["gap_m"], "contact_on_permitted_patches", 1e-3)     # selected pair is the nearest
     add(ck["no_hook"]["dip_minus_pip_max_rad"] - m["dip_minus_pip_rad"], "no_hook", D10)
     add(ck["curl"]["max_rad"] - m["curl_rad"], "curl_within_limit", D10)
@@ -273,7 +370,7 @@ def _solve_one(model, finger, pinch_type, relax, bounds, seed, max_evals, checks
             m = evaluate_pinch_v1(model, q, finger, pinch_type, bnd, relax, ck, pair_index, _internal=True)
             g, labels, sc = constraint_vector_v1(m, finger, q, relax)
             g = g - SAFETY_MARGIN                 # aim strictly inside every constraint (stricter, never looser)
-            pref = (m["patch_alignment_rad"] / o["angle_scale_rad"]) ** 2
+            pref = (m["patch_alignment_rad"] / o["angle_scale_rad"]) ** 2      # mild preference toward patch centres
         except DegenerateGeometry:
             g, labels, sc, pref = np.full(1, -1.0), ["degenerate_geometry"], np.ones(1), 1e6
         mid, half = 0.5 * (lo + hi), 0.5 * (hi - lo)
