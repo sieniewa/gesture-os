@@ -21,8 +21,8 @@ def job(a):
     m = HandModel(load_spec(variant="Ec"))
     b = solver_bounds(m)
     b["thumb_ip_flex"] = (b["thumb_ip_flex"][0], math.radians(up))
-    r = solve_pinch_constrained(m, finger, pinch_type="tip", bounds=b, seed=seed)
-    ev = evaluate_pinch(m, r["q"], finger, pinch_type="tip", bounds=b, sensitivity=False)
+    r = solve_pinch_constrained(m, finger, pinch_type="tip", bounds=b, seed=seed, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, pinch_type="tip", bounds=b, sensitivity=False, geometry="sphere-v0")
     ct = evaluate_contact(m, r["q"], finger, "tip")
     lo, hi = b["thumb_ip_flex"]
     eff_hi = hi - MF * (hi - lo)

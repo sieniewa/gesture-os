@@ -7,3 +7,8 @@ __pycache__/
 *.egg-info/
 .venv/
 .DS_Store
+# external datasets are never committed (see spec/datasets.json); only attributed test subsets under python/tests/data
+data/external/
+*.xlsx
+*.hdf5
+*.h5

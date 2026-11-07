@@ -1,0 +1,3847 @@
+{
+ "schema": "gesture-os/contact-migration@1",
+ "milestone": "M4",
+ "quick": false,
+ "opposition_revision": 5,
+ "geometry_before": "sphere-v0",
+ "geometry_after": "contact-v1",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": 3000,
+ "historical_reproduction_mismatches": 0,
+ "historical_and_rescored": [
+  {
+   "condition": "baseline",
+   "variant": "Bc",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 2.012111263625296,
+    "normal_mismatch_deg": 45.46879922820692
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "curl_within_limit",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -0.916095219939076,
+    "whole_capsule_gap_mm": -1.02919086671646,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.12982870157856405,
+    "patch_alignment_deg": 47.819564099320424,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 1.21585052160569
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Bc",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 2.8937312619367295,
+    "normal_mismatch_deg": 43.46132068529584
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "curl_within_limit",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": 0.24566874461920407,
+    "whole_capsule_gap_mm": -1.5427804815501804,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 2.560385319344602,
+    "patch_alignment_deg": 84.72902960416809,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 1.5427804815501804
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Bc",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "no_hook",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 8.064756886622769,
+    "normal_mismatch_deg": 72.89846923755474
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "no_contact",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "no_hook",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 6.617552347599679,
+    "whole_capsule_gap_mm": 6.617552347599679,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 11.494377032690332,
+    "patch_alignment_deg": 101.49848840456912,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Bc",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 13.40628356851486,
+    "normal_mismatch_deg": 112.2618219102644
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "no_contact",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 6.008280292629535,
+    "whole_capsule_gap_mm": 6.008280292629535,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 14.784260021328762,
+    "patch_alignment_deg": 99.0972418742059,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Ec",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing"
+    ],
+    "surface_separation_mm": 2.148796349428408,
+    "normal_mismatch_deg": 47.491109861255474
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment"
+    ],
+    "permitted_bone_gap_mm": -3.9545003988304495,
+    "whole_capsule_gap_mm": -3.9545003988304495,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.4817628229957404,
+    "patch_alignment_deg": 34.01472282508526,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Ec",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing"
+    ],
+    "surface_separation_mm": 3.5038980650473617,
+    "normal_mismatch_deg": 73.04639333188483
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment"
+    ],
+    "permitted_bone_gap_mm": -3.8185161612818344,
+    "whole_capsule_gap_mm": -3.8185161612818344,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.3249505868681433,
+    "patch_alignment_deg": 60.215321019741374,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Ec",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing"
+    ],
+    "surface_separation_mm": 3.51132290332898,
+    "normal_mismatch_deg": 84.20669914099494
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment"
+    ],
+    "permitted_bone_gap_mm": -4.248680726082003,
+    "whole_capsule_gap_mm": -4.248680726082003,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.3783733219613068,
+    "patch_alignment_deg": 66.49326757769364,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "baseline",
+   "variant": "Ec",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing"
+    ],
+    "surface_separation_mm": 3.8532258074897,
+    "normal_mismatch_deg": 102.48475689545981
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment"
+    ],
+    "permitted_bone_gap_mm": -6.051593221369854,
+    "whole_capsule_gap_mm": -6.051593221369854,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.3983054041556584,
+    "patch_alignment_deg": 77.11465736566008,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Bc",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "sideways_tilt_within_limit"
+    ],
+    "surface_separation_mm": 1.9999999999996132,
+    "normal_mismatch_deg": 23.539997949335
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "sideways_tilt_within_limit"
+    ],
+    "permitted_bone_gap_mm": 1.414164683105644,
+    "whole_capsule_gap_mm": -0.9999999999983217,
+    "patch_gap_mm": 1.414164683105644,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 1.4561551292368313,
+    "patch_alignment_deg": 27.374609510479186,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.999999999998915
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Bc",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 1,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999999983505676,
+    "normal_mismatch_deg": 23.268943553066897
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": 1.0966391620669294,
+    "whole_capsule_gap_mm": 1.0966391620669294,
+    "patch_gap_mm": 1.0966391620669294,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 1.172931720241844,
+    "patch_alignment_deg": 18.018517956367067,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.8519722550232485
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Bc",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "no_hook",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 3.77352850959386,
+    "normal_mismatch_deg": 51.71021366138656
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "no_hook",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 1.5532676492934268,
+    "whole_capsule_gap_mm": 0.8657552492141105,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 7.111328556416655,
+    "patch_alignment_deg": 107.85039386893273,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Bc",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "contacts_facing",
+     "no_hook",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 15.057592280933395,
+    "normal_mismatch_deg": 23.942336187750648
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "no_contact",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "no_hook",
+     "sideways_tilt_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": 6.661405941980161,
+    "whole_capsule_gap_mm": 5.919671612814094,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 16.127204161994076,
+    "patch_alignment_deg": 104.91013824939186,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 3.786150648258466
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Ec",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 3,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999999764222267,
+    "normal_mismatch_deg": 16.395226219026338
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": 1.3967964929074463,
+    "whole_capsule_gap_mm": 1.3967964929074463,
+    "patch_gap_mm": 1.3967964929074463,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 1.5091319064911466,
+    "patch_alignment_deg": 23.563463469020288,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Ec",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "sideways_tilt_within_limit"
+    ],
+    "surface_separation_mm": 2.088816612167279,
+    "normal_mismatch_deg": 36.553038043022376
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "sideways_tilt_within_limit"
+    ],
+    "permitted_bone_gap_mm": -4.038125571384976,
+    "whole_capsule_gap_mm": -4.038125571384976,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.3432220724665493,
+    "patch_alignment_deg": 23.15088802999325,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Ec",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing"
+    ],
+    "surface_separation_mm": 3.242254720252092,
+    "normal_mismatch_deg": 74.35226138178439
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment"
+    ],
+    "permitted_bone_gap_mm": -3.9072179678055763,
+    "whole_capsule_gap_mm": -3.9072179678055763,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.6201324675058625,
+    "patch_alignment_deg": 60.63852706544248,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_modest_b",
+   "variant": "Ec",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 3.2209161338886805,
+    "normal_mismatch_deg": 98.79112062070551
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -3.464750098052848,
+    "whole_capsule_gap_mm": -3.464750098052848,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 6.349599489373092,
+    "patch_alignment_deg": 95.10904403352534,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 1.1471670616764116
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Bc",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 3,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999999476196968,
+    "normal_mismatch_deg": 14.005800567208555
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches"
+    ],
+    "permitted_bone_gap_mm": 1.8951110154773743,
+    "whole_capsule_gap_mm": -0.3124882019504942,
+    "patch_gap_mm": 1.8951110154773743,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 1.9286061639972443,
+    "patch_alignment_deg": 13.322987703155956,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.31248820195049765
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Bc",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 1,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999993477601703,
+    "normal_mismatch_deg": 10.569211392910818
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": 1.9463869287163864,
+    "whole_capsule_gap_mm": 1.9463869287163864,
+    "patch_gap_mm": 1.9463869287163864,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 2.0549367967809893,
+    "patch_alignment_deg": 9.749748202885687,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Bc",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "contacts_facing",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 3.1867616757018675,
+    "normal_mismatch_deg": 27.01286743571719
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -0.6845644504727983,
+    "whole_capsule_gap_mm": -2.0261331238586346,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 1.7630227094336022,
+    "patch_alignment_deg": 69.42207738794808,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 2.0261331238586346
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Bc",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 13.412189433386878,
+    "normal_mismatch_deg": 113.34209397341611
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "no_contact",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 6.001932199766699,
+    "whole_capsule_gap_mm": 6.001932199766699,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 14.761483567558784,
+    "patch_alignment_deg": 99.16035446047644,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Ec",
+   "finger": "index",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 4,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": -0.11065766153970161,
+    "normal_mismatch_deg": 6.735331206667484
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": -0.12140219991959612,
+    "whole_capsule_gap_mm": -0.12140219991959612,
+    "patch_gap_mm": -0.12140219991959612,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.2291131137372788,
+    "patch_alignment_deg": 5.3623532196978605,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Ec",
+   "finger": "middle",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 4,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999994171015814,
+    "normal_mismatch_deg": 15.250632196475497
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": 1.6971832592093081,
+    "whole_capsule_gap_mm": 1.6971832592093081,
+    "patch_gap_mm": 1.6971832592093081,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 1.7561749349532072,
+    "patch_alignment_deg": 17.724856066535956,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Ec",
+   "finger": "ring",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 4,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": -1.999999999987347,
+    "normal_mismatch_deg": 28.980623256499666
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "allowed_contact",
+    "failed_checks": [
+     "surface_contact"
+    ],
+    "permitted_bone_gap_mm": -2.4151918038010716,
+    "whole_capsule_gap_mm": -2.4151918038010716,
+    "patch_gap_mm": -2.4151918038010716,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.39676562546612903,
+    "patch_alignment_deg": 28.949443389711735,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "ext_stress",
+   "variant": "Ec",
+   "finger": "pinky",
+   "pinch_type": "pulp",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "no_hook"
+    ],
+    "surface_separation_mm": 2.609990166399701,
+    "normal_mismatch_deg": 44.45038112993748
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "no_hook"
+    ],
+    "permitted_bone_gap_mm": -6.5499018619983085,
+    "whole_capsule_gap_mm": -6.5499018619983085,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 0.9839981876449996,
+    "patch_alignment_deg": 53.22898072621801,
+    "selected_pair": "finger_pulp",
+    "max_penetration_mm": 0.5681151796528092
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Bc",
+   "finger": "index",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "no_hook",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": -2.1395716315122884,
+    "normal_mismatch_deg": 53.93040446425033
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "no_hook",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -5.199571631512288,
+    "whole_capsule_gap_mm": -5.199571631512288,
+    "patch_gap_mm": -5.199571631512288,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.20939096343851205,
+    "patch_alignment_deg": 48.22507740497986,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 1.1522959864448228
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Bc",
+   "finger": "middle",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 2.0004304383244125,
+    "normal_mismatch_deg": 45.122804012189135
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "allowed_contact",
+    "failed_checks": [
+     "patch_alignment",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -1.099569561675586,
+    "whole_capsule_gap_mm": -1.099569561675586,
+    "patch_gap_mm": -1.099569561675586,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.5558073725825132,
+    "patch_alignment_deg": 45.01413709636009,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 1.0023206918051037
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Bc",
+   "finger": "ring",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 3.9606832008022805,
+    "normal_mismatch_deg": 109.05753222672878
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 0.9406832008022805,
+    "whole_capsule_gap_mm": 0.9406832008022805,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 2.924676435708863,
+    "patch_alignment_deg": 86.83607908292777,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Bc",
+   "finger": "pinky",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit"
+    ],
+    "surface_separation_mm": 9.117459833601004,
+    "normal_mismatch_deg": 93.5147008509662
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "no_contact",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "curl_within_limit"
+    ],
+    "permitted_bone_gap_mm": 6.217459833601004,
+    "whole_capsule_gap_mm": 6.217459833601004,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 7.887666653951405,
+    "patch_alignment_deg": 88.0362731504374,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Ec",
+   "finger": "index",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "no_hook"
+    ],
+    "surface_separation_mm": -1.9999998269492094,
+    "normal_mismatch_deg": 32.54465444480577
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "no_hook"
+    ],
+    "permitted_bone_gap_mm": -5.05999982694921,
+    "whole_capsule_gap_mm": -5.05999982694921,
+    "patch_gap_mm": -5.05999982694921,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.5081827427044107,
+    "patch_alignment_deg": 16.302231253120304,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.9996339871932193
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Ec",
+   "finger": "middle",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 5,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": 1.9999733026579753,
+    "normal_mismatch_deg": 42.09358143403771
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": true,
+    "contact_state": "allowed_contact",
+    "failed_checks": [],
+    "permitted_bone_gap_mm": -1.1000266973420232,
+    "whole_capsule_gap_mm": -1.1000266973420232,
+    "patch_gap_mm": -1.1000266973420232,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.12063439112416668,
+    "patch_alignment_deg": 26.35787142330697,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.9999860676234845
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Ec",
+   "finger": "ring",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 3,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": -1.9998306491168916,
+    "normal_mismatch_deg": 44.99998630662762
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact"
+    ],
+    "permitted_bone_gap_mm": -5.019830649116892,
+    "whole_capsule_gap_mm": -5.019830649116892,
+    "patch_gap_mm": -5.019830649116892,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.4813391604863902,
+    "patch_alignment_deg": 22.95766192607387,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "type_tip",
+   "variant": "Ec",
+   "finger": "pinky",
+   "pinch_type": "tip",
+   "historical_sphere_v0": {
+    "passes": true,
+    "passing_starts": 6,
+    "n_starts": 6,
+    "failed_checks": [],
+    "surface_separation_mm": -1.9992757712046834,
+    "normal_mismatch_deg": 38.013913003643545
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "excessive_penetration",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact"
+    ],
+    "permitted_bone_gap_mm": -4.8992757712046835,
+    "whole_capsule_gap_mm": -4.8992757712046835,
+    "patch_gap_mm": -4.8992757712046835,
+    "patch_gap_exact": true,
+    "patch_gap_sampled_mm_APPROX": 0.3756459126550807,
+    "patch_alignment_deg": 19.177937189090155,
+    "selected_pair": "finger_tip",
+    "max_penetration_mm": 0.0
+   }
+  },
+  {
+   "condition": "type_lateral",
+   "variant": "Bc",
+   "finger": "index",
+   "pinch_type": "lateral",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 2.553399231155152,
+    "normal_mismatch_deg": 61.65771092220801
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "patch_alignment",
+     "curl_within_limit",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": 0.2868480665576163,
+    "whole_capsule_gap_mm": -1.3288910897061024,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 1.8316828842703163,
+    "patch_alignment_deg": 72.24877734711085,
+    "selected_pair": "index_radial_proximal",
+    "max_penetration_mm": 1.3288910897061024
+   }
+  },
+  {
+   "condition": "type_lateral",
+   "variant": "Ec",
+   "finger": "index",
+   "pinch_type": "lateral",
+   "historical_sphere_v0": {
+    "passes": false,
+    "passing_starts": 0,
+    "n_starts": 6,
+    "failed_checks": [
+     "surface_contact",
+     "normals_opposed",
+     "contacts_facing",
+     "no_self_intersection"
+    ],
+    "surface_separation_mm": 3.3927551486868173,
+    "normal_mismatch_deg": 83.10986421393436
+   },
+   "reproduced_exactly": true,
+   "rescored_contact_v1": {
+    "passes": false,
+    "contact_state": "wrong_surface",
+    "failed_checks": [
+     "contact_on_permitted_patches",
+     "surface_contact",
+     "patch_alignment",
+     "no_self_intersection"
+    ],
+    "permitted_bone_gap_mm": -2.572415667715988,
+    "whole_capsule_gap_mm": -2.572415667715988,
+    "patch_gap_mm": null,
+    "patch_gap_exact": false,
+    "patch_gap_sampled_mm_APPROX": 3.351307627346881,
+    "patch_alignment_deg": 133.4550333077544,
+    "selected_pair": "index_radial_middle",
+    "max_penetration_mm": 1.826056267603524
+   }
+  }
+ ],
+ "resolved_contact_v1": {
+  "baseline": {
+   "Bc": {
+    "index": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "baseline",
+      "finger": "index",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.30510983693806354,
+       "thumb_cmc_abd": 0.4093468614278271,
+       "thumb_mcp_flex": 0.07854137079600002,
+       "thumb_ip_flex": 0.082904808063,
+       "index_mcp_flex": 1.7409643674039998,
+       "index_mcp_abd": 0.47123805280200004,
+       "index_pip_flex": 0.8230529005096097,
+       "index_dip_flex": 0.07854137079600002,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0004473585648832063,
+       "contact_on_permitted_patches": 0.19683984543197383,
+       "patch_alignment": 0.550972070253854,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1701,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 11.8,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 2.4473585648832064,
+       "whole_capsule_gap_mm": 2.4473585648832064,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 4.238090144427638,
+       "patch_alignment_deg": 61.56837425513132,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.50008906378286,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750095603352058,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "baseline",
+      "finger": "middle",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.1870801728079778,
+       "thumb_cmc_abd": -0.2521050729989109,
+       "thumb_mcp_flex": 0.07854152689199465,
+       "thumb_ip_flex": 0.08290957183268093,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.9152654140074441,
+       "middle_mcp_abd": 0.47123799311197523,
+       "middle_pip_flex": 1.7024825291180024,
+       "middle_dip_flex": 0.9326986715729316,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0001140865262692619,
+       "contact_on_permitted_patches": 0.1811470913478449,
+       "patch_alignment": 0.5302129417467111,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.5833868863080176,
+       "sideways_tilt_within_limit": 0.018603815329791495,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0005973585117746922
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 19.9,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "curl_within_limit",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 2.114086526269262,
+       "whole_capsule_gap_mm": 1.1106657226170915,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 2.48475129669366,
+       "patch_alignment_deg": 60.37896380530232,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.5973585117746922
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.500098007424551,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750368547249347,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "baseline",
+      "finger": "ring",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.6806761556022856,
+       "thumb_cmc_abd": 1.0210153310570278,
+       "thumb_mcp_flex": 1.120418653737042,
+       "thumb_ip_flex": 1.5751581919287,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.7409643674012014,
+       "ring_mcp_abd": 0.32956119888410595,
+       "ring_pip_flex": 1.1727816332136929,
+       "ring_dip_flex": 0.07854137081193661,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.001826262763989641,
+       "contact_on_permitted_patches": 0.6492601458650336,
+       "patch_alignment": 0.6582118388088724,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.025227643036470404,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1774,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 17.1,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "curl_within_limit"
+       ],
+       "permitted_bone_gap_mm": 3.826262763989641,
+       "whole_capsule_gap_mm": 1.935991075295608,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 14.041874054060127,
+       "patch_alignment_deg": 67.71276038929363,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 64.19526014686208,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 90.24991646297221,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "baseline",
+      "finger": "pinky",
+      "seed": 1,
+      "q": {
+       "thumb_cmc_flex": -0.6806761555344734,
+       "thumb_cmc_abd": 1.021015331064164,
+       "thumb_mcp_flex": 1.2321574683464798,
+       "thumb_ip_flex": 1.5751581919355016,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.740964367399295,
+       "pinky_mcp_abd": 0.47123805279192327,
+       "pinky_pip_flex": 1.0745768432266416,
+       "pinky_dip_flex": 0.07854137204013124,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.005927763048920592,
+       "contact_on_permitted_patches": 1.0834038889874842,
+       "patch_alignment": 1.042998252460266,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0005704971466085939
+      },
+      "evaluations": 1126,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 10.8,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 7.927763048920593,
+       "whole_capsule_gap_mm": 7.427661657260564,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 16.133087445862433,
+       "patch_alignment_deg": 89.75939790549356,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.570497146608594
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 70.59742263177762,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 90.2499164633619,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   },
+   "Ec": {
+    "index": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "baseline",
+      "finger": "index",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.204275155604714,
+       "thumb_cmc_abd": 0.531028566385951,
+       "thumb_mcp_flex": 0.07854137079645139,
+       "thumb_ip_flex": 0.08290480806300021,
+       "index_mcp_flex": 1.7409643674039994,
+       "index_mcp_abd": 0.217759498970954,
+       "index_pip_flex": 0.11031218220113852,
+       "index_dip_flex": 0.07854137079600021,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.31415856722676117
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.21606996450530244,
+       "patch_alignment": 0.12016255424064759,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2843,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 22.5,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": -0.8914000702858575,
+       "whole_capsule_gap_mm": -0.8914000702858575,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 0.29805130938590574,
+       "patch_alignment_deg": 36.884807213500935,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.500089063808722,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.75009560335207,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "baseline",
+      "finger": "middle",
+      "seed": 1,
+      "q": {
+       "thumb_cmc_flex": -0.6806761555883984,
+       "thumb_cmc_abd": 1.021015331070294,
+       "thumb_mcp_flex": 0.23813838556988154,
+       "thumb_ip_flex": 0.0829048080678033,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 1.740964367378512,
+       "middle_mcp_abd": 0.08147661195385886,
+       "middle_pip_flex": 0.43395981233543157,
+       "middle_dip_flex": 0.07854137080470111,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.3141585672166835
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0005095252754059049,
+       "contact_on_permitted_patches": 0.4510983639125912,
+       "patch_alignment": 0.2846911818758727,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 19.9,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 2.509525275405905,
+       "whole_capsule_gap_mm": 2.509525275405905,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 3.79805962057,
+       "patch_alignment_deg": 46.31160318607882,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 13.644324433213317,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750095603627266,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "baseline",
+      "finger": "ring",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.6806761556045676,
+       "thumb_cmc_abd": 1.0210153310719998,
+       "thumb_mcp_flex": 0.4709859440144841,
+       "thumb_ip_flex": 0.08290480806425651,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.7409643674039998,
+       "ring_mcp_abd": 0.21029288091180837,
+       "ring_pip_flex": 0.371966758861937,
+       "ring_dip_flex": 0.07854137079600003,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.31415856722727853
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0005272548888608716,
+       "contact_on_permitted_patches": 0.5113213113933132,
+       "patch_alignment": 0.2484632741174818,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 17.3,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 2.5272548888608717,
+       "whole_capsule_gap_mm": 2.5272548888608717,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 4.2773978304465,
+       "patch_alignment_deg": 44.23589697093377,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 26.985506802014818,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.75009560342405,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "baseline",
+      "finger": "pinky",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": -0.6806761556046427,
+       "thumb_cmc_abd": 1.0210153310719998,
+       "thumb_mcp_flex": 0.8587521476464581,
+       "thumb_ip_flex": 0.08290480806607244,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.7409643674039998,
+       "pinky_mcp_abd": 0.3982810344016159,
+       "pinky_pip_flex": 0.2107369112600937,
+       "pinky_dip_flex": 0.07854137079600015,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.31415856722644975
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0007264544363430117,
+       "contact_on_permitted_patches": 0.6312416702366974,
+       "patch_alignment": 0.39669868860693724,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1090,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 8.1,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 2.726454436343012,
+       "whole_capsule_gap_mm": 2.726454436343012,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 5.170288697513037,
+       "patch_alignment_deg": 52.729160595551974,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 49.20287370793738,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750095603528095,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "ext_modest_b": {
+   "Bc": {
+    "index": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_modest_b",
+      "finger": "index",
+      "seed": 1,
+      "q": {
+       "thumb_cmc_flex": 0.9037162534356463,
+       "thumb_cmc_abd": -0.24985803173429977,
+       "thumb_mcp_flex": -0.17016778581380412,
+       "thumb_ip_flex": -0.2486262005465662,
+       "index_mcp_flex": 0.22761726994431605,
+       "index_mcp_abd": -0.26889198915674234,
+       "index_pip_flex": 1.3912492301701695,
+       "index_dip_flex": 1.3481831488143399,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1377,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 15.9,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -1.9999006758289144,
+       "whole_capsule_gap_mm": -1.9999006758289144,
+       "patch_gap_mm": -1.9999006758289144,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.21781379792983346,
+       "patch_alignment_deg": 24.774991934772203,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -9.74989593621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.245231967691446,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 3,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_modest_b",
+      "finger": "middle",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.1903186073739918,
+       "thumb_cmc_abd": -0.2331384859603661,
+       "thumb_mcp_flex": -0.16804504306172277,
+       "thumb_ip_flex": -0.24276052494827963,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.21474758615971723,
+       "middle_mcp_abd": -0.2005705916436319,
+       "middle_pip_flex": 1.74626955348681,
+       "middle_dip_flex": 0.9989532816437827,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1948,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 26.5,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -1.9458600030837006,
+       "whole_capsule_gap_mm": -1.9458600030837006,
+       "patch_gap_mm": -1.9458600030837006,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.39264309620992616,
+       "patch_alignment_deg": 21.73419806124293,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.994430495612545
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -9.628271735530893,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -13.90915351191675,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_modest_b",
+      "finger": "ring",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": -0.6806761556049915,
+       "thumb_cmc_abd": 1.0210153310719676,
+       "thumb_mcp_flex": -0.170167785813802,
+       "thumb_ip_flex": -0.24870740075006806,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.7409643674039563,
+       "ring_mcp_abd": 0.4202759113644175,
+       "ring_pip_flex": 0.8706875103943219,
+       "ring_dip_flex": 0.07854137079600695,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0022485317078681927,
+       "contact_on_permitted_patches": 0.7316811750784974,
+       "patch_alignment": 0.5726521100507135,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2333,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 18.0,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 4.248531707868192,
+       "whole_capsule_gap_mm": 3.905620307518724,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 9.565486643258701,
+       "patch_alignment_deg": 62.81054903516703,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -9.749895936217019,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396647705,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_modest_b",
+      "finger": "pinky",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.680676155605,
+       "thumb_cmc_abd": 1.0210153310719998,
+       "thumb_mcp_flex": 1.0064266539467024,
+       "thumb_ip_flex": -0.2487074007500722,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.7409643674039998,
+       "pinky_mcp_abd": 0.2517937503779118,
+       "pinky_pip_flex": 0.9845594297266299,
+       "pinky_dip_flex": 0.07854137079600002,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0059526341762836665,
+       "contact_on_permitted_patches": 1.3478272643382827,
+       "patch_alignment": 0.9130965108921257,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1056,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 6.7,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 7.9526341762836665,
+       "whole_capsule_gap_mm": 7.9526341762836665,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 14.14236381842216,
+       "patch_alignment_deg": 82.31657636224,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 57.66399966061946,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396647941,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   },
+   "Ec": {
+    "index": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_modest_b",
+      "finger": "index",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.123848823459835,
+       "thumb_cmc_abd": 0.5129262064859174,
+       "thumb_mcp_flex": -0.025378140165860485,
+       "thumb_ip_flex": -0.2487074007489688,
+       "index_mcp_flex": 1.7409643674038022,
+       "index_mcp_abd": -0.10933886121329654,
+       "index_pip_flex": 0.17065265674600893,
+       "index_dip_flex": 0.07854137079641163,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.314158567226795
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1222,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 12.3,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 1.975147102476621,
+       "whole_capsule_gap_mm": 1.975147102476621,
+       "patch_gap_mm": 1.975147102476621,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 2.0329751511655263,
+       "patch_alignment_deg": 28.977430033574496,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -1.4540603233952407,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396584722,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_modest_b",
+      "finger": "middle",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.0037263701813994,
+       "thumb_cmc_abd": -0.30610612699017364,
+       "thumb_mcp_flex": -0.17016778581380404,
+       "thumb_ip_flex": -0.2487074007500722,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.6427845112965221,
+       "middle_mcp_abd": -0.3380068874851681,
+       "middle_pip_flex": 1.850002213780356,
+       "middle_dip_flex": 0.09742431729825586,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.3141585672272785
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 2.004585645653395e-07,
+       "contact_on_permitted_patches": 0.010312333128472545,
+       "patch_alignment": 0.010661204129802648,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.006848888247970142,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 1.0400024586356207e-06
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 34.7,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 2.0002004585645654,
+       "whole_capsule_gap_mm": 1.9970496031477583,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 2.0030104121610006,
+       "patch_alignment_deg": 30.610842001165132,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.0010400024586357
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -9.749895936217134,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396647941,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_modest_b",
+      "finger": "ring",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.204275155605,
+       "thumb_cmc_abd": -0.23290865376228306,
+       "thumb_mcp_flex": -0.17016778581380412,
+       "thumb_ip_flex": -0.2487074007500722,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.4140275606875171,
+       "ring_mcp_abd": -0.38486525333665655,
+       "ring_pip_flex": 1.7451073582171932,
+       "ring_dip_flex": 0.07854137079600002,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.31415856722727853
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.00015902426488648147,
+       "contact_on_permitted_patches": 0.5171493968269262,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.08906860475810197,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0007548809546663567
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 37.1,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 2.1590242648864817,
+       "whole_capsule_gap_mm": 2.1590242648864817,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 4.130640279788258,
+       "patch_alignment_deg": 29.759064585347,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.7548809546663566
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -9.74989593621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396647941,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_modest_b",
+      "finger": "pinky",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.680676155605,
+       "thumb_cmc_abd": 1.0210153310719976,
+       "thumb_mcp_flex": 1.0382307934442023,
+       "thumb_ip_flex": -0.2487074007500722,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.7409643674029887,
+       "pinky_mcp_abd": 0.32450657952452594,
+       "pinky_pip_flex": 0.21401765229678926,
+       "pinky_dip_flex": 0.07854137079600002,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.3141585672272507
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0006482723781467865,
+       "contact_on_permitted_patches": 0.5674819670666799,
+       "patch_alignment": 0.2856904469479914,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1666,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 19.3,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 2.6482723781467867,
+       "whole_capsule_gap_mm": 2.6482723781467867,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 4.679309259443148,
+       "patch_alignment_deg": 46.36885685732606,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 59.48624262487153,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -14.249884396647941,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "ext_stress": {
+   "Bc": {
+    "index": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_stress",
+      "finger": "index",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 0.8815345607048711,
+       "thumb_cmc_abd": -0.08785680065061341,
+       "thumb_mcp_flex": -0.37795204613859357,
+       "thumb_ip_flex": -0.3288200905164159,
+       "index_mcp_flex": 0.21859960130206957,
+       "index_mcp_abd": -0.2593832002947268,
+       "index_pip_flex": 1.4869387095844717,
+       "index_dip_flex": 1.0137290447823044,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 35.8,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 0.6978495216046696,
+       "whole_capsule_gap_mm": 0.6978495216046696,
+       "patch_gap_mm": 0.6978495216046696,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.8305569358980441,
+       "patch_alignment_deg": 28.572783706003293,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -21.655057102075173,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -18.840003405700337,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 2,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_stress",
+      "finger": "middle",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.1336028209264644,
+       "thumb_cmc_abd": -0.10551799193889141,
+       "thumb_mcp_flex": -0.4188769424236083,
+       "thumb_ip_flex": -0.4143319232327281,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.2831489768179199,
+       "middle_mcp_abd": 0.24510656121566352,
+       "middle_pip_flex": 1.906770542871,
+       "middle_dip_flex": 0.776662933987977,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1515,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 19.4,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 1.5228565209244558,
+       "whole_capsule_gap_mm": 1.5228565209244558,
+       "patch_gap_mm": 1.5228565209244558,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 1.5482250040693706,
+       "patch_alignment_deg": 20.09297689273697,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.7631025287376734
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.99988093621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.73947051877374,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_stress",
+      "finger": "ring",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.2042751556042788,
+       "thumb_cmc_abd": -0.08557452276414727,
+       "thumb_mcp_flex": -0.4188769424233232,
+       "thumb_ip_flex": -0.4145135051565755,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.40180465780665353,
+       "ring_mcp_abd": -0.3414831003165803,
+       "ring_pip_flex": 1.8056359166349683,
+       "ring_dip_flex": 0.8384478535308066,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.16749962136007776,
+       "patch_alignment": 0.037953813098085876,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.07882869958206795,
+       "sideways_tilt_within_limit": 0.05151524753901171,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0002245081408147791
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 35.9,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment",
+        "curl_within_limit",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 1.2766830617543194,
+       "whole_capsule_gap_mm": 1.1588598769171934,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 1.5383018934776032,
+       "patch_alignment_deg": 32.174593306948665,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.224508140814779
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.999880936200803,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.74987439664606,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "ext_stress",
+      "finger": "pinky",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.204275155605,
+       "thumb_cmc_abd": -0.11280456301065632,
+       "thumb_mcp_flex": -0.4188769424236083,
+       "thumb_ip_flex": -0.41451350515660823,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.3676982711374934,
+       "pinky_mcp_abd": -0.47123805280200004,
+       "pinky_pip_flex": 1.185092026254008,
+       "pinky_dip_flex": 1.414655389631318,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0032796945798421774,
+       "contact_on_permitted_patches": 0.6714861616568858,
+       "patch_alignment": 0.6621762401471288,
+       "no_hook": 0.055030438177877256,
+       "curl_within_limit": 0.0003859586324592712,
+       "sideways_tilt_within_limit": 0.17566478921461004,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0017053627463073573
+      },
+      "evaluations": 1375,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 13.4,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "no_hook",
+        "curl_within_limit",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 5.279694579842177,
+       "whole_capsule_gap_mm": 1.7830011149774765,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 9.590697681833223,
+       "patch_alignment_deg": 67.93990385427175,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 2.7053627463073573
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.99988093621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.749874396647936,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   },
+   "Ec": {
+    "index": {
+     "feasible_starts": 2,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_stress",
+      "finger": "index",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 0.736975440294627,
+       "thumb_cmc_abd": 0.19027937871910897,
+       "thumb_mcp_flex": -0.4188769424236083,
+       "thumb_ip_flex": -0.41451350515660823,
+       "index_mcp_flex": 0.9568248812444408,
+       "index_mcp_abd": -0.015737004830113435,
+       "index_pip_flex": 0.9253909731148118,
+       "index_dip_flex": 1.0848144125097343,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.1357677747510618
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 754,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 14.1,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 1.7629012853668629,
+       "whole_capsule_gap_mm": 1.7629012853668629,
+       "patch_gap_mm": 1.7629012853668629,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 1.8649601999489267,
+       "patch_alignment_deg": 29.97286891802379,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.99988093621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.749874396647936,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_stress",
+      "finger": "middle",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 0.7292105439391755,
+       "thumb_cmc_abd": 0.4738304283436778,
+       "thumb_mcp_flex": -0.4188769424236083,
+       "thumb_ip_flex": -0.41451350515660823,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 1.2123718028880204,
+       "middle_mcp_abd": 0.07430476238714015,
+       "middle_pip_flex": 1.005107475001821,
+       "middle_dip_flex": 0.7490629572344785,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.3117781687181758
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1487,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 23.3,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -0.40664049265807384,
+       "whole_capsule_gap_mm": -0.40664049265807384,
+       "patch_gap_mm": -0.40664049265807384,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.3272866160180093,
+       "patch_alignment_deg": 29.970582121609475,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.99988093621714,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.749874396647936,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 2,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_stress",
+      "finger": "ring",
+      "seed": 1,
+      "q": {
+       "thumb_cmc_flex": 1.1551781136368167,
+       "thumb_cmc_abd": 0.0019509336925338258,
+       "thumb_mcp_flex": -0.41887694238884654,
+       "thumb_ip_flex": -0.41451350515660823,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.341294507115479,
+       "ring_mcp_abd": 0.3151797057107777,
+       "ring_pip_flex": 1.0445239412885894,
+       "ring_dip_flex": 0.5812412701454178,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.31415856722727853
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2014,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 26.8,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 0.9722888794147458,
+       "whole_capsule_gap_mm": 0.9722888794147458,
+       "patch_gap_mm": 0.9722888794147458,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 1.0346736373524303,
+       "patch_alignment_deg": 29.9999994234184,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.999880934225438,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.749874396647936,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "ext_stress",
+      "finger": "pinky",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.2042751556049995,
+       "thumb_cmc_abd": -0.25238866251366116,
+       "thumb_mcp_flex": -0.4188769424236079,
+       "thumb_ip_flex": -0.414513505156608,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.8112202978937697,
+       "pinky_mcp_abd": -0.47123805280199954,
+       "pinky_pip_flex": 1.1957718975823441,
+       "pinky_dip_flex": 0.07854137079600014,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.3141585672272785
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0011245065355723373,
+       "contact_on_permitted_patches": 0.5322872787437404,
+       "patch_alignment": 0.0997731346140277,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.05615457107531485,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0007447688801458493
+      },
+      "evaluations": 2078,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 16.0,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "sideways_tilt_within_limit",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 3.1245065355723374,
+       "whole_capsule_gap_mm": 3.0313275457797637,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 5.5337514245266135,
+       "patch_alignment_deg": 35.71657952217441,
+       "selected_pair": "finger_pulp",
+       "max_penetration_mm": 1.7447688801458492
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": -23.999880936217117,
+        "extension": true,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": -23.749874396647925,
+        "extension": true,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "type_tip": {
+   "Bc": {
+    "index": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "type_tip",
+      "finger": "index",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.27739369060700575,
+       "thumb_cmc_abd": 0.5746159858976275,
+       "thumb_mcp_flex": 0.22424502132362426,
+       "thumb_ip_flex": 1.4124803548231892,
+       "index_mcp_flex": 1.5984631207354112,
+       "index_mcp_abd": 0.2024137071502076,
+       "index_pip_flex": 0.9993807518741377,
+       "index_dip_flex": 0.34139713462242804,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.5235987755982987,
+       "patch_alignment": 0.7853981633974481,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2557,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 21.3,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": 1.945742445937558,
+       "whole_capsule_gap_mm": 1.945742445937558,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 20.74655711420009,
+       "patch_alignment_deg": 89.99999999999999,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 12.848293298664819,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 80.92916297650973,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "type_tip",
+      "finger": "middle",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.2042751556010822,
+       "thumb_cmc_abd": -0.23000710976793076,
+       "thumb_mcp_flex": 0.07854137079615882,
+       "thumb_ip_flex": 0.082904808063,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.3163164347808746,
+       "middle_mcp_abd": -0.2645790925473588,
+       "middle_pip_flex": 1.2381052548093099,
+       "middle_dip_flex": 1.412637908349644,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 935,
+      "termination": "converged",
+      "runtime_s": 12.9,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -0.38562003317473004,
+       "whole_capsule_gap_mm": -0.38562003317473004,
+       "patch_gap_mm": -0.38562003317473004,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.35980935019938615,
+       "patch_alignment_deg": 27.40856413471882,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.9999899963130596
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.500089063791958,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750095603352058,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "type_tip",
+      "finger": "ring",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.680676153909106,
+       "thumb_cmc_abd": 0.954457825052652,
+       "thumb_mcp_flex": 0.07854137079600002,
+       "thumb_ip_flex": 1.477413830308703,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.7409643674039998,
+       "ring_mcp_abd": 0.4000065925107763,
+       "ring_pip_flex": 1.1475539771838843,
+       "ring_dip_flex": 0.07854137299357772,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.5235987755982991,
+       "patch_alignment": 0.7853981633974485,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 3000,
+      "termination": "max_evaluations",
+      "runtime_s": 21.8,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment"
+       ],
+       "permitted_bone_gap_mm": -0.18166837803047958,
+       "whole_capsule_gap_mm": -0.18166837803047958,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 15.977389298331177,
+       "patch_alignment_deg": 90.00000000000001,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.50008906378286,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 84.64957707094587,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "type_tip",
+      "finger": "pinky",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": -0.680676155605,
+       "thumb_cmc_abd": 1.0210153310719998,
+       "thumb_mcp_flex": 0.9485521227639165,
+       "thumb_ip_flex": 1.3437147641835383,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.7409643674039998,
+       "pinky_mcp_abd": 0.32887797687596476,
+       "pinky_pip_flex": 1.264149865508347,
+       "pinky_dip_flex": 0.07854137079600002,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0037409804410439007,
+       "contact_on_permitted_patches": 0.5235987755982989,
+       "patch_alignment": 0.7853981633974483,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.11659587531798632,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2848,
+      "termination": "slsqp: Positive directional derivative for linesearch",
+      "runtime_s": 35.7,
+      "metrics": {
+       "passes": false,
+       "contact_state": "no_contact",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "surface_contact",
+        "patch_alignment",
+        "curl_within_limit"
+       ],
+       "permitted_bone_gap_mm": 5.7409804410439005,
+       "whole_capsule_gap_mm": 5.7409804410439005,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 16.99826600784308,
+       "patch_alignment_deg": 90.0,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 54.348033282547554,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 76.98918485713342,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   },
+   "Ec": {
+    "index": {
+     "feasible_starts": 2,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "type_tip",
+      "finger": "index",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.6806761554136743,
+       "thumb_cmc_abd": -0.1991737332579625,
+       "thumb_mcp_flex": 0.4124819990656935,
+       "thumb_ip_flex": 1.5546747763973003,
+       "index_mcp_flex": 1.5235616962210596,
+       "index_mcp_abd": 0.47122801903016953,
+       "index_pip_flex": 1.3649303137950262,
+       "index_dip_flex": 0.0785677084629861,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": 0.31413756104247237
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 2238,
+      "termination": "converged",
+      "runtime_s": 30.8,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -1.999027046946789,
+       "whole_capsule_gap_mm": -1.999027046946789,
+       "patch_gap_mm": -1.999027046946789,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.2683107024695892,
+       "patch_alignment_deg": 30.28467878918483,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 23.633477671583403,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 89.07630320301028,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "middle": {
+     "feasible_starts": 3,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "type_tip",
+      "finger": "middle",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 1.2042751556049995,
+       "thumb_cmc_abd": -0.23000710927537546,
+       "thumb_mcp_flex": 0.07854137149927526,
+       "thumb_ip_flex": 0.08290918623963162,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.2698241412203942,
+       "middle_mcp_abd": -0.19709617806121696,
+       "middle_pip_flex": 1.2613516661936666,
+       "middle_dip_flex": 1.4358839109744819,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.11355499281668711
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 528,
+      "termination": "converged",
+      "runtime_s": 7.3,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": 0.41011112864556415,
+       "whole_capsule_gap_mm": 0.41011112864556415,
+       "patch_gap_mm": 0.41011112864556415,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.5685063799695051,
+       "patch_alignment_deg": 23.206329210132612,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.9999899800121337
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.5000891040775635,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 4.750346454395012,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "ring": {
+     "feasible_starts": 1,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "type_tip",
+      "finger": "ring",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.6806761556049677,
+       "thumb_cmc_abd": 0.20554817077489781,
+       "thumb_mcp_flex": 0.6486072106826479,
+       "thumb_ip_flex": 1.2455638906471957,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 1.6140245781673705,
+       "ring_mcp_abd": 0.4712380528019755,
+       "ring_pip_flex": 1.274493769426972,
+       "ring_dip_flex": 0.07854137079600018,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": 0.31415856722727686
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 871,
+      "termination": "converged",
+      "runtime_s": 11.6,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -1.9999558423392307,
+       "whole_capsule_gap_mm": -1.9999558423392307,
+       "patch_gap_mm": -1.9999558423392307,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.3036655203628741,
+       "patch_alignment_deg": 23.57154773764654,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 37.16245573386833,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 71.3655540479787,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    },
+    "pinky": {
+     "feasible_starts": 3,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "type_tip",
+      "finger": "pinky",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": -0.6797142386897878,
+       "thumb_cmc_abd": 0.6669825125476158,
+       "thumb_mcp_flex": 0.466725112405481,
+       "thumb_ip_flex": 1.3541442939883377,
+       "index_mcp_flex": 0.0,
+       "index_mcp_abd": 0.0,
+       "index_pip_flex": 0.0,
+       "index_dip_flex": 0.0,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 1.6202560794163774,
+       "pinky_mcp_abd": 0.4712380528012493,
+       "pinky_pip_flex": 1.1807810663853198,
+       "pinky_dip_flex": 0.07854137079600007,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": 0.3141569640196016
+      },
+      "feasible": true,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.0,
+       "patch_alignment": 0.0,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.0
+      },
+      "evaluations": 1201,
+      "termination": "converged",
+      "runtime_s": 16.1,
+      "metrics": {
+       "passes": true,
+       "contact_state": "allowed_contact",
+       "failed_checks": [],
+       "permitted_bone_gap_mm": -1.9978644793554445,
+       "whole_capsule_gap_mm": -1.9978644793554445,
+       "patch_gap_mm": -1.9978644793554445,
+       "patch_gap_exact": true,
+       "patch_gap_sampled_mm_APPROX": 0.17734069406945657,
+       "patch_alignment_deg": 19.443744584663136,
+       "selected_pair": "finger_tip",
+       "max_penetration_mm": 0.0
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 26.741379133603,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 77.58675289725433,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   }
+  },
+  "type_lateral": {
+   "Bc": {
+    "index": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Bc",
+      "condition": "type_lateral",
+      "finger": "index",
+      "seed": 2,
+      "q": {
+       "thumb_cmc_flex": 0.8091275986620236,
+       "thumb_cmc_abd": -0.3738442553754073,
+       "thumb_mcp_flex": 0.07854137079600369,
+       "thumb_ip_flex": 1.5751581919369757,
+       "index_mcp_flex": 1.5095791295756285,
+       "index_mcp_abd": 0.47123805279766456,
+       "index_pip_flex": 0.6353267082416516,
+       "index_dip_flex": 0.8088856063252302,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.1,
+       "patch_alignment": 0.4913219631663984,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.00018839830438514924
+      },
+      "evaluations": 1500,
+      "termination": "max_evaluations",
+      "runtime_s": 28.2,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 0.8869601568666542,
+       "whole_capsule_gap_mm": -1.1883983043851423,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 2.7418307598049596,
+       "patch_alignment_deg": 68.15067487151671,
+       "selected_pair": "index_radial_proximal",
+       "max_penetration_mm": 1.1883983043851494
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 4.50008906378307,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 90.24991646344637,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   },
+   "Ec": {
+    "index": {
+     "feasible_starts": 0,
+     "n_starts": 3,
+     "best": {
+      "variant": "Ec",
+      "condition": "type_lateral",
+      "finger": "index",
+      "seed": 0,
+      "q": {
+       "thumb_cmc_flex": 1.1509050216118382,
+       "thumb_cmc_abd": 0.22950088752864709,
+       "thumb_mcp_flex": 1.1192236030255984,
+       "thumb_ip_flex": 1.5751581919370001,
+       "index_mcp_flex": 1.7257498861997989,
+       "index_mcp_abd": 0.42816279860503215,
+       "index_pip_flex": 0.9207312805041697,
+       "index_dip_flex": 0.13433806067816173,
+       "middle_mcp_flex": 0.0,
+       "middle_mcp_abd": 0.0,
+       "middle_pip_flex": 0.0,
+       "middle_dip_flex": 0.0,
+       "ring_mcp_flex": 0.0,
+       "ring_mcp_abd": 0.0,
+       "ring_pip_flex": 0.0,
+       "ring_dip_flex": 0.0,
+       "pinky_mcp_flex": 0.0,
+       "pinky_mcp_abd": 0.0,
+       "pinky_pip_flex": 0.0,
+       "pinky_dip_flex": 0.0,
+       "wrist_flex": 0.0,
+       "wrist_dev": 0.0,
+       "thumb_mcp_abd": -0.28860678794330147
+      },
+      "feasible": false,
+      "violations": {
+       "surface_contact": 0.0,
+       "contact_on_permitted_patches": 0.1,
+       "patch_alignment": 0.44788562658167763,
+       "no_hook": 0.0,
+       "curl_within_limit": 0.0,
+       "sideways_tilt_within_limit": 0.0,
+       "thumb_palmar": 0.0,
+       "no_self_intersection": 0.00018700909475054695
+      },
+      "evaluations": 1500,
+      "termination": "max_evaluations",
+      "runtime_s": 24.7,
+      "metrics": {
+       "passes": false,
+       "contact_state": "wrong_surface",
+       "failed_checks": [
+        "contact_on_permitted_patches",
+        "patch_alignment",
+        "no_self_intersection"
+       ],
+       "permitted_bone_gap_mm": 0.7736620273336124,
+       "whole_capsule_gap_mm": -1.1870090947505436,
+       "patch_gap_mm": null,
+       "patch_gap_exact": false,
+       "patch_gap_sampled_mm_APPROX": 10.488731234906684,
+       "patch_alignment_deg": 65.66195610770252,
+       "selected_pair": "index_radial_middle",
+       "max_penetration_mm": 1.187009094750547
+      },
+      "extension": {
+       "thumb_mcp_flex": {
+        "deg": 64.12678878479227,
+        "extension": false,
+        "near_lower_bound": false
+       },
+       "thumb_ip_flex": {
+        "deg": 90.24991646344776,
+        "extension": false,
+        "near_lower_bound": false
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "runtime_s": 578.1,
+ "evidence_level": "R0",
+ "disclaimer": "Synthetic exploratory kinematics with illustrative capsules/patches; rigid geometry, no soft tissue. 'passes' is not a validated natural pinch. Historical sphere-v0 values are reproduced, not altered."
+}

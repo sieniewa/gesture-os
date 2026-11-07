@@ -133,4 +133,44 @@ must not be reused for another:
 M3b contact-surface model (`spec/contact_surfaces.json`) uses the bone capsules (larger radii) and targets the index
 **proximal** phalanx for lateral pinch. In `docs/reports/m3b-tip-ip-sensitivity.md`, 27 of 30 tip solutions that pass the
 opposition checks show excessive interpenetration under the capsule model. Harmonising both onto one surface model is
-proposed for the next revision; thresholds are unchanged.
+proposed for the next revision; thresholds are unchanged. **Resolved in revision 5 (§9).**
+
+## 9. Revision 5 (M4): unified contact geometry `contact-v1` (ACTIVE)
+
+**Geometry versions.** `contact-v1` is the active pass/fail geometry. `sphere-v0` (§1–8: pad/tip spheres) is retained
+verbatim as LEGACY, only to reproduce historical results. It is selected explicitly with `geometry="sphere-v0"`.
+
+**One geometry.** Bones are the capsules of `capsules.radius_m` (the same as the collision model). Contact locations are
+the patches of `spec/contact_surfaces.json` v1. The constrained solver, the heuristic solver, the evaluation, the browser
+port and the Hand Lab patch rendering all use it. Rigid capsules: no soft-tissue or pad deformation is modelled, and no
+biomechanical claim is made.
+
+| quantity | definition | exact? |
+|---|---|---|
+| `whole_capsule_gap_m` | min over all thumb × target bone pairs of (segment–segment axis distance − r₁ − r₂) | exact |
+| `permitted_bone_gap_m` (= `surface_separation_m`) | the same for the selected permitted bone pair (the permitted pair with the smallest gap) | exact |
+| `patch_gap_m` | = permitted_bone_gap_m when both exact contact points lie on their patches (`patch_gap_exact = true`); otherwise null | exact |
+| `patch_gap_sampled_m` | min distance between grid-sampled patch points (`sampling` in contact_surfaces.json); unsigned upper bound | **APPROXIMATE** (diagnostic only) |
+| `patch_alignment_rad` | max(∠(d, c_thumb), ∠(−d, c_target)); d = unit thumb→target direction at the exact closest points; c = patch centre normal (side: cos φc·n + sin φc·b; cap: t) | exact |
+
+**Checks.**
+- `contact_on_permitted_patches`: contact_state = allowed_contact.
+- `surface_contact`: |permitted_bone_gap| ≤ 2 mm.
+- `patch_alignment`: ≤ 30° pulp / 45° tip / 40° lateral. These are research placeholders, applied here to the
+  capsule-consistent definition above. Normal mismatch and facing are undefined for touching capsules, whose surface
+  normals are exactly opposed.
+- Unchanged: no_hook, curl, sideways_tilt, no_self_intersection (all capsule pairs except the permitted bone pairs),
+  within_limit_margin and thumb_palmar.
+
+**Tests** (`python/tests/test_opposition_contact.py`): exact gap, location and alignment; parallel bones (continuity across
+the parallel branch); tip caps; grazing contacts at the patch-edge and gap tolerances; reflection invariance; degenerate
+and invalid geometry; stability under 1e-10 rad perturbations; convergence of the sampled distance; constraint/membership
+agreement; solver/evaluation agreement. Browser parity: 38 cases.
+
+**Migration** (`docs/reports/m4-contact-migration.md`). All 34 historical M3a best solutions are reproduced exactly under
+sphere-v0. Of the 10 historical sphere-v0 passes, 6 also pass under contact-v1 without re-optimisation. Re-solved under
+contact-v1:
+- pulp is infeasible without thumb extension;
+- with extension, Bc/Ec index/middle and Ec ring reach allowed contact;
+- tip is feasible for all Ec fingers and for Bc middle;
+- lateral is wrong surface for both variants.

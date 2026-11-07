@@ -83,10 +83,10 @@ def job(args):
     ps = cond.get("pad_scale", 1.0)
     t0 = time.time()
     if solver == "constrained":
-        r = solve_pinch_constrained(m, finger, pinch_type=pt, bounds=bnd, seed=seed, checks=ck, max_evals=MAX_EVALS, pad_scale=ps)
+        r = solve_pinch_constrained(m, finger, pinch_type=pt, bounds=bnd, seed=seed, checks=ck, max_evals=MAX_EVALS, pad_scale=ps, geometry="sphere-v0")
     else:
-        r = solve_pinch(m, finger, pinch_type=pt, bounds=bnd, seed=seed, checks=ck, max_evals=MAX_EVALS, pad_scale=ps)
-    ev = evaluate_pinch(m, r["q"], finger, pinch_type=pt, bounds=bnd, checks=ck, pad_scale=ps)
+        r = solve_pinch(m, finger, pinch_type=pt, bounds=bnd, seed=seed, checks=ck, max_evals=MAX_EVALS, pad_scale=ps, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, pinch_type=pt, bounds=bnd, checks=ck, pad_scale=ps, geometry="sphere-v0")
     return {"solver": solver, "variant": vid, "condition": cid, "finger": finger, "seed": seed, "q": r["q"],
             "passes": ev["passes_provisional_checks"], "metrics": ev, "violations": r.get("violations"),
             "evaluations": r["evaluations"], "termination": r["termination"], "runtime_s": round(time.time() - t0, 2),

@@ -3,6 +3,8 @@ import sampleText from "../../samples/synthetic_preset_tour.json?raw";
 import { SPEC, JOINT_NAMES, RingMount, VARIANTS, applyVariant } from "../core/spec";
 import { evaluatePinch, padGeometry, solverBounds, checksForCondition } from "../core/opposition";
 import { evaluateContact } from "../core/contact";
+import { evaluatePinchV1 } from "../core/oppositionContact";
+import { RealDataPanel } from "./RealDataPanel";
 import study from "../../samples/m3a_study.json";
 import { OppositionPanel, STUDY_CONDITIONS } from "./OppositionPanel";
 import { forward, Handedness, JointValues } from "../core/kinematics";
@@ -17,7 +19,7 @@ import { ExportPanel } from "./ExportPanel";
 
 export type HandMode = "right" | "left" | "both";
 export type Units = "deg" | "rad";
-type Tab = "dataset" | "inspect" | "opposition" | "export";
+type Tab = "dataset" | "inspect" | "opposition" | "real" | "export";
 
 const initialPose = (): JointValues => ({ ...SPEC.presets.open });
 const DEFAULT_VIEW: ViewOptions = {
@@ -154,6 +156,14 @@ export function App() {
     return evaluatePinch(manualQ, oppFinger, oppHand, activeSpec, true, oppCond?.pinch_type ?? "pulp",
       solverBounds(activeSpec, "visualization", oppCond?.thumb_lower_deg ?? undefined), "R0", checksForCondition(oppCond), oppCond?.pad_scale ?? 1);
   }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, oppHand, activeSpec, oppCond]);
+  const livePinchV1 = useMemo(() => {
+    if (tab !== "opposition" || dataset || wristEnabled || handMode === "both") return null;
+    const ck = checksForCondition(oppCond);
+    try {
+      return evaluatePinchV1(manualQ, oppFinger, activeSpec, oppCond?.pinch_type ?? "pulp",
+        solverBounds(activeSpec, "visualization", oppCond?.thumb_lower_deg ?? undefined), "R0", { curl: ck.curl, sideways_tilt: ck.sideways_tilt });
+    } catch { return null; }
+  }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, activeSpec, oppCond]);
   const liveContact = useMemo(() => {
     if (tab !== "opposition" || dataset || wristEnabled || handMode === "both") return null;
     try { return evaluateContact(manualQ, oppFinger, contactType, oppHand, activeSpec); } catch { return null; }
@@ -205,7 +215,14 @@ export function App() {
     setManualQ(q); setWristEnabled(dsWrist); setHandMode(dsHand); closeDataset();
   }, [refFrame, dsWrist, dsHand, closeDataset]);
 
-  const kind = dataset ? dataset.reference.provenance.kind : "interactive";
+  const showRealPose = useCallback((q: JointValues) => {
+    // fitted canonical pose from an external dataset: unobserved joints stay null (FK marks their distal landmarks invalid)
+    setDataset(null); setPlaying(false); setWristEnabled(false); setVariantId("A"); setCmcOffset(null);
+    if (handMode === "both") setHandMode("right");
+    setManualQ(q);
+  }, [handMode]);
+
+  const kind = dataset ? dataset.reference.provenance.kind : tab === "real" ? "external R1" : "interactive";
 
   return (
     <div className="app">
@@ -256,9 +273,9 @@ export function App() {
 
       <aside className="panel panel-right">
         <nav className="tabs" role="tablist">
-          {(["dataset", "inspect", "opposition", "export"] as Tab[]).map((t) => (
+          {(["dataset", "inspect", "opposition", "real", "export"] as Tab[]).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={`tab ${tab === t ? "on" : ""}`} onClick={() => setTab(t)}>
-              {t === "dataset" ? "Dataset" : t === "inspect" ? "Inspect" : t === "opposition" ? "Opposition" : "Export"}
+              {t === "dataset" ? "Dataset" : t === "inspect" ? "Inspect" : t === "opposition" ? "Opposition" : t === "real" ? "Real data" : "Export"}
             </button>
           ))}
         </nav>
@@ -277,8 +294,11 @@ export function App() {
         {tab === "opposition" && (
           <OppositionPanel variant={variantId} setVariant={setVariantId} finger={oppFinger} setFinger={setOppFinger}
             condition={oppCondition} setCondition={selectCondition}
-            live={livePinch} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads}
+            live={livePinch} liveV1={livePinchV1} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads}
             contact={liveContact} contactType={contactType} setContactType={setContactType} showPatches={showPatches} setShowPatches={setShowPatches} />
+        )}
+        {tab === "real" && (
+          <RealDataPanel onPose={showRealPose} units={units} />
         )}
         {tab === "export" && (
           <ExportPanel q={manualQ} handedness={handMode === "left" ? "left" : "right"} wristEnabled={wristEnabled}

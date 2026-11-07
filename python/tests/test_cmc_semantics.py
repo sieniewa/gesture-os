@@ -108,8 +108,8 @@ def test_pad_normal_turns_with_coupling():
     m0 = HandModel(load_spec(variant=build_overlay("T6", 0, 0, 0, mcp_abd=True, k_flex=0.0)))
     m1 = HandModel(load_spec(variant=build_overlay("T7", 0, 0, 0, mcp_abd=True, k_flex=1.0)))
     q = dict(m0.preset("neutral"), thumb_cmc_flex=0.6, thumb_cmc_abd=0.4)
-    n0 = np.array(evaluate_pinch(m0, q, "index", sensitivity=False)["pad_frames"]["thumb"]["n"])
-    n1 = np.array(evaluate_pinch(m1, q, "index", sensitivity=False)["pad_frames"]["thumb"]["n"])
+    n0 = np.array(evaluate_pinch(m0, q, "index", sensitivity=False, geometry="sphere-v0")["pad_frames"]["thumb"]["n"])
+    n1 = np.array(evaluate_pinch(m1, q, "index", sensitivity=False, geometry="sphere-v0")["pad_frames"]["thumb"]["n"])
     axis = metacarpal(m0, q)
     assert math.degrees(math.acos(np.clip(n0 @ n1, -1, 1))) > 10            # coupling changes pad orientation
     assert abs(n0 @ axis - n1 @ axis) < 1e-6                                # by rotation about the metacarpal axis

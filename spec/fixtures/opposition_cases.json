@@ -196,7 +196,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -399,7 +400,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -633,7 +635,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -867,7 +870,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -1101,7 +1105,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -1335,7 +1340,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -1533,7 +1539,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -1736,7 +1743,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -1961,7 +1969,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -2276,7 +2285,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -2486,7 +2496,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -2695,7 +2706,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -2906,7 +2918,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -3104,7 +3117,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -3320,7 +3334,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -3545,7 +3560,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -3785,7 +3801,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -4029,7 +4046,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -4228,7 +4246,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -4451,7 +4470,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -4666,7 +4686,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -4904,7 +4925,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -5201,7 +5223,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -5503,7 +5526,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -5824,7 +5848,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -6145,7 +6170,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -6366,7 +6392,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -6606,7 +6633,8 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -6807,7 +6835,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -7008,7 +7037,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -7209,7 +7239,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -7409,7 +7440,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -7610,7 +7642,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -7807,7 +7840,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8006,7 +8040,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8199,7 +8234,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8392,7 +8428,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8585,7 +8622,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8779,7 +8817,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -8972,7 +9011,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -9170,7 +9210,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -9374,7 +9415,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -9572,7 +9614,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -9779,7 +9822,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -9977,7 +10021,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -10181,7 +10226,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometry": "sphere-v0"
 }
 },
 {
@@ -10379,7 +10425,8 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometry": "sphere-v0"
 }
 }
 ]

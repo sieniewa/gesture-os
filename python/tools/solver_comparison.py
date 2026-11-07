@@ -38,7 +38,7 @@ def planted(m, finger, t):
     for j in pinch_joints(m, finger):                     # inside the margin-shrunk box so q* satisfies the margin check
         lo, hi = b[j]
         q[j] = float(rng.uniform(lo + 1.5 * mf * (hi - lo), hi - 1.5 * mf * (hi - lo)))
-    ms = evaluate_pinch(m, q, finger, sensitivity=False)
+    ms = evaluate_pinch(m, q, finger, sensitivity=False, geometry="sphere-v0")
     ck = copy.deepcopy(effective_checks("pulp"))
     d5 = math.radians(5)
     ck["surface_contact"]["target_m"] = ms["surface_separation_m"]
@@ -49,7 +49,7 @@ def planted(m, finger, t):
     ck["sideways_tilt"]["abs_max_rad"] = max(ck["sideways_tilt"]["abs_max_rad"], abs(ms["sideways_tilt_rad"]) + d5)
     ck["self_intersection"]["penetration_max_m"] = ms["max_penetration_m"] + 0.001
     ck["thumb_palmar"]["min_z_m"] = min(ck["thumb_palmar"]["min_z_m"], ms["thumb_min_palmar_z_m"] - 0.002)
-    assert evaluate_pinch(m, q, finger, sensitivity=False, checks=ck)["passes_provisional_checks"]
+    assert evaluate_pinch(m, q, finger, sensitivity=False, checks=ck, geometry="sphere-v0")["passes_provisional_checks"]
     return ck
 
 
@@ -66,10 +66,10 @@ def job(args):
     b = solver_bounds(m)
     t0 = time.time()
     if solver == "heuristic":
-        r = solve_pinch(m, finger, bounds=b, seed=seed, checks=ck, gap_target_m=ck["surface_contact"]["target_m"], max_evals=MAX_EVALS)
+        r = solve_pinch(m, finger, bounds=b, seed=seed, checks=ck, gap_target_m=ck["surface_contact"]["target_m"], max_evals=MAX_EVALS, geometry="sphere-v0")
     else:
-        r = solve_pinch_constrained(m, finger, bounds=b, seed=seed, checks=ck, max_evals=MAX_EVALS)
-    ev = evaluate_pinch(m, r["q"], finger, sensitivity=False, checks=ck)
+        r = solve_pinch_constrained(m, finger, bounds=b, seed=seed, checks=ck, max_evals=MAX_EVALS, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, sensitivity=False, checks=ck, geometry="sphere-v0")
     return {"solver": solver, "variant": vid, "finger": finger, "case": case, "seed": seed,
             "success": bool(ev["passes_provisional_checks"]), "failed_checks": [k for k, v in ev["checks"].items() if not v],
             "separation_error_mm": (ev["surface_separation_m"] - ck["surface_contact"]["target_m"]) * 1000,

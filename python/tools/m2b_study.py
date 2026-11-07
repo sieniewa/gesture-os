@@ -93,8 +93,8 @@ def job(args):
     bnd = solver_bounds(m, bmode, blo)
     ck = checks_for(cond)
     t0 = time.time()
-    r = solve_pinch(m, finger, pinch_type=ptype, relax=relax, bounds=bnd, seed=seed, checks=ck, **BUDGET)
-    ev = evaluate_pinch(m, r["q"], finger, pinch_type=ptype, bounds=bnd, relax=relax, sensitivity=True, checks=ck)
+    r = solve_pinch(m, finger, pinch_type=ptype, relax=relax, bounds=bnd, seed=seed, checks=ck, **BUDGET, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, pinch_type=ptype, bounds=bnd, relax=relax, sensitivity=True, checks=ck, geometry="sphere-v0")
     return {"variant": vid, "condition": cid, "finger": finger, "seed": seed, "cost": r["cost"], "evaluations": r["evaluations"],
             "termination": r["termination"], "runtime_s": round(time.time() - t0, 2), "q": r["q"], "metrics": ev}
 
