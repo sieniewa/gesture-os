@@ -106,7 +106,7 @@ def _pairs(target, pinch_type, moving):
 
 
 # --------------------------------------------------------------------------------------- bounds and joints
-def solver_bounds(model: HandModel, mode: str = "visualization", thumb_lower_deg: float | None = None) -> dict:
+def solver_bounds(model: HandModel, mode: str = "visualization", thumb_lower_deg=None) -> dict:
     """Bounds used by the solver and the limit diagnostic. mode: 'visualization' (legacy M1 slider ranges) or
     'exploration' (M2b exploratory thumb MCP/IP ranges). thumb_lower_deg overrides BOTH thumb MCP and IP lower bounds
     (sensitivity study). Never anatomical ROM."""
@@ -116,9 +116,10 @@ def solver_bounds(model: HandModel, mode: str = "visualization", thumb_lower_deg
             b[j] = tuple(v)
     elif mode != "visualization":
         raise ValueError(mode)
-    if thumb_lower_deg is not None:
-        for j in ("thumb_mcp_flex", "thumb_ip_flex"):
-            b[j] = (math.radians(thumb_lower_deg), b[j][1])
+    if thumb_lower_deg is not None:                          # number (both joints) or [mcp_deg, ip_deg]
+        lows = thumb_lower_deg if isinstance(thumb_lower_deg, (list, tuple)) else (thumb_lower_deg, thumb_lower_deg)
+        for j, lo in zip(("thumb_mcp_flex", "thumb_ip_flex"), lows):
+            b[j] = (math.radians(lo), b[j][1])
     return b
 
 
@@ -154,7 +155,18 @@ def _fk(model, q):
     return model.forward(q, "right").landmarks
 
 
-def _contact(model, q, L, chain, pinch_type, as_thumb):
+def effective_checks(pinch_type: str, checks: dict | None = None) -> dict:
+    """Base checks with the per-pinch-type overrides of spec/opposition.json applied (unless explicit checks are given)."""
+    if checks is not None:
+        return checks
+    import copy as _c
+    ck = _c.deepcopy(PARAMS["checks"])
+    for k, v in PARAMS.get("checks_by_pinch_type", {}).get(pinch_type, {}).items():
+        ck[k] = {**ck[k], **v}
+    return ck
+
+
+def _contact(model, q, L, chain, pinch_type, as_thumb, pad_scale=1.0):
     """Contact point, contact normal, radius and local pad frame for one side of the pinch."""
     lm = CHAIN_LM[chain]
     pad = PARAMS["pad"]
@@ -165,13 +177,13 @@ def _contact(model, q, L, chain, pinch_type, as_thumb):
         j = f"{chain}_pip_flex"
         n = _unit(_fk(model, {**q, j: q[j] + FD_H})[lm[2]] - _fk(model, {**q, j: q[j] - FD_H})[lm[2]])
         b = np.cross(t, n)
-        return c, _unit(b), PARAMS["capsules"]["radius_m"][chain][1], {"n": n, "t": t, "b": b}
+        return c, _unit(b), PARAMS["capsules"]["radius_m"][chain][1], {"n": n, "t": t, "b": b}   # capsule radius: not pad-scaled
     J, T = L[lm[2]], L[lm[3]]
     t = _unit(T - J)
     j = DISTAL_JOINT[chain]
     n = _unit(_fk(model, {**q, j: q[j] + FD_H})[lm[3]] - _fk(model, {**q, j: q[j] - FD_H})[lm[3]])
     frame = {"n": n, "t": t, "b": np.cross(t, n)}
-    r = pad["radius_m"][chain]
+    r = pad["radius_m"][chain] * pad_scale
     if pinch_type == "tip":
         return T, t, r * pad["tip_radius_scale"], frame
     return J + pad["fraction_along_distal_segment"] * (T - J), n, r, frame
@@ -186,20 +198,21 @@ def sideways_tilt(model: HandModel, L, finger: str) -> float:
 
 
 def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "right", pinch_type: str = "pulp",
-                   bounds: dict | None = None, relax: str = "R0", sensitivity: bool = True, checks: dict | None = None) -> dict:
+                   bounds: dict | None = None, relax: str = "R0", sensitivity: bool = True, checks: dict | None = None,
+                   pad_scale: float = 1.0) -> dict:
     """Complete pinch evaluation (no missing joints allowed). handedness is accepted for API symmetry; all reported
     quantities are mirror-invariant and computed on the canonical right hand."""
     if pinch_type not in PINCH_TYPES:
         raise ValueError(pinch_type)
     if pinch_type == "lateral" and finger != "index":
         raise ValueError("lateral pinch is defined for the index finger only")
-    ck = checks or PARAMS["checks"]
+    ck = effective_checks(pinch_type, checks)
     res = model.forward(q, "right")
     if not res.valid.all():
         raise ValueError("pinch evaluation requires a complete pose (no missing joints)")
     L = res.landmarks
-    ct, nt, rt, ft = _contact(model, q, L, "thumb", pinch_type, True)
-    cf, nf, rf, ff = _contact(model, q, L, finger, pinch_type, False)
+    ct, nt, rt, ft = _contact(model, q, L, "thumb", pinch_type, True, pad_scale)
+    cf, nf, rf, ff = _contact(model, q, L, finger, pinch_type, False, pad_scale)
     sep = float(np.linalg.norm(cf - ct) - (rt + rf))
     mismatch = _angle(nt, -nf)
     facing = max(_angle(nt, cf - ct), _angle(nf, ct - cf))
@@ -242,8 +255,8 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
         tot = 0.0
         for j in js:
             P = _fk(model, {**q, j: q[j] + FD_H}); M = _fk(model, {**q, j: q[j] - FD_H})
-            relp = _contact(model, {**q, j: q[j] + FD_H}, P, finger, pinch_type, False)[0] - _contact(model, {**q, j: q[j] + FD_H}, P, "thumb", pinch_type, True)[0]
-            relm = _contact(model, {**q, j: q[j] - FD_H}, M, finger, pinch_type, False)[0] - _contact(model, {**q, j: q[j] - FD_H}, M, "thumb", pinch_type, True)[0]
+            relp = _contact(model, {**q, j: q[j] + FD_H}, P, finger, pinch_type, False, pad_scale)[0] - _contact(model, {**q, j: q[j] + FD_H}, P, "thumb", pinch_type, True, pad_scale)[0]
+            relm = _contact(model, {**q, j: q[j] - FD_H}, M, finger, pinch_type, False, pad_scale)[0] - _contact(model, {**q, j: q[j] - FD_H}, M, "thumb", pinch_type, True, pad_scale)[0]
             g = np.linalg.norm(relp - relm) / (2 * FD_H)
             tot += (g * 1000.0 * math.pi / 180.0) ** 2
         out["contact_sensitivity_mm_per_deg"] = math.sqrt(tot / len(js))
@@ -265,10 +278,10 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
 
 # --------------------------------------------------------------------------------------------- objective
 def objective(model: HandModel, q: dict, finger: str, pinch_type: str = "pulp", bounds: dict | None = None,
-              relax: str = "R0", checks: dict | None = None, gap_target_m: float = 0.0) -> float:
+              relax: str = "R0", checks: dict | None = None, gap_target_m: float = 0.0, pad_scale: float = 1.0) -> float:
     o = PARAMS["objective"]
-    ck = checks or PARAMS["checks"]
-    m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bounds, relax=relax, sensitivity=False, checks=ck)
+    ck = effective_checks(pinch_type, checks)
+    m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bounds, relax=relax, sensitivity=False, checks=ck, pad_scale=pad_scale)
     hinge = lambda x: max(0.0, x)
     J = ((m["surface_separation_m"] - gap_target_m) / o["gap_scale_m"]) ** 2
     J += (hinge(m["normal_mismatch_rad"] - (ck["normal_mismatch"].get("target_rad", 0.0))) / o["angle_scale_rad"]) ** 2
@@ -338,12 +351,144 @@ def coordinate_descent(cost, lows, highs, n_samples=250, seed=0, tol=1e-4, max_e
 
 def solve_pinch(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
                 n_samples: int = 250, seed: int = 0, tol: float = 1e-4, max_evals: int = 6000, checks: dict | None = None,
-                gap_target_m: float = 0.0, init=None) -> dict:
-    """ONE independent start of the exploratory pinch solver (see coordinate_descent)."""
+                gap_target_m: float = 0.0, init=None, pad_scale: float = 1.0) -> dict:
+    """ONE independent start of the exploratory HEURISTIC pinch solver (see coordinate_descent)."""
     bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
     js = moving_joints(model, finger, relax)
     base = base_pose(model, finger, relax)
-    cost = lambda v: objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m)
+    cost = lambda v: objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m, pad_scale)
     r = coordinate_descent(cost, [bnd[j][0] for j in js], [bnd[j][1] for j in js], n_samples, seed, tol, max_evals, init)
     q = {**base, **{j: float(x) for j, x in zip(js, r.pop("x"))}}
     return {"q": q, **r}
+
+
+# ------------------------------------------------------------------------------------ constrained solver (M3a)
+class BudgetExceeded(Exception):
+    pass
+
+
+def constraint_vector(m: dict, ck: dict, finger: str, q: dict, relax: str, pairs_pen: np.ndarray, palmar: tuple) -> tuple[np.ndarray, list[str]]:
+    """Inequality constraints g >= 0 (natural units: m or rad) and their labels."""
+    sep = m["surface_separation_m"] - ck["surface_contact"].get("target_m", 0.0)
+    g = [ck["surface_contact"]["abs_max_m"] - sep, ck["surface_contact"]["abs_max_m"] + sep,
+         ck["normal_mismatch"]["max_rad"] - m["normal_mismatch_rad"], ck["facing"]["max_rad"] - m["pad_facing_angle_rad"],
+         ck["no_hook"]["dip_minus_pip_max_rad"] - m["dip_minus_pip_rad"], ck["curl"]["max_rad"] - m["curl_rad"],
+         ck["sideways_tilt"]["abs_max_rad"] - m["sideways_tilt_rad"], ck["sideways_tilt"]["abs_max_rad"] + m["sideways_tilt_rad"],
+         palmar[0] - ck["thumb_palmar"]["min_z_m"], palmar[1] - ck["thumb_palmar"]["min_z_m"]]
+    labels = ["surface_contact", "surface_contact", "normals_opposed", "contacts_facing", "no_hook", "curl_within_limit",
+              "sideways_tilt_within_limit", "sideways_tilt_within_limit", "thumb_palmar", "thumb_palmar"]
+    g += list(ck["self_intersection"]["penetration_max_m"] - pairs_pen)
+    labels += ["no_self_intersection"] * len(pairs_pen)
+    if relax == "R2":
+        for o in LONG:
+            if o != finger:
+                g.append(ck["no_hook"]["dip_minus_pip_max_rad"] - (q[f"{o}_dip_flex"] - q[f"{o}_pip_flex"]))
+                labels.append("no_hook(non-target)")
+    return np.array(g, float), labels
+
+
+def violation_report(g: np.ndarray, labels: list[str]) -> dict:
+    """Largest violation per check in natural units (0 = satisfied)."""
+    out = {}
+    for v, lab in zip(g, labels):
+        out[lab] = max(out.get(lab, 0.0), float(max(0.0, -v)))
+    return out
+
+
+def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
+                            seed: int = 0, max_evals: int = 8000, checks: dict | None = None, n_samples: int = 50,
+                            pad_scale: float = 1.0, init=None, feas_tol: float = 1e-6) -> dict:
+    """Bounded nonlinear programme (SciPy SLSQP) with the checks as explicit inequality constraints.
+
+    x = moving joints, bounds = solver bounds shrunk by the limit-margin fraction (so that check holds by construction).
+    Phase 1: least-violation start among n_samples seeded random poses, then SLSQP minimising total squared violation.
+    Phase 2: SLSQP minimising a mild preference (normalised mismatch^2 + facing^2 + centred regulariser) s.t. g(x) >= 0.
+    Gradients: forward differences of ONE cached evaluation per point, so `evaluations` counts every pinch evaluation.
+    Result: feasible flag, per-check violations (independent of cost), termination, evaluations, seed.
+    """
+    from scipy.optimize import minimize
+    ck = effective_checks(pinch_type, checks)
+    bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
+    js = moving_joints(model, finger, relax)
+    base = base_pose(model, finger, relax)
+    mf = ck["limit_margin"]["min_fraction"] + 1e-6          # strictly inside the margin (floating-point safety; stricter, not looser)
+    lo = np.array([bnd[j][0] + mf * (bnd[j][1] - bnd[j][0]) for j in js])
+    hi = np.array([bnd[j][1] - mf * (bnd[j][1] - bnd[j][0]) for j in js])
+    idx, rsum, _ = _pairs(finger, pinch_type, moving_chains(finger, relax))
+    o = PARAMS["objective"]
+    evals = 0
+    cache: dict = {}
+
+    def ev(x):
+        nonlocal evals
+        key = np.asarray(x, float).tobytes()
+        if key in cache:
+            return cache[key]
+        if evals >= max_evals:
+            raise BudgetExceeded()
+        evals += 1
+        q = {**base, **dict(zip(js, np.clip(x, lo, hi)))}
+        m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bnd, relax=relax, sensitivity=False, checks=ck, pad_scale=pad_scale)
+        L = model.forward(q, "right").landmarks
+        pen = rsum - segment_distances(L[idx[:, 0]], L[idx[:, 1]], L[idx[:, 2]], L[idx[:, 3]])
+        g, labels = constraint_vector(m, ck, finger, q, relax, pen, (float(L[3][2]), float(L[4][2])))
+        pref = (m["normal_mismatch_rad"] / o["angle_scale_rad"]) ** 2 + (m["pad_facing_angle_rad"] / o["angle_scale_rad"]) ** 2
+        mid, half = 0.5 * (lo + hi), 0.5 * (hi - lo)
+        pref += o["regulariser_weight"] * float(np.sum(((np.asarray(x) - mid) / half) ** 2))
+        scale = np.array([1e-3 if lab in ("surface_contact", "no_self_intersection", "thumb_palmar") else math.radians(10) for lab in labels])
+        cache[key] = (pref, g / scale, g, labels)
+        return cache[key]
+
+    def fd(fun_idx, x, h=1e-6):
+        f0 = ev(x)[fun_idx]
+        cols = []
+        for k in range(len(x)):
+            xp = np.array(x, float); xp[k] += h if xp[k] + h <= hi[k] else -h
+            cols.append((np.asarray(ev(xp)[fun_idx]) - np.asarray(f0)) / (xp[k] - x[k]))
+        return np.array(cols).T
+
+    viol = lambda x: float(np.sum(np.minimum(ev(x)[1], 0.0) ** 2))
+    viol_grad = lambda x: 2 * np.minimum(ev(x)[1], 0.0) @ fd(1, x)
+    rng = np.random.default_rng(seed)
+    term, x = "converged", None
+    try:
+        if init is not None:
+            starts = [np.clip(np.asarray(init, float), lo, hi)]
+        else:
+            samples = [rng.uniform(lo, hi) for _ in range(n_samples)]
+            starts = [samples[i] for i in np.argsort([viol(s_) for s_ in samples])[:5]]   # up to 5 phase-1 attempts
+        x = starts[0]
+        for s0 in starts:                                       # phase 1: until a feasible point is found (or budget ends)
+            xs = s0
+            if viol(xs) > feas_tol:
+                r1 = minimize(viol, xs, jac=viol_grad, method="SLSQP", bounds=list(zip(lo, hi)), options={"maxiter": 400, "ftol": 1e-12})
+                xs = np.clip(r1.x, lo, hi)
+            if viol(xs) < viol(x):
+                x = xs
+            if viol(x) <= feas_tol:
+                break
+        r2 = minimize(lambda x: ev(x)[0], x, jac=lambda x: fd(0, x)[0] if np.ndim(fd(0, x)) > 1 else fd(0, x),
+                      method="SLSQP", bounds=list(zip(lo, hi)),
+                      constraints=[{"type": "ineq", "fun": lambda x: ev(x)[1], "jac": lambda x: fd(1, x)}],
+                      options={"maxiter": 300, "ftol": 1e-9})
+        cand = np.clip(r2.x, lo, hi)
+        if viol(cand) <= viol(x) + 1e-12:                       # never return a less feasible point than phase 1
+            x = cand
+        term = "converged" if r2.success else f"slsqp: {r2.message}"
+    except BudgetExceeded:
+        term = "max_evaluations"
+        if x is None:
+            x = 0.5 * (lo + hi)
+    budget_left = max_evals - evals
+    evals_before = evals
+    try:
+        _, _, g, labels = ev(x)
+    except BudgetExceeded:                                       # final evaluation always allowed (reporting only)
+        max_evals += 1
+        _, _, g, labels = ev(x)
+    q = {**base, **dict(zip(js, np.clip(x, lo, hi)))}
+    rep = violation_report(g, labels)
+    return {"q": {k: float(v) for k, v in q.items()}, "feasible": bool(all(v <= 1e-9 for v in rep.values())),
+            "violations": rep, "max_violation_normalised": float(max(0.0, -np.min(ev(x)[1]))),
+            "preference": float(ev(x)[0]), "evaluations": evals, "termination": term, "seed": seed,
+            "max_evals": max_evals, "solver": "slsqp-2phase"}

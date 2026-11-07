@@ -1,11 +1,12 @@
-// M2b opposition comparison tool. Shows the matched B/E study (python/tools/m2b_study.py) and evaluates the CURRENT
-// pose live with the same definitions (web/src/core/opposition.ts). Nothing here is a validated natural pinch.
-import study from "../../samples/opposition_study.json";
+// M3a opposition comparison tool. Shows the axis-corrected Bc/Ec study with the constrained solver
+// (python/tools/m3a_study.py) and evaluates the CURRENT pose live with the same definitions. Not a validated natural pinch.
+import study from "../../samples/m3a_study.json";
 import type { PinchMetrics } from "../core/opposition";
 import { OPP_PARAMS, PINCH_FINGERS } from "../core/opposition";
 import { fmtDeg, fmtMm } from "../core/format";
 
-const S = study as any;
+const S0 = study as any;
+const S = { ...S0, results: S0.results?.constrained ?? {}, heuristic: S0.results?.heuristic ?? {} };
 export const STUDY_CONDITIONS: any[] = S.conditions ?? [];
 const STUDY_VARIANTS = Object.keys(S.variants ?? {});
 const FINGER_LABEL: Record<string, string> = { index: "Index", middle: "Middle", ring: "Ring", pinky: "Little" };
@@ -15,28 +16,27 @@ const CHECK_LABEL: Record<string, string> = {
   within_limit_margin: "Limit margin", thumb_palmar: "Thumb palmar",
 };
 const FACTOR_LABEL: Record<string, string> = {
-  baseline: "Baseline", cmc_local: "CMC ±5 mm", cmc_stress: "CMC ±10 mm (stress)", hyperext: "Thumb extension",
-  relax: "Non-target fingers", curl: "Curl limit", tilt: "Tilt limit", pinch_type: "Pinch type",
+  baseline: "Baseline (no hyperextension)", ext: "Thumb extension", cmc: "CMC ±5 mm", pad: "Pad size", curl: "Curl limit", type: "Pinch type",
 };
 
 interface Props {
   variant: string; setVariant: (v: string) => void; finger: string; setFinger: (f: string) => void;
   condition: string; setCondition: (c: string) => void;
-  live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string, polished?: boolean) => void;
+  live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string) => void;
   showPads: boolean; setShowPads: (b: boolean) => void;
 }
 
 export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, onLoadSolution, showPads, setShowPads }: Props) {
   const cond = STUDY_CONDITIONS.find((c) => c.id === condition) ?? STUDY_CONDITIONS[0];
   const res = S.results?.[condition]?.[variant]?.[finger];
-  const pol = S.polished?.results?.[condition]?.[variant]?.[finger];
+  const heur = S.heuristic?.[condition]?.[variant]?.[finger];
   const factors = [...new Set(STUDY_CONDITIONS.map((c) => c.factor))];
   const ck = OPP_PARAMS.checks;
   return (
     <div className="panel-inner">
       <section className="section">
-        <div className="section-head"><h3>Opposition study · M2b</h3><span className="badge-proposed">exploratory</span></div>
-        <p className="hint">B (4-DOF, revised axes) is the canonical-compatible control; E (5 thumb DOFs + coupled CMC rotation) is the leading experimental candidate. Same solver budget, seeds, contact geometry and conditions for both. Passing the provisional checks is not a validated natural pinch.</p>
+        <div className="section-head"><h3>Opposition study · M3a</h3><span className="badge-proposed">exploratory</span></div>
+        <p className="hint">Bc (4-DOF) and Ec (5 thumb DOFs + coupled CMC rotation) use the corrected CMC axes. Constrained solver, 6 starts, identical conditions. Passing the provisional checks is not a validated natural pinch; extension-dependent results are flagged.</p>
         <div className="seg" role="group" aria-label="Variant">
           {STUDY_VARIANTS.map((v) => <button key={v} className={variant === v ? "on" : ""} onClick={() => setVariant(v)} title={S.variants[v].description}>{v} · {S.variants[v].label}</button>)}
         </div>
@@ -54,19 +54,19 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
           ))}
         </div>
         <div className="row-between">
-          <div className="row-gap">
-            <button className="btn primary" disabled={!res} onClick={() => onLoadSolution(condition, variant, finger)}>Load best start</button>
-            <button className="btn" disabled={!pol} onClick={() => onLoadSolution(condition, variant, finger, true)} title="Stage 2: re-descended with interior objective margins; evaluated with unchanged checks">Load polished</button>
-          </div>
+          <button className="btn primary" disabled={!res} onClick={() => onLoadSolution(condition, variant, finger)}>Load best start</button>
           <label className="check"><input type="checkbox" id="show-pads" checked={showPads} onChange={(e) => setShowPads(e.target.checked)} /> Pad markers</label>
         </div>
         {res && (
           <table className="metric-table mono">
             <tbody>
-              <tr><td className="lbl">Starts passing all checks</td><td>{res.passing_starts}/{res.n_starts}</td></tr>
-              <tr><td className="lbl">Cost best · median · worst</td><td>{res.cost_best.toFixed(2)} · {res.cost_median.toFixed(2)} · {res.cost_worst.toFixed(2)}</td></tr>
-              <tr><td className="lbl">Best start (seed) · termination</td><td>{res.best.seed} · {res.starts.find((s: any) => s.seed === res.best.seed)?.termination}</td></tr>
-              {pol && <tr><td className="lbl">Stage-2 polished</td><td className={pol.metrics.passes_provisional_checks ? "ok" : "bad"}>{pol.metrics.passes_provisional_checks ? "passes" : "fails"} provisional checks</td></tr>}
+              <tr><td className="lbl">Constrained: starts passing all checks</td><td>{res.passing_starts}/{res.n_starts}</td></tr>
+              {heur && <tr><td className="lbl">Heuristic (same seeds/budget)</td><td>{heur.passing_starts}/{heur.n_starts}</td></tr>}
+              <tr><td className="lbl">Best start (seed) · termination</td><td>{res.best.seed} · {res.best.termination}</td></tr>
+              <tr><td className="lbl">Thumb MCP / IP</td><td>{["thumb_mcp_flex", "thumb_ip_flex"].map((j) => { const e = res.best.extension[j]; return `${e.deg.toFixed(0)}°${e.extension ? " ext" : ""}${e.extension && e.near_lower_bound ? " (at bound)" : ""}`; }).join(" · ")}</td></tr>
+              {Object.entries(res.best.violations ?? {}).filter(([, v]) => (v as number) > 0).map(([k, v]) => (
+                <tr key={k}><td className="lbl">Violation · {CHECK_LABEL[k] ?? k}</td><td className="bad">{["surface_contact", "no_self_intersection", "thumb_palmar"].includes(k) ? `${((v as number) * 1000).toFixed(1)} mm` : `${fmtDeg(v as number, 1)}°`}</td></tr>
+              ))}
             </tbody>
           </table>
         )}
@@ -114,12 +114,11 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
                     const r = S.results?.[c.id]?.[v]?.[f];
                     if (!r) return <td key={f} className="opp-cell">—</td>;
                     const m = r.best.metrics;
-                    const pp = S.polished?.results?.[c.id]?.[v]?.[f]?.metrics?.passes_provisional_checks;
                     return (
-                      <td key={f} className={`opp-cell ${r.passing_starts > 0 || pp ? "pass" : "fail"} ${c.id === condition && v === variant && f === finger ? "sel" : ""}`}
+                      <td key={f} className={`opp-cell ${r.passing_starts > 0 ? "pass" : "fail"} ${c.id === condition && v === variant && f === finger ? "sel" : ""}`}
                         onClick={() => { setCondition(c.id); setVariant(v); setFinger(f); onLoadSolution(c.id, v, f); }}
                         title={Object.entries(m.checks).filter(([, ok]) => !ok).map(([k]) => CHECK_LABEL[k] ?? k).join(", ") || "all checks pass"}>
-                        {r.passing_starts}/{r.n_starts}{pp ? " · P✓" : ""}<br /><span className="muted">{fmtDeg(m.normal_mismatch_rad, 0)}° · {r.cost_best.toFixed(1)}</span>
+                        {r.passing_starts}/{r.n_starts}<br /><span className="muted">{fmtDeg(m.normal_mismatch_rad, 0)}° · {fmtDeg(m.curl_rad, 0)}°</span>
                       </td>
                     );
                   })}
@@ -128,7 +127,7 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
             </tbody>
           </table>
         </div>
-        <p className="hint">Cell: starts passing all checks (P✓ = stage-2 polished solution passes) · best-start normal mismatch · best cost. Reports: docs/reports/m2b-study.md, m2b-summary.md.{S.quick ? " QUICK RUN." : ""}</p>
+        <p className="hint">Cell: constrained starts passing all checks · best-start normal mismatch · curl. Reports: docs/reports/m3a-study.md, m3a-summary.md.{S.quick ? " QUICK RUN." : ""}</p>
       </section>
     </div>
   );

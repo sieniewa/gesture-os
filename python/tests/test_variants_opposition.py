@@ -206,3 +206,27 @@ def test_relaxation_conditions(model):
 def test_solver_reports_budget_and_termination(model):
     r = solve_pinch(model, "index", n_samples=5, seed=3, max_evals=40)
     assert r["termination"] == "max_evaluations" and r["evaluations"] >= 40 and r["seed"] == 3
+
+
+
+# ------------------------------------------------------------------ M3a constrained solver
+def test_constrained_solver_planted_and_unreachable():
+    import copy
+    from gesture_os.opposition import solve_pinch_constrained, effective_checks
+    m = HandModel(load_spec(variant="Ec"))
+    ck = copy.deepcopy(effective_checks("pulp"))
+    ck["surface_contact"]["target_m"] = -0.040                         # provably unreachable (pads overlap at most r_t + r_f)
+    r = solve_pinch_constrained(m, "middle", seed=0, checks=ck, max_evals=800)
+    assert not r["feasible"] and r["violations"]["surface_contact"] > 0.02
+    assert r["evaluations"] <= 801 and r["termination"]
+    b = solver_bounds(m, "visualization", [-15, -20])
+    assert b["thumb_mcp_flex"][0] == pytest.approx(math.radians(-15)) and b["thumb_ip_flex"][0] == pytest.approx(math.radians(-20))
+
+
+def test_constrained_solver_respects_margin_box():
+    from gesture_os.opposition import solve_pinch_constrained
+    m = HandModel(load_spec(variant="Bc"))
+    r = solve_pinch_constrained(m, "index", seed=1, max_evals=600)
+    ev = evaluate_pinch(m, r["q"], "index", sensitivity=False)
+    assert ev["checks"]["within_limit_margin"]                         # bounds shrunk by the margin: holds by construction
+    assert set(r["violations"]) >= {"surface_contact", "normals_opposed", "curl_within_limit"}

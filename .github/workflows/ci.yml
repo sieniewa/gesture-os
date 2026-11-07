@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install numpy pytest
+      - run: pip install numpy scipy pytest
       - run: python -m pytest -q
         working-directory: python
       - run: python python/tools/gen_fixtures.py --check

@@ -1,0 +1,53 @@
+{
+ "schema": "gesture-os/hand-model-variant@1",
+ "variant_id": "L02",
+ "label": "Legacy v0.2 thumb hinges (regression only)",
+ "status": "LEGACY REGRESSION OVERLAY - reproduces v0.2 thumb MCP/IP palmar hinges in the current interpreter; not a candidate model",
+ "base_model_version": "0.5.0",
+ "description": "Canonical model with thumb MCP/IP flexion about local X (legacy Rx hinge after the S=diag(1,1,-1) conversion). Use with gesture_os.legacy_v02.legacy_q_to_current (legacy q00 -> thumb_cmc_flex, q01 -> thumb_cmc_abd, wrist deviation sign flipped).",
+ "parameters": {},
+ "chain_overrides": {
+  "thumb": {
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_cmc_flex",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "thumb_cmc_abd",
+       "sign": 1
+      }
+     ],
+     "length": 0.036,
+     "landmark": 2
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "thumb_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.027,
+     "landmark": 3
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "thumb_ip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.026,
+     "landmark": 4
+    }
+   ]
+  }
+ }
+}

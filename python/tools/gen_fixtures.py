@@ -106,18 +106,24 @@ def opposition_cases():
                 "pinch_type": "pulp", "bounds": ["exploration", None]})
     out.append({"variant": None, "finger": "index", "q": dict(pinch, thumb_ip_flex=-0.5), "id": "lower-35",
                 "pinch_type": "pulp", "bounds": ["visualization", -35]})
-    study = ROOT / "web/samples/opposition_study.json"
-    if study.exists():
-        st = json.loads(study.read_text())
-        for row in st.get("cases_for_parity", []):
-            out.append({"variant": row["variant"], "finger": row["finger"], "q": row["q"], "id": f"study:{row['id']}",
-                        "pinch_type": row["pinch_type"], "relax": row["relax"], "bounds": row["bounds"]})
+    out.append({"variant": "Ec", "finger": "middle", "q": {**HandModel(load_spec(variant="Ec")).preset("pinch")}, "id": "Ec:pad0.8:lower[-15,-20]",
+                "pinch_type": "pulp", "bounds": ["visualization", [-15, -20]], "pad_scale": 0.8})
+    out.append({"variant": "Bc", "finger": "index", "q": dict(pinch), "id": "Bc:tip-thresholds", "pinch_type": "tip"})
+    for fname in ("opposition_study.json", "m3a_study.json"):
+        study = ROOT / "web/samples" / fname
+        if study.exists():
+            st = json.loads(study.read_text())
+            for row in st.get("cases_for_parity", []):
+                out.append({"variant": row["variant"], "finger": row["finger"], "q": row["q"], "id": f"study:{row['id']}",
+                            "pinch_type": row["pinch_type"], "relax": row["relax"], "bounds": row["bounds"],
+                            "pad_scale": row.get("pad_scale", 1.0)})
     for c in out:
         m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
         c["q"] = {k: r(v) for k, v in c["q"].items()}          # round FIRST so both sides evaluate identical inputs
         c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None])
         b = solver_bounds(m, c["bounds"][0], c["bounds"][1])
-        c["expected"] = evaluate_pinch(m, c["q"], c["finger"], pinch_type=c["pinch_type"], bounds=b, relax=c["relax"])
+        c.setdefault("pad_scale", 1.0)
+        c["expected"] = evaluate_pinch(m, c["q"], c["finger"], pinch_type=c["pinch_type"], bounds=b, relax=c["relax"], pad_scale=c["pad_scale"])
     return out
 
 
