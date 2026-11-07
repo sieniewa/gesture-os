@@ -1,0 +1,172 @@
+{
+ "schema": "gesture-os/contact-surfaces@1",
+ "version": 1,
+ "status": "ILLUSTRATIVE patch geometry (M3b). Not measured anatomy; no anatomical acceptance thresholds. Contact computed from the geometry model is INFERRED, never measured ground truth.",
+ "units": {
+  "length": "m",
+  "angle": "rad"
+ },
+ "bone_frame": "t = unit(distal - proximal landmark); n = unit component perpendicular to t of d(distal landmark)/d(q_flex of this bone's flexion joint) (palmar side); b = t x n (radial for a right-hand long finger at neutral). Evaluated on the canonical right hand; left-hand results are mirror-invariant.",
+ "bone_flexion_joint": {
+  "thumb": [
+   "thumb_cmc_flex",
+   "thumb_mcp_flex",
+   "thumb_ip_flex"
+  ],
+  "index": [
+   "index_mcp_flex",
+   "index_pip_flex",
+   "index_dip_flex"
+  ],
+  "middle": [
+   "middle_mcp_flex",
+   "middle_pip_flex",
+   "middle_dip_flex"
+  ],
+  "ring": [
+   "ring_mcp_flex",
+   "ring_pip_flex",
+   "ring_dip_flex"
+  ],
+  "pinky": [
+   "pinky_mcp_flex",
+   "pinky_pip_flex",
+   "pinky_dip_flex"
+  ]
+ },
+ "bone_radius": "capsule radii from spec/opposition.json (capsules.radius_m), so collision and contact share one geometry",
+ "patch_kinds": {
+  "side": "cylindrical patch: axial fraction s in [s_min, s_max] along the bone, angular sector |phi - phi_center| <= phi_half_width, phi measured from n toward b",
+  "cap": "distal hemispherical cap: points whose direction from the distal end makes an angle <= cone_half_angle with t"
+ },
+ "patches": {
+  "thumb_pulp": {
+   "bone": [
+    "thumb",
+    2
+   ],
+   "kind": "side",
+   "s_min": 0.25,
+   "s_max": 1.0,
+   "phi_center": 0.0,
+   "phi_half_width": 0.8726646259971648
+  },
+  "finger_pulp": {
+   "bone": [
+    "TARGET",
+    2
+   ],
+   "kind": "side",
+   "s_min": 0.25,
+   "s_max": 1.0,
+   "phi_center": 0.0,
+   "phi_half_width": 0.8726646259971648
+  },
+  "thumb_tip": {
+   "bone": [
+    "thumb",
+    2
+   ],
+   "kind": "cap",
+   "cone_half_angle": 1.0471975511965976
+  },
+  "finger_tip": {
+   "bone": [
+    "TARGET",
+    2
+   ],
+   "kind": "cap",
+   "cone_half_angle": 1.0471975511965976
+  },
+  "thumb_key_pad": {
+   "bone": [
+    "thumb",
+    2
+   ],
+   "kind": "side",
+   "s_min": 0.1,
+   "s_max": 1.0,
+   "phi_center": 0.0,
+   "phi_half_width": 1.3962634015954636,
+   "note": "palmar/ulnar-facing thumb pad: wider sector around the pad normal"
+  },
+  "index_radial_proximal": {
+   "bone": [
+    "index",
+    0
+   ],
+   "kind": "side",
+   "s_min": 0.1,
+   "s_max": 1.0,
+   "phi_center": 1.5707963267948966,
+   "phi_half_width": 0.7853981633974483
+  },
+  "index_radial_middle": {
+   "bone": [
+    "index",
+    1
+   ],
+   "kind": "side",
+   "s_min": 0.0,
+   "s_max": 1.0,
+   "phi_center": 1.5707963267948966,
+   "phi_half_width": 0.7853981633974483
+  }
+ },
+ "pinch_types": {
+  "pulp": {
+   "permitted_pairs": [
+    [
+     "thumb_pulp",
+     "finger_pulp"
+    ]
+   ],
+   "fingers": [
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+   ]
+  },
+  "tip": {
+   "permitted_pairs": [
+    [
+     "thumb_tip",
+     "finger_tip"
+    ]
+   ],
+   "fingers": [
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+   ]
+  },
+  "lateral": {
+   "permitted_pairs": [
+    [
+     "thumb_key_pad",
+     "index_radial_proximal"
+    ],
+    [
+     "thumb_key_pad",
+     "index_radial_middle"
+    ]
+   ],
+   "fingers": [
+    "index"
+   ],
+   "note": "primary: index proximal phalanx; secondary: middle phalanx"
+  }
+ },
+ "contact_tolerance_m": 0.002,
+ "excessive_penetration_m": 0.003,
+ "sampling": {
+  "side_axial": 13,
+  "side_angular": 11,
+  "cap_polar": 7,
+  "cap_azimuth": 12,
+  "note": "patch-to-patch nearest distance is sampled (resolution ~ bone length/12, ~10 deg); the capsule-level contact is exact"
+ },
+ "angular_thresholds_reference": "spec/opposition.json checks_by_pinch_type (research placeholders: pulp 30 deg n_t vs -n_f; tip 45 deg t_t vs -t_f; lateral 40 deg n_t vs -b_index)"
+}

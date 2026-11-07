@@ -89,10 +89,45 @@ def legacy_q_to_current(q20, wrist=None, handedness: str = "right") -> dict:
     copy over but their hinge axes differ in the current canonical model (non-equivalent)."""
     out = {name: sgn * float(v) for (name, sgn, _), v in zip(LEGACY_Q_MAP, q20)}
     if wrist is not None:
-        dev_sign = -1.0 if handedness == "right" else 1.0
-        out["wrist_flex"] = float(wrist[0])
-        out["wrist_dev"] = dev_sign * float(wrist[1])
+        out.update(convert_legacy_wrist(wrist, handedness))
     return out
 
 
 NON_EQUIVALENT = [name for name, _, eq in LEGACY_Q_MAP if not eq]
+
+
+# ----------------------------------------------------------------------------------- versioned wrist conversion (M3b)
+from dataclasses import dataclass as _dc
+
+
+@_dc(frozen=True)
+class WristConversion:
+    """Explicit, versioned specification of the legacy -> current wrist-angle conversion (no undocumented sign flips)."""
+    source_model: str = "gesture-os-handlab-v0.2"
+    source_frame: str = "wrist origin, +X radial (canonical right-hand geometry), +Y distal, +Z DORSAL"
+    source_rotation: str = "R = Rz(dev) @ Rx(-flex), applied AFTER the left-hand X mirror"
+    target_model: str = "gos-handlab-kinematic >= 0.4"
+    target_frame: str = "wrist origin, +X radial, +Y distal, +Z PALMAR; left hand = reflection of the whole canonical hand"
+    target_rotation: str = "R = Rz(-dev) @ Rx(flex) in the canonical frame, before the handedness reflection"
+    derivation: str = ("frame map S = diag(1,1,-1): S Rx(-f) S = Rx(f), S Rz(d) S = Rz(d). Right hand: Rz(d_leg) = Rz(-d_cur) -> "
+                       "d_cur = -d_leg. Left hand: legacy applies Rz(d_leg) after the mirror M = diag(-1,1,1); M Rz(d) M = Rz(-d), "
+                       "so in canonical coordinates the legacy rotation is Rz(-d_leg) = Rz(-d_cur) -> d_cur = +d_leg. "
+                       "Flexion: d_cur = f_leg for both hands (M and S commute with Rx up to the sign handled above).")
+    version: int = 1
+
+    def anatomical_direction_of_positive_legacy_deviation(self, handedness: str) -> str:
+        return {"right": "ulnar (toward the little finger)", "left": "radial (toward the thumb)"}[handedness]
+
+    def convert(self, legacy_flex: float, legacy_dev: float, handedness: str) -> dict:
+        if handedness not in ("right", "left"):
+            raise ValueError("handedness must be right or left")
+        return {"wrist_flex": float(legacy_flex), "wrist_dev": float(-legacy_dev if handedness == "right" else legacy_dev)}
+
+
+WRIST_V02 = WristConversion()
+
+
+def convert_legacy_wrist(legacy_wrist, handedness: str, source_model: str = "gesture-os-handlab-v0.2") -> dict:
+    if source_model != WRIST_V02.source_model:
+        raise ValueError(f"no wrist conversion defined for source model {source_model!r}")
+    return WRIST_V02.convert(legacy_wrist[0], legacy_wrist[1], handedness)

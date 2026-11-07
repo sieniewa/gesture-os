@@ -3,7 +3,7 @@
 Status values: **APPROVED** (by owner/ChatGPT), **PROPOSED** (implemented provisionally, needs approval),
 **UNDECIDED** (not implemented or kept null), **LEGACY** (carried over from v0.2 for compatibility, not approved as anatomy).
 Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Review and M2 Directives" and
-"M2 Review / M2b Engineering Directives" and "M2b Review / M3a Authorization" (ChatGPT, 2026-11-07).
+"M2 Review / M2b Engineering Directives" and "M2b Review / M3a Authorization" and "M3a Review and M3b Authorization" (ChatGPT, 2026-11-07).
 
 | Topic | Status | Implementation (model 0.4.0) |
 |---|---|---|
@@ -50,3 +50,9 @@ Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Revi
 | Thumb extension policy | control (none) · modest (MCP −10/−15°, IP −10/−20°) · stress (−30°) · beyond −30° not authorised | `tools/m3a_study.py` |
 | Pinch types | all three in scope: pulp (first), tip (second), lateral (third); per-type provisional thresholds | `spec/opposition.json` checks_by_pinch_type |
 | Variant E promotion | NOT requested; criteria tracked in `docs/candidate-model-Ec.md` | — |
+| Contact-location plausibility | APPROVED (M3b): local per-bone patches, permitted patch pairs per pinch type; wrist-relative position is a diagnostic only; contact always "inferred" | `spec/contact_surfaces.json`, `gesture_os/contact.py` |
+| Evidence levels R0/R1/R2 | APPROVED (M3b) | `gesture_os/reference_schema.py` |
+| α, β, γ, coupling | to be estimated from data; current values exploratory defaults. M3b finding: β/γ confounded from landmarks | `docs/reports/m3b-identifiability.md` |
+| Angular placeholders pulp 30° / tip 45° / lateral 40° | APPROVED as research diagnostics only, each tied to one vector definition | `docs/opposition-spec.md` §8 |
+| Opposition vs contact geometry | OPEN: opposition checks use pad/tip spheres, contact model uses capsules (inconsistent) | `docs/opposition-spec.md` §8 |
+| Legacy wrist deviation conversion | APPROVED (M3b): versioned, handedness-aware | `legacy_v02.WristConversion` |

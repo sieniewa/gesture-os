@@ -1,0 +1,3612 @@
+{
+"schema": "gesture-os/contact-fixtures@1",
+"cases": [
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "preset:pinch:right",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.015296682507281695,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.1328402903923027,
+"target_normal_vs_patch_center_rad": 1.574059001556807,
+"patch_min_distance_m": 0.0013824483878125734,
+"contact_point_hand_m": [
+0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+],
+"distance_from_wrist_m": 0.1040437962502641,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "preset:pinch:left",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.015296682507281695,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.1328402903923027,
+"target_normal_vs_patch_center_rad": 1.574059001556807,
+"patch_min_distance_m": 0.0013824483878125734,
+"contact_point_hand_m": [
+-0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+],
+"distance_from_wrist_m": 0.1040437962502641,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.0,
+"thumb_cmc_abd": 0.0,
+"thumb_mcp_flex": 0.0,
+"thumb_ip_flex": 0.0,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "preset:neutral:right",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 0,
+"target_link": 0,
+"gap_m": 0.029028303118409725,
+"permitted": false
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": 0.08826073671814635,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.3821272070745321,
+"phi_rad": -0.02897256084526278,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.526402805321893,
+"angle_from_axis_rad": 2.43037928151433
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.028972560845261466,
+"target_normal_vs_patch_center_rad": 1.5418237659496339,
+"patch_min_distance_m": 0.09542102213357705,
+"contact_point_hand_m": [
+0.06258206396189474,
+0.11992403518767467,
+0.0014753767684470983
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.06258206396189474,
+0.11992403518767467,
+0.0014753767684470983
+],
+"distance_from_wrist_m": 0.13527921378406288,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.0,
+"thumb_cmc_abd": 0.0,
+"thumb_mcp_flex": 0.0,
+"thumb_ip_flex": 0.0,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "preset:neutral:left",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "left",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 0,
+"target_link": 0,
+"gap_m": 0.029028303118409725,
+"permitted": false
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": 0.08826073671814635,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.3821272070745321,
+"phi_rad": -0.02897256084526278,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.526402805321893,
+"angle_from_axis_rad": 2.43037928151433
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.028972560845261466,
+"target_normal_vs_patch_center_rad": 1.5418237659496339,
+"patch_min_distance_m": 0.09542102213357705,
+"contact_point_hand_m": [
+-0.06258206396189474,
+0.11992403518767467,
+0.0014753767684470983
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.06258206396189474,
+0.11992403518767467,
+0.0014753767684470983
+],
+"distance_from_wrist_m": 0.13527921378406288,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.753075,
+"thumb_cmc_abd": 0.807181,
+"thumb_mcp_flex": 0.46782,
+"thumb_ip_flex": 0.180259,
+"index_mcp_flex": 1.48353,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 1.745329,
+"index_dip_flex": 1.134464,
+"middle_mcp_flex": 1.53589,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 1.745329,
+"middle_dip_flex": 1.134464,
+"ring_mcp_flex": 1.53589,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 1.745329,
+"ring_dip_flex": 1.134464,
+"pinky_mcp_flex": 1.53589,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 1.745329,
+"pinky_dip_flex": 1.134464,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "preset:fist:right",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.012265224784191144,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 0,
+"target_link": 2,
+"gap_m": -0.0022122529080867044
+},
+{
+"thumb_link": 1,
+"target_link": 0,
+"gap_m": -0.0033149033971072387
+},
+{
+"thumb_link": 1,
+"target_link": 1,
+"gap_m": -0.01184716530454427
+},
+{
+"thumb_link": 1,
+"target_link": 2,
+"gap_m": -0.004258612386506808
+},
+{
+"thumb_link": 2,
+"target_link": 0,
+"gap_m": -0.007899681058546739
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.012265224784191144
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0010147533508313364
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.0010147533508313364,
+"thumb_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.7582384562842454,
+"angle_from_axis_rad": 2.0698900801242823
+},
+"target_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.36759959099188344,
+"angle_from_axis_rad": 2.0357797072688864
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.8795698095770298,
+"target_normal_vs_patch_center_rad": 0.5842704879179668,
+"patch_min_distance_m": 0.014037812228191544,
+"contact_point_hand_m": [
+0.026323676109917878,
+0.07097900418909212,
+0.04532425897875054
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-index2",
+"penetration_m": 0.012265224784191144
+},
+{
+"pair": "thumb2-index2",
+"penetration_m": 0.01184716530454427
+},
+{
+"pair": "thumb3-index1",
+"penetration_m": 0.007899681058546739
+},
+{
+"pair": "thumb2-index3",
+"penetration_m": 0.004258612386506818
+},
+{
+"pair": "thumb3-middle1",
+"penetration_m": 0.0037297043718329467
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.026323676109917878,
+0.07097900418909212,
+0.04532425897875054
+],
+"distance_from_wrist_m": 0.08823402638204757,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.753075,
+"thumb_cmc_abd": 0.807181,
+"thumb_mcp_flex": 0.46782,
+"thumb_ip_flex": 0.180259,
+"index_mcp_flex": 1.48353,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 1.745329,
+"index_dip_flex": 1.134464,
+"middle_mcp_flex": 1.53589,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 1.745329,
+"middle_dip_flex": 1.134464,
+"ring_mcp_flex": 1.53589,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 1.745329,
+"ring_dip_flex": 1.134464,
+"pinky_mcp_flex": 1.53589,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 1.745329,
+"pinky_dip_flex": 1.134464,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "preset:fist:left",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.012265224784191144,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 0,
+"target_link": 2,
+"gap_m": -0.0022122529080867044
+},
+{
+"thumb_link": 1,
+"target_link": 0,
+"gap_m": -0.0033149033971072387
+},
+{
+"thumb_link": 1,
+"target_link": 1,
+"gap_m": -0.01184716530454427
+},
+{
+"thumb_link": 1,
+"target_link": 2,
+"gap_m": -0.004258612386506808
+},
+{
+"thumb_link": 2,
+"target_link": 0,
+"gap_m": -0.007899681058546739
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.012265224784191144
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0010147533508313364
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.0010147533508313364,
+"thumb_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.7582384562842454,
+"angle_from_axis_rad": 2.0698900801242823
+},
+"target_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.36759959099188344,
+"angle_from_axis_rad": 2.0357797072688864
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.8795698095770298,
+"target_normal_vs_patch_center_rad": 0.5842704879179668,
+"patch_min_distance_m": 0.014037812228191544,
+"contact_point_hand_m": [
+-0.026323676109917878,
+0.07097900418909212,
+0.04532425897875054
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-index2",
+"penetration_m": 0.012265224784191144
+},
+{
+"pair": "thumb2-index2",
+"penetration_m": 0.01184716530454427
+},
+{
+"pair": "thumb3-index1",
+"penetration_m": 0.007899681058546739
+},
+{
+"pair": "thumb2-index3",
+"penetration_m": 0.004258612386506818
+},
+{
+"pair": "thumb3-middle1",
+"penetration_m": 0.0037297043718329467
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.026323676109917878,
+0.07097900418909212,
+0.04532425897875054
+],
+"distance_from_wrist_m": 0.08823402638204757,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "lateral",
+"handedness": "right",
+"id": "preset:pinch:lateral",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "lateral",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_proximal",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+0
+],
+"capsule_gap_m": 0.0209087757562382,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.2529498480966235,
+"angle_from_axis_rad": 1.2275921045325366
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 8.872173765310468e-05,
+"angle_from_axis_rad": 1.4054751729561399
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.2720777579212221,
+"target_normal_vs_patch_center_rad": 1.570708814728969,
+"patch_min_distance_m": 0.02424518366459379,
+"contact_point_hand_m": [
+0.026541736108999674,
+0.09338267611642252,
+0.05321857741121115
+]
+},
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_middle",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+1
+],
+"capsule_gap_m": 0.003999841029689075,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.04804731945429,
+"angle_from_axis_rad": 0.9382865196906398
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.00017306603317509888,
+"angle_from_axis_rad": 1.2815154628962422
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.950320178792455,
+"target_normal_vs_patch_center_rad": 1.570630451782449,
+"patch_min_distance_m": 0.010568690205159548,
+"contact_point_hand_m": [
+0.02604531741377373,
+0.08843587825531139,
+0.06562549920163316
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-index3",
+"penetration_m": 0.015296682507281695
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.02604531741377373,
+0.08843587825531139,
+0.06562549920163316
+],
+"distance_from_wrist_m": 0.11316346259918013,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.066157435281,
+"thumb_cmc_abd": -0.281715118153,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 0.082904808063,
+"index_mcp_flex": 0.600545362438,
+"index_mcp_abd": -0.39611703766,
+"index_pip_flex": 1.223726826203,
+"index_dip_flex": 1.221451006565,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:baseline:Bc:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.0010291908667009828,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.0010291908667009828
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0009160952199172689
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.0009160952199172689,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.18238195114948946,
+"angle_from_axis_rad": 1.4771576693338426
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.3834928569351823,
+"phi_rad": -0.8346088405547597,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.2047776406658959,
+"target_normal_vs_patch_center_rad": 0.8346088405547596,
+"patch_min_distance_m": 0.000129828702509818,
+"contact_point_hand_m": [
+0.03327383598828344,
+0.11131124484834011,
+0.04919192444596662
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb2-palm0",
+"penetration_m": 0.001215850521616279
+},
+{
+"pair": "thumb3-index2",
+"penetration_m": 0.0010291908667009828
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.03327383598828344,
+0.11131124484834011,
+0.04919192444596662
+],
+"distance_from_wrist_m": 0.12616333390395165,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.204275155595,
+"thumb_cmc_abd": -0.225264974548,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 0.082904808063,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.938811526204,
+"middle_mcp_abd": 0.471238052802,
+"middle_pip_flex": 1.77349939616,
+"middle_dip_flex": 0.492932025094,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "middle",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:baseline:Bc:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.0015427804815148338,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.0015427804815148338
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.00024566874465589
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": 0.00024566874465589,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.8840414138627366,
+"phi_rad": -1.47880053872724,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.0314763750692977,
+"angle_from_axis_rad": 1.6445492178540158
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.47880053872724,
+"target_normal_vs_patch_center_rad": 1.0331026289208367,
+"patch_min_distance_m": 0.0025603853200654963,
+"contact_point_hand_m": [
+-0.011687121148252239,
+0.1034163200319911,
+0.050835842562563176
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-middle2",
+"penetration_m": 0.0015427804815148338
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.011687121148252239,
+0.1034163200319911,
+0.050835842562563176
+],
+"distance_from_wrist_m": 0.11582662448132916,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.204275155605,
+"thumb_cmc_abd": 0.31575229041,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 0.082904808063,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.740964367404,
+"ring_mcp_abd": 0.471238052802,
+"ring_pip_flex": 0.546372359779,
+"ring_dip_flex": 0.831016661082,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "ring",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:baseline:Bc:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.006617552347592136,
+"permitted": true
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": 0.006617552347592136,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.29747843254664147,
+"phi_rad": -1.771482808506196,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.5741532356160034,
+"phi_rad": 1.373344673354892,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.771482808506196,
+"target_normal_vs_patch_center_rad": 1.373344673354892,
+"patch_min_distance_m": 0.011494377033397757,
+"contact_point_hand_m": [
+0.016087066669825702,
+0.06357436008156453,
+0.06674455456231683
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.016087066669825702,
+0.06357436008156453,
+0.06674455456231683
+],
+"distance_from_wrist_m": 0.09356991256564222,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": -0.680676149363,
+"thumb_cmc_abd": 1.021015327731,
+"thumb_mcp_flex": 1.041031041184,
+"thumb_ip_flex": 1.575158188621,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.740964360177,
+"pinky_mcp_abd": 0.369307862608,
+"pinky_pip_flex": 1.401902611976,
+"pinky_dip_flex": 0.078541406998,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "pinky",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:baseline:Bc:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.006008280292620153,
+"permitted": true
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": 0.006008280292620153,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.48115908384162864,
+"phi_rad": -1.5575776522916132,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.8211719513857894,
+"angle_from_axis_rad": 0.16736975556830672
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.5575776522916132,
+"target_normal_vs_patch_center_rad": 1.72957315035119,
+"patch_min_distance_m": 0.014784260021371492,
+"contact_point_hand_m": [
+0.0038757016993820415,
+0.03281299353791279,
+0.036700461271625434
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.0038757016993820415,
+0.03281299353791279,
+0.036700461271625434
+],
+"distance_from_wrist_m": 0.04938256236903648,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155605,
+"thumb_cmc_abd": 0.164634404841,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 0.082904808063,
+"index_mcp_flex": 1.075269031579,
+"index_mcp_abd": -0.471238052802,
+"index_pip_flex": 1.041561811084,
+"index_dip_flex": 0.078541370796,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567227
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:baseline:Ec:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.003954500398871356,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.003954500398871356
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.003954500398871356,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.3376155256996932,
+"angle_from_axis_rad": 1.2262781261548215
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.5906474906619085,
+"angle_from_axis_rad": 1.507061091947146
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.47759545333842385,
+"target_normal_vs_patch_center_rad": 0.5936689073790575,
+"patch_min_distance_m": 0.0004817628222882877,
+"contact_point_hand_m": [
+0.02007381922225505,
+0.083736870051444,
+0.0785565203924268
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.02007381922225505,
+0.083736870051444,
+0.0785565203924268
+],
+"distance_from_wrist_m": 0.11655877710557007,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": -0.680676155605,
+"thumb_cmc_abd": 1.021015331072,
+"thumb_mcp_flex": 0.097575616555,
+"thumb_ip_flex": 0.082904808106,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 1.740964367404,
+"middle_mcp_abd": 0.381937858421,
+"middle_pip_flex": 0.661090569384,
+"middle_dip_flex": 0.078541371553,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567209
+},
+"finger": "middle",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:baseline:Ec:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.003818516161273827,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.003818516161273827
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": -0.003818516161273827,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.8024956108344327,
+"phi_rad": -0.9824767124177913,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.020227084998091352,
+"angle_from_axis_rad": 0.5199578230142209
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.9824767124177914,
+"target_normal_vs_patch_center_rad": 1.0509556119388532,
+"patch_min_distance_m": 0.00032495058675271153,
+"contact_point_hand_m": [
+-0.02642196669291262,
+0.04774595735484428,
+0.08507532040746502
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.02642196669291262,
+0.04774595735484428,
+0.08507532040746502
+],
+"distance_from_wrist_m": 0.10107228556871971,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": -0.680676155048,
+"thumb_cmc_abd": 1.021015331058,
+"thumb_mcp_flex": 0.448849951529,
+"thumb_ip_flex": 0.082904808076,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.740964367396,
+"ring_mcp_abd": 0.46509984299,
+"ring_pip_flex": 0.5790494784,
+"ring_dip_flex": 0.078541370811,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158563917
+},
+"finger": "ring",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:baseline:Ec:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.004248680726055151,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.004248680726055151
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": -0.004248680726055151,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.8740716106564208,
+"phi_rad": -1.0592613680061245,
+"angle_from_axis_rad": 1.570796326794897
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.5153619262468788,
+"angle_from_axis_rad": 0.4761893911720294
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.0592613680061242,
+"target_normal_vs_patch_center_rad": 1.1605264496307643,
+"patch_min_distance_m": 0.00037837332203026686,
+"contact_point_hand_m": [
+0.010405188428083297,
+0.051199019929704395,
+0.08271591188847374
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.010405188428083297,
+0.051199019929704395,
+0.08271591188847374
+],
+"distance_from_wrist_m": 0.09783419477630476,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": -0.680676149913,
+"thumb_cmc_abd": 1.021015328082,
+"thumb_mcp_flex": 0.945195705878,
+"thumb_ip_flex": 0.082904808946,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.740964364141,
+"pinky_mcp_abd": 0.471238051706,
+"pinky_pip_flex": 0.45927983975,
+"pinky_dip_flex": 0.078541372108,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158176106
+},
+"finger": "pinky",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:baseline:Ec:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.006051593221405284,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.006051593221405284
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": -0.006051593221405284,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.9416065358288579,
+"angle_from_axis_rad": 1.5661425753419824
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.9126409241088351,
+"angle_from_axis_rad": 0.37318568049064055
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 0.9416144177279819,
+"target_normal_vs_patch_center_rad": 1.3459046726016846,
+"patch_min_distance_m": 0.00039830540323742197,
+"contact_point_hand_m": [
+0.011425233756475004,
+0.053282711439994204,
+0.06977321029184243
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.011425233756475004,
+0.053282711439994204,
+0.06977321029184243
+],
+"distance_from_wrist_m": 0.08853182579850848,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 0.829111909973,
+"thumb_cmc_abd": -0.19886416106,
+"thumb_mcp_flex": -0.418876942424,
+"thumb_ip_flex": -0.414513505157,
+"index_mcp_flex": 0.091631632596,
+"index_mcp_abd": -0.262928406128,
+"index_pip_flex": 1.78901387027,
+"index_dip_flex": 0.800814739734,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:ext_stress:Bc:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.000312488201926666,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 0,
+"gap_m": -0.00021106425383018643
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.000312488201926666
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0018951110154820476
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": 0.0018951110154820476,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.7256385113255548,
+"phi_rad": -0.014481126983058895,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.4648755716688991,
+"phi_rad": -0.23253000190639758,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.014481126983044497,
+"target_normal_vs_patch_center_rad": 0.23253000190639705,
+"patch_min_distance_m": 0.0019286061637936616,
+"contact_point_hand_m": [
+0.033877885973164525,
+0.11377389441975824,
+0.02738869271183586
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.033877885973164525,
+0.11377389441975824,
+0.02738869271183586
+],
+"distance_from_wrist_m": 0.12182918656016876,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.202795788902,
+"thumb_cmc_abd": 0.024869056734,
+"thumb_mcp_flex": -0.418876915339,
+"thumb_ip_flex": -0.414513494916,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.646556058129,
+"middle_mcp_abd": -0.330238102138,
+"middle_pip_flex": 1.906770484119,
+"middle_dip_flex": 0.267264574131,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "middle",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:ext_stress:Bc:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0019463869286788192,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0019463869286788192
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": 0.0019463869286788192,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.6624289131290292,
+"phi_rad": -0.02432762422570902,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.5633106296983464,
+"phi_rad": -0.1701652074196073,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.024327624225707452,
+"target_normal_vs_patch_center_rad": 0.17016520741960672,
+"patch_min_distance_m": 0.0020549367968598115,
+"contact_point_hand_m": [
+-0.007722829692309829,
+0.10013488883183311,
+0.04425029401276449
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.007722829692309829,
+0.10013488883183311,
+0.04425029401276449
+],
+"distance_from_wrist_m": 0.10974846960225049,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.204275155594,
+"thumb_cmc_abd": 0.417450325605,
+"thumb_mcp_flex": -0.418876942409,
+"thumb_ip_flex": -0.414513505127,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.401953561151,
+"ring_mcp_abd": 0.471238052802,
+"ring_pip_flex": 0.766024775119,
+"ring_dip_flex": 0.880544519122,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "ring",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:ext_stress:Bc:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.002026133123862243,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.002026133123862243
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0006845644505008366
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": -0.0006845644505008366,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.1851806529665343,
+"angle_from_axis_rad": 1.206760410364885
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.14601706891500493,
+"phi_rad": 0.8874417651133097,
+"angle_from_axis_rad": 1.5707963267948972
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.211643824089679,
+"target_normal_vs_patch_center_rad": 0.8874417651133096,
+"patch_min_distance_m": 0.001763022709531985,
+"contact_point_hand_m": [
+-0.0014086721116255163,
+0.08482101428220207,
+0.06680868596082472
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-ring2",
+"penetration_m": 0.002026133123862243
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.0014086721116255163,
+0.08482101428220207,
+0.06680868596082472
+],
+"distance_from_wrist_m": 0.10798143053688304,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": -0.680676154915,
+"thumb_cmc_abd": 1.021015331071,
+"thumb_mcp_flex": 1.048475801066,
+"thumb_ip_flex": 1.548977728996,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.740964367306,
+"pinky_mcp_abd": 0.363505926275,
+"pinky_pip_flex": 1.402698855248,
+"pinky_dip_flex": 0.078542511865,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "pinky",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:ext_stress:Bc:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.006001932199749949,
+"permitted": true
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": 0.006001932199749949,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.47834546854855287,
+"phi_rad": -1.5574427553662402,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.8561473530168997,
+"angle_from_axis_rad": 0.16668223811835142
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.5574427553662402,
+"target_normal_vs_patch_center_rad": 1.7306746727837046,
+"patch_min_distance_m": 0.014761483568089201,
+"contact_point_hand_m": [
+0.004110626993928565,
+0.03269391641354508,
+0.03667171272778596
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.004110626993928565,
+0.03269391641354508,
+0.03667171272778596
+],
+"distance_from_wrist_m": 0.0493011555557103,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155605,
+"thumb_cmc_abd": 0.414957902074,
+"thumb_mcp_flex": -0.418876631458,
+"thumb_ip_flex": -0.414513505157,
+"index_mcp_flex": 1.740964367403,
+"index_mcp_abd": -0.471238051283,
+"index_pip_flex": 0.415680247662,
+"index_dip_flex": 0.181561962853,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.122184438269
+},
+"finger": "index",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:ext_stress:Ec:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "index",
+"handedness": "right",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.00012140219988836937,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 1,
+"target_link": 1,
+"gap_m": 0.0016135589664155008
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": 0.0012034817322916294
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.00012140219988836937
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.00012140219988836937,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.6285748417392177,
+"phi_rad": 0.028961371070659027,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.6454450849869192,
+"phi_rad": -0.09359071943167105,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.028961371070658243,
+"target_normal_vs_patch_center_rad": 0.09359071943166945,
+"patch_min_distance_m": 0.00022911311376316848,
+"contact_point_hand_m": [
+0.005638658876362035,
+0.05748474940753282,
+0.07345095641781749
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.005638658876362035,
+0.05748474940753282,
+0.07345095641781749
+],
+"distance_from_wrist_m": 0.09344160683048502,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155505,
+"thumb_cmc_abd": 0.298976140894,
+"thumb_mcp_flex": -0.418876942381,
+"thumb_ip_flex": -0.414513505157,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 1.575392399998,
+"middle_mcp_abd": -0.158770615647,
+"middle_pip_flex": 0.943359879945,
+"middle_dip_flex": 0.078541370796,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567227
+},
+"finger": "middle",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:ext_stress:Ec:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0016971832591895011,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0016971832591895011
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": 0.0016971832591895011,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.7430646587075058,
+"phi_rad": -0.11873664356080992,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.7266552252776436,
+"phi_rad": -0.3093570978338165,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.11873664356080983,
+"target_normal_vs_patch_center_rad": 0.30935709783381626,
+"patch_min_distance_m": 0.00175617493480559,
+"contact_point_hand_m": [
+0.0019386296845320388,
+0.05660443253045057,
+0.07100591321445615
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.0019386296845320388,
+0.05660443253045057,
+0.07100591321445615
+],
+"distance_from_wrist_m": 0.09082763774626619,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155603,
+"thumb_cmc_abd": 0.344096690631,
+"thumb_mcp_flex": -0.418876942421,
+"thumb_ip_flex": -0.414513505157,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.740964366804,
+"ring_mcp_abd": 0.25707419314,
+"ring_pip_flex": 0.517672766719,
+"ring_dip_flex": 0.4399874635,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567224
+},
+"finger": "ring",
+"pinch_type": "pulp",
+"handedness": "right",
+"id": "m3a:ext_stress:Ec:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.002415191803843919,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": 0.001982940313497772
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.002415191803843919
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": -0.002415191803843919,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.7271452419574769,
+"phi_rad": 0.003627305428979123,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.6299816188218581,
+"phi_rad": -0.505263103749632,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.003627305428958417,
+"target_normal_vs_patch_center_rad": 0.5052631037496319,
+"patch_min_distance_m": 0.0003967656254346805,
+"contact_point_hand_m": [
+-0.00198848934539836,
+0.05364676068652792,
+0.07007733225132423
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.00198848934539836,
+0.05364676068652792,
+0.07007733225132423
+],
+"distance_from_wrist_m": 0.08827661931393187,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155605,
+"thumb_cmc_abd": 0.151841971201,
+"thumb_mcp_flex": -0.418876942424,
+"thumb_ip_flex": -0.414513505157,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.718953017593,
+"pinky_mcp_abd": 0.471238052802,
+"pinky_pip_flex": 0.166506751093,
+"pinky_dip_flex": 0.365609254142,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567227
+},
+"finger": "pinky",
+"pinch_type": "pulp",
+"handedness": "left",
+"id": "m3a:ext_stress:Ec:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "pulp",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0065499018619485545,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.0005681151796129782
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0065499018619485545
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": -0.0065499018619485545,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.46410679345661604,
+"angle_from_axis_rad": 0.733440695693256
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.6757976905894286,
+"phi_rad": 0.1699743016374628,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.9290209711235755,
+"target_normal_vs_patch_center_rad": 0.1699743016374619,
+"patch_min_distance_m": 0.0009839981875933255,
+"contact_point_hand_m": [
+0.016439345793422582,
+0.06311745951221756,
+0.06531983589940021
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.016439345793422582,
+0.06311745951221756,
+0.06531983589940021
+],
+"distance_from_wrist_m": 0.09230789103493112,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 0.965503337832,
+"thumb_cmc_abd": -0.334816288975,
+"thumb_mcp_flex": 0.078541393904,
+"thumb_ip_flex": 0.082904808466,
+"index_mcp_flex": 0.112702355524,
+"index_mcp_abd": -0.003674087088,
+"index_pip_flex": 1.172005977737,
+"index_dip_flex": 1.417422552431,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "tip",
+"handedness": "right",
+"id": "m3a:type_tip:Bc:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0051995716315511985,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0051995716315511985
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.0051995716315511985,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.6241582785592525,
+"angle_from_axis_rad": 0.8416859394909576
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.117780541317261,
+"angle_from_axis_rad": 0.8416863827455607
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.8416859394909576,
+"target_normal_vs_patch_center_rad": 0.8416863827455604,
+"patch_min_distance_m": 0.00020939096319629282,
+"contact_point_hand_m": [
+0.03222739453632902,
+0.1206368084496008,
+0.039647237956551
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb2-palm0",
+"penetration_m": 0.0011522959864490867
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.03222739453632902,
+0.1206368084496008,
+0.039647237956551
+],
+"distance_from_wrist_m": 0.131010488088127,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 1.204275155605,
+"thumb_cmc_abd": -0.230077406712,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 0.082904808063,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.307970516123,
+"middle_mcp_abd": 0.044215380951,
+"middle_pip_flex": 1.445741191505,
+"middle_dip_flex": 1.215516955884,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "middle",
+"pinch_type": "tip",
+"handedness": "left",
+"id": "m3a:type_tip:Bc:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0010995695616670166,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0010995695616670166
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": -0.0010995695616670166,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.7499634682661767,
+"angle_from_axis_rad": 0.7856412451637513
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.2900723099604599,
+"angle_from_axis_rad": 0.7856449022755655
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.7856412451637513,
+"target_normal_vs_patch_center_rad": 0.7856449022755655,
+"patch_min_distance_m": 0.0005558073725650896,
+"contact_point_hand_m": [
+-0.012023444280058092,
+0.11577939713987281,
+0.0484006474366032
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb2-palm0",
+"penetration_m": 0.0010023206917981024
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.012023444280058092,
+0.11577939713987281,
+0.0484006474366032
+],
+"distance_from_wrist_m": 0.12606369297585412,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": -0.680676155605,
+"thumb_cmc_abd": 0.987857864698,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 1.575158191937,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.740964367404,
+"ring_mcp_abd": 0.05007810781,
+"ring_pip_flex": 1.17562097871,
+"ring_dip_flex": 0.078541370796,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "ring",
+"pinch_type": "tip",
+"handedness": "right",
+"id": "m3a:type_tip:Bc:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0009406832007951612,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.0009406832007951612
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": 0.0009406832007951612,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.3765852941339047,
+"angle_from_axis_rad": 1.5155754895191784
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.897644361196365,
+"angle_from_axis_rad": 0.3889659753759292
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 1.5155754895191784,
+"target_normal_vs_patch_center_rad": 0.3889659753759289,
+"patch_min_distance_m": 0.002924676435701719,
+"contact_point_hand_m": [
+-0.002933660560985222,
+0.03092272514799143,
+0.058279163983081333
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.002933660560985222,
+0.03092272514799143,
+0.058279163983081333
+],
+"distance_from_wrist_m": 0.06604000491696065,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": -0.680676155604,
+"thumb_cmc_abd": 1.021015331072,
+"thumb_mcp_flex": 0.437593182138,
+"thumb_ip_flex": 1.575158191937,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.740964367403,
+"pinky_mcp_abd": 0.229536132598,
+"pinky_pip_flex": 1.208442887931,
+"pinky_dip_flex": 0.078541370796,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "pinky",
+"pinch_type": "tip",
+"handedness": "left",
+"id": "m3a:type_tip:Bc:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "no_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": 0.006217459833597059,
+"permitted": true
+},
+"participating_segments": [],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": 0.006217459833597059,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.4604283942287783,
+"angle_from_axis_rad": 1.5365228276605583
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 2.391532125100633,
+"angle_from_axis_rad": 0.09838378909164028
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 1.5365228276605583,
+"target_normal_vs_patch_center_rad": 0.09838378909164028,
+"patch_min_distance_m": 0.0078876666540193,
+"contact_point_hand_m": [
+0.009980440734678856,
+0.030601500854459774,
+0.04518174548335048
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.009980440734678856,
+0.030601500854459774,
+0.04518174548335048
+],
+"distance_from_wrist_m": 0.0554747796455849,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155268,
+"thumb_cmc_abd": -0.229996371978,
+"thumb_mcp_flex": 0.078541370946,
+"thumb_ip_flex": 1.05151645648,
+"index_mcp_flex": 0.241605752905,
+"index_mcp_abd": -0.26982348165,
+"index_pip_flex": 1.251264564808,
+"index_dip_flex": 1.425797490161,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158566681
+},
+"finger": "index",
+"pinch_type": "tip",
+"handedness": "right",
+"id": "m3a:type_tip:Ec:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "index",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.005059999826954554,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.005059999826954554
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+2
+],
+"capsule_gap_m": -0.005059999826954554,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.5893724714103559,
+"angle_from_axis_rad": 0.2845276107906493
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.48528909184103525,
+"angle_from_axis_rad": 0.2845258513023232
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.2845276107906493,
+"target_normal_vs_patch_center_rad": 0.2845258513023232,
+"patch_min_distance_m": 0.0005081827428074714,
+"contact_point_hand_m": [
+0.034153645579109326,
+0.11057980724426361,
+0.04245713585692572
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.034153645579109326,
+0.11057980724426361,
+0.04245713585692572
+],
+"distance_from_wrist_m": 0.12327600602589037,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275154954,
+"thumb_cmc_abd": -0.230006991419,
+"thumb_mcp_flex": 0.078541371821,
+"thumb_ip_flex": 0.082919070549,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.20985180694,
+"middle_mcp_abd": -0.19785739235,
+"middle_pip_flex": 1.36214990523,
+"middle_dip_flex": 1.395058015695,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.064652291051
+},
+"finger": "middle",
+"pinch_type": "tip",
+"handedness": "left",
+"id": "m3a:type_tip:Ec:middle",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "middle",
+"handedness": "left",
+"contact_state": "allowed_contact",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0011000266973348483,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0011000266973348483
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"middle",
+2
+],
+"capsule_gap_m": -0.0011000266973348483,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.518184821868249,
+"angle_from_axis_rad": 0.4600316401551685
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.143827344212893,
+"angle_from_axis_rad": 0.4600301968802983
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.46003164015516823,
+"target_normal_vs_patch_center_rad": 0.4600301968802983,
+"patch_min_distance_m": 0.0001206343902685018,
+"contact_point_hand_m": [
+-0.015900549966062976,
+0.12006886486805901,
+0.04431470285580617
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+-0.015900549966062976,
+0.12006886486805901,
+0.04431470285580617
+],
+"distance_from_wrist_m": 0.12896958047976226,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": -0.680676155604,
+"thumb_cmc_abd": 0.360416034791,
+"thumb_mcp_flex": 0.325172716675,
+"thumb_ip_flex": 1.575120186795,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 1.700133551015,
+"ring_mcp_abd": 0.471238052802,
+"ring_pip_flex": 1.188384799583,
+"ring_dip_flex": 0.078541377653,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": 0.314154772779
+},
+"finger": "ring",
+"pinch_type": "tip",
+"handedness": "right",
+"id": "m3a:type_tip:Ec:ring",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "ring",
+"handedness": "right",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.005019830649144063,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.005019830649144063
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"ring",
+2
+],
+"capsule_gap_m": -0.005019830649144063,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.5603153310521864,
+"angle_from_axis_rad": 0.4006867891688973
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.3199220897296902,
+"angle_from_axis_rad": 0.400686779205754
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.4006867891688973,
+"target_normal_vs_patch_center_rad": 0.40068677920575374,
+"patch_min_distance_m": 0.00048133916047773506,
+"contact_point_hand_m": [
+0.018124339895857898,
+0.04324225613403836,
+0.058346682835434024
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.018124339895857898,
+0.04324225613403836,
+0.058346682835434024
+],
+"distance_from_wrist_m": 0.07485131802527659,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": -0.680675770021,
+"thumb_cmc_abd": 0.787840268337,
+"thumb_mcp_flex": 0.187444154909,
+"thumb_ip_flex": 1.575134389356,
+"index_mcp_flex": 0.0,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.0,
+"index_dip_flex": 0.0,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 1.740918764675,
+"pinky_mcp_abd": 0.471238051028,
+"pinky_pip_flex": 1.006325254541,
+"pinky_dip_flex": 0.078547196507,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": 0.314121102964
+},
+"finger": "pinky",
+"pinch_type": "tip",
+"handedness": "left",
+"id": "m3a:type_tip:Ec:pinky",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "tip",
+"finger": "pinky",
+"handedness": "left",
+"contact_state": "excessive_penetration",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.004899275771210802,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.004899275771210802
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"pinky",
+2
+],
+"capsule_gap_m": -0.004899275771210802,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.5196979505684767,
+"angle_from_axis_rad": 0.33471814706422137
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.644585304185606,
+"angle_from_axis_rad": 0.3347181476963033
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 0.33471814706422137,
+"target_normal_vs_patch_center_rad": 0.334718147696303,
+"patch_min_distance_m": 0.00037564591230614895,
+"contact_point_hand_m": [
+0.0023429212757794453,
+0.04338008117082795,
+0.052233390675586744
+]
+}
+],
+"excessive_interpenetration": true,
+"collisions_excluding_permitted": [],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.0023429212757794453,
+0.04338008117082795,
+0.052233390675586744
+],
+"distance_from_wrist_m": 0.06793855918372566,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Bc",
+"q": {
+"thumb_cmc_flex": 0.728734732049,
+"thumb_cmc_abd": -0.090820532566,
+"thumb_mcp_flex": 0.078541370796,
+"thumb_ip_flex": 1.575158191937,
+"index_mcp_flex": 1.740964367404,
+"index_mcp_abd": 0.471238052802,
+"index_pip_flex": 1.282642492071,
+"index_dip_flex": 0.078541370796,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "lateral",
+"handedness": "right",
+"id": "m3a:type_lateral:Bc:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "lateral",
+"finger": "index",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 1,
+"target_link": 0,
+"gap_m": -0.0013288910897012902,
+"permitted": false
+},
+"participating_segments": [
+{
+"thumb_link": 1,
+"target_link": 0,
+"gap_m": -0.0013288910897012902
+},
+{
+"thumb_link": 1,
+"target_link": 1,
+"gap_m": 0.0009184546438194413
+},
+{
+"thumb_link": 2,
+"target_link": 0,
+"gap_m": 0.0002868480665679726
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": 0.0016375683876217323
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_proximal",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+0
+],
+"capsule_gap_m": 0.0002868480665679726,
+"thumb_contact_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": -1.2523026792505865,
+"angle_from_axis_rad": 1.8008760285064571
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.8863883811419775,
+"phi_rad": 1.3476721861234713,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 1.2609790454382024,
+"target_normal_vs_patch_center_rad": 0.22312414067142508,
+"patch_min_distance_m": 0.0018316828843695906,
+"contact_point_hand_m": [
+0.0370981342396715,
+0.08272679902460484,
+0.04073463272256392
+]
+},
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_middle",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+1
+],
+"capsule_gap_m": 0.0016375683876217323,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.227517668439284,
+"phi_rad": -1.2062426194043687,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.2586038541507616,
+"phi_rad": 1.4091209298536467,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"thumb_normal_vs_patch_center_rad": 1.2062426194043687,
+"target_normal_vs_patch_center_rad": 0.16167539694124808,
+"patch_min_distance_m": 0.0018337103485640833,
+"contact_point_hand_m": [
+0.03911095383734502,
+0.07695297494722686,
+0.04581326842913527
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb2-index1",
+"penetration_m": 0.0013288910897012902
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.0370981342396715,
+0.08272679902460484,
+0.04073463272256392
+],
+"distance_from_wrist_m": 0.09939469374148814,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+},
+{
+"variant": "Ec",
+"q": {
+"thumb_cmc_flex": 1.204275155596,
+"thumb_cmc_abd": 0.496259365747,
+"thumb_mcp_flex": 0.334938554234,
+"thumb_ip_flex": 1.575158191889,
+"index_mcp_flex": 1.740964367394,
+"index_mcp_abd": 0.471238052778,
+"index_pip_flex": 0.366692825751,
+"index_dip_flex": 0.078618043948,
+"middle_mcp_flex": 0.0,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.0,
+"middle_dip_flex": 0.0,
+"ring_mcp_flex": 0.0,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.0,
+"ring_dip_flex": 0.0,
+"pinky_mcp_flex": 0.0,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.0,
+"pinky_dip_flex": 0.0,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0,
+"thumb_mcp_abd": -0.314158567227
+},
+"finger": "index",
+"pinch_type": "lateral",
+"handedness": "right",
+"id": "m3a:type_lateral:Ec:index",
+"expected": {
+"provenance": "inferred_from_geometry_model",
+"config_version": 1,
+"pinch_type": "lateral",
+"finger": "index",
+"handedness": "right",
+"contact_state": "wrong_surface",
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.002572415667716923,
+"permitted": true
+},
+"participating_segments": [
+{
+"thumb_link": 1,
+"target_link": 1,
+"gap_m": -0.00120974766468699
+},
+{
+"thumb_link": 1,
+"target_link": 2,
+"gap_m": -0.0005297207829081125
+},
+{
+"thumb_link": 2,
+"target_link": 1,
+"gap_m": -0.002572415667716923
+},
+{
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.0018260562676036159
+}
+],
+"permitted_pairs": [
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_proximal",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+0
+],
+"capsule_gap_m": 0.011976585845971065,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.40603244690523954,
+"phi_rad": 1.2402551526288648,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.11700360418795483,
+"angle_from_axis_rad": 0.8589654938294549
+},
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 1.2402551526288648,
+"target_normal_vs_patch_center_rad": 1.4822915305601763,
+"patch_min_distance_m": 0.015667289651817264,
+"contact_point_hand_m": [
+0.03455750775575596,
+0.06954764238109473,
+0.053803454529168265
+]
+},
+{
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_middle",
+"thumb_bone": [
+"thumb",
+2
+],
+"target_bone": [
+"index",
+1
+],
+"capsule_gap_m": -0.002572415667716923,
+"thumb_contact_local": {
+"region": "side",
+"s": 0.2834586124649977,
+"phi_rad": 2.329229734578985,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.9583214087170652,
+"phi_rad": -0.04457177236870229,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_normal_vs_patch_center_rad": 2.329229734578985,
+"target_normal_vs_patch_center_rad": 1.6153680991635988,
+"patch_min_distance_m": 0.003351307626787536,
+"contact_point_hand_m": [
+0.03536519460453742,
+0.06317956320506553,
+0.06538090214422754
+]
+}
+],
+"excessive_interpenetration": false,
+"collisions_excluding_permitted": [
+{
+"pair": "thumb3-index3",
+"penetration_m": 0.0018260562676036159
+},
+{
+"pair": "thumb2-index2",
+"penetration_m": 0.0012097476646869953
+}
+],
+"diagnostics": {
+"contact_point_wrist_relative_m": [
+0.03536519460453742,
+0.06317956320506553,
+0.06538090214422754
+],
+"distance_from_wrist_m": 0.09755519751091035,
+"note": "wrist-relative position is a diagnostic only, not a validity criterion"
+}
+}
+}
+]
+}

@@ -1,0 +1,977 @@
+[
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 60.20987179899721,
+  "ip_margin_to_effective_bound_deg": 30.040128201002798,
+  "mismatch_deg": 32.54641276515721,
+  "failed": [
+   "no_hook"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999963842119
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 1,
+  "passes": false,
+  "ip_deg": 4.750103002468291,
+  "ip_margin_to_effective_bound_deg": 85.49989699753172,
+  "mismatch_deg": 50.337872943548284,
+  "failed": [
+   "surface_contact",
+   "normals_opposed",
+   "contacts_facing",
+   "no_hook",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.167024155707933
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 59.92696883157401,
+  "ip_margin_to_effective_bound_deg": 30.323031168426002,
+  "mismatch_deg": 32.58554596748503,
+  "failed": [
+   "no_hook"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059998816033331
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 60.26334662519469,
+  "ip_margin_to_effective_bound_deg": 29.986653374805318,
+  "mismatch_deg": 32.543033375845305,
+  "failed": [
+   "no_hook",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.05999999910197
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 60.18034195807281,
+  "ip_margin_to_effective_bound_deg": 30.0696580419272,
+  "mismatch_deg": 32.54828951998384,
+  "failed": [
+   "sideways_tilt_within_limit"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999971135624
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 95,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 60.19612447693557,
+  "ip_margin_to_effective_bound_deg": 30.053875523064434,
+  "mismatch_deg": 32.547287710078336,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999492967594
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 60.20285133177698,
+  "ip_margin_to_effective_bound_deg": 15.797148668223016,
+  "mismatch_deg": 32.546861950987896,
+  "failed": [
+   "no_hook"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059998027623172
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 60.21426243772542,
+  "ip_margin_to_effective_bound_deg": 15.785737562274575,
+  "mismatch_deg": 32.54616143889052,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059984374416354
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 60.203363476481286,
+  "ip_margin_to_effective_bound_deg": 15.796636523518705,
+  "mismatch_deg": 32.54682978217498,
+  "failed": [
+   "no_hook"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059992009050588
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 60.19593603483343,
+  "ip_margin_to_effective_bound_deg": 15.804063965166563,
+  "mismatch_deg": 32.547297846343874,
+  "failed": [
+   "no_hook",
+   "sideways_tilt_within_limit",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999999992114
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 60.196283442633984,
+  "ip_margin_to_effective_bound_deg": 15.803716557366009,
+  "mismatch_deg": 32.54727166862751,
+  "failed": [
+   "sideways_tilt_within_limit",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.0599999988516355
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 80,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 60.21618145929157,
+  "ip_margin_to_effective_bound_deg": 15.783818540708424,
+  "mismatch_deg": 32.54607544108294,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059968271242254
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 60.17206180032837,
+  "ip_margin_to_effective_bound_deg": 6.327938199671625,
+  "mismatch_deg": 32.548819175580576,
+  "failed": [
+   "no_hook",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.05999947591216
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 60.17025500635829,
+  "ip_margin_to_effective_bound_deg": 6.329744993641713,
+  "mismatch_deg": 32.548932694704895,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059994442552902
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 60.259419486312815,
+  "ip_margin_to_effective_bound_deg": 6.240580513687185,
+  "mismatch_deg": 32.54328534422776,
+  "failed": [
+   "no_hook",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999942386411
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 60.143823910766734,
+  "ip_margin_to_effective_bound_deg": 6.356176089233266,
+  "mismatch_deg": 32.55061921684902,
+  "failed": [
+   "no_hook"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999998993444
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 60.17829884629027,
+  "ip_margin_to_effective_bound_deg": 6.321701153709729,
+  "mismatch_deg": 32.548424120277254,
+  "failed": [
+   "no_hook",
+   "no_self_intersection"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059997603762832
+ },
+ {
+  "finger": "index",
+  "ip_upper_deg": 70,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 60.190015168115615,
+  "ip_margin_to_effective_bound_deg": 6.3099848318843845,
+  "mismatch_deg": 32.5476780044905,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.059999938847493
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 4.750378031248307,
+  "ip_margin_to_effective_bound_deg": 85.49962196875171,
+  "mismatch_deg": 42.129385271100396,
+  "failed": [
+   "no_self_intersection"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.1000983946422727
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 4.8070819555092,
+  "ip_margin_to_effective_bound_deg": 85.44291804449081,
+  "mismatch_deg": 44.999199323040926,
+  "failed": [],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -2.26846524175027
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 2,
+  "passes": true,
+  "ip_deg": 4.987628834285979,
+  "ip_margin_to_effective_bound_deg": 85.26237116571404,
+  "mismatch_deg": 44.986607704112146,
+  "failed": [],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -2.4356080503448037
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 4.750095000000001,
+  "ip_margin_to_effective_bound_deg": 85.49990500000001,
+  "mismatch_deg": 44.380627529900394,
+  "failed": [
+   "contacts_facing"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.028944973420013
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 4,
+  "passes": true,
+  "ip_deg": 4.750292338757411,
+  "ip_margin_to_effective_bound_deg": 85.4997076612426,
+  "mismatch_deg": 44.99998825844723,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.984920563476249
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 95,
+  "seed": 5,
+  "passes": false,
+  "ip_deg": 90.24989333450075,
+  "ip_margin_to_effective_bound_deg": 0.00010666549924811835,
+  "mismatch_deg": 49.85508347919839,
+  "failed": [
+   "surface_contact",
+   "normals_opposed",
+   "contacts_facing",
+   "curl_within_limit"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.097323055738642
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 0,
+  "passes": true,
+  "ip_deg": 4.007440563578954,
+  "ip_margin_to_effective_bound_deg": 71.99255943642103,
+  "mismatch_deg": 44.99850201148488,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.088478378077705
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 1,
+  "passes": false,
+  "ip_deg": 75.99991999998313,
+  "ip_margin_to_effective_bound_deg": 8.000001685520462e-05,
+  "mismatch_deg": 50.856888666940755,
+  "failed": [
+   "surface_contact",
+   "normals_opposed",
+   "contacts_facing",
+   "curl_within_limit"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0963352432651219
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 4.000810958987761,
+  "ip_margin_to_effective_bound_deg": 71.99918904101223,
+  "mismatch_deg": 42.074380886838135,
+  "failed": [
+   "no_self_intersection"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.1000005250442497
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 4.000741079825695,
+  "ip_margin_to_effective_bound_deg": 71.9992589201743,
+  "mismatch_deg": 44.9705842065697,
+  "failed": [
+   "surface_contact",
+   "sideways_tilt_within_limit"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.100000186396289
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 24.169285882103836,
+  "ip_margin_to_effective_bound_deg": 51.83071411789616,
+  "mismatch_deg": 45.00000006902202,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.9656353752898603
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 80,
+  "seed": 5,
+  "passes": false,
+  "ip_deg": 4.000095220861784,
+  "ip_margin_to_effective_bound_deg": 71.9999047791382,
+  "mismatch_deg": 42.15677726914625,
+  "failed": [
+   "surface_contact"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.099999779945281
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 0,
+  "passes": true,
+  "ip_deg": 3.500214414763128,
+  "ip_margin_to_effective_bound_deg": 62.99978558523687,
+  "mismatch_deg": 42.32133085518571,
+  "failed": [],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.10008537043209
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 1,
+  "passes": false,
+  "ip_deg": 3.500107976505644,
+  "ip_margin_to_effective_bound_deg": 62.999892023494354,
+  "mismatch_deg": 42.056300508973784,
+  "failed": [
+   "no_self_intersection"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.100031778259302
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 3.500166322502427,
+  "ip_margin_to_effective_bound_deg": 62.99983367749758,
+  "mismatch_deg": 41.9586958467541,
+  "failed": [
+   "no_self_intersection"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.100022080077586
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 3.5001740145317184,
+  "ip_margin_to_effective_bound_deg": 62.99982598546827,
+  "mismatch_deg": 42.08024137105168,
+  "failed": [
+   "no_self_intersection"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.1000960637801565
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 15.106574449495804,
+  "ip_margin_to_effective_bound_deg": 51.3934255505042,
+  "mismatch_deg": 45.00000052930126,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.648419717486156
+ },
+ {
+  "finger": "middle",
+  "ip_upper_deg": 70,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 3.50007,
+  "ip_margin_to_effective_bound_deg": 62.999930000000006,
+  "mismatch_deg": 44.98567472843223,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.183786559703896
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 90.24989684870326,
+  "ip_margin_to_effective_bound_deg": 0.00010315129674723807,
+  "mismatch_deg": 45.00000000008207,
+  "failed": [
+   "normals_opposed",
+   "curl_within_limit"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.0199980320618875
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 90.24990214067775,
+  "ip_margin_to_effective_bound_deg": 9.785932226570957e-05,
+  "mismatch_deg": 44.99998214827884,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.019979586186987
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 89.86170964477247,
+  "ip_margin_to_effective_bound_deg": 0.38829035522753474,
+  "mismatch_deg": 45.00000107754771,
+  "failed": [
+   "normals_opposed",
+   "curl_within_limit"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.019997291185544
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 90.24984937635965,
+  "ip_margin_to_effective_bound_deg": 0.00015062364035820948,
+  "mismatch_deg": 44.99999920469761,
+  "failed": [
+   "curl_within_limit"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.019942055183066
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 90.23512891863415,
+  "ip_margin_to_effective_bound_deg": 0.01487108136586375,
+  "mismatch_deg": 45.00000225430258,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.019986151418595
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 95,
+  "seed": 5,
+  "passes": false,
+  "ip_deg": 90.24971665032959,
+  "ip_margin_to_effective_bound_deg": 0.00028334967042282995,
+  "mismatch_deg": 45.000000000223395,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -5.0199999981531445
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 70.84319035874634,
+  "ip_margin_to_effective_bound_deg": 5.156809641253652,
+  "mismatch_deg": 45.00000012402388,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0199999892126967
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 1,
+  "passes": false,
+  "ip_deg": 75.99962360124172,
+  "ip_margin_to_effective_bound_deg": 0.00037639875827561744,
+  "mismatch_deg": 45.000000040541295,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.2976547676688421
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 75.99991999890952,
+  "ip_margin_to_effective_bound_deg": 8.000109047052066e-05,
+  "mismatch_deg": 45.00000002874693,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0199999073409702
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 75.99991538286169,
+  "ip_margin_to_effective_bound_deg": 8.461713830558765e-05,
+  "mismatch_deg": 45.000000018370656,
+  "failed": [
+   "normals_opposed",
+   "curl_within_limit"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0200000076053766
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 75.99991999819521,
+  "ip_margin_to_effective_bound_deg": 8.000180478493547e-05,
+  "mismatch_deg": 45.00000000294775,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.019999999420448
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 80,
+  "seed": 5,
+  "passes": false,
+  "ip_deg": 75.99991981836355,
+  "ip_margin_to_effective_bound_deg": 8.018163643812457e-05,
+  "mismatch_deg": 45.000008055866935,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0200253476563992
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 0,
+  "passes": false,
+  "ip_deg": 66.49993,
+  "ip_margin_to_effective_bound_deg": 6.999999999689142e-05,
+  "mismatch_deg": 45.000000546034435,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0199999670797346
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 1,
+  "passes": false,
+  "ip_deg": 66.48544778999998,
+  "ip_margin_to_effective_bound_deg": 0.014552210000024627,
+  "mismatch_deg": 45.000000085802434,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.1845343804677988
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 2,
+  "passes": false,
+  "ip_deg": 66.49992998385818,
+  "ip_margin_to_effective_bound_deg": 7.00161418207886e-05,
+  "mismatch_deg": 45.00000029960944,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0199998769182852
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 3,
+  "passes": false,
+  "ip_deg": 66.49992999989377,
+  "ip_margin_to_effective_bound_deg": 7.000010622741778e-05,
+  "mismatch_deg": 45.000000002255135,
+  "failed": [
+   "surface_contact",
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -1.0199999946234137
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 4,
+  "passes": false,
+  "ip_deg": 66.49988397400836,
+  "ip_margin_to_effective_bound_deg": 0.00011602599164618806,
+  "mismatch_deg": 44.9999578982129,
+  "failed": [
+   "contacts_facing"
+  ],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -3.0819639227774775
+ },
+ {
+  "finger": "ring",
+  "ip_upper_deg": 70,
+  "seed": 5,
+  "passes": false,
+  "ip_deg": 66.49993,
+  "ip_margin_to_effective_bound_deg": 6.999999999689142e-05,
+  "mismatch_deg": 45.00000593705693,
+  "failed": [
+   "normals_opposed"
+  ],
+  "contact_state": "allowed_contact",
+  "capsule_gap_mm": -2.796839220529266
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 0,
+  "passes": true,
+  "ip_deg": 89.63206723169802,
+  "ip_margin_to_effective_bound_deg": 0.6179327683019927,
+  "mismatch_deg": 38.034591638148115,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.89914318507753
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 90.24990495523932,
+  "ip_margin_to_effective_bound_deg": 9.50447606906069e-05,
+  "mismatch_deg": 38.01597272253008,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899993609976434
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 2,
+  "passes": true,
+  "ip_deg": 90.24988815087929,
+  "ip_margin_to_effective_bound_deg": 0.00011184912073009148,
+  "mismatch_deg": 37.99380114100378,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899819460052246
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 3,
+  "passes": true,
+  "ip_deg": 90.24874227897658,
+  "ip_margin_to_effective_bound_deg": 0.0012577210234344736,
+  "mismatch_deg": 38.02798545424151,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899310158646546
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 4,
+  "passes": true,
+  "ip_deg": 86.50576369986791,
+  "ip_margin_to_effective_bound_deg": 3.7442363001320915,
+  "mismatch_deg": 38.139432648366125,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899999934941893
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 95,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 74.16353340017568,
+  "ip_margin_to_effective_bound_deg": 16.08646659982433,
+  "mismatch_deg": 38.67988892071406,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.543928674357023
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 0,
+  "passes": true,
+  "ip_deg": 75.99991999401959,
+  "ip_margin_to_effective_bound_deg": 8.000598039523235e-05,
+  "mismatch_deg": 38.6054108026052,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899866912279144
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 75.9865404188178,
+  "ip_margin_to_effective_bound_deg": 0.013459581182197056,
+  "mismatch_deg": 38.595499428056925,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.894802258184458
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 2,
+  "passes": true,
+  "ip_deg": 75.99991999999999,
+  "ip_margin_to_effective_bound_deg": 7.999999999826481e-05,
+  "mismatch_deg": 38.59984919649569,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899999699689341
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 3,
+  "passes": true,
+  "ip_deg": 75.99991070232753,
+  "ip_margin_to_effective_bound_deg": 8.929767247204336e-05,
+  "mismatch_deg": 38.61332715371643,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899636154094656
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 4,
+  "passes": true,
+  "ip_deg": 75.99991999999999,
+  "ip_margin_to_effective_bound_deg": 7.999999999826481e-05,
+  "mismatch_deg": 38.61117954306084,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899999990963759
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 80,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 75.99991999999878,
+  "ip_margin_to_effective_bound_deg": 8.000000120687558e-05,
+  "mismatch_deg": 38.60207241297093,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.89998892956669
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 0,
+  "passes": true,
+  "ip_deg": 66.49992999999577,
+  "ip_margin_to_effective_bound_deg": 7.000000422066804e-05,
+  "mismatch_deg": 39.07092784359536,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899999296288919
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 1,
+  "passes": true,
+  "ip_deg": 66.49986661648278,
+  "ip_margin_to_effective_bound_deg": 0.0001333835172163163,
+  "mismatch_deg": 39.06152949539826,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899834968272803
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 2,
+  "passes": true,
+  "ip_deg": 66.49944391497992,
+  "ip_margin_to_effective_bound_deg": 0.0005560850200789498,
+  "mismatch_deg": 39.0791023271077,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899109102632234
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 3,
+  "passes": true,
+  "ip_deg": 66.49890510409769,
+  "ip_margin_to_effective_bound_deg": 0.001094895902306799,
+  "mismatch_deg": 39.08681345589812,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.277585648398816
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 4,
+  "passes": true,
+  "ip_deg": 66.49980061377221,
+  "ip_margin_to_effective_bound_deg": 0.00019938622779331342,
+  "mismatch_deg": 39.07153734092791,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899851377924345
+ },
+ {
+  "finger": "pinky",
+  "ip_upper_deg": 70,
+  "seed": 5,
+  "passes": true,
+  "ip_deg": 66.4999299955872,
+  "ip_margin_to_effective_bound_deg": 7.000441280023424e-05,
+  "mismatch_deg": 39.08045532155927,
+  "failed": [],
+  "contact_state": "excessive_penetration",
+  "capsule_gap_mm": -4.899666928540847
+ }
+]

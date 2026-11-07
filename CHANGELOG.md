@@ -2,6 +2,22 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M3b] — 2026-11-07 — contact surfaces, IK fitting, reference-data readiness (canonical model unchanged)
+Implements "M3a Review and M3b Authorization".
+### Added
+- `spec/contact_surfaces.json` + `gesture_os/contact.py` (`ContactSurface`, exact capsule contact, local patch coordinates, permitted
+  patch pairs per pinch type, collisions excluding permitted contact, wrist-relative diagnostics, provenance "inferred");
+  TS port `web/src/core/contact.ts`; Hand Lab **contact inspector**; 11 synthetic-geometry tests + 33 parity cases.
+- `gesture_os/fitting.py`: IK / parameter identification (per-frame joints, root pose, segment-length scales, base offsets,
+  α/β/γ/k_flex), separate loss terms, sparse least squares, multi-start, data-only identifiability, train/test split;
+  8 parameter-recovery tests; `tools/identifiability_report.py`.
+- `gesture_os/reference_schema.py` (`gesture-os/reference-session@1`, R0/R1/R2 evidence levels, consent and data minimisation)
+  with a synthetic example and 7 tests; `docs/pilot-protocol.md`; `docs/reference-datasets.md` (licence comparison, no downloads).
+- Versioned `WristConversion` for legacy v0.2 with ± deviation regression on both hands (original and converted fixtures).
+- `tools/tip_ip_sensitivity.py` report; exact vector definitions of the angular placeholders (`docs/opposition-spec.md` §8).
+### Fixed (on main before M3b)
+- CI: v0.2 archive files hidden by the archive's own `.gitignore`; fixture checks now numeric (1e-9) instead of byte-exact.
+
 ## [M3a] — 2026-11-07 — corrected CMC axes, constrained solver, v0.2 archive (model 0.5.0 unchanged; opposition revision 4)
 Implements "M2b Review / M3a Authorization". The canonical model file is unchanged.
 

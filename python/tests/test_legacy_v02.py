@@ -73,3 +73,39 @@ def test_semantic_differences_are_explicit(model):
     assert abs(p[4][2] - p0[4][2]) < 1e-12                    # legacy q00 keeps the thumb in its plane (no Z motion)
     d = next(c for c in CASES if c["id"] == "single:wrist_dev")
     assert legacy_to_current_points(d["landmarks_legacy_frame"])[9][0] < p0[9][0]   # legacy +dev = ulnar (-X)
+
+
+# ------------------------------------------------------------------ M3b: versioned wrist conversion, +/- deviation, both hands
+WFX = json.loads((ROOT / "spec/fixtures/legacy_wrist_conversion.json").read_text())
+
+
+@pytest.mark.parametrize("c", WFX["cases"], ids=[c["id"] for c in WFX["cases"]])
+def test_wrist_conversion_reproduces_archived_geometry(c):
+    orig = np.array(c["original_in_current_frame"])
+    conv = np.array(c["current_model_landmarks"])
+    assert np.abs(orig - conv).max() < 1e-11                         # converted current result == archived original
+
+
+@pytest.mark.parametrize("hand", ["right", "left"])
+@pytest.mark.parametrize("dev", [-0.3, 0.3])
+def test_positive_and_negative_legacy_deviation_directions(hand, dev):
+    from gesture_os.legacy_v02 import WRIST_V02
+    c = next(x for x in WFX["cases"] if x["handedness"] == hand and x["wrist"] == [0.0, dev])
+    z = next(x for x in CASES if x["id"] == f"zero:{hand}")
+    p, p0 = np.array(c["original_in_current_frame"]), legacy_to_current_points(z["landmarks_legacy_frame"])
+    radial_world = 1.0 if hand == "right" else -1.0
+    moved_radially = (p[9][0] - p0[9][0]) * radial_world > 0
+    legacy_says_radial = WRIST_V02.anatomical_direction_of_positive_legacy_deviation(hand).startswith("radial")
+    assert moved_radially == ((dev > 0) == legacy_says_radial)        # archived behaviour, per hand
+    assert (c["converted_joints"]["wrist_dev"] > 0) == moved_radially  # current convention: + = radial for both hands
+
+
+def test_wrist_conversion_is_versioned_and_explicit():
+    from gesture_os.legacy_v02 import convert_legacy_wrist, WRIST_V02
+    assert convert_legacy_wrist([0.1, 0.2], "right") == {"wrist_flex": 0.1, "wrist_dev": -0.2}
+    assert convert_legacy_wrist([0.1, 0.2], "left") == {"wrist_flex": 0.1, "wrist_dev": 0.2}
+    with pytest.raises(ValueError):
+        convert_legacy_wrist([0.1, 0.2], "right", source_model="gesture-os-handlab-v0.1")
+    with pytest.raises(ValueError):
+        WRIST_V02.convert(0.0, 0.1, "both")
+    assert WFX["conversion"]["version"] == 1 and "DORSAL" in WFX["conversion"]["source_frame"]

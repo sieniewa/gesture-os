@@ -25,6 +25,9 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `legacy/v0.2/` | Original v0.2 source, archived verbatim (checksums verified by tests). Never import it; `tools/gen_legacy_fixtures.py` runs it in a subprocess. Regression: `gesture_os/legacy_v02.py`, overlay `L02`. |
 | `docs/cmc-axes-spec.md`, `docs/candidate-model-Ec.md` | Corrected thumb CMC construction (Bc/Ec) and the experimental candidate spec (not promoted). |
 | `python/tools/m3a_study.py`, `solver_comparison.py` | M3a constrained-solver study and solver comparison. |
+| `spec/contact_surfaces.json`, `gesture_os/contact.py` | Contact patches and contact-location evaluation (inferred, never measured). |
+| `gesture_os/fitting.py`, `gesture_os/reference_schema.py` | IK/parameter fitting to external observations; reference-session schema (R0/R1/R2). |
+| `docs/pilot-protocol.md`, `docs/reference-datasets.md` | Reference-data collection plan and dataset licence comparison. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -75,6 +78,8 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Missing data (`null`) is never substituted: FK marks all distal landmarks invalid; metrics exclude and count them.
 - The renderer is sensor-agnostic: it only draws canonical FK output. No EMG/acoustic/etc. assumptions in `web/src/ui`.
 - Synthetic data must be labelled `provenance.kind = "synthetic"`; never present synthetic errors as sensing accuracy.
+- Evidence levels: R0 synthetic (software correctness only), R1 real video/estimators (qualitative), R2 calibrated measurements
+  (quantitative). Model-inferred contact is never R2 evidence. Fit models to observations, never to the opposition score.
 
 ## Changing the model
 1. Edit `spec/hand_model.json` (and Python/TS interpreters only if the *structure* changes — keep them line-for-line equivalent).

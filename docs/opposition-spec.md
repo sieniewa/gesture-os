@@ -118,3 +118,19 @@ the thumb tip for a small positive joint value at the zero pose. CMC axes act in
 offset), positive CMC abduction moves the thumb tip mostly **proximally** ((+0.23, −0.89, +0.38)), and CMC flexion moves it
 ulnar and palmar. The approved *conceptual* definitions ("CMC flexion → little-finger side; CMC abduction → out of the palm
 plane") hold cleanly only for A, C and D. Any adoption of B/E axes must re-label or re-derive the CMC DOF meanings.
+
+## 8. Angular research placeholders: exact vectors (M3b)
+Approved strictly as research diagnostics (not anatomical acceptance criteria). Each threshold belongs to ONE definition and
+must not be reused for another:
+
+| Pinch | Threshold | "Normal mismatch" angle is between | "Facing" angle is the larger of | Contact points |
+|---|---:|---|---|---|
+| pulp | 30° | n_thumb and −n_finger, where n = unit ∂(tip)/∂(q_distal_flex) (pad side of the distal phalanx) | ∠(n_thumb, c_f − c_t) and ∠(n_finger, c_t − c_f) | pad centres at 60 % of each distal phalanx |
+| tip | 45° | t_thumb and −t_finger, where t = unit(tip − distal joint) (distal axes pointing at each other) | ∠(t_thumb, c_f − c_t) and ∠(t_finger, c_t − c_f) | tip landmarks |
+| lateral | 40° | n_thumb and −b_index,mid, where b = t × n of the index MIDDLE phalanx (its radial side) | ∠(n_thumb, c_i − c_t) and ∠(b_index,mid, c_t − c_i) | thumb pad centre; midpoint of index PIP–DIP |
+
+**Known inconsistency (M3b):** these opposition checks use pad/tip spheres (pad radius, tip = 0.8 × pad radius), while the
+M3b contact-surface model (`spec/contact_surfaces.json`) uses the bone capsules (larger radii) and targets the index
+**proximal** phalanx for lateral pinch. In `docs/reports/m3b-tip-ip-sensitivity.md`, 27 of 30 tip solutions that pass the
+opposition checks show excessive interpenetration under the capsule model. Harmonising both onto one surface model is
+proposed for the next revision; thresholds are unchanged.
