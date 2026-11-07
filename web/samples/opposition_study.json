@@ -1,0 +1,2008 @@
+{
+ "schema": "gesture-os/opposition-study@1",
+ "model_version": "0.4.1",
+ "quick": false,
+ "params": {
+  "schema": "gesture-os/opposition-params@1",
+  "status": "ILLUSTRATIVE parameters for the M2 thumb-opposition study. Radii are not measured anthropometry; rubric thresholds are Claude's PROVISIONAL proposal for review, not acceptance criteria.",
+  "units": {
+   "length": "m",
+   "angle": "rad"
+  },
+  "pad": {
+   "fraction_along_distal_segment": 0.6,
+   "radius_m": {
+    "thumb": 0.0085,
+    "index": 0.0068,
+    "middle": 0.007,
+    "ring": 0.0066,
+    "pinky": 0.006
+   },
+   "normal_definition": "unit direction of fingertip motion for positive flexion of the most distal joint (thumb IP, finger DIP), computed by central finite difference h = 1e-6 rad"
+  },
+  "capsules": {
+   "radius_m": {
+    "thumb": [
+     0.01,
+     0.009,
+     0.0085
+    ],
+    "index": [
+     0.0085,
+     0.0075,
+     0.0068
+    ],
+    "middle": [
+     0.0088,
+     0.0078,
+     0.007
+    ],
+    "ring": [
+     0.0083,
+     0.0073,
+     0.0066
+    ],
+    "pinky": [
+     0.0075,
+     0.0066,
+     0.006
+    ],
+    "palm": 0.012
+   },
+   "palm_edges": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "excluded": "pairs sharing a landmark; thumb metacarpal vs palm capsules (thenar attachment); finger proximal phalanges vs palm capsules (knuckle-row overlap artefact at neutral); thumb distal vs target-finger distal (the intended contact pair)",
+   "checked": "every non-excluded pair that involves a thumb segment or a target-finger segment"
+  },
+  "rubric": {
+   "pad_gap_abs_max_m": 0.002,
+   "pad_opposition_angle_max_rad": 0.5235987755982988,
+   "pad_facing_angle_max_rad": 0.5235987755982988,
+   "dip_minus_pip_max_rad": 0.17453292519943295,
+   "finger_total_flexion_max_rad": 2.9670597283903604,
+   "penetration_max_m": 0.001,
+   "limit_margin_min_fraction": 0.05,
+   "finger_abduction_abs_max_rad": 0.2617993877991494,
+   "thumb_palmar_min_z_m": 0.0
+  },
+  "objective": {
+   "description": "Solver cost = sum of squared normalised rubric violations + small regulariser. Not a validated comfort model.",
+   "gap_scale_m": 0.002,
+   "angle_scale_rad": 0.5235987755982988,
+   "hook_scale_rad": 0.17453292519943295,
+   "penetration_scale_m": 0.001,
+   "limit_scale_fraction": 0.05,
+   "regulariser_weight": 0.01,
+   "abduction_scale_rad": 0.17453292519943295,
+   "palmar_scale_m": 0.005
+  },
+  "rubric_revision": "2 (added after the first M2 run showed the optimizer pinning target-finger abduction at +-30 deg and placing the thumb dorsal to the palm plane)"
+ },
+ "solver": {
+  "sweep_budget": [
+   250,
+   2
+  ],
+  "final_budget": [
+   700,
+   4
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "disclaimer": "Kinematic study of illustrative models with legacy uncalibrated geometry and provisional rubric. Not anatomical validation; not acceptance criteria.",
+ "sweep_B": [
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 72.96104797293417,
+   "per_finger_objective": {
+    "index": 9.60397055207856,
+    "middle": 14.02209217515909,
+    "ring": 23.526792563670284,
+    "pinky": 25.808192682026238
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 60.495868282526686,
+   "per_finger_objective": {
+    "index": 9.798788978158779,
+    "middle": 14.335665315939444,
+    "ring": 17.89371831849107,
+    "pinky": 18.46769566993739
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 68.7254236087443,
+   "per_finger_objective": {
+    "index": 10.00737485529148,
+    "middle": 17.445829202976153,
+    "ring": 23.605248220808313,
+    "pinky": 17.66697132966835
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 66.9158026775659,
+   "per_finger_objective": {
+    "index": 8.759901740325137,
+    "middle": 11.876438827603458,
+    "ring": 22.70269001162486,
+    "pinky": 23.576772098012455
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 71.1791572900196,
+   "per_finger_objective": {
+    "index": 15.630188415693834,
+    "middle": 15.443553886922357,
+    "ring": 21.939724077331125,
+    "pinky": 18.165690910072293
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 57.36752651615683,
+   "per_finger_objective": {
+    "index": 8.083014558826052,
+    "middle": 9.480632454211754,
+    "ring": 15.938554947980448,
+    "pinky": 23.865324555138578
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 74.36456839849014,
+   "per_finger_objective": {
+    "index": 13.096453518902518,
+    "middle": 17.17055481454384,
+    "ring": 20.734739627161538,
+    "pinky": 23.362820437882238
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 62.68783784422804,
+   "per_finger_objective": {
+    "index": 9.644172992253303,
+    "middle": 11.608704208813586,
+    "ring": 22.566915818526954,
+    "pinky": 18.8680448246342
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 58.85270035089938,
+   "per_finger_objective": {
+    "index": 7.1031754597287105,
+    "middle": 7.755045922555382,
+    "ring": 11.177474000214248,
+    "pinky": 32.817004968401044
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 57.85851260130556,
+   "per_finger_objective": {
+    "index": 10.21881554344807,
+    "middle": 9.684452312262964,
+    "ring": 14.292646428303033,
+    "pinky": 23.662598317291494
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 52.51613418138174,
+   "per_finger_objective": {
+    "index": 5.66624029438569,
+    "middle": 8.963107906008462,
+    "ring": 20.154221408397966,
+    "pinky": 17.73256457258962
+   }
+  },
+  {
+   "neutral_elevation_deg": 0,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 78.77462826897957,
+   "per_finger_objective": {
+    "index": 14.235074288526208,
+    "middle": 10.537382455344131,
+    "ring": 11.822278322939106,
+    "pinky": 42.17989320217012
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 55.69380149515082,
+   "per_finger_objective": {
+    "index": 6.9597398032479845,
+    "middle": 10.68359125293304,
+    "ring": 17.509652260567965,
+    "pinky": 20.540818178401835
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 69.67832747005747,
+   "per_finger_objective": {
+    "index": 8.317747851226589,
+    "middle": 12.004360522640313,
+    "ring": 24.092722749243226,
+    "pinky": 25.26349634694734
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 72.13191977550503,
+   "per_finger_objective": {
+    "index": 17.417816734608884,
+    "middle": 11.890773075427552,
+    "ring": 17.519995136581993,
+    "pinky": 25.3033348288866
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 82.36512613806836,
+   "per_finger_objective": {
+    "index": 22.450583146531844,
+    "middle": 14.706054233984512,
+    "ring": 13.684442988904118,
+    "pinky": 31.524045768647884
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 79.61907453028927,
+   "per_finger_objective": {
+    "index": 14.157125008406739,
+    "middle": 21.494072749472824,
+    "ring": 22.13473706568322,
+    "pinky": 21.83313970672648
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 62.182547532111826,
+   "per_finger_objective": {
+    "index": 10.503211257361885,
+    "middle": 12.204368351515388,
+    "ring": 24.2364167342847,
+    "pinky": 15.23855118894985
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 77.47562199517895,
+   "per_finger_objective": {
+    "index": 11.78083618143669,
+    "middle": 18.66797071729226,
+    "ring": 23.239123271426834,
+    "pinky": 23.787691825023163
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 64.52277394447148,
+   "per_finger_objective": {
+    "index": 11.720748460150066,
+    "middle": 13.317217964423447,
+    "ring": 20.872608210043467,
+    "pinky": 18.612199309854496
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 42.357004634673686,
+   "per_finger_objective": {
+    "index": 6.567818824976472,
+    "middle": 8.490953195136534,
+    "ring": 12.053769937720832,
+    "pinky": 15.244462676839845
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 61.03504952495574,
+   "per_finger_objective": {
+    "index": 11.17442984196813,
+    "middle": 11.24240574842385,
+    "ring": 16.912674295914393,
+    "pinky": 21.705539638649363
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 47.84325661472619,
+   "per_finger_objective": {
+    "index": 9.682645756540717,
+    "middle": 8.967155377178,
+    "ring": 12.423457779165862,
+    "pinky": 16.76999770184161
+   }
+  },
+  {
+   "neutral_elevation_deg": 20,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 38.57010160640137,
+   "per_finger_objective": {
+    "index": 6.701346737894573,
+    "middle": 7.835919121258381,
+    "ring": 9.183844392976116,
+    "pinky": 14.848991354272302
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 43.19245683883486,
+   "per_finger_objective": {
+    "index": 3.1844904901142934,
+    "middle": 9.959579668885727,
+    "ring": 12.350453008486461,
+    "pinky": 17.697933671348377
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 85.98300862945351,
+   "per_finger_objective": {
+    "index": 24.600128535296474,
+    "middle": 5.024246880180935,
+    "ring": 29.630613687827605,
+    "pinky": 26.7280195261485
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": -30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 65.50195237660232,
+   "per_finger_objective": {
+    "index": 15.895597109432488,
+    "middle": 6.353782649918788,
+    "ring": 18.99697730319331,
+    "pinky": 24.255595314057732
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 84.87184596337791,
+   "per_finger_objective": {
+    "index": 9.999928778605591,
+    "middle": 15.217885763975563,
+    "ring": 22.421698263767723,
+    "pinky": 37.23233315702903
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 73.76183701233474,
+   "per_finger_objective": {
+    "index": 6.455756982212978,
+    "middle": 19.6641216115772,
+    "ring": 24.06705642810605,
+    "pinky": 23.574901990438505
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 0,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 62.67780338983313,
+   "per_finger_objective": {
+    "index": 9.247807347069426,
+    "middle": 11.984004418531699,
+    "ring": 14.163553664268653,
+    "pinky": 27.28243795996335
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 86.45199574888039,
+   "per_finger_objective": {
+    "index": 15.935088288951876,
+    "middle": 19.69628059538464,
+    "ring": 24.211982561796827,
+    "pinky": 26.608644302747056
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 70.8004714147192,
+   "per_finger_objective": {
+    "index": 13.433804305710254,
+    "middle": 12.648962467586196,
+    "ring": 22.51420014810522,
+    "pinky": 22.203504493317524
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 30,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 46.688388727311875,
+   "per_finger_objective": {
+    "index": 8.400223581400324,
+    "middle": 10.470770067781615,
+    "ring": 11.645553076685179,
+    "pinky": 16.171842001444755
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 0,
+   "objective_sum": 63.077841888355366,
+   "per_finger_objective": {
+    "index": 11.32515001055462,
+    "middle": 12.616816968832303,
+    "ring": 18.579977508768938,
+    "pinky": 20.555897400199505
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 30,
+   "objective_sum": 48.31994755495819,
+   "per_finger_objective": {
+    "index": 6.748998722916857,
+    "middle": 10.682536012239051,
+    "ring": 13.24526259780029,
+    "pinky": 17.64315022200199
+   }
+  },
+  {
+   "neutral_elevation_deg": 40,
+   "pronation_offset_deg": 60,
+   "hinge_tilt_deg": 60,
+   "objective_sum": 36.54715550411427,
+   "per_finger_objective": {
+    "index": 4.812992838972892,
+    "middle": 7.653180902537274,
+    "ring": 10.1319340300333,
+    "pinky": 13.94904773257081
+   }
+  }
+ ],
+ "best_B": {
+  "neutral_elevation_deg": 40,
+  "pronation_offset_deg": 60,
+  "hinge_tilt_deg": 60,
+  "objective_sum": 36.54715550411427,
+  "per_finger_objective": {
+   "index": 4.812992838972892,
+   "middle": 7.653180902537274,
+   "ring": 10.1319340300333,
+   "pinky": 13.94904773257081
+  }
+ },
+ "sweep_D": [
+  {
+   "k_flex": -0.5,
+   "k_abd": -0.5,
+   "objective_sum": 79.99872960320417,
+   "per_finger_objective": {
+    "index": 8.257079208013666,
+    "middle": 20.084602005255743,
+    "ring": 9.520025928506765,
+    "pinky": 42.13702246142799
+   }
+  },
+  {
+   "k_flex": -0.5,
+   "k_abd": 0.0,
+   "objective_sum": 76.36176019259184,
+   "per_finger_objective": {
+    "index": 8.281522805675522,
+    "middle": 25.253557639113417,
+    "ring": 20.1304580982115,
+    "pinky": 22.69622164959141
+   }
+  },
+  {
+   "k_flex": -0.5,
+   "k_abd": 0.5,
+   "objective_sum": 66.35392884637557,
+   "per_finger_objective": {
+    "index": 12.043740558430839,
+    "middle": 13.464678613499077,
+    "ring": 20.04932282520257,
+    "pinky": 20.79618684924309
+   }
+  },
+  {
+   "k_flex": 0.0,
+   "k_abd": -0.5,
+   "objective_sum": 80.59494960629699,
+   "per_finger_objective": {
+    "index": 16.514671180365607,
+    "middle": 21.49381375869128,
+    "ring": 20.080623925007483,
+    "pinky": 22.50584074223262
+   }
+  },
+  {
+   "k_flex": 0.0,
+   "k_abd": 0.0,
+   "objective_sum": 60.805751553957954,
+   "per_finger_objective": {
+    "index": 7.718990271361612,
+    "middle": 17.400509386991303,
+    "ring": 18.21837214089679,
+    "pinky": 17.46787975470825
+   }
+  },
+  {
+   "k_flex": 0.0,
+   "k_abd": 0.5,
+   "objective_sum": 65.21946228074754,
+   "per_finger_objective": {
+    "index": 12.432608546506756,
+    "middle": 13.767769101631135,
+    "ring": 13.690792552553527,
+    "pinky": 25.328292080056123
+   }
+  },
+  {
+   "k_flex": 0.25,
+   "k_abd": -0.5,
+   "objective_sum": 64.60924352800082,
+   "per_finger_objective": {
+    "index": 13.29969096192472,
+    "middle": 17.620498996106164,
+    "ring": 16.56900945914325,
+    "pinky": 17.120044110826683
+   }
+  },
+  {
+   "k_flex": 0.25,
+   "k_abd": 0.0,
+   "objective_sum": 60.7901005492444,
+   "per_finger_objective": {
+    "index": 12.723502774478742,
+    "middle": 13.101947055089457,
+    "ring": 12.731283471443671,
+    "pinky": 22.23336724823253
+   }
+  },
+  {
+   "k_flex": 0.25,
+   "k_abd": 0.5,
+   "objective_sum": 70.41649985603554,
+   "per_finger_objective": {
+    "index": 13.045677848223068,
+    "middle": 14.49328914391499,
+    "ring": 18.836977848959716,
+    "pinky": 24.040555014937773
+   }
+  },
+  {
+   "k_flex": 0.5,
+   "k_abd": -0.5,
+   "objective_sum": 51.891708774001316,
+   "per_finger_objective": {
+    "index": 4.682011411181857,
+    "middle": 12.056521251763664,
+    "ring": 13.150644052367737,
+    "pinky": 22.00253205868806
+   }
+  },
+  {
+   "k_flex": 0.5,
+   "k_abd": 0.0,
+   "objective_sum": 58.71430123251747,
+   "per_finger_objective": {
+    "index": 11.26893056828398,
+    "middle": 13.976035419833728,
+    "ring": 9.597943874624887,
+    "pinky": 23.871391369774873
+   }
+  },
+  {
+   "k_flex": 0.5,
+   "k_abd": 0.5,
+   "objective_sum": 55.43922626507829,
+   "per_finger_objective": {
+    "index": 9.641337548926879,
+    "middle": 12.634393771777816,
+    "ring": 12.384377543641252,
+    "pinky": 20.779117400732346
+   }
+  },
+  {
+   "k_flex": 0.75,
+   "k_abd": -0.5,
+   "objective_sum": 60.64667541136481,
+   "per_finger_objective": {
+    "index": 12.954431083949896,
+    "middle": 13.016515991563756,
+    "ring": 11.617433445049732,
+    "pinky": 23.05829489080143
+   }
+  },
+  {
+   "k_flex": 0.75,
+   "k_abd": 0.0,
+   "objective_sum": 56.78117626945228,
+   "per_finger_objective": {
+    "index": 9.70664839950606,
+    "middle": 11.974460320806353,
+    "ring": 12.458386930808368,
+    "pinky": 22.6416806183315
+   }
+  },
+  {
+   "k_flex": 0.75,
+   "k_abd": 0.5,
+   "objective_sum": 57.69576293032128,
+   "per_finger_objective": {
+    "index": 12.738224716649132,
+    "middle": 13.889035929938329,
+    "ring": 12.967064975093583,
+    "pinky": 18.101437308640232
+   }
+  },
+  {
+   "k_flex": 1.0,
+   "k_abd": -0.5,
+   "objective_sum": 56.067240888227396,
+   "per_finger_objective": {
+    "index": 9.476584015682153,
+    "middle": 12.553069395922043,
+    "ring": 11.398641191082453,
+    "pinky": 22.638946285540747
+   }
+  },
+  {
+   "k_flex": 1.0,
+   "k_abd": 0.0,
+   "objective_sum": 47.98185413113796,
+   "per_finger_objective": {
+    "index": 8.926048194879066,
+    "middle": 8.275230692100795,
+    "ring": 8.163972076833694,
+    "pinky": 22.616603167324403
+   }
+  },
+  {
+   "k_flex": 1.0,
+   "k_abd": 0.5,
+   "objective_sum": 71.03950178960382,
+   "per_finger_objective": {
+    "index": 12.926389108827516,
+    "middle": 15.034492694163848,
+    "ring": 7.947757682285793,
+    "pinky": 35.130862304326655
+   }
+  }
+ ],
+ "best_D": {
+  "k_flex": 1.0,
+  "k_abd": 0.0,
+  "objective_sum": 47.98185413113796,
+  "per_finger_objective": {
+   "index": 8.926048194879066,
+   "middle": 8.275230692100795,
+   "ring": 8.163972076833694,
+   "pinky": 22.616603167324403
+  }
+ },
+ "variants": {
+  "A": {
+   "label": "4-DOF M1 baseline",
+   "description": "Canonical model 0.4.x thumb (M1 axes), no overrides.",
+   "parameters": {}
+  },
+  "B": {
+   "label": "4-DOF, revised axes and neutral orientation",
+   "description": "Same 4 DOFs and legacy lengths; neutral metacarpal elevation, fixed axial pronation offset and MCP/IP hinge tilt chosen by grid sweep (best total objective over the four fingers). Uncalibrated.",
+   "parameters": {
+    "neutral_elevation_rad": 0.6981317007977318,
+    "pronation_offset_rad": 1.0471975511965976,
+    "mcp_ip_hinge_tilt_rad": 1.0471975511965976
+   }
+  },
+  "C": {
+   "label": "5-DOF, + thumb MCP abduction",
+   "description": "Variant A plus an independent thumb MCP abduction joint (x00).",
+   "parameters": {}
+  },
+  "D": {
+   "label": "5-DOF + coupled CMC axial rotation",
+   "description": "Variant C plus CMC axial rotation about the metacarpal coupled to CMC flexion/abduction: axial = k_flex*cmc_flex + k_abd*cmc_abd (positive turns the thumb pad toward the palm). Coefficients chosen by grid sweep. No new independent DOF.",
+   "parameters": {
+    "k_flex": 1.0,
+    "k_abd": 0.0
+   }
+  },
+  "E": {
+   "label": "Exploratory: B geometry + C + D",
+   "description": "EXPLORATORY combination (not requested): variant B axes/neutral orientation + C's MCP abduction + D's coupling.",
+   "parameters": {
+    "neutral_elevation_rad": 0.6981317007977318,
+    "pronation_offset_rad": 1.0471975511965976,
+    "mcp_ip_hinge_tilt_rad": 1.0471975511965976,
+    "k_flex": 1.0,
+    "k_abd": 0.0
+   }
+  }
+ },
+ "results": {
+  "A": {
+   "index": {
+    "objective": 7.191080809522473,
+    "q": {
+     "thumb_cmc_abd": 1.1085908163561577,
+     "thumb_cmc_flex": 0.5893699733143304,
+     "thumb_mcp_flex": 0.07004218779407888,
+     "thumb_ip_flex": 0.01897910452016233,
+     "index_mcp_flex": 1.4555018990564168,
+     "index_mcp_abd": -0.45435983026852467,
+     "index_pip_flex": 0.6100145913556909,
+     "index_dip_flex": 0.018043737136398105,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "index",
+     "tip_separation_m": 0.012753528206716437,
+     "pad_gap_m": 0.00045522955659547254,
+     "pad_opposition_angle_rad": 1.034789212833507,
+     "pad_facing_angle_rad": 0.6128396086289639,
+     "finger_total_flexion_rad": 2.083560227548506,
+     "dip_minus_pip_rad": -0.5919708542192929,
+     "finger_abduction_abs_rad": 0.45435983026852467,
+     "thumb_min_palmar_z_m": 0.059330228651604575,
+     "max_penetration_m": 0.0,
+     "max_penetration_pair": null,
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.011403263410668902,
+     "limiting_joint": "thumb_cmc_abd",
+     "contact_sensitivity_mm_per_deg": 0.8282430997349913,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    },
+    "m1_pinch_preset_metrics": {
+     "finger": "index",
+     "tip_separation_m": 3.3213125495224613e-06,
+     "pad_gap_m": 0.0011486843034661416,
+     "pad_opposition_angle_rad": 2.5458318319049997,
+     "pad_facing_angle_rad": 1.751916257682209,
+     "finger_total_flexion_rad": 3.269297,
+     "dip_minus_pip_rad": 0.4061840000000001,
+     "finger_abduction_abs_rad": 0.0,
+     "thumb_min_palmar_z_m": 0.058724698693757585,
+     "max_penetration_m": 0.0,
+     "max_penetration_pair": null,
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.012306252115536502,
+     "limiting_joint": "thumb_cmc_abd",
+     "contact_sensitivity_mm_per_deg": 0.6969184082158554,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": true,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "middle": {
+    "objective": 10.682843041228521,
+    "q": {
+     "thumb_cmc_abd": 1.134464,
+     "thumb_cmc_flex": 1.0264274923173204,
+     "thumb_mcp_flex": 0.0,
+     "thumb_ip_flex": 0.0,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 1.6318147499999998,
+     "middle_mcp_abd": -0.40508589972233333,
+     "middle_pip_flex": 0.5251666756694313,
+     "middle_dip_flex": 0.3166015625,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "middle",
+     "tip_separation_m": 0.01433638028241347,
+     "pad_gap_m": 0.00032152165721374,
+     "pad_opposition_angle_rad": 1.3784534087124376,
+     "pad_facing_angle_rad": 0.740276542142106,
+     "finger_total_flexion_rad": 2.473582988169431,
+     "dip_minus_pip_rad": -0.20856511316943133,
+     "finger_abduction_abs_rad": 0.40508589972233333,
+     "thumb_min_palmar_z_m": 0.06009739021598276,
+     "max_penetration_m": 0.0,
+     "max_penetration_pair": null,
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.0,
+     "limiting_joint": "thumb_cmc_abd",
+     "contact_sensitivity_mm_per_deg": 0.8772062785056562,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "ring": {
+    "objective": 15.574333600071668,
+    "q": {
+     "thumb_cmc_abd": 0.700238069494534,
+     "thumb_cmc_flex": 1.2707660555668534,
+     "thumb_mcp_flex": 0.2412575170020114,
+     "thumb_ip_flex": 0.030385203150933793,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.925121059727516,
+     "ring_mcp_abd": 0.44698007260035566,
+     "ring_pip_flex": 1.5860359783551041,
+     "ring_dip_flex": 0.11350817218026567,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "ring",
+     "tip_separation_m": 0.014558080971766552,
+     "pad_gap_m": 0.0009084280768780362,
+     "pad_opposition_angle_rad": 1.738224261474769,
+     "pad_facing_angle_rad": 0.8717119286595783,
+     "finger_total_flexion_rad": 2.6246652102628856,
+     "dip_minus_pip_rad": -1.4725278061748384,
+     "finger_abduction_abs_rad": 0.44698007260035566,
+     "thumb_min_palmar_z_m": 0.0430932857617939,
+     "max_penetration_m": 0.0010382776548475067,
+     "max_penetration_pair": "thumb3-ring2",
+     "penetrating_pairs": [
+      "thumb3-ring2"
+     ],
+     "min_limit_margin_fraction": 0.018253932249239786,
+     "limiting_joint": "thumb_cmc_flex",
+     "contact_sensitivity_mm_per_deg": 0.8067976275882641,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "pinky": {
+    "objective": 23.576772098012455,
+    "q": {
+     "thumb_cmc_abd": 0.5945563570012661,
+     "thumb_cmc_flex": 1.2296747814238957,
+     "thumb_mcp_flex": 0.8347748188667854,
+     "thumb_ip_flex": 0.05,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.8836188980473518,
+     "pinky_mcp_abd": 0.32491271645275327,
+     "pinky_pip_flex": 1.5408748484546801,
+     "pinky_dip_flex": 0.7225573843037729,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "pinky",
+     "tip_separation_m": 0.009190812521633302,
+     "pad_gap_m": 0.0019723348370643875,
+     "pad_opposition_angle_rad": 2.015924179105738,
+     "pad_facing_angle_rad": 1.311734504226313,
+     "finger_total_flexion_rad": 3.1470511308058047,
+     "dip_minus_pip_rad": -0.8183174641509072,
+     "finger_abduction_abs_rad": 0.32491271645275327,
+     "thumb_min_palmar_z_m": 0.033318378113503175,
+     "max_penetration_m": 0.0013546836442828378,
+     "max_penetration_pair": "thumb3-pinky2",
+     "penetrating_pairs": [
+      "thumb3-pinky2"
+     ],
+     "min_limit_margin_fraction": 0.030155669597596715,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.7003467298630911,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   }
+  },
+  "B": {
+   "index": {
+    "objective": 4.220946056381993,
+    "q": {
+     "thumb_cmc_abd": -0.7758035435797702,
+     "thumb_cmc_flex": 0.45825403402126547,
+     "thumb_mcp_flex": 0.006445312500000001,
+     "thumb_ip_flex": 0.006835937500000002,
+     "index_mcp_flex": 0.34628573818555775,
+     "index_mcp_abd": -0.27257462307787045,
+     "index_pip_flex": 1.587628566844223,
+     "index_dip_flex": 1.0864521486963115,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "index",
+     "tip_separation_m": 0.020337326303685985,
+     "pad_gap_m": 0.0008667508520765824,
+     "pad_opposition_angle_rad": 0.5168701193257613,
+     "pad_facing_angle_rad": 0.7396353483176769,
+     "finger_total_flexion_rad": 3.0203664537260924,
+     "dip_minus_pip_rad": -0.5011764181479115,
+     "finger_abduction_abs_rad": 0.27257462307787045,
+     "thumb_min_palmar_z_m": 0.025385994243095265,
+     "max_penetration_m": 0.0012956213351057871,
+     "max_penetration_pair": "thumb3-index2",
+     "penetrating_pairs": [
+      "thumb2-palm",
+      "thumb3-index2",
+      "index1-middle1"
+     ],
+     "min_limit_margin_fraction": 0.004103214230237409,
+     "limiting_joint": "thumb_mcp_flex",
+     "contact_sensitivity_mm_per_deg": 0.7701834080746062,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": true,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "middle": {
+    "objective": 6.659161806243022,
+    "q": {
+     "thumb_cmc_abd": -0.6439971274431825,
+     "thumb_cmc_flex": 0.6750334960169101,
+     "thumb_mcp_flex": 0.19035271675828985,
+     "thumb_ip_flex": 0.06898961154706061,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.8621073261276251,
+     "middle_mcp_abd": -0.3434329986500878,
+     "middle_pip_flex": 1.5627439852817493,
+     "middle_dip_flex": 0.6340891153000963,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "middle",
+     "tip_separation_m": 0.018526485914506195,
+     "pad_gap_m": 0.0011139462019832992,
+     "pad_opposition_angle_rad": 0.9362336673070435,
+     "pad_facing_angle_rad": 0.8368237995883283,
+     "finger_total_flexion_rad": 3.05894042670947,
+     "dip_minus_pip_rad": -0.928654869981653,
+     "finger_abduction_abs_rad": 0.3434329986500878,
+     "thumb_min_palmar_z_m": 0.03852238509589315,
+     "max_penetration_m": 0.0012159400550545308,
+     "max_penetration_pair": "thumb3-middle2",
+     "penetrating_pairs": [
+      "thumb3-middle2"
+     ],
+     "min_limit_margin_fraction": 0.041608558629594054,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.829655426458905,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "ring": {
+    "objective": 7.982981200440698,
+    "q": {
+     "thumb_cmc_abd": -0.6646034550037222,
+     "thumb_cmc_flex": 1.0280275300019173,
+     "thumb_mcp_flex": 0.055812844999985595,
+     "thumb_ip_flex": 0.05893561080242791,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.6844951571184411,
+     "ring_mcp_abd": 0.32097936166707125,
+     "ring_pip_flex": 1.6906188613681936,
+     "ring_dip_flex": 0.6440092289041116,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "ring",
+     "tip_separation_m": 0.015221109626588765,
+     "pad_gap_m": 0.0014404413481272898,
+     "pad_opposition_angle_rad": 1.031271631845385,
+     "pad_facing_angle_rad": 0.9361219681676578,
+     "finger_total_flexion_rad": 3.0191232473907466,
+     "dip_minus_pip_rad": -1.0466096324640821,
+     "finger_abduction_abs_rad": 0.32097936166707125,
+     "thumb_min_palmar_z_m": 0.033694455913322166,
+     "max_penetration_m": 0.001255757039277116,
+     "max_penetration_pair": "thumb3-ring2",
+     "penetrating_pairs": [
+      "thumb3-ring2"
+     ],
+     "min_limit_margin_fraction": 0.03553156807121077,
+     "limiting_joint": "thumb_mcp_flex",
+     "contact_sensitivity_mm_per_deg": 0.7936858042437529,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "pinky": {
+    "objective": 11.933591569809417,
+    "q": {
+     "thumb_cmc_abd": -0.49481420618057387,
+     "thumb_cmc_flex": 1.2670390575876638,
+     "thumb_mcp_flex": 0.1,
+     "thumb_ip_flex": 0.03281250000000001,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 1.106579747863035,
+     "pinky_mcp_abd": 0.377516378391904,
+     "pinky_pip_flex": 0.8558846259835111,
+     "pinky_dip_flex": 1.0610378505997662,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0
+    },
+    "metrics": {
+     "finger": "pinky",
+     "tip_separation_m": 0.012536199341742698,
+     "pad_gap_m": 0.0015559177434966206,
+     "pad_opposition_angle_rad": 1.2901326293122113,
+     "pad_facing_angle_rad": 1.0663067179706167,
+     "finger_total_flexion_rad": 3.0235022244463123,
+     "dip_minus_pip_rad": 0.20515322461625507,
+     "finger_abduction_abs_rad": 0.377516378391904,
+     "thumb_min_palmar_z_m": 0.038368201192754865,
+     "max_penetration_m": 0.0013672261437823376,
+     "max_penetration_pair": "thumb3-pinky2",
+     "penetrating_pairs": [
+      "thumb3-pinky2"
+     ],
+     "min_limit_margin_fraction": 0.019789658173422847,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.8076387248355406,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   }
+  },
+  "C": {
+   "index": {
+    "objective": 6.633697170179701,
+    "q": {
+     "thumb_cmc_abd": 1.063200791838148,
+     "thumb_cmc_flex": 0.5711991120835003,
+     "thumb_mcp_flex": 0.049716146922203344,
+     "thumb_ip_flex": 0.05200725880316279,
+     "index_mcp_flex": 1.4392164746061524,
+     "index_mcp_abd": -0.4567201639241834,
+     "index_pip_flex": 0.6624751776373609,
+     "index_dip_flex": 0.049448225402680616,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": 0.15000389588695254
+    },
+    "metrics": {
+     "finger": "index",
+     "tip_separation_m": 0.010876163215135936,
+     "pad_gap_m": 0.0003211067432769676,
+     "pad_opposition_angle_rad": 1.0582416095507352,
+     "pad_facing_angle_rad": 0.5459211362934434,
+     "finger_total_flexion_rad": 2.1511398776461936,
+     "dip_minus_pip_rad": -0.6130269522346803,
+     "finger_abduction_abs_rad": 0.4567201639241834,
+     "thumb_min_palmar_z_m": 0.059721765544559546,
+     "max_penetration_m": 0.0,
+     "max_penetration_pair": null,
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.0313662742628976,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.8122195105704648,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "middle": {
+    "objective": 12.646329377544744,
+    "q": {
+     "thumb_cmc_abd": 0.971345927098301,
+     "thumb_cmc_flex": 1.058974818176824,
+     "thumb_mcp_flex": 0.06128210422467036,
+     "thumb_ip_flex": 0.06347144240401066,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 1.118571356153129,
+     "middle_mcp_abd": -0.3980531032576218,
+     "middle_pip_flex": 1.2355243584461564,
+     "middle_dip_flex": 0.5666843396469605,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.2621534179537615
+    },
+    "metrics": {
+     "finger": "middle",
+     "tip_separation_m": 0.017740826016583607,
+     "pad_gap_m": 0.0006495380195009233,
+     "pad_opposition_angle_rad": 1.6109462706470015,
+     "pad_facing_angle_rad": 0.8054858737179478,
+     "finger_total_flexion_rad": 2.9207800542462463,
+     "dip_minus_pip_rad": -0.6688400187991959,
+     "finger_abduction_abs_rad": 0.3980531032576218,
+     "thumb_min_palmar_z_m": 0.050273215467230264,
+     "max_penetration_m": 0.0010236502001542448,
+     "max_penetration_pair": "thumb3-middle2",
+     "penetrating_pairs": [
+      "thumb3-middle2"
+     ],
+     "min_limit_margin_fraction": 0.0382804769203647,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.8180235020578193,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "ring": {
+    "objective": 14.928666474305599,
+    "q": {
+     "thumb_cmc_abd": 1.1114069421141717,
+     "thumb_cmc_flex": 1.308997,
+     "thumb_mcp_flex": 0.13412264786410036,
+     "thumb_ip_flex": 0.0,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 1.3167903503705738,
+     "ring_mcp_abd": 0.523599,
+     "ring_pip_flex": 1.0236647917315738,
+     "ring_dip_flex": 0.25090923309547447,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.3490658503988659
+    },
+    "metrics": {
+     "finger": "ring",
+     "tip_separation_m": 0.014389152339990871,
+     "pad_gap_m": 0.0006612763504100626,
+     "pad_opposition_angle_rad": 1.58853607016918,
+     "pad_facing_angle_rad": 0.7944032560038458,
+     "finger_total_flexion_rad": 2.591364375197622,
+     "dip_minus_pip_rad": -0.7727555586360992,
+     "finger_abduction_abs_rad": 0.523599,
+     "thumb_min_palmar_z_m": 0.053746822438378625,
+     "max_penetration_m": 0.0,
+     "max_penetration_pair": null,
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.0,
+     "limiting_joint": "thumb_cmc_flex",
+     "contact_sensitivity_mm_per_deg": 0.8149337807634522,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": true,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "pinky": {
+    "objective": 17.224424165593767,
+    "q": {
+     "thumb_cmc_abd": 0.477194375921496,
+     "thumb_cmc_flex": 1.2714748151318138,
+     "thumb_mcp_flex": 1.2019115620284566,
+     "thumb_ip_flex": 0.20660487531430607,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 1.490098161608895,
+     "pinky_mcp_abd": 0.27054546620499426,
+     "pinky_pip_flex": 1.783380544442828,
+     "pinky_dip_flex": 0.028111693996716133,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.33656585039886583
+    },
+    "metrics": {
+     "finger": "pinky",
+     "tip_separation_m": 0.023037128993179518,
+     "pad_gap_m": 0.0011550892593799513,
+     "pad_opposition_angle_rad": 1.554204274186348,
+     "pad_facing_angle_rad": 1.027329545801849,
+     "finger_total_flexion_rad": 3.301590400048439,
+     "dip_minus_pip_rad": -1.7552688504461118,
+     "finger_abduction_abs_rad": 0.27054546620499426,
+     "thumb_min_palmar_z_m": 0.02089898237980905,
+     "max_penetration_m": 0.0013016888951190957,
+     "max_penetration_pair": "thumb3-pinky2",
+     "penetrating_pairs": [
+      "thumb2-palm",
+      "thumb3-pinky2"
+     ],
+     "min_limit_margin_fraction": 0.017896463956310133,
+     "limiting_joint": "pinky_dip_flex",
+     "contact_sensitivity_mm_per_deg": 0.6351770865164457,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   }
+  },
+  "D": {
+   "index": {
+    "objective": 5.140068847959691,
+    "q": {
+     "thumb_cmc_abd": 0.5941578204674205,
+     "thumb_cmc_flex": 1.1152401710610735,
+     "thumb_mcp_flex": 0.028125,
+     "thumb_ip_flex": 0.029687499999999995,
+     "index_mcp_flex": 0.927114006189434,
+     "index_mcp_abd": -0.2958670989728108,
+     "index_pip_flex": 0.9798916730607761,
+     "index_dip_flex": 1.141643474527963,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": 0.3088314753988658
+    },
+    "metrics": {
+     "finger": "index",
+     "tip_separation_m": 0.019269769540530984,
+     "pad_gap_m": 0.0006274615859890031,
+     "pad_opposition_angle_rad": 0.8579942125549082,
+     "pad_facing_angle_rad": 0.6680461708825031,
+     "finger_total_flexion_rad": 3.0486491537781735,
+     "dip_minus_pip_rad": 0.16175180146718704,
+     "finger_abduction_abs_rad": 0.2958670989728108,
+     "thumb_min_palmar_z_m": 0.04110289753442167,
+     "max_penetration_m": 0.0011374293159288635,
+     "max_penetration_pair": "thumb3-index2",
+     "penetrating_pairs": [
+      "thumb3-index2"
+     ],
+     "min_limit_margin_fraction": 0.017904928823573044,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.7890336273267857,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "middle": {
+    "objective": 4.73777517295701,
+    "q": {
+     "thumb_cmc_abd": 0.5645709074563792,
+     "thumb_cmc_flex": 1.277288872326973,
+     "thumb_mcp_flex": 0.2048024387189981,
+     "thumb_ip_flex": 0.025065665185149702,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 1.110084674032716,
+     "middle_mcp_abd": 0.28953927894534337,
+     "middle_pip_flex": 1.4948503196563967,
+     "middle_dip_flex": 0.5178815010955865,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.31228618824223686
+    },
+    "metrics": {
+     "finger": "middle",
+     "tip_separation_m": 0.022622492312767774,
+     "pad_gap_m": 0.0006012155437565524,
+     "pad_opposition_angle_rad": 0.8291324639471764,
+     "pad_facing_angle_rad": 0.46150009004650155,
+     "finger_total_flexion_rad": 3.122816494784699,
+     "dip_minus_pip_rad": -0.9769688185608102,
+     "finger_abduction_abs_rad": 0.28953927894534337,
+     "thumb_min_palmar_z_m": 0.03817777780449243,
+     "max_penetration_m": 0.0011130497867410626,
+     "max_penetration_pair": "thumb3-middle2",
+     "penetrating_pairs": [
+      "thumb3-middle2"
+     ],
+     "min_limit_margin_fraction": 0.015117438351347144,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.8140565467091644,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": true,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "ring": {
+    "objective": 8.163972076833694,
+    "q": {
+     "thumb_cmc_abd": 0.4606959779672136,
+     "thumb_cmc_flex": 1.2291758152921057,
+     "thumb_mcp_flex": 0.17910156250000003,
+     "thumb_ip_flex": 0.06316331157230723,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.6952170409073065,
+     "ring_mcp_abd": 0.3697252353932745,
+     "ring_pip_flex": 1.8325802064844943,
+     "ring_dip_flex": 0.48606252856829985,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.25824553789886584
+    },
+    "metrics": {
+     "finger": "ring",
+     "tip_separation_m": 0.017286651498618355,
+     "pad_gap_m": 0.0014965850914776518,
+     "pad_opposition_angle_rad": 0.8569466763655298,
+     "pad_facing_angle_rad": 1.071907273976071,
+     "finger_total_flexion_rad": 3.0138597759601007,
+     "dip_minus_pip_rad": -1.3465176779161945,
+     "finger_abduction_abs_rad": 0.3697252353932745,
+     "thumb_min_palmar_z_m": 0.03244770895839522,
+     "max_penetration_m": 0.0014236127886963768,
+     "max_penetration_pair": "thumb3-ring2",
+     "penetrating_pairs": [
+      "thumb2-palm",
+      "thumb3-ring2"
+     ],
+     "min_limit_margin_fraction": 0.038094639089291074,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.7799078584380065,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "pinky": {
+    "objective": 21.82138878898336,
+    "q": {
+     "thumb_cmc_abd": 0.48312559495637925,
+     "thumb_cmc_flex": 1.308997,
+     "thumb_mcp_flex": 0.755193063718998,
+     "thumb_ip_flex": 0.0,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 1.5889909240327165,
+     "pinky_mcp_abd": 0.523599,
+     "pinky_pip_flex": 0.5944596946563959,
+     "pinky_dip_flex": 0.8040143135955865,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.3490658503988659
+    },
+    "metrics": {
+     "finger": "pinky",
+     "tip_separation_m": 0.01938328400399421,
+     "pad_gap_m": 0.003866010255846904,
+     "pad_opposition_angle_rad": 1.3333152696547423,
+     "pad_facing_angle_rad": 1.5031278641182888,
+     "finger_total_flexion_rad": 2.987464932284699,
+     "dip_minus_pip_rad": 0.20955461893919058,
+     "finger_abduction_abs_rad": 0.523599,
+     "thumb_min_palmar_z_m": 0.042594831776946424,
+     "max_penetration_m": 0.0010799929313764119,
+     "max_penetration_pair": "thumb2-palm",
+     "penetrating_pairs": [
+      "thumb2-palm"
+     ],
+     "min_limit_margin_fraction": 0.0,
+     "limiting_joint": "thumb_cmc_flex",
+     "contact_sensitivity_mm_per_deg": 0.7023700939429892,
+     "rubric": {
+      "pad_contact": false,
+      "pads_opposed": false,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   }
+  },
+  "E": {
+   "index": {
+    "objective": 2.047017295407441,
+    "q": {
+     "thumb_cmc_abd": -0.5762103119503563,
+     "thumb_cmc_flex": 0.5211311255054519,
+     "thumb_mcp_flex": 0.048974505460443206,
+     "thumb_ip_flex": 0.05160691346889276,
+     "index_mcp_flex": 0.587982321877398,
+     "index_mcp_abd": 0.2683372752048878,
+     "index_pip_flex": 1.3532669294054456,
+     "index_dip_flex": 1.0741541565024106,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.3273063346274312
+    },
+    "metrics": {
+     "finger": "index",
+     "tip_separation_m": 0.02033414423565818,
+     "pad_gap_m": 0.00038947731436120986,
+     "pad_opposition_angle_rad": 0.5452751573626977,
+     "pad_facing_angle_rad": 0.42545236726887997,
+     "finger_total_flexion_rad": 3.015403407785254,
+     "dip_minus_pip_rad": -0.27911277290303493,
+     "finger_abduction_abs_rad": 0.2683372752048878,
+     "thumb_min_palmar_z_m": 0.0322433767201212,
+     "max_penetration_m": 0.0010875010581080716,
+     "max_penetration_pair": "thumb3-index2",
+     "penetrating_pairs": [
+      "thumb3-index2"
+     ],
+     "min_limit_margin_fraction": 0.031124820630393877,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.8096481745010646,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": false,
+      "pads_facing": true,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "middle": {
+    "objective": 1.230687083071416,
+    "q": {
+     "thumb_cmc_abd": -0.689176819733339,
+     "thumb_cmc_flex": 0.8032395564719038,
+     "thumb_mcp_flex": 0.039868145152197075,
+     "thumb_ip_flex": 0.04193512255084085,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.6140000149881425,
+     "middle_mcp_abd": 0.20745568749999685,
+     "middle_pip_flex": 1.9563581463424018,
+     "middle_dip_flex": 0.4416653142970601,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.3312481283762103
+    },
+    "metrics": {
+     "finger": "middle",
+     "tip_separation_m": 0.022113178827798924,
+     "pad_gap_m": 0.00015060410274580355,
+     "pad_opposition_angle_rad": 0.43414665791451496,
+     "pad_facing_angle_rad": 0.22211950144859954,
+     "finger_total_flexion_rad": 3.012023475627604,
+     "dip_minus_pip_rad": -1.5146928320453417,
+     "finger_abduction_abs_rad": 0.20745568749999685,
+     "thumb_min_palmar_z_m": 0.027503779646898957,
+     "max_penetration_m": 0.0009981052130673112,
+     "max_penetration_pair": "thumb3-middle2",
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.025291634003557675,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.7800876148345282,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": true,
+      "pads_facing": true,
+      "no_hook": false,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": true,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "ring": {
+    "objective": 1.0597339107952874,
+    "q": {
+     "thumb_cmc_abd": -0.6072800164516267,
+     "thumb_cmc_flex": 1.198698429176959,
+     "thumb_mcp_flex": 0.05703125,
+     "thumb_ip_flex": 0.060183293200638796,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.819133383997354,
+     "ring_mcp_abd": -0.2790912206918354,
+     "ring_pip_flex": 1.8667326583962414,
+     "ring_dip_flex": 0.30655119335853287,
+     "pinky_mcp_flex": 0.0,
+     "pinky_mcp_abd": 0.0,
+     "pinky_pip_flex": 0.0,
+     "pinky_dip_flex": 0.0,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.32367522539886334
+    },
+    "metrics": {
+     "finger": "ring",
+     "tip_separation_m": 0.020177507644254914,
+     "pad_gap_m": 7.316558850259218e-05,
+     "pad_opposition_angle_rad": 0.44355445031982965,
+     "pad_facing_angle_rad": 0.22460185479475087,
+     "finger_total_flexion_rad": 2.992417235752128,
+     "dip_minus_pip_rad": -1.5601814650377084,
+     "finger_abduction_abs_rad": 0.2790912206918354,
+     "thumb_min_palmar_z_m": 0.02871511897537201,
+     "max_penetration_m": 0.0004287955567601129,
+     "max_penetration_pair": "thumb2-palm",
+     "penetrating_pairs": [],
+     "min_limit_margin_fraction": 0.03629735010107504,
+     "limiting_joint": "thumb_ip_flex",
+     "contact_sensitivity_mm_per_deg": 0.7856256302212661,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": true,
+      "pads_facing": true,
+      "no_hook": false,
+      "no_self_intersection": true,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   },
+   "pinky": {
+    "objective": 3.1562288207032627,
+    "q": {
+     "thumb_cmc_abd": -0.6018418869846196,
+     "thumb_cmc_flex": 1.308997,
+     "thumb_mcp_flex": 0.0,
+     "thumb_ip_flex": 0.0,
+     "index_mcp_flex": 0.0,
+     "index_mcp_abd": 0.0,
+     "index_pip_flex": 0.0,
+     "index_dip_flex": 0.0,
+     "middle_mcp_flex": 0.0,
+     "middle_mcp_abd": 0.0,
+     "middle_pip_flex": 0.0,
+     "middle_dip_flex": 0.0,
+     "ring_mcp_flex": 0.0,
+     "ring_mcp_abd": 0.0,
+     "ring_pip_flex": 0.0,
+     "ring_dip_flex": 0.0,
+     "pinky_mcp_flex": 0.6659838905937443,
+     "pinky_mcp_abd": -0.3104076570819591,
+     "pinky_pip_flex": 1.5888643432497316,
+     "pinky_dip_flex": 0.7381503499177219,
+     "wrist_flex": 0.0,
+     "wrist_dev": 0.0,
+     "thumb_mcp_abd": -0.3490658503988659
+    },
+    "metrics": {
+     "finger": "pinky",
+     "tip_separation_m": 0.015276919905726325,
+     "pad_gap_m": 0.0005353589209005291,
+     "pad_opposition_angle_rad": 0.26557084390400815,
+     "pad_facing_angle_rad": 0.6765731797607712,
+     "finger_total_flexion_rad": 2.992998583761198,
+     "dip_minus_pip_rad": -0.8507139933320097,
+     "finger_abduction_abs_rad": 0.3104076570819591,
+     "thumb_min_palmar_z_m": 0.02467151130335862,
+     "max_penetration_m": 0.0010864867934233594,
+     "max_penetration_pair": "thumb3-pinky2",
+     "penetrating_pairs": [
+      "thumb2-palm",
+      "thumb3-pinky2"
+     ],
+     "min_limit_margin_fraction": 0.0,
+     "limiting_joint": "thumb_cmc_flex",
+     "contact_sensitivity_mm_per_deg": 0.7532878731669651,
+     "rubric": {
+      "pad_contact": true,
+      "pads_opposed": true,
+      "pads_facing": false,
+      "no_hook": false,
+      "no_self_intersection": false,
+      "within_limit_margin": false,
+      "moderate_finger_abduction": false,
+      "thumb_palmar": true
+     },
+     "natural_provisional": false
+    }
+   }
+  }
+ },
+ "runtime_s": 1281.7
+}

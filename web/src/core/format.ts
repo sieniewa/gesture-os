@@ -7,3 +7,5 @@ export function jointLabel(name: string) {
   const parts = name.split("_");
   return parts.slice(1).map((p) => (p === "flex" ? "flex" : p === "abd" ? "abd" : p === "dev" ? "dev" : p.toUpperCase())).join(" ");
 }
+/** Format a value that is already in millimetres (benchmark *_mm fields). */
+export const fmtMmV = (mm: number | null | undefined, d = 1) => (mm === null || mm === undefined || Number.isNaN(mm) ? "—" : mm.toFixed(d));

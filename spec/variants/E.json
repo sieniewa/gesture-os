@@ -1,0 +1,123 @@
+{
+ "schema": "gesture-os/hand-model-variant@1",
+ "variant_id": "E",
+ "label": "Exploratory: B geometry + C + D",
+ "status": "EXPERIMENTAL - not part of the approved 20-DOF GOS-Hand-1 baseline; not validated anatomy",
+ "base_model_version": "0.4.1",
+ "description": "EXPLORATORY combination (not requested): variant B axes/neutral orientation + C's MCP abduction + D's coupling.",
+ "parameters": {
+  "neutral_elevation_rad": 0.6981317007977318,
+  "pronation_offset_rad": 1.0471975511965976,
+  "mcp_ip_hinge_tilt_rad": 1.0471975511965976,
+  "k_flex": 1.0,
+  "k_abd": 0.0
+ },
+ "chain_overrides": {
+  "thumb": {
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_cmc_flex",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "thumb_cmc_abd",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [
+        {
+         "joint": "thumb_cmc_flex",
+         "coef": 1.0
+        },
+        {
+         "joint": "thumb_cmc_abd",
+         "coef": 0.0
+        }
+       ],
+       "offset": 0.0
+      }
+     ],
+     "length": 0.036,
+     "landmark": 2
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "thumb_mcp_abd",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
+       "axis": "z",
+       "joint": "thumb_mcp_flex",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
+      }
+     ],
+     "length": 0.027,
+     "landmark": 3
+    },
+    {
+     "rotations": [
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
+       "axis": "z",
+       "joint": "thumb_ip_flex",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
+      }
+     ],
+     "length": 0.026,
+     "landmark": 4
+    }
+   ],
+   "rest_y": [
+    0.627568060339299,
+    0.439297642237509,
+    0.642787609686539
+   ],
+   "rest_z_hint": [
+    0.233336894347749,
+    -0.893782899549874,
+    0.383022221559489
+   ]
+  }
+ },
+ "add_joints": [
+  {
+   "name": "thumb_mcp_abd",
+   "legacy_id": "x00",
+   "group": "thumb",
+   "optional": false,
+   "experimental": true,
+   "visualization_bounds": [
+    -0.3490658503988659,
+    0.3490658503988659
+   ],
+   "anatomical_bounds": null,
+   "note": "EXPERIMENTAL 5th thumb DOF. Positive = palmar deviation of the proximal phalanx out of the thumb flexion plane. Visualization bounds are illustrative, not anatomical ROM."
+  }
+ ]
+}

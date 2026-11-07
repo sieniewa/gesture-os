@@ -8,7 +8,10 @@ import { norm, sub, Vec3 } from "./math";
 import type { PoseSequence } from "./schema";
 
 export const LEGACY_V0 = "gos-handlab-legacy-v0";
-export const BENCH_V1 = "gos-bench-1-proposed-v1";
+export const BENCH_V1 = "gos-bench-1-v1";
+export const V1_STATUS = "APPROVED (M1 review 2026-11-07); PCK/PCK-AUC diagnostic only, no acceptance thresholds";
+const MM = 1000;
+const mm = (v: number | null) => (v === null ? null : v * MM);
 export const TIP_NAMES = ["thumb", "index", "middle", "ring", "pinky"];
 export const PCK_THRESHOLDS_MM = [5, 10, 20, 25];
 export const AUC_MAX_MM = 50;
@@ -68,8 +71,9 @@ function jacobiMaxEigvec(A: number[][]): number[] {
   return V.map((r) => r[best]);
 }
 
-/** Similarity transform mapping src onto dst (least squares); null if < 3 points or degenerate. */
-export function procrustesAlign(src: Vec3[], dst: Vec3[]): Vec3[] | null {
+/** Least-squares alignment of src onto dst. scale=true: similarity; false: rigid (rotation + translation).
+ *  null with < 3 points or degenerate spread. */
+export function procrustesAlign(src: Vec3[], dst: Vec3[], scale = true): Vec3[] | null {
   const n = src.length;
   if (n < 3) return null;
   const mu = (P: Vec3[]): Vec3 => { const s: Vec3 = [0, 0, 0]; for (const p of P) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return [s[0] / n, s[1] / n, s[2] / n]; };
@@ -97,7 +101,7 @@ export function procrustesAlign(src: Vec3[], dst: Vec3[]): Vec3[] | null {
   let num = 0;
   const ra = a.map(rot);
   for (let k = 0; k < n; k++) num += b[k][0] * ra[k][0] + b[k][1] * ra[k][1] + b[k][2] * ra[k][2];
-  const s = num / varA;
+  const s = scale ? num / varA : 1;
   return ra.map((p) => [s * p[0] + md[0], s * p[1] + md[1], s * p[2] + md[2]] as Vec3);
 }
 
@@ -112,10 +116,10 @@ export function landmarkErrors(a: FKResult, b: FKResult): (number | null)[] {
   });
 }
 
-function paFrame(fr: FKResult, fp: FKResult): number | null {
+function alignedFrame(fr: FKResult, fp: FKResult, scale: boolean): number | null {
   const common: number[] = [];
   for (let i = 0; i < 21; i++) if (fr.landmarks[i] && fp.landmarks[i]) common.push(i);
-  const aligned = procrustesAlign(common.map((i) => fp.landmarks[i]!), common.map((i) => fr.landmarks[i]!));
+  const aligned = procrustesAlign(common.map((i) => fp.landmarks[i]!), common.map((i) => fr.landmarks[i]!), scale);
   if (!aligned) return null;
   const errs: number[] = [];
   common.forEach((i, k) => { if (i !== 0) errs.push(norm(sub(aligned[k], fr.landmarks[i]!))); });
@@ -136,8 +140,8 @@ export interface FrameMetrics {
   joint_mae_rad: number | null; n_joints: number; mpjpe_m: number | null; n_landmarks: number;
   fingertip_error_m: number | null; n_fingertips: number;
   per_joint_abs_err_rad: Record<string, number | null>; per_landmark_err_m: (number | null)[];
-  v1: { mpjpe_m: number | null; n_pairs: number; pa_mpjpe_m: number | null;
-    per_finger_tip_err_m: Record<string, number | null>; thumb_opposition_err_m: Record<string, number | null> };
+  v1: { mpjpe_root_relative_mm: number | null; n_pairs: number; mpjpe_rigid_aligned_mm: number | null; pa_mpjpe_similarity_mm: number | null;
+    per_finger_tip_err_mm: Record<string, number | null>; thumb_opposition_err_mm: Record<string, number | null> };
 }
 
 export function frameMetrics(ref: JointValues, pred: JointValues, handedness: Handedness = "right", wristEnabled = false,
@@ -157,26 +161,29 @@ export function frameMetrics(ref: JointValues, pred: JointValues, handedness: Ha
   const [v1, nv1] = mean(NON_WRIST.map((i) => le[i]));
   return { joint_mae_rad: mae, n_joints: nj, mpjpe_m: mp, n_landmarks: nl, fingertip_error_m: ft, n_fingertips: nt,
     per_joint_abs_err_rad: je, per_landmark_err_m: le,
-    v1: { mpjpe_m: v1, n_pairs: nv1, pa_mpjpe_m: paFrame(fr, fp),
-      per_finger_tip_err_m: Object.fromEntries(TIP_NAMES.map((n, k) => [n, le[TIPS[k]]])),
-      thumb_opposition_err_m: thumbOpposition(fr, fp) } };
+    v1: { mpjpe_root_relative_mm: mm(v1), n_pairs: nv1,
+      mpjpe_rigid_aligned_mm: mm(alignedFrame(fr, fp, false)), pa_mpjpe_similarity_mm: mm(alignedFrame(fr, fp, true)),
+      per_finger_tip_err_mm: Object.fromEntries(TIP_NAMES.map((n, k) => [n, mm(le[TIPS[k]])])),
+      thumb_opposition_err_mm: Object.fromEntries(Object.entries(thumbOpposition(fr, fp)).map(([k, v]) => [k, mm(v)])) } };
 }
 
 // --- per session -------------------------------------------------------------------------------
 export interface V1Session {
-  status: string; mpjpe_m: number | null; mpjpe_pooled_m: number | null; mpjpe_median_m: number | null; mpjpe_p95_m: number | null;
+  status: string; mpjpe_root_relative_mm: number | null; mpjpe_root_relative_pooled_mm: number | null;
+  mpjpe_root_relative_median_mm: number | null; mpjpe_root_relative_p95_mm: number | null;
+  mpjpe_rigid_aligned_mm: number | null; pa_mpjpe_similarity_mm: number | null;
   pck_conditional: Record<string, number | null>; pck_end_to_end: Record<string, number | null>;
   pck_auc_conditional: number | null; pck_auc_end_to_end: number | null;
   coverage_landmarks: number | null; coverage_joints: number | null;
-  fingertip_error_m: number | null; fingertip_error_per_finger_m: Record<string, number | null>;
+  fingertip_error_mm: number | null; fingertip_error_per_finger_mm: Record<string, number | null>;
   joint_mae_rad: number | null; joint_mae_per_joint_rad: Record<string, number | null>;
-  pa_mpjpe_m_diagnostic: number | null; bone_length_std_max_m: number | null;
-  thumb_opposition_err_m: Record<string, number | null>;
+  bone_length_std_max_mm: number | null;
+  thumb_opposition_err_mm: Record<string, number | null>;
   counts: { frames: number; frames_ref_valid: number; frames_scored: number; landmark_pairs: number; reference_landmarks: number; joint_pairs: number; reference_joints: number };
   not_implemented: string[];
 }
 export type PerFrameRow = { t_ns: number; excluded: boolean; joint_mae_rad?: number | null; mpjpe_m?: number | null; fingertip_error_m?: number | null;
-  v1_excluded: boolean; v1_mpjpe_m?: number | null; v1_n_pairs?: number; v1_n_ref?: number };
+  v1_excluded: boolean; v1_mpjpe_root_relative_mm?: number | null; v1_n_pairs?: number; v1_n_ref?: number };
 export interface SequenceEvaluation {
   metric_versions: { legacy: string; v1: string };
   aggregate: { joint_mae_rad: number | null; n_joint_samples: number; mpjpe_m: number | null; n_landmark_samples: number;
@@ -194,11 +201,13 @@ function popStd(xs: number[]): number {
 export function evaluateSequences(ref: PoseSequence, pred: PoseSequence): SequenceEvaluation {
   if (ref.frames.length !== pred.frames.length) throw new Error("frame count mismatch");
   if (ref.handedness !== pred.handedness) throw new Error("handedness mismatch");
+  const rid = (ref.model as any)?.id, pid = (pred.model as any)?.id;
+  if (rid && pid && rid !== pid) throw new Error(`incompatible model/frame definitions: ${rid} vs ${pid}`);
   const wrist = !!ref.wrist_enabled && !!pred.wrist_enabled;
   const joints = wrist ? JOINT_NAMES : FINGER_JOINTS;
   const hand = ref.handedness;
   const je: number[] = [], le: number[] = [], te: number[] = [];
-  const pairs: number[] = [], frameMeans: number[] = [], paMeans: number[] = [];
+  const pairs: number[] = [], frameMeans: number[] = [], paMeans: number[] = [], rigidMeans: number[] = [];
   const tipPairs: Record<string, number[]> = Object.fromEntries(TIP_NAMES.map((n) => [n, []]));
   const opp: Record<string, number[]> = Object.fromEntries(TIP_NAMES.slice(1).map((n) => [n, []]));
   const jointPairs: Record<string, number[]> = Object.fromEntries(joints.map((j) => [j, []]));
@@ -244,8 +253,10 @@ export function evaluateSequences(ref: PoseSequence, pred: PoseSequence): Sequen
         const b = val(fp_.joints[j]);
         if (b !== null) { jointPairs[j].push(Math.abs((fr_.joints[j] as number) - b)); nJointPairs++; }
       }
-      const pa = paFrame(fr, fp);
+      const pa = alignedFrame(fr, fp, true);
       if (pa !== null) paMeans.push(pa);
+      const rg = alignedFrame(fr, fp, false);
+      if (rg !== null) rigidMeans.push(rg);
       for (const [n, v] of Object.entries(thumbOpposition(fr, fp))) if (v !== null) opp[n].push(v);
       for (const [a, b] of SPEC.skeleton_edges) {
         const pa_ = fp.landmarks[a], pb = fp.landmarks[b];
@@ -255,7 +266,7 @@ export function evaluateSequences(ref: PoseSequence, pred: PoseSequence): Sequen
     pairs.push(...fpairs);
     const fm = m0(fpairs);
     if (fm !== null) frameMeans.push(fm);
-    Object.assign(row, { v1_excluded: false, v1_mpjpe_m: fm, v1_n_pairs: fpairs.length, v1_n_ref: refLm.length });
+    Object.assign(row, { v1_excluded: false, v1_mpjpe_root_relative_mm: mm(fm), v1_n_pairs: fpairs.length, v1_n_ref: refLm.length });
     per_frame.push(row);
   });
 
@@ -265,16 +276,18 @@ export function evaluateSequences(ref: PoseSequence, pred: PoseSequence): Sequen
   const stds = [...bone.values()].filter((v) => v.length > 1).map(popStd);
   const count = (t: number) => pairs.filter((e) => e * 1000 <= t).length;
   const v1: V1Session = {
-    status: "PROPOSED - formal approval pending",
-    mpjpe_m: m0(frameMeans), mpjpe_pooled_m: m0(pairs), mpjpe_median_m: percentile(pairs, 50), mpjpe_p95_m: percentile(pairs, 95),
+    status: V1_STATUS,
+    mpjpe_root_relative_mm: mm(m0(frameMeans)), mpjpe_root_relative_pooled_mm: mm(m0(pairs)),
+    mpjpe_root_relative_median_mm: mm(percentile(pairs, 50)), mpjpe_root_relative_p95_mm: mm(percentile(pairs, 95)),
+    mpjpe_rigid_aligned_mm: mm(m0(rigidMeans)), pa_mpjpe_similarity_mm: mm(m0(paMeans)),
     pck_conditional: Object.fromEntries(PCK_THRESHOLDS_MM.map((t) => [String(t), pairs.length ? count(t) / pairs.length : null])),
     pck_end_to_end: Object.fromEntries(PCK_THRESHOLDS_MM.map((t) => [String(t), nRefLm ? count(t) / nRefLm : null])),
     pck_auc_conditional: pckAuc(pairs, pairs.length), pck_auc_end_to_end: pckAuc(pairs, nRefLm),
     coverage_landmarks: nRefLm ? pairs.length / nRefLm : null, coverage_joints: nRefJoint ? nJointPairs / nRefJoint : null,
-    fingertip_error_m: m0(tipAll), fingertip_error_per_finger_m: Object.fromEntries(TIP_NAMES.map((n) => [n, m0(tipPairs[n])])),
+    fingertip_error_mm: mm(m0(tipAll)), fingertip_error_per_finger_mm: Object.fromEntries(TIP_NAMES.map((n) => [n, mm(m0(tipPairs[n]))])),
     joint_mae_rad: m0(allJoint), joint_mae_per_joint_rad: Object.fromEntries(joints.map((j) => [j, m0(jointPairs[j])])),
-    pa_mpjpe_m_diagnostic: m0(paMeans), bone_length_std_max_m: stds.length ? Math.max(...stds) : null,
-    thumb_opposition_err_m: Object.fromEntries(TIP_NAMES.slice(1).map((n) => [n, m0(opp[n])])),
+    bone_length_std_max_mm: stds.length ? Math.max(...stds) * MM : null,
+    thumb_opposition_err_mm: Object.fromEntries(TIP_NAMES.slice(1).map((n) => [n, mm(m0(opp[n]))])),
     counts: { frames: ref.frames.length, frames_ref_valid: framesRefValid, frames_scored: frameMeans.length, landmark_pairs: pairs.length,
       reference_landmarks: nRefLm, joint_pairs: nJointPairs, reference_joints: nRefJoint },
     not_implemented: NOT_IMPLEMENTED,

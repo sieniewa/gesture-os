@@ -1,0 +1,9 @@
+{
+ "schema": "gesture-os/hand-model-variant@1",
+ "variant_id": "A",
+ "label": "4-DOF M1 baseline",
+ "status": "EXPERIMENTAL - not part of the approved 20-DOF GOS-Hand-1 baseline; not validated anatomy",
+ "base_model_version": "0.4.1",
+ "description": "Canonical model 0.4.x thumb (M1 axes), no overrides.",
+ "parameters": {}
+}

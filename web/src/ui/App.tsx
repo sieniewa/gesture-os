@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import sampleText from "../../samples/synthetic_preset_tour.json?raw";
-import { SPEC, JOINT_NAMES, RingMount } from "../core/spec";
+import { SPEC, JOINT_NAMES, RingMount, VARIANTS, applyVariant } from "../core/spec";
+import { evaluatePinch, padGeometry } from "../core/opposition";
+import study from "../../samples/opposition_study.json";
+import { OppositionPanel } from "./OppositionPanel";
 import { forward, Handedness, JointValues } from "../core/kinematics";
 import { evaluateSequences, frameMetrics } from "../core/metrics";
 import { parseDataset, Loaded, SchemaError } from "../core/schema";
 import type { Vec3 } from "../core/math";
-import { Viewport, HandDraw, ViewOptions } from "./Viewport";
+import { Viewport, HandDraw, ViewOptions, Annotation } from "./Viewport";
 import { PosePanel } from "./PosePanel";
 import { DatasetPanel } from "./DatasetPanel";
 import { InspectPanel } from "./InspectPanel";
@@ -13,7 +16,7 @@ import { ExportPanel } from "./ExportPanel";
 
 export type HandMode = "right" | "left" | "both";
 export type Units = "deg" | "rad";
-type Tab = "dataset" | "inspect" | "export";
+type Tab = "dataset" | "inspect" | "opposition" | "export";
 
 const initialPose = (): JointValues => ({ ...SPEC.presets.open });
 const DEFAULT_VIEW: ViewOptions = {
@@ -31,6 +34,14 @@ export function App() {
   const [trailKey, setTrailKey] = useState(0);
   const [viewKey, setViewKey] = useState(0);
   const [ringMount, setRingMount] = useState<RingMount | null>(null); // hypothetical; real placement UNDECIDED
+  const [variantId, setVariantId] = useState("A");                     // A = canonical approved model
+  const [oppFinger, setOppFinger] = useState("index");
+  const [showPads, setShowPads] = useState(true);
+  const activeSpec = useMemo(() => (variantId === "A" || !VARIANTS[variantId] ? SPEC : applyVariant(SPEC, VARIANTS[variantId])), [variantId]);
+  useEffect(() => {
+    // variants may add joints (e.g. thumb_mcp_abd): give them their neutral value so manual poses stay complete
+    setManualQ((q) => { const o = { ...q }; for (const j of activeSpec.joints) if (!(j.name in o)) o[j.name] = 0; return o; });
+  }, [activeSpec]);
 
   const [dataset, setDataset] = useState<Loaded | null>(null);
   const [datasetName, setDatasetName] = useState("");
@@ -100,8 +111,8 @@ export function App() {
   const shownQ: JointValues = refFrame ? refFrame.joints : manualQ;
   const primaryFk = useMemo(() => dataset
     ? forward(refFrame!.joints, dsHand, dsWrist, dataset.reference.calibration, null, ringMount)
-    : forward(manualQ, handMode === "left" ? "left" : "right", wristEnabled, null, null, ringMount),
-  [dataset, refFrame, dsHand, dsWrist, manualQ, handMode, wristEnabled, ringMount]);
+    : forward(manualQ, handMode === "left" ? "left" : "right", wristEnabled, null, null, ringMount, activeSpec),
+  [dataset, refFrame, dsHand, dsWrist, manualQ, handMode, wristEnabled, ringMount, activeSpec]);
 
   const hands: HandDraw[] = useMemo(() => {
     const zero: Vec3 = [0, 0, 0];
@@ -114,17 +125,35 @@ export function App() {
     }
     if (handMode === "both") {
       return [
-        { id: "right", fk: forward(manualQ, "right", wristEnabled, null, null, ringMount), offset: [0.095, 0, 0], style: "reference" },
-        { id: "left", fk: forward(manualQ, "left", wristEnabled, null, null, ringMount), offset: [-0.095, 0, 0], style: "reference" },
+        { id: "right", fk: forward(manualQ, "right", wristEnabled, null, null, ringMount, activeSpec), offset: [0.095, 0, 0], style: "reference" },
+        { id: "left", fk: forward(manualQ, "left", wristEnabled, null, null, ringMount, activeSpec), offset: [-0.095, 0, 0], style: "reference" },
       ];
     }
     return [{ id: "manual", fk: primaryFk, offset: zero, style: "reference" }];
-  }, [dataset, showRef, showPred, predFrame, primaryFk, dsHand, dsWrist, handMode, manualQ, wristEnabled, ringMount]);
+  }, [dataset, showRef, showPred, predFrame, primaryFk, dsHand, dsWrist, handMode, manualQ, wristEnabled, ringMount, activeSpec]);
 
   const setJoint = useCallback((name: string, v: number) => setManualQ((q) => ({ ...q, [name]: v })), []);
-  const applyPreset = useCallback((p: string) => setManualQ({ ...SPEC.presets[p] }), []);
+  const applyPreset = useCallback((p: string) => setManualQ({ ...activeSpec.presets[p] }), [activeSpec]);
+  const oppHand = handMode === "left" ? "left" : "right";
+  const livePinch = useMemo(() => (tab === "opposition" && !dataset && !wristEnabled ? evaluatePinch(manualQ, oppFinger, oppHand, activeSpec) : null),
+    [tab, dataset, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
+  const annotations: Annotation[] = useMemo(() => {
+    if (tab !== "opposition" || !showPads || dataset || handMode === "both" || wristEnabled) return [];
+    const out: Annotation[] = [];
+    for (const [chain, color] of [["thumb", "#e8c46a"], [oppFinger, "#7fd0c8"]] as const) {
+      const g = padGeometry(manualQ, chain, oppHand, activeSpec);
+      if (g) out.push({ p: g.c, dir: g.n, length: 0.022, color });
+    }
+    return out;
+  }, [tab, showPads, dataset, handMode, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
+  const loadSolution = useCallback((v: string, f: string) => {
+    const sol = (study as any).results?.[v]?.[f];
+    if (!sol) return;
+    setDataset(null); setPlaying(false); setWristEnabled(false); if (handMode === "both") setHandMode("right");
+    setVariantId(v); setOppFinger(f); setManualQ({ ...sol.q }); setTrailKey((k) => k + 1);
+  }, [handMode]);
   const reset = useCallback(() => {
-    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW); setRingMount(null);
+    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW); setRingMount(null); setVariantId("A");
     setTrailKey((k) => k + 1); setViewKey((k) => k + 1);
   }, []);
   const copyFrameToManual = useCallback(() => {
@@ -166,12 +195,12 @@ export function App() {
           applyPreset={applyPreset} handMode={handMode} setHandMode={setHandMode}
           wristEnabled={dataset ? dsWrist : wristEnabled} setWristEnabled={setWristEnabled}
           onReset={reset} onNeutral={() => applyPreset("neutral")} status={refFrame?.status}
-          onCopyFrame={copyFrameToManual} onCloseDataset={closeDataset}
+          onCopyFrame={copyFrameToManual} onCloseDataset={closeDataset} spec={dataset ? SPEC : activeSpec}
         />
       </aside>
 
       <main className="stage">
-        <Viewport hands={hands} options={view} trailResetKey={trailKey} viewResetKey={viewKey} onDropFile={loadFile} />
+        <Viewport hands={hands} options={view} trailResetKey={trailKey} viewResetKey={viewKey} onDropFile={loadFile} annotations={annotations} />
         <div className="stage-legend">
           {dataset ? (
             <>
@@ -190,9 +219,9 @@ export function App() {
 
       <aside className="panel panel-right">
         <nav className="tabs" role="tablist">
-          {(["dataset", "inspect", "export"] as Tab[]).map((t) => (
+          {(["dataset", "inspect", "opposition", "export"] as Tab[]).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={`tab ${tab === t ? "on" : ""}`} onClick={() => setTab(t)}>
-              {t === "dataset" ? "Dataset" : t === "inspect" ? "Inspect" : "Export"}
+              {t === "dataset" ? "Dataset" : t === "inspect" ? "Inspect" : t === "opposition" ? "Opposition" : "Export"}
             </button>
           ))}
         </nav>
@@ -207,6 +236,10 @@ export function App() {
         {tab === "inspect" && (
           <InspectPanel view={view} setView={setView} fk={primaryFk} ringMount={ringMount} setRingMount={setRingMount} onClearTrails={() => setTrailKey((k) => k + 1)}
             frame={refFrame} provenance={dataset?.reference.provenance} predProvenance={dataset?.prediction?.provenance} />
+        )}
+        {tab === "opposition" && (
+          <OppositionPanel variant={variantId} setVariant={setVariantId} finger={oppFinger} setFinger={setOppFinger}
+            live={livePinch} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads} />
         )}
         {tab === "export" && (
           <ExportPanel q={manualQ} handedness={handMode === "left" ? "left" : "right"} wristEnabled={wristEnabled}

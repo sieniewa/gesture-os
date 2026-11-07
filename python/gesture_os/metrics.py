@@ -8,12 +8,13 @@ LEGACY_V0  "gos-handlab-legacy-v0"  (backward comparison with earlier SDK result
   fingertip error : pooled over landmarks 4, 8, 12, 16, 20
   frames with tracking_valid = false in EITHER stream are excluded.
 
-BENCH_V1   "gos-bench-1-proposed-v1"  -- PROPOSED, formal approval pending (do not treat as acceptance criteria)
+BENCH_V1   "gos-bench-1-v1"  -- APPROVED in the M1 review (2026-11-07). PCK / PCK-AUC are diagnostics without
+           acceptance thresholds. Report fields ending in _mm are millimetres (internal computation in metres).
   error_j = ||(pred_j - pred_wrist) - (ref_j - ref_wrist)||, j = 1..20 (wrist excluded), no rotation/scale fit.
   Requires a valid wrist in both streams. Frames with invalid REFERENCE tracking are excluded; invalid PREDICTION
   tracking counts as missing predictions (coverage / end-to-end PCK failures). Missing predictions are never
   scored as zero error.
-  primary MPJPE   : frame mean over valid pairs -> session mean of frame means
+  mpjpe_root_relative_mm (PRIMARY): frame mean over valid pairs -> session mean of frame means
                     (-> participant mean -> cohort macro mean, see evaluate_benchmark)
   pooled MPJPE    : micro mean over all valid pairs (secondary)
   median / P95    : over all valid pairs (numpy 'linear' percentile)
@@ -21,8 +22,10 @@ BENCH_V1   "gos-bench-1-proposed-v1"  -- PROPOSED, formal approval pending (do n
                     end-to-end  = pairs with err <= t / valid reference landmarks; t in PCK_THRESHOLDS_MM
   PCK-AUC         : trapezoid mean of PCK over 0..50 mm in 1 mm steps (both variants)
   coverage        : valid pairs / valid reference landmarks (and the same for joints)
-  PA-MPJPE        : DIAGNOSTIC ONLY. Similarity Procrustes (rotation, translation, scale) of prediction onto reference
-                    using all common valid landmarks 0..20 (>= 3), error averaged over 1..20, frame mean -> session mean.
+  mpjpe_rigid_aligned_mm  : DIAGNOSTIC. Rigid Kabsch fit (rotation + translation, NO scale) of prediction onto reference
+                            using all common valid landmarks 0..20 (>= 3 required), error over 1..20, frame -> session mean.
+  pa_mpjpe_similarity_mm  : DIAGNOSTIC. Same, but similarity fit (rotation + translation + scale).
+  Aligned metrics must not be used to judge accuracy that depends on true orientation or scale.
   bone-length     : std over frames of each predicted skeleton-edge length [m] (trivially ~0 for FK-generated poses)
   thumb opposition: | |p4 - p_tip|_pred - |p4 - p_tip|_ref |  for index, middle, ring, little tips
 Not implemented (need annotations or timing data): temporal jitter, latency, finger identification accuracy,
@@ -42,7 +45,9 @@ NON_WRIST = list(range(1, 21))
 PCK_THRESHOLDS_MM = [5, 10, 20, 25]
 AUC_MAX_MM = 50
 LEGACY_V0 = "gos-handlab-legacy-v0"
-BENCH_V1 = "gos-bench-1-proposed-v1"
+BENCH_V1 = "gos-bench-1-v1"
+V1_STATUS = "APPROVED (M1 review 2026-11-07); PCK/PCK-AUC diagnostic only, no acceptance thresholds"
+MM = 1000.0
 NOT_IMPLEMENTED = ["temporal_jitter", "latency", "finger_identification_accuracy",
                    "cross_session_degradation", "uncertainty_calibration"]
 
@@ -54,6 +59,10 @@ def _val(v):
 def _mean(xs):
     xs = [x for x in xs if x is not None and not math.isnan(x)]
     return (sum(xs) / len(xs), len(xs)) if xs else (None, 0)
+
+
+def _mm(v):
+    return None if v is None else v * MM
 
 
 def percentile(xs, q: float):
@@ -76,8 +85,9 @@ def pck_auc(errors_m, denom: int, max_mm=AUC_MAX_MM):
     return sum((ys[i] + ys[i + 1]) / 2 for i in range(max_mm)) / max_mm
 
 
-def procrustes_align(src: np.ndarray, dst: np.ndarray) -> np.ndarray | None:
-    """Similarity transform (Umeyama) mapping src points onto dst; returns transformed src or None if degenerate."""
+def procrustes_align(src: np.ndarray, dst: np.ndarray, scale: bool = True) -> np.ndarray | None:
+    """Least-squares alignment of src onto dst (Umeyama). scale=True: similarity; scale=False: rigid (Kabsch).
+    Returns transformed src, or None with fewer than 3 points or degenerate spread."""
     if len(src) < 3:
         return None
     mu_s, mu_d = src.mean(0), dst.mean(0)
@@ -89,7 +99,7 @@ def procrustes_align(src: np.ndarray, dst: np.ndarray) -> np.ndarray | None:
     d = np.sign(np.linalg.det(U @ Vt)) or 1.0
     D = np.diag([1.0, 1.0, d])
     R = U @ D @ Vt
-    s = (S * np.diag(D)).sum() / var
+    s = (S * np.diag(D)).sum() / var if scale else 1.0
     return (s * (R @ a.T)).T + mu_d
 
 
@@ -113,9 +123,9 @@ def landmark_errors(ref: FKResult, pred: FKResult) -> np.ndarray:
     return e
 
 
-def _pa_frame(fr: FKResult, fp: FKResult):
+def _aligned_frame(fr: FKResult, fp: FKResult, scale: bool):
     common = [i for i in range(21) if fr.valid[i] and fp.valid[i]]
-    aligned = procrustes_align(fp.landmarks[common], fr.landmarks[common])
+    aligned = procrustes_align(fp.landmarks[common], fr.landmarks[common], scale=scale)
     if aligned is None:
         return None
     errs = [float(np.linalg.norm(aligned[k] - fr.landmarks[i])) for k, i in enumerate(common) if i != 0]
@@ -149,9 +159,11 @@ def frame_metrics(model: HandModel, ref_q: dict, pred_q: dict, handedness="right
     return {"joint_mae_rad": mae, "n_joints": nj, "mpjpe_m": mp, "n_landmarks": nl,
             "fingertip_error_m": ft, "n_fingertips": nt,
             "per_joint_abs_err_rad": je, "per_landmark_err_m": [None if math.isnan(x) else float(x) for x in le],
-            "v1": {"mpjpe_m": v1, "n_pairs": nv1, "pa_mpjpe_m": _pa_frame(fr, fp),
-                   "per_finger_tip_err_m": {n: (None if math.isnan(le[t]) else float(le[t])) for n, t in zip(TIP_NAMES, TIPS)},
-                   "thumb_opposition_err_m": _thumb_opposition(fr, fp)}}
+            "v1": {"mpjpe_root_relative_mm": _mm(v1), "n_pairs": nv1,
+                   "mpjpe_rigid_aligned_mm": _mm(_aligned_frame(fr, fp, False)),
+                   "pa_mpjpe_similarity_mm": _mm(_aligned_frame(fr, fp, True)),
+                   "per_finger_tip_err_mm": {n: (None if math.isnan(le[t]) else float(le[t]) * MM) for n, t in zip(TIP_NAMES, TIPS)},
+                   "thumb_opposition_err_mm": {k: _mm(v) for k, v in _thumb_opposition(fr, fp).items()}}}
 
 
 # --------------------------------------------------------------------------------------------- per session
@@ -160,6 +172,9 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
         raise ValueError("reference and prediction must have the same number of frames")
     if ref.handedness != pred.handedness:
         raise ValueError("handedness mismatch between reference and prediction")
+    rid, pid = (ref.model or {}).get("id"), (pred.model or {}).get("id")
+    if rid and pid and rid != pid:
+        raise ValueError(f"incompatible model/frame definitions: {rid!r} vs {pid!r}")
     wrist = ref.wrist_enabled and pred.wrist_enabled
     joints = model.spec.joint_names if wrist else model.spec.finger_joint_names
     edges = model.spec.edges
@@ -167,7 +182,7 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
     # legacy accumulators
     je_all, le_all, te_all, excluded = [], [], [], 0
     # v1 accumulators
-    pairs, frame_means, pa_means = [], [], []
+    pairs, frame_means, pa_means, rigid_means = [], [], [], []
     tip_pairs = defaultdict(list)
     opp = defaultdict(list)
     joint_pairs = defaultdict(list)
@@ -220,9 +235,12 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
                 if b is not None:
                     joint_pairs[j].append(abs(float(fr_.joints[j]) - b))
                     n_joint_pairs += 1
-            pa = _pa_frame(fr, fp)
+            pa = _aligned_frame(fr, fp, True)
             if pa is not None:
                 pa_means.append(pa)
+            rg = _aligned_frame(fr, fp, False)
+            if rg is not None:
+                rigid_means.append(rg)
             for name, v in _thumb_opposition(fr, fp).items():
                 if v is not None:
                     opp[name].append(v)
@@ -233,7 +251,7 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
         fm = _mean(frame_pairs)[0]
         if fm is not None:
             frame_means.append(fm)
-        row.update(v1_excluded=False, v1_mpjpe_m=fm, v1_n_pairs=len(frame_pairs), v1_n_ref=len(ref_lm))
+        row.update(v1_excluded=False, v1_mpjpe_root_relative_mm=_mm(fm), v1_n_pairs=len(frame_pairs), v1_n_ref=len(ref_lm))
         per_frame.append(row)
 
     mae, nj = _mean(je_all)
@@ -243,21 +261,24 @@ def evaluate_sequences(model: HandModel, ref: PoseSequence, pred: PoseSequence, 
     tip_all = [e for n in TIP_NAMES for e in tip_pairs[n]]
     bone_std = {f"{a}-{b}": float(np.std(v)) for (a, b), v in bone.items() if len(v) > 1}
     v1 = {
-        "status": "PROPOSED - formal approval pending",
-        "mpjpe_m": _mean(frame_means)[0], "mpjpe_pooled_m": _mean(pairs)[0],
-        "mpjpe_median_m": percentile(pairs, 50), "mpjpe_p95_m": percentile(pairs, 95),
+        "status": V1_STATUS,
+        "mpjpe_root_relative_mm": _mm(_mean(frame_means)[0]),
+        "mpjpe_root_relative_pooled_mm": _mm(_mean(pairs)[0]),
+        "mpjpe_root_relative_median_mm": _mm(percentile(pairs, 50)),
+        "mpjpe_root_relative_p95_mm": _mm(percentile(pairs, 95)),
+        "mpjpe_rigid_aligned_mm": _mm(_mean(rigid_means)[0]),
+        "pa_mpjpe_similarity_mm": _mm(_mean(pa_means)[0]),
         "pck_conditional": {str(t): (sum(1 for e in pairs if e * 1000 <= t) / len(pairs) if pairs else None) for t in PCK_THRESHOLDS_MM},
         "pck_end_to_end": {str(t): (sum(1 for e in pairs if e * 1000 <= t) / n_ref_lm if n_ref_lm else None) for t in PCK_THRESHOLDS_MM},
         "pck_auc_conditional": pck_auc(pairs, len(pairs)), "pck_auc_end_to_end": pck_auc(pairs, n_ref_lm),
         "coverage_landmarks": (len(pairs) / n_ref_lm if n_ref_lm else None),
         "coverage_joints": (n_joint_pairs / n_ref_joint if n_ref_joint else None),
-        "fingertip_error_m": _mean(tip_all)[0],
-        "fingertip_error_per_finger_m": {n: _mean(tip_pairs[n])[0] for n in TIP_NAMES},
+        "fingertip_error_mm": _mm(_mean(tip_all)[0]),
+        "fingertip_error_per_finger_mm": {n: _mm(_mean(tip_pairs[n])[0]) for n in TIP_NAMES},
         "joint_mae_rad": _mean(all_joint_errs)[0],
         "joint_mae_per_joint_rad": {j: _mean(joint_pairs[j])[0] for j in joints},
-        "pa_mpjpe_m_diagnostic": _mean(pa_means)[0],
-        "bone_length_std_max_m": (max(bone_std.values()) if bone_std else None),
-        "thumb_opposition_err_m": {n: _mean(opp[n])[0] for n in TIP_NAMES[1:]},
+        "bone_length_std_max_mm": _mm(max(bone_std.values()) if bone_std else None),
+        "thumb_opposition_err_mm": {n: _mm(_mean(opp[n])[0]) for n in TIP_NAMES[1:]},
         "counts": {"frames": len(ref.frames), "frames_ref_valid": v1_frames_ref_valid, "frames_scored": len(frame_means),
                    "landmark_pairs": len(pairs), "reference_landmarks": n_ref_lm,
                    "joint_pairs": n_joint_pairs, "reference_joints": n_ref_joint},
@@ -290,21 +311,22 @@ def evaluate_benchmark(model: HandModel, items: list[dict]) -> dict:
         all_pairs += s["pairs"]; all_tips += s["tip_pairs"]; all_joint += s["joint_errs"]; n_ref += s["n_ref_lm"]
         kinds.add((ev["data_kind"]["reference"], ev["data_kind"]["prediction"]))
         rec = {"participant_id": it["participant_id"], "session_id": it["session_id"],
-               "mpjpe_m": ev["v1"]["mpjpe_m"], "fingertip_error_m": ev["v1"]["fingertip_error_m"],
+               "mpjpe_root_relative_mm": ev["v1"]["mpjpe_root_relative_mm"], "fingertip_error_mm": ev["v1"]["fingertip_error_mm"],
                "joint_mae_rad": ev["v1"]["joint_mae_rad"], "coverage_landmarks": ev["v1"]["coverage_landmarks"]}
         sessions.append(rec)
         by_participant[it["participant_id"]].append(rec)
     participants = []
     for pid, recs in by_participant.items():
         participants.append({"participant_id": pid, "sessions": len(recs),
-                             **{k: _mean([r[k] for r in recs])[0] for k in ("mpjpe_m", "fingertip_error_m", "joint_mae_rad")}})
-    macro = {k: _mean([p[k] for p in participants])[0] for k in ("mpjpe_m", "fingertip_error_m", "joint_mae_rad")}
-    return {"metric_version": BENCH_V1, "status": "PROPOSED - formal approval pending",
+                             **{k: _mean([r[k] for r in recs])[0] for k in ("mpjpe_root_relative_mm", "fingertip_error_mm", "joint_mae_rad")}})
+    macro = {k: _mean([p[k] for p in participants])[0] for k in ("mpjpe_root_relative_mm", "fingertip_error_mm", "joint_mae_rad")}
+    return {"metric_version": BENCH_V1, "status": V1_STATUS,
             "data_kinds": sorted(kinds),
             "primary_participant_macro": macro,
-            "secondary_pooled_micro": {"mpjpe_m": _mean(all_pairs)[0], "fingertip_error_m": _mean(all_tips)[0],
+            "secondary_pooled_micro": {"mpjpe_root_relative_mm": _mm(_mean(all_pairs)[0]), "fingertip_error_mm": _mm(_mean(all_tips)[0]),
                                        "joint_mae_rad": _mean(all_joint)[0],
-                                       "mpjpe_median_m": percentile(all_pairs, 50), "mpjpe_p95_m": percentile(all_pairs, 95),
+                                       "mpjpe_root_relative_median_mm": _mm(percentile(all_pairs, 50)),
+                                       "mpjpe_root_relative_p95_mm": _mm(percentile(all_pairs, 95)),
                                        "coverage_landmarks": (len(all_pairs) / n_ref if n_ref else None)},
             "counts": {"participants": len(participants), "sessions": len(sessions), "landmark_pairs": len(all_pairs)},
             "participants": participants, "sessions": sessions}

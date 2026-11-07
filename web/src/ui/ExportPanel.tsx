@@ -20,7 +20,7 @@ export function ExportPanel({ q, handedness, wristEnabled, fk, dataset, evaluati
       schema: "gesture-os/evaluation@1", model: { id: SPEC.model_id, version: SPEC.model_version },
       metric_definitions: {
         legacy: "gos-handlab-legacy-v0: pooled over all valid (frame, entry) pairs, 21 landmarks incl. wrist, wrist-relative, tracking-invalid frames excluded",
-        v1: "gos-bench-1-proposed-v1 (PROPOSED, approval pending): landmarks 1-20 wrist-relative, no rotation/scale fit; frame mean -> session mean; missing predictions reduce coverage and end-to-end PCK, never scored as zero error; PA-MPJPE is diagnostic only",
+        v1: "gos-bench-1-v1 (approved M1 review): mpjpe_root_relative_mm = landmarks 1-20 wrist-relative, no rotation/scale fit, frame mean -> session mean; *_mm fields in millimetres; missing predictions reduce coverage and end-to-end PCK, never scored as zero error; mpjpe_rigid_aligned_mm (no scale) and pa_mpjpe_similarity_mm (with scale) are diagnostics only",
         definitions_source: "python/gesture_os/metrics.py",
       },
       ...evaluation,

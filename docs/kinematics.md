@@ -1,4 +1,4 @@
-# Gesture OS Hand Lab — kinematic specification (model 0.4.0)
+# Gesture OS Hand Lab — kinematic specification (model 0.4.1)
 
 Normative data: `spec/hand_model.json`. Reference code: `python/gesture_os/kinematics.py`.
 Port: `web/src/core/kinematics.ts` (parity-tested to 1e-9 m against Python fixtures).
@@ -36,6 +36,12 @@ For a left hand this basis is left-handed (det −1) by design. Joint angles are
 
 finger k = 0 index, 1 middle, 2 ring, 3 little ("pinky" in identifiers, MediaPipe naming).
 
+## Legacy natural splay (0.4.1)
+Finger rest directions in the palm plane are `(−sin s, cos s, 0)` with the verified v0.2 `natural_splay_rad`
+s = −0.100 (index), −0.025 (middle), +0.040 (ring), +0.120 (little). This equals the legacy `Rz_legacy(s)·Ŷ`;
+a direction in the z = 0 plane is unchanged by the dorsal→palmar Z flip. Illustrative, not measured resting angles.
+The thumb's neutral direction keeps the legacy +X (radial) component: (0.030, 0.021, 0) normalised.
+
 ## Sign conventions
 - Finger flexion > 0: the distal segment rotates toward +Z (palmar).
 - Finger abduction > 0: away from the middle finger (index radial, ring/little ulnar, middle radial).
@@ -55,6 +61,14 @@ for each link k:
     p = p + R · [0, s · length_k, 0]
 ```
 `s` = calibration scale; `calibration.segment_lengths[chain]` overrides link lengths.
+
+## General rotation entries and experimental variants
+A rotation entry is either canonical `{axis, joint, sign}` (angle = sign·q) or general
+`{axis, terms: [{joint, coef}], offset}` (angle = offset + Σ coef·q; missing joint → invalid). The general form is only
+used by EXPERIMENTAL variant overlays in `spec/variants/` (merge rule in `gesture_os/spec.py:apply_variant`):
+- fixed hinge tilt: `Ry(γ)·Rz(q)·Ry(−γ)` rotates about `Ry(γ)·ẑ` and leaves the zero pose unchanged;
+- coupled CMC axial rotation (variant D): an extra `Ry(k_flex·cmc_flex + k_abd·cmc_abd)` about the metacarpal;
+- added joints (variant C/D/E `thumb_mcp_abd`, id `x00`) are appended after `w01`; canonical indices never move.
 
 ## Bounds
 - `visualization_bounds`: legacy v0.2 slider limits. Used by UI sliders and preset checks only.

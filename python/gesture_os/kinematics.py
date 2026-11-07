@@ -35,10 +35,29 @@ def _is_missing(v) -> bool:
     return v is None or (isinstance(v, float) and math.isnan(v))
 
 
+def rotation_angle(r: Mapping, qd: Mapping) -> float | None:
+    """Angle of one rotation entry, or None if any joint it depends on is missing.
+    Canonical form: {"axis", "joint", "sign"}            -> sign * q[joint]
+    General form:   {"axis", "terms": [{"joint", "coef"}], "offset"} -> offset + sum(coef * q[joint])
+    (general form is used by experimental variants: fixed axis tilts and coupled rotations)."""
+    if "joint" in r:
+        v = qd.get(r["joint"])
+        return None if _is_missing(v) else r["sign"] * float(v)
+    a = float(r.get("offset", 0.0))
+    for t in r.get("terms", []):
+        v = qd.get(t["joint"])
+        if _is_missing(v):
+            return None
+        a += float(t["coef"]) * float(v)
+    return a
+
+
 class HandModel:
     def __init__(self, spec: HandSpec | None = None):
         self.spec = spec or load_spec()
         self.joint_names = self.spec.joint_names
+        # rest bases depend only on the spec: compute once (identical arithmetic, cached)
+        self._bases = {ch["name"]: basis_from(ch["rest_y"], ch["rest_z_hint"]) for ch in self.spec.chains}
 
     # ---- joint vector helpers -------------------------------------------------
     def to_dict(self, q) -> dict[str, float | None]:
@@ -86,11 +105,11 @@ class HandModel:
         palm_ok = True
         if wrist_enabled:
             for r in self.spec.raw["wrist"]["rotations"]:
-                v = qd[r["joint"]]
-                if _is_missing(v):
+                a = rotation_angle(r, qd)
+                if a is None:
                     palm_ok = False
                     break
-                R_palm = R_palm @ rot(r["axis"], r["sign"] * v)
+                R_palm = R_palm @ rot(r["axis"], a)
         L[0] = 0.0
         V[0] = True
         frames["forearm"] = (np.eye(3), np.zeros(3))
@@ -102,7 +121,7 @@ class HandModel:
                 break
             name = ch["name"]
             lengths = seg_override.get(name) or [lk["length"] for lk in ch["links"]]
-            R = R_palm @ basis_from(ch["rest_y"], ch["rest_z_hint"])
+            R = R_palm @ self._bases[name]
             p = R_palm @ (scale * np.asarray(ch["base_position"], dtype=float))
             L[ch["base_landmark"]] = p
             V[ch["base_landmark"]] = True
@@ -110,11 +129,11 @@ class HandModel:
             for k, lk in enumerate(ch["links"]):
                 ok = True
                 for r in lk["rotations"]:
-                    v = qd[r["joint"]]
-                    if _is_missing(v):
+                    a = rotation_angle(r, qd)
+                    if a is None:
                         ok = False
                         break
-                    R = R @ rot(r["axis"], r["sign"] * v)
+                    R = R @ rot(r["axis"], a)
                 if not ok:
                     break  # this and all distal landmarks remain invalid
                 frames[f"{name}.{k}"] = (R.copy(), p.copy())
