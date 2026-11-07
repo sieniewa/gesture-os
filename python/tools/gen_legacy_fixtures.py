@@ -12,6 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = ROOT / "legacy/v0.2/GestureOS_Research_SDK_v0_2"
 OUT = ROOT / "spec/fixtures/legacy_v02_cases.json"
+WRIST_OUT = ROOT / "spec/fixtures/legacy_wrist_conversion.json"
 
 RUNNER = r'''
 import json, sys
@@ -41,6 +42,35 @@ def cases():
     return out
 
 
+def wrist_cases():
+    out = []
+    for hand in ("right", "left"):
+        for flex in (-0.4, 0.0, 0.4):
+            for dev in (-0.3, 0.0, 0.3):
+                if flex == 0.0 and dev == 0.0:
+                    continue
+                out.append({"id": f"wrist:{hand}:flex{flex:+.1f}:dev{dev:+.1f}", "q": [0.0] * 20, "wrist": [flex, dev], "handedness": hand})
+    return out
+
+
+def build_wrist() -> str:
+    """Original archived output AND the converted current-model result for each wrist case."""
+    sys.path.insert(0, str(ROOT / "python"))
+    from gesture_os import HandModel
+    from gesture_os.legacy_v02 import legacy_to_current_points, legacy_q_to_current, WRIST_V02
+    r = subprocess.run([sys.executable, "-I", "-c", RUNNER, str(ARCHIVE)], input=json.dumps(wrist_cases()), capture_output=True, text=True, check=True)
+    cases = json.loads(r.stdout)
+    m = HandModel()
+    for c in cases:
+        conv = legacy_q_to_current(c["q"], c["wrist"], c["handedness"])
+        c["converted_joints"] = {"wrist_flex": conv["wrist_flex"], "wrist_dev": conv["wrist_dev"]}
+        c["positive_legacy_deviation_means"] = WRIST_V02.anatomical_direction_of_positive_legacy_deviation(c["handedness"])
+        c["original_in_current_frame"] = legacy_to_current_points(c["landmarks_legacy_frame"]).round(12).tolist()
+        c["current_model_landmarks"] = m.forward({**m.preset("neutral"), **conv}, c["handedness"], wrist_enabled=True).landmarks.round(12).tolist()
+    return json.dumps({"schema": "gesture-os/legacy-wrist-conversion-fixtures@1", "conversion": __import__("dataclasses").asdict(WRIST_V02),
+                       "cases": cases}, indent=0)
+
+
 def build() -> str:
     r = subprocess.run([sys.executable, "-I", "-c", RUNNER, str(ARCHIVE)], input=json.dumps(cases()), capture_output=True, text=True, check=True)
     import hashlib
@@ -50,6 +80,16 @@ def build() -> str:
 
 
 if __name__ == "__main__":
+    wtxt = build_wrist()
+    if "--check" not in sys.argv:
+        WRIST_OUT.write_text(wtxt)
+        print("wrote", WRIST_OUT.relative_to(ROOT))
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from fixture_compare import same_json_text
+        wp = ["missing"] if not WRIST_OUT.exists() else same_json_text(WRIST_OUT.read_text(), wtxt)
+        if wp:
+            print("STALE wrist fixtures:", wp); sys.exit(1)
     txt = build()
     if "--check" in sys.argv:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
