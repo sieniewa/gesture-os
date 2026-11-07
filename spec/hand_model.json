@@ -1,0 +1,838 @@
+{
+ "schema": "gesture-os/hand-model@1",
+ "model_id": "gos-handlab-kinematic",
+ "model_version": "0.3.0",
+ "status": "reconstructed \u2014 geometry is a plausible adult-hand placeholder, NOT validated against GOS-Hand-1 text or anatomical data",
+ "units": {
+  "length": "m",
+  "angle": "rad",
+  "time": "ns"
+ },
+ "canonical_handedness": "right",
+ "frames": {
+  "palm": "origin at WRIST landmark; +X radial (right hand), +Y distal toward middle MCP, +Z palmar; right-handed",
+  "forearm": "palm frame with wrist DOFs at zero; palm = forearm * R_wrist",
+  "world": "world = T_root * M_handedness * forearm",
+  "ring": "attached to proximal phalanx of ring_mount.chain at ring_mount.offset_fraction"
+ },
+ "rotation_convention": "intrinsic, post-multiplied in listed order: R_child = R_parent * R_axis(sign*q) ...; positive flexion rotates +Y toward +Z (palmar)",
+ "wrist": {
+  "rotations": [
+   {
+    "axis": "x",
+    "joint": "wrist_flex",
+    "sign": 1
+   },
+   {
+    "axis": "z",
+    "joint": "wrist_dev",
+    "sign": -1
+   }
+  ]
+ },
+ "joints": [
+  {
+   "name": "thumb_cmc_flex",
+   "index": 0,
+   "lower": -0.349066,
+   "upper": 0.959931,
+   "group": "thumb",
+   "optional": false
+  },
+  {
+   "name": "thumb_cmc_abd",
+   "index": 1,
+   "lower": -0.174533,
+   "upper": 1.047198,
+   "group": "thumb",
+   "optional": false
+  },
+  {
+   "name": "thumb_mcp_flex",
+   "index": 2,
+   "lower": -0.174533,
+   "upper": 1.047198,
+   "group": "thumb",
+   "optional": false
+  },
+  {
+   "name": "thumb_ip_flex",
+   "index": 3,
+   "lower": -0.261799,
+   "upper": 1.396263,
+   "group": "thumb",
+   "optional": false
+  },
+  {
+   "name": "index_mcp_flex",
+   "index": 4,
+   "lower": -0.523599,
+   "upper": 1.570796,
+   "group": "index",
+   "optional": false
+  },
+  {
+   "name": "index_mcp_abd",
+   "index": 5,
+   "lower": -0.349066,
+   "upper": 0.436332,
+   "group": "index",
+   "optional": false
+  },
+  {
+   "name": "index_pip_flex",
+   "index": 6,
+   "lower": 0.0,
+   "upper": 1.919862,
+   "group": "index",
+   "optional": false
+  },
+  {
+   "name": "index_dip_flex",
+   "index": 7,
+   "lower": -0.174533,
+   "upper": 1.570796,
+   "group": "index",
+   "optional": false
+  },
+  {
+   "name": "middle_mcp_flex",
+   "index": 8,
+   "lower": -0.523599,
+   "upper": 1.570796,
+   "group": "middle",
+   "optional": false
+  },
+  {
+   "name": "middle_mcp_abd",
+   "index": 9,
+   "lower": -0.349066,
+   "upper": 0.436332,
+   "group": "middle",
+   "optional": false
+  },
+  {
+   "name": "middle_pip_flex",
+   "index": 10,
+   "lower": 0.0,
+   "upper": 1.919862,
+   "group": "middle",
+   "optional": false
+  },
+  {
+   "name": "middle_dip_flex",
+   "index": 11,
+   "lower": -0.174533,
+   "upper": 1.570796,
+   "group": "middle",
+   "optional": false
+  },
+  {
+   "name": "ring_mcp_flex",
+   "index": 12,
+   "lower": -0.523599,
+   "upper": 1.570796,
+   "group": "ring",
+   "optional": false
+  },
+  {
+   "name": "ring_mcp_abd",
+   "index": 13,
+   "lower": -0.349066,
+   "upper": 0.436332,
+   "group": "ring",
+   "optional": false
+  },
+  {
+   "name": "ring_pip_flex",
+   "index": 14,
+   "lower": 0.0,
+   "upper": 1.919862,
+   "group": "ring",
+   "optional": false
+  },
+  {
+   "name": "ring_dip_flex",
+   "index": 15,
+   "lower": -0.174533,
+   "upper": 1.570796,
+   "group": "ring",
+   "optional": false
+  },
+  {
+   "name": "pinky_mcp_flex",
+   "index": 16,
+   "lower": -0.523599,
+   "upper": 1.570796,
+   "group": "pinky",
+   "optional": false
+  },
+  {
+   "name": "pinky_mcp_abd",
+   "index": 17,
+   "lower": -0.349066,
+   "upper": 0.436332,
+   "group": "pinky",
+   "optional": false
+  },
+  {
+   "name": "pinky_pip_flex",
+   "index": 18,
+   "lower": 0.0,
+   "upper": 1.919862,
+   "group": "pinky",
+   "optional": false
+  },
+  {
+   "name": "pinky_dip_flex",
+   "index": 19,
+   "lower": -0.174533,
+   "upper": 1.570796,
+   "group": "pinky",
+   "optional": false
+  },
+  {
+   "name": "wrist_flex",
+   "index": 20,
+   "lower": -1.22173,
+   "upper": 1.396263,
+   "group": "wrist",
+   "optional": true
+  },
+  {
+   "name": "wrist_dev",
+   "index": 21,
+   "lower": -0.610865,
+   "upper": 0.436332,
+   "group": "wrist",
+   "optional": true
+  }
+ ],
+ "landmarks": [
+  {
+   "index": 0,
+   "name": "WRIST"
+  },
+  {
+   "index": 1,
+   "name": "THUMB_CMC"
+  },
+  {
+   "index": 2,
+   "name": "THUMB_MCP"
+  },
+  {
+   "index": 3,
+   "name": "THUMB_IP"
+  },
+  {
+   "index": 4,
+   "name": "THUMB_TIP"
+  },
+  {
+   "index": 5,
+   "name": "INDEX_MCP"
+  },
+  {
+   "index": 6,
+   "name": "INDEX_PIP"
+  },
+  {
+   "index": 7,
+   "name": "INDEX_DIP"
+  },
+  {
+   "index": 8,
+   "name": "INDEX_TIP"
+  },
+  {
+   "index": 9,
+   "name": "MIDDLE_MCP"
+  },
+  {
+   "index": 10,
+   "name": "MIDDLE_PIP"
+  },
+  {
+   "index": 11,
+   "name": "MIDDLE_DIP"
+  },
+  {
+   "index": 12,
+   "name": "MIDDLE_TIP"
+  },
+  {
+   "index": 13,
+   "name": "RING_MCP"
+  },
+  {
+   "index": 14,
+   "name": "RING_PIP"
+  },
+  {
+   "index": 15,
+   "name": "RING_DIP"
+  },
+  {
+   "index": 16,
+   "name": "RING_TIP"
+  },
+  {
+   "index": 17,
+   "name": "PINKY_MCP"
+  },
+  {
+   "index": 18,
+   "name": "PINKY_PIP"
+  },
+  {
+   "index": 19,
+   "name": "PINKY_DIP"
+  },
+  {
+   "index": 20,
+   "name": "PINKY_TIP"
+  }
+ ],
+ "chains": [
+  {
+   "name": "thumb",
+   "base_landmark": 1,
+   "base_position": [
+    0.02,
+    0.022,
+    0.008
+   ],
+   "rest_y": [
+    0.55,
+    0.78,
+    0.3
+   ],
+   "rest_z_hint": [
+    -0.85,
+    0.25,
+    0.45
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_cmc_abd",
+       "sign": -1
+      },
+      {
+       "axis": "x",
+       "joint": "thumb_cmc_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.045,
+     "landmark": 2
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "thumb_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.032,
+     "landmark": 3
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "thumb_ip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.026,
+     "landmark": 4
+    }
+   ]
+  },
+  {
+   "name": "index",
+   "base_landmark": 5,
+   "base_position": [
+    0.024,
+    0.084,
+    0.0
+   ],
+   "rest_y": [
+    0.1,
+    1,
+    0
+   ],
+   "rest_z_hint": [
+    0,
+    0,
+    1
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "index_mcp_abd",
+       "sign": -1
+      },
+      {
+       "axis": "x",
+       "joint": "index_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.04,
+     "landmark": 6
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "index_pip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.024,
+     "landmark": 7
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "index_dip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.021,
+     "landmark": 8
+    }
+   ]
+  },
+  {
+   "name": "middle",
+   "base_landmark": 9,
+   "base_position": [
+    0.002,
+    0.088,
+    0.0
+   ],
+   "rest_y": [
+    0.0,
+    1,
+    0
+   ],
+   "rest_z_hint": [
+    0,
+    0,
+    1
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "middle_mcp_abd",
+       "sign": -1
+      },
+      {
+       "axis": "x",
+       "joint": "middle_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.045,
+     "landmark": 10
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "middle_pip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.028,
+     "landmark": 11
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "middle_dip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.023,
+     "landmark": 12
+    }
+   ]
+  },
+  {
+   "name": "ring",
+   "base_landmark": 13,
+   "base_position": [
+    -0.017,
+    0.083,
+    0.0
+   ],
+   "rest_y": [
+    -0.08,
+    1,
+    0
+   ],
+   "rest_z_hint": [
+    0,
+    0,
+    1
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "ring_mcp_abd",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "ring_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.042,
+     "landmark": 14
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "ring_pip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.027,
+     "landmark": 15
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "ring_dip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.022,
+     "landmark": 16
+    }
+   ]
+  },
+  {
+   "name": "pinky",
+   "base_landmark": 17,
+   "base_position": [
+    -0.033,
+    0.073,
+    0.0
+   ],
+   "rest_y": [
+    -0.18,
+    1,
+    0
+   ],
+   "rest_z_hint": [
+    0,
+    0,
+    1
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "pinky_mcp_abd",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "pinky_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.033,
+     "landmark": 18
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "pinky_pip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.019,
+     "landmark": 19
+    },
+    {
+     "rotations": [
+      {
+       "axis": "x",
+       "joint": "pinky_dip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.019,
+     "landmark": 20
+    }
+   ]
+  }
+ ],
+ "skeleton_edges": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   14,
+   15
+  ],
+  [
+   15,
+   16
+  ],
+  [
+   13,
+   17
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   0,
+   17
+  ]
+ ],
+ "fingertips": [
+  4,
+  8,
+  12,
+  16,
+  20
+ ],
+ "ring_mount": {
+  "chain": "index",
+  "link": 0,
+  "offset_fraction": 0.5
+ },
+ "presets": {
+  "neutral": {
+   "thumb_cmc_flex": 0.0,
+   "thumb_cmc_abd": 0.0,
+   "thumb_mcp_flex": 0.0,
+   "thumb_ip_flex": 0.0,
+   "index_mcp_flex": 0.0,
+   "index_mcp_abd": 0.0,
+   "index_pip_flex": 0.0,
+   "index_dip_flex": 0.0,
+   "middle_mcp_flex": 0.0,
+   "middle_mcp_abd": 0.0,
+   "middle_pip_flex": 0.0,
+   "middle_dip_flex": 0.0,
+   "ring_mcp_flex": 0.0,
+   "ring_mcp_abd": 0.0,
+   "ring_pip_flex": 0.0,
+   "ring_dip_flex": 0.0,
+   "pinky_mcp_flex": 0.0,
+   "pinky_mcp_abd": 0.0,
+   "pinky_pip_flex": 0.0,
+   "pinky_dip_flex": 0.0,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  },
+  "open": {
+   "thumb_cmc_flex": -0.261799,
+   "thumb_cmc_abd": 0.174533,
+   "thumb_mcp_flex": 0.0,
+   "thumb_ip_flex": 0.0,
+   "index_mcp_flex": 0.0,
+   "index_mcp_abd": 0.0,
+   "index_pip_flex": 0.0,
+   "index_dip_flex": 0.0,
+   "middle_mcp_flex": 0.0,
+   "middle_mcp_abd": 0.0,
+   "middle_pip_flex": 0.0,
+   "middle_dip_flex": 0.0,
+   "ring_mcp_flex": 0.0,
+   "ring_mcp_abd": 0.0,
+   "ring_pip_flex": 0.0,
+   "ring_dip_flex": 0.0,
+   "pinky_mcp_flex": 0.0,
+   "pinky_mcp_abd": 0.0,
+   "pinky_pip_flex": 0.0,
+   "pinky_dip_flex": 0.0,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  },
+  "fist": {
+   "thumb_cmc_flex": 0.193224,
+   "thumb_cmc_abd": 0.030065,
+   "thumb_mcp_flex": 0.450395,
+   "thumb_ip_flex": 1.228013,
+   "index_mcp_flex": 1.48353,
+   "index_mcp_abd": 0.0,
+   "index_pip_flex": 1.745329,
+   "index_dip_flex": 1.134464,
+   "middle_mcp_flex": 1.53589,
+   "middle_mcp_abd": 0.0,
+   "middle_pip_flex": 1.745329,
+   "middle_dip_flex": 1.134464,
+   "ring_mcp_flex": 1.53589,
+   "ring_mcp_abd": 0.0,
+   "ring_pip_flex": 1.745329,
+   "ring_dip_flex": 1.134464,
+   "pinky_mcp_flex": 1.53589,
+   "pinky_mcp_abd": 0.0,
+   "pinky_pip_flex": 1.745329,
+   "pinky_dip_flex": 1.134464,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  },
+  "point": {
+   "thumb_cmc_flex": 0.098009,
+   "thumb_cmc_abd": 0.091056,
+   "thumb_mcp_flex": 1.036456,
+   "thumb_ip_flex": 0.944052,
+   "index_mcp_flex": 0.0,
+   "index_mcp_abd": 0.0,
+   "index_pip_flex": 0.0,
+   "index_dip_flex": 0.0,
+   "middle_mcp_flex": 1.53589,
+   "middle_mcp_abd": 0.0,
+   "middle_pip_flex": 1.745329,
+   "middle_dip_flex": 1.134464,
+   "ring_mcp_flex": 1.53589,
+   "ring_mcp_abd": 0.0,
+   "ring_pip_flex": 1.745329,
+   "ring_dip_flex": 1.134464,
+   "pinky_mcp_flex": 1.53589,
+   "pinky_mcp_abd": 0.0,
+   "pinky_pip_flex": 1.745329,
+   "pinky_dip_flex": 1.134464,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  },
+  "spread": {
+   "thumb_cmc_flex": -0.349066,
+   "thumb_cmc_abd": 0.261799,
+   "thumb_mcp_flex": 0.0,
+   "thumb_ip_flex": 0.0,
+   "index_mcp_flex": 0.0,
+   "index_mcp_abd": 0.314159,
+   "index_pip_flex": 0.0,
+   "index_dip_flex": 0.0,
+   "middle_mcp_flex": 0.0,
+   "middle_mcp_abd": 0.05236,
+   "middle_pip_flex": 0.0,
+   "middle_dip_flex": 0.0,
+   "ring_mcp_flex": 0.0,
+   "ring_mcp_abd": 0.261799,
+   "ring_pip_flex": 0.0,
+   "ring_dip_flex": 0.0,
+   "pinky_mcp_flex": 0.0,
+   "pinky_mcp_abd": 0.436332,
+   "pinky_pip_flex": 0.0,
+   "pinky_dip_flex": 0.0,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  },
+  "pinch": {
+   "thumb_cmc_flex": 0.545474,
+   "thumb_cmc_abd": 0.023425,
+   "thumb_mcp_flex": 0.005847,
+   "thumb_ip_flex": -0.002252,
+   "index_mcp_flex": 0.610865,
+   "index_mcp_abd": 0.0,
+   "index_pip_flex": 0.785398,
+   "index_dip_flex": 0.436332,
+   "middle_mcp_flex": 0.349066,
+   "middle_mcp_abd": 0.0,
+   "middle_pip_flex": 0.523599,
+   "middle_dip_flex": 0.261799,
+   "ring_mcp_flex": 0.436332,
+   "ring_mcp_abd": 0.0,
+   "ring_pip_flex": 0.610865,
+   "ring_dip_flex": 0.261799,
+   "pinky_mcp_flex": 0.523599,
+   "pinky_mcp_abd": 0.0,
+   "pinky_pip_flex": 0.698132,
+   "pinky_dip_flex": 0.349066,
+   "wrist_flex": 0.0,
+   "wrist_dev": 0.0
+  }
+ }
+}

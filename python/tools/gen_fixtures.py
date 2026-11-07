@@ -1,0 +1,101 @@
+"""Generate parity fixtures + synthetic sample data from the Python reference.
+
+  python tools/gen_fixtures.py          # write files
+  python tools/gen_fixtures.py --check  # fail if files are stale (used by tests/CI)
+
+Outputs:
+  spec/fixtures/parity_cases.json      FK landmarks + frames for representative configs
+  spec/fixtures/metrics_cases.json     metric values for a synthetic comparison
+  web/public/samples/synthetic_preset_tour.json   pose-comparison sample (SYNTHETIC)
+"""
+from __future__ import annotations
+import json, math, sys
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "python"))
+from gesture_os import HandModel, synthetic, metrics  # noqa: E402
+from gesture_os.schema import comparison_to_json  # noqa: E402
+
+
+def r(x):
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), 12)
+
+
+def cases(model: HandModel):
+    names = model.joint_names
+    lim = model.spec.limits
+    rng = np.random.default_rng(1234)
+    out = []
+    for p in model.spec.presets:
+        for hand in ("right", "left"):
+            out.append({"id": f"preset:{p}:{hand}", "q": model.preset(p), "handedness": hand, "wrist_enabled": False})
+    for j in names:  # each joint at both limits, one at a time
+        for side, k in (("lower", 0), ("upper", 1)):
+            q = {n: 0.0 for n in names}
+            q[j] = lim[j][k]
+            out.append({"id": f"limit:{j}:{side}", "q": q, "handedness": "right", "wrist_enabled": j.startswith("wrist")})
+    for i in range(12):
+        q = {n: float(rng.uniform(*lim[n])) for n in names}
+        hand = "left" if i % 2 else "right"
+        cal = {"scale": float(rng.uniform(0.85, 1.15))}
+        root = {"position": rng.uniform(-0.2, 0.2, 3).tolist(),
+                "quaternion_wxyz": rng.normal(size=4).tolist()} if i % 3 == 0 else None
+        out.append({"id": f"random:{i}", "q": q, "handedness": hand, "wrist_enabled": i % 2 == 0,
+                    "calibration": cal, "root": root})
+    q = model.preset("fist"); q["index_pip_flex"] = None; q["thumb_cmc_abd"] = None
+    out.append({"id": "missing:index_pip+thumb_cmc_abd", "q": q, "handedness": "right", "wrist_enabled": False})
+    q = model.preset("open"); q["wrist_flex"] = None
+    out.append({"id": "missing:wrist_flex", "q": q, "handedness": "right", "wrist_enabled": True})
+    cal = {"scale": 1.0, "segment_lengths": {"middle": [0.05, 0.03, 0.025]}}
+    out.append({"id": "calibration:segment_override", "q": model.preset("point"), "handedness": "right",
+                "wrist_enabled": False, "calibration": cal})
+    for c in out:
+        res = model.forward(c["q"], c["handedness"], c["wrist_enabled"], c.get("calibration"), c.get("root"))
+        c["q"] = {k: r(v) for k, v in c["q"].items()}
+        c["expected"] = {
+            "landmarks": [[r(v) for v in row] if ok else None for row, ok in zip(res.landmarks, res.valid)],
+            "frames": {k: {"R": [[r(v) for v in row] for row in R], "p": [r(v) for v in p]} for k, (R, p) in sorted(res.frames.items())},
+        }
+    return out
+
+
+def build(model: HandModel) -> dict[Path, str]:
+    files = {}
+    pc = {"schema": "gesture-os/parity-fixtures@1", "model_version": model.spec.raw["model_version"],
+          "tolerance_m": 1e-9, "cases": cases(model)}
+    files[ROOT / "spec/fixtures/parity_cases.json"] = json.dumps(pc, indent=0)
+
+    ref = synthetic.preset_tour(model)
+    ref.provenance.created = "fixture"
+    pred = synthetic.noisy_prediction(model, ref)
+    pred.provenance.created = "fixture"
+    cmp = comparison_to_json(ref, pred, label="Synthetic preset tour — reference vs. artificial noisy estimate")
+    files[ROOT / "web/public/samples/synthetic_preset_tour.json"] = json.dumps(cmp, indent=0)
+    ev = metrics.evaluate_sequences(model, ref, pred)
+    files[ROOT / "spec/fixtures/metrics_cases.json"] = json.dumps(
+        {"schema": "gesture-os/metrics-fixtures@1", "input": "web/public/samples/synthetic_preset_tour.json",
+         "tolerance": 1e-9, "aggregate": ev["aggregate"], "per_frame": ev["per_frame"]}, indent=0)
+    return files
+
+
+def main():
+    files = build(HandModel())
+    check = "--check" in sys.argv
+    stale = []
+    for p, txt in files.items():
+        if check:
+            if not p.exists() or p.read_text() != txt:
+                stale.append(str(p.relative_to(ROOT)))
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(txt)
+            print("wrote", p.relative_to(ROOT), f"{len(txt)//1024} KiB")
+    if stale:
+        print("STALE fixtures (run python tools/gen_fixtures.py):", *stale, sep="\n  ")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

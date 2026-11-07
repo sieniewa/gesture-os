@@ -1,0 +1,145 @@
+"""Forward kinematics — reference implementation of spec/hand_model.json.
+
+Units: metres, radians. Landmarks follow the MediaPipe 21-point indexing.
+Missing joint values (None / NaN / absent key) are *never* substituted: every
+landmark downstream of a missing joint is reported invalid (NaN, valid=False).
+"""
+from __future__ import annotations
+import math
+from dataclasses import dataclass, field
+from typing import Mapping, Sequence
+import numpy as np
+
+from .spec import HandSpec, load_spec
+from .rotations import rot, basis_from, quat_to_matrix, MIRROR_X
+
+N_LANDMARKS = 21
+
+
+@dataclass
+class FKResult:
+    landmarks: np.ndarray            # (21, 3) world coordinates, NaN where invalid
+    valid: np.ndarray                # (21,) bool
+    frames: dict[str, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)  # name -> (R, p) in world
+    handedness: str = "right"
+
+    def wrist_relative(self) -> np.ndarray:
+        return self.landmarks - self.landmarks[0]
+
+
+def _is_missing(v) -> bool:
+    return v is None or (isinstance(v, float) and math.isnan(v))
+
+
+class HandModel:
+    def __init__(self, spec: HandSpec | None = None):
+        self.spec = spec or load_spec()
+        self.joint_names = self.spec.joint_names
+
+    # ---- joint vector helpers -------------------------------------------------
+    def to_dict(self, q) -> dict[str, float | None]:
+        if isinstance(q, Mapping):
+            return {n: q.get(n) for n in self.joint_names}
+        arr = list(q)
+        if len(arr) not in (20, 22):
+            raise ValueError("joint vector must have 20 or 22 entries")
+        out = {n: (None if _is_missing(float(v)) else float(v)) for n, v in zip(self.joint_names, arr)}
+        if len(arr) == 20:
+            out.update({n: None for n in self.spec.wrist_joint_names})
+        return out
+
+    def to_array(self, q) -> np.ndarray:
+        d = self.to_dict(q)
+        return np.array([np.nan if d[n] is None else d[n] for n in self.joint_names])
+
+    def preset(self, name: str) -> dict[str, float]:
+        return dict(self.spec.presets[name])
+
+    def clamp(self, q) -> dict[str, float | None]:
+        lim = self.spec.limits
+        return {n: (None if v is None else min(max(v, lim[n][0]), lim[n][1])) for n, v in self.to_dict(q).items()}
+
+    # ---- forward kinematics ---------------------------------------------------
+    def forward(self, q, handedness: str = "right", wrist_enabled: bool = False,
+                calibration: Mapping | None = None, root: Mapping | None = None) -> FKResult:
+        if handedness not in ("right", "left"):
+            raise ValueError("handedness must be 'right' or 'left'")
+        qd = self.to_dict(q)
+        cal = calibration or {}
+        scale = float(cal.get("scale", 1.0))
+        seg_override = cal.get("segment_lengths", {}) or {}
+
+        L = np.full((N_LANDMARKS, 3), np.nan)
+        V = np.zeros(N_LANDMARKS, dtype=bool)
+        frames: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+
+        # wrist / palm frame (canonical right-hand coordinates, forearm frame)
+        R_palm = np.eye(3)
+        palm_ok = True
+        if wrist_enabled:
+            for r in self.spec.raw["wrist"]["rotations"]:
+                v = qd[r["joint"]]
+                if _is_missing(v):
+                    palm_ok = False
+                    break
+                R_palm = R_palm @ rot(r["axis"], r["sign"] * v)
+        L[0] = 0.0
+        V[0] = True
+        frames["forearm"] = (np.eye(3), np.zeros(3))
+        if palm_ok:
+            frames["palm"] = (R_palm.copy(), np.zeros(3))
+
+        for ch in self.spec.chains:
+            if not palm_ok:
+                break
+            name = ch["name"]
+            lengths = seg_override.get(name) or [lk["length"] for lk in ch["links"]]
+            R = R_palm @ basis_from(ch["rest_y"], ch["rest_z_hint"])
+            p = R_palm @ (scale * np.asarray(ch["base_position"], dtype=float))
+            L[ch["base_landmark"]] = p
+            V[ch["base_landmark"]] = True
+            frames[f"{name}.base"] = (R.copy(), p.copy())
+            for k, lk in enumerate(ch["links"]):
+                ok = True
+                for r in lk["rotations"]:
+                    v = qd[r["joint"]]
+                    if _is_missing(v):
+                        ok = False
+                        break
+                    R = R @ rot(r["axis"], r["sign"] * v)
+                if not ok:
+                    break  # this and all distal landmarks remain invalid
+                frames[f"{name}.{k}"] = (R.copy(), p.copy())
+                p = p + R @ np.array([0.0, scale * float(lengths[k]), 0.0])
+                L[lk["landmark"]] = p
+                V[lk["landmark"]] = True
+
+        rm = self.spec.raw["ring_mount"]
+        key = f"{rm['chain']}.{rm['link']}"
+        if key in frames:
+            ch = next(c for c in self.spec.chains if c["name"] == rm["chain"])
+            lengths = seg_override.get(ch["name"]) or [lk["length"] for lk in ch["links"]]
+            Rr, pr = frames[key]
+            frames["ring"] = (Rr.copy(), pr + Rr @ np.array([0.0, scale * lengths[rm["link"]] * rm["offset_fraction"], 0.0]))
+
+        # handedness mirror then root transform
+        R_root = np.eye(3)
+        t_root = np.zeros(3)
+        if root:
+            if "quaternion_wxyz" in root:
+                R_root = quat_to_matrix(root["quaternion_wxyz"])
+            t_root = np.asarray(root.get("position", [0, 0, 0]), dtype=float)
+        M = MIRROR_X if handedness == "left" else np.eye(3)
+        Lw = (R_root @ (M @ L.T)).T + t_root
+        Lw[~V] = np.nan
+        fw = {}
+        for k, (Rf, pf) in frames.items():
+            fw[k] = (R_root @ (M @ Rf @ M), R_root @ (M @ pf) + t_root)
+        return FKResult(landmarks=Lw, valid=V, frames=fw, handedness=handedness)
+
+    def segment_lengths(self, res: FKResult) -> dict[tuple[int, int], float]:
+        out = {}
+        for a, b in self.spec.edges:
+            if res.valid[a] and res.valid[b]:
+                out[(a, b)] = float(np.linalg.norm(res.landmarks[a] - res.landmarks[b]))
+        return out
