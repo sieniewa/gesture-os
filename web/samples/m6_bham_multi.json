@@ -1,0 +1,462 @@
+{
+ "schema": "gesture-os/bham-multi@1",
+ "milestone": "M6",
+ "evidence_level": "R1",
+ "participants_total": 4,
+ "participants_usable": 4,
+ "usable_rule": "min thumb-cluster valid fraction over RoM_Th tasks >= 0.9",
+ "rows": [
+  {
+   "participant": "B002",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 19,
+    "IP": 19
+   },
+   "rigid_rms_prox_p50_mm": 1.2475755607076304,
+   "mcp_explained": 0.9629590913816224,
+   "ip_explained": 0.9518688732581314,
+   "mcp_incl": 18.2049867243544,
+   "ip_incl": 11.392762538299124,
+   "mcp_ip_angle": 12.698779761468783,
+   "seg_mc_mm": 44.20608299029673,
+   "seg_prox_mm": 34.44285347386714,
+   "k": 1.5227054283273556,
+   "cmc_heldout_task": {
+    "K0": 3.831100957226069,
+    "K": 0.9263875826830972,
+    "Free": 1.1959844673243376,
+    "FreeK": 0.8102344460534542
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.3981823137480243,
+    "K": 1.1419577544255173,
+    "Free": 1.2174169041917062,
+    "FreeK": 1.1054993923216192
+   },
+   "hinge_heldout_task": {
+    "C": 8.643371330547298,
+    "Beff": 6.489396610347131,
+    "Eeff": 5.667403210928979
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 8.152264571223714,
+    "Beff": 4.473862973987997,
+    "Eeff": 2.5063677084331513
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.824305192930245,
+    "Beff": 6.499048387988201,
+    "Eeff": 6.499020926311414
+   },
+   "bootstrap": {
+    "mcp_incl_ci": [
+     17.220853801948454,
+     19.297145191418622
+    ],
+    "ip_incl_ci": [
+     10.18660748967492,
+     11.707061424601928
+    ],
+    "mcp_ip_ci": [
+     10.708243604529303,
+     15.304187881874785
+    ],
+    "k_ci": [
+     1.5115596449303386,
+     1.5324485736698232
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 7,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 7
+    }
+   },
+   "ik_flags": [
+    "RoM_Ind_ABAD:cmc_abduction",
+    "RoM_Ind_ABAD:cmc_flexion",
+    "RoM_Th_FE:ip_flexion"
+   ]
+  },
+  {
+   "participant": "B003",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 15,
+    "IP": 15
+   },
+   "rigid_rms_prox_p50_mm": 1.028985702142203,
+   "mcp_explained": 0.9572476857925045,
+   "ip_explained": 0.9460123659359839,
+   "mcp_incl": 22.958952190842652,
+   "ip_incl": 18.162471842708328,
+   "mcp_ip_angle": 8.252898754770044,
+   "seg_mc_mm": 56.741899546511206,
+   "seg_prox_mm": 38.02036425859225,
+   "k": 0.5821314315245838,
+   "cmc_heldout_task": {
+    "K0": 2.784863210093579,
+    "K": 3.3335775302300243,
+    "Free": 1.7887836277018578,
+    "FreeK": 1.4383548930249543
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.255513183839075,
+    "K": 2.6307514457043593,
+    "Free": 1.884792084004822,
+    "FreeK": 1.646224333230204
+   },
+   "hinge_heldout_task": {
+    "C": 13.50819719556925,
+    "Beff": 8.833011147938498,
+    "Eeff": 7.051600367754143
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 15.482095128478763,
+    "Beff": 6.783032666428589,
+    "Eeff": 2.3103305497121545
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 12.138000398765579,
+    "Beff": 8.132449239781998,
+    "Eeff": 8.132345739344988
+   },
+   "bootstrap": {
+    "mcp_incl_ci": [
+     23.234387028710955,
+     24.364405759331863
+    ],
+    "ip_incl_ci": [
+     16.09639765352902,
+     18.08944819688688
+    ],
+    "mcp_ip_ci": [
+     7.956336042246092,
+     9.422136074626916
+    ],
+    "k_ci": [
+     0.46458701187670703,
+     0.6361224481001807
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 5,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "ik_flags": []
+  },
+  {
+   "participant": "B005",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 23,
+    "IP": 23
+   },
+   "rigid_rms_prox_p50_mm": 0.9271963206405034,
+   "mcp_explained": 0.9279058374744061,
+   "ip_explained": 0.9462293447855274,
+   "mcp_incl": 18.08907161183423,
+   "ip_incl": 6.490685618557379,
+   "mcp_ip_angle": 13.559171079121956,
+   "seg_mc_mm": 44.7092264897933,
+   "seg_prox_mm": 31.083624913137477,
+   "k": -0.9681035537292416,
+   "cmc_heldout_task": {
+    "K0": 5.373230939913724,
+    "K": 2.6560403017048158,
+    "Free": 1.9452856876092743,
+    "FreeK": 1.790988711228744
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.681867262299951,
+    "K": 2.2348844958715945,
+    "Free": 1.3717077312962995,
+    "FreeK": 1.3499391680774488
+   },
+   "hinge_heldout_task": {
+    "C": 8.22261495863044,
+    "Beff": 7.455808141998433,
+    "Eeff": 6.960960201542661
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 8.175890883146163,
+    "Beff": 5.569860966167117,
+    "Eeff": 1.904176102963977
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.46704222362306,
+    "Beff": 8.255554893797274,
+    "Eeff": 8.255320377634487
+   },
+   "bootstrap": null,
+   "ik_flags": [
+    "RoM_Th_Opp_Base:ip_flexion"
+   ]
+  },
+  {
+   "participant": "B006",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 15,
+    "IP": 15
+   },
+   "rigid_rms_prox_p50_mm": 0.7362425949049786,
+   "mcp_explained": 0.9327425158302843,
+   "ip_explained": 0.986774222629842,
+   "mcp_incl": 31.654803598011355,
+   "ip_incl": 9.076819423118351,
+   "mcp_ip_angle": 31.564037114059058,
+   "seg_mc_mm": 55.842275564632175,
+   "seg_prox_mm": 36.829918679807356,
+   "k": 0.16663180009519757,
+   "cmc_heldout_task": {
+    "K0": 4.883628086996953,
+    "K": 5.029289301120924,
+    "Free": 3.710849754170711,
+    "FreeK": 2.953798178718332
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.4150489113524967,
+    "K": 3.2861018550861987,
+    "Free": 2.548699841897759,
+    "FreeK": 2.3215107050928765
+   },
+   "hinge_heldout_task": {
+    "C": 10.014168400730766,
+    "Beff": 5.821214968736145,
+    "Eeff": 3.0138771803067868
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 14.867003525887288,
+    "Beff": 6.54979111724539,
+    "Eeff": 1.91359166561969
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 6.685282285470225,
+    "Beff": 3.128488103126055,
+    "Eeff": 3.128445959326225
+   },
+   "bootstrap": {
+    "mcp_incl_ci": [
+     29.538998991619305,
+     31.514304162830282
+    ],
+    "ip_incl_ci": [
+     9.059571068230287,
+     10.044302052580088
+    ],
+    "mcp_ip_ci": [
+     29.614247657430422,
+     33.383514784439825
+    ],
+    "k_ci": [
+     0.1430865422735113,
+     0.3681271013252877
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 4,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 4
+    }
+   },
+   "ik_flags": []
+  }
+ ],
+ "summary": {
+  "mcp_incl": {
+   "n_participants": 4,
+   "median": 20.581969457598525,
+   "iqr": [
+    18.176007946224356,
+    25.132915042634828
+   ],
+   "mean": 22.72695353126066,
+   "mean_ci95_participant_bootstrap": [
+    18.147029168094313,
+    28.292349379597116
+   ],
+   "min": 18.08907161183423,
+   "max": 31.654803598011355
+  },
+  "ip_incl": {
+   "n_participants": 4,
+   "median": 10.234790980708738,
+   "iqr": [
+    8.430285971978108,
+    13.085189864401425
+   ],
+   "mean": 11.280684855670795,
+   "mean_ci95_participant_bootstrap": [
+    7.716204848492815,
+    15.891058737810834
+   ],
+   "min": 6.490685618557379,
+   "max": 18.162471842708328
+  },
+  "mcp_ip_angle": {
+   "n_participants": 4,
+   "median": 13.128975420295369,
+   "iqr": [
+    11.587309509794098,
+    18.060387587856233
+   ],
+   "mean": 16.51872167735496,
+   "mean_ci95_participant_bootstrap": [
+    9.579466835858021,
+    26.84772277591149
+   ],
+   "min": 8.252898754770044,
+   "max": 31.564037114059058
+  },
+  "k": {
+   "n_participants": 4,
+   "median": 0.3743816158098907,
+   "iqr": [
+    -0.11705203836091221,
+    0.8172749307252767
+   ],
+   "mean": 0.32584127655447387,
+   "mean_ci95_participant_bootstrap": [
+    -0.5805448074157853,
+    1.183687021269316
+   ],
+   "min": -0.9681035537292416,
+   "max": 1.5227054283273556
+  },
+  "mcp_explained": {
+   "n_participants": 4,
+   "median": 0.9449951008113944,
+   "iqr": [
+    0.9315333462413148,
+    0.9586755371897839
+   ],
+   "mean": 0.9452137826197043,
+   "mean_ci95_participant_bootstrap": [
+    0.9303241766523452,
+    0.9601033885870635
+   ],
+   "min": 0.9279058374744061,
+   "max": 0.9629590913816224
+  },
+  "ip_explained": {
+   "n_participants": 4,
+   "median": 0.9490491090218294,
+   "iqr": [
+    0.9461751000731415,
+    0.9605952106010591
+   ],
+   "mean": 0.9577212016523713,
+   "mean_ci95_participant_bootstrap": [
+    0.9461208553607556,
+    0.9766380031687634
+   ],
+   "min": 0.9460123659359839,
+   "max": 0.986774222629842
+  },
+  "seg_mc_mm": {
+   "n_participants": 4,
+   "median": 50.275751027212735,
+   "iqr": [
+    44.583440614919155,
+    56.06718156010193
+   ],
+   "mean": 50.37487114780835,
+   "mean_ci95_participant_bootstrap": [
+    44.457654740045015,
+    56.2920875555717
+   ],
+   "min": 44.20608299029673,
+   "max": 56.741899546511206
+  },
+  "seg_prox_mm": {
+   "n_participants": 4,
+   "median": 35.63638607683725,
+   "iqr": [
+    33.60304633368472,
+    37.12753007450358
+   ],
+   "mean": 35.09419033135105,
+   "mean_ci95_participant_bootstrap": [
+    32.52019835480495,
+    37.4251414691998
+   ],
+   "min": 31.083624913137477,
+   "max": 38.02036425859225
+  },
+  "rigid_rms_prox_p50_mm": {
+   "n_participants": 4,
+   "median": 0.9780910113913532,
+   "iqr": [
+    0.8794578892066222,
+    1.08363316678356
+   ],
+   "mean": 0.9850000445988288,
+   "mean_ci95_participant_bootstrap": [
+    0.8094283717142846,
+    1.1674807506908487
+   ],
+   "min": 0.7362425949049786,
+   "max": 1.2475755607076304
+  }
+ },
+ "wins": {
+  "Beff_better_than_C_heldout_task": 4,
+  "Eeff_better_than_Beff_heldout_task": 4,
+  "Eeff_better_than_Beff_heldout_trials_IP": 0,
+  "K_better_than_K0_heldout_task": 2,
+  "k_positive": 3,
+  "mcp_incl_ci_excludes_0": 3,
+  "n_participants": 4
+ },
+ "paired_differences": {
+  "C_minus_Beff_heldout_task_deg": {
+   "mean": 2.9472302541143867,
+   "ci95": [
+    1.4603907684160866,
+    4.434069739812687
+   ]
+  },
+  "Beff_minus_Eeff_heldout_task_deg": {
+   "mean": 1.476397477121909,
+   "ci95": [
+    0.6584206699369619,
+    2.3110016911765565
+   ]
+  },
+  "K0_minus_K_cmc_heldout_task_deg": {
+   "mean": 1.2318821196228658,
+   "ci95": [
+    -0.3471877671302084,
+    2.81095200637594
+   ]
+  }
+ },
+ "disclaimer": "Skin-marker optical mocap + OpenSim-independent functional fits; R1 until marker/IK uncertainty is documented. Participant sample from BHaM (healthy adults); not a population estimate for product use; no model promotion."
+}

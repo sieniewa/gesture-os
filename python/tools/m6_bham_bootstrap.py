@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "python"))
 from gesture_os.datasets import bham_thumb as T  # noqa: E402
 
 D = math.degrees
+PSEUDO_TRIAL_TASKS: set = set()
 NOTE = "**Scope of these intervals.** Trials are resampled; the functional metacarpal axis, the SCoRE centres and the palm frame are held at their point estimates, and each k refit uses one start from the point solution. The intervals therefore express trial-to-trial repeatability within one participant and one session. They are not between-person variability, and they are not measurement accuracy. The narrow k interval means only that B002's trials agree with each other under this model structure."
 AX_TASKS = ("RoM_Th_FE", "RoM_Th_Opp_Tip", "RoM_Th_Opp_Base")
 CMC_TASKS = ("RoM_Th_FE", "RoM_Th_ABAD_Palmar", "RoM_Th_ABAD_Radial", "RoM_Th_Opp_Tip")
@@ -29,7 +30,13 @@ def ang(a, b):
 
 
 def trials(tm, n):
+    """Trials from the source TrialBounds; if the source has none, six contiguous time-disjoint blocks are used and the task is
+    recorded in PSEUDO_TRIAL_TASKS (labelled 'pseudo-trials, no TrialBounds in source')."""
     tb = tm.get("TrialBounds")
+    if not isinstance(tb, list) or len(tb) < 7:
+        PSEUDO_TRIAL_TASKS.add(tm.get("TaskName", "?"))
+        e = np.linspace(0, n, 7).astype(int)
+        return [(int(e[i]), int(e[i + 1])) for i in range(6)]
     rows = np.array([float(x) for x in tb]).reshape(-1, 7)
     return [(max(0, int(r[1]) - 1), min(n, int(r[4]))) for r in rows]
 
@@ -40,12 +47,25 @@ def main():
     z = np.load(a.subset + ".npz"); meta = json.load(open(a.subset + ".json")); pid = meta["participant"]
     mk = meta["tasks"]["Static_Calibration"]["FilteredTrajectories"]["attrs"]["Markers"]
     mi = {m: i for i, m in enumerate(mk)}
-    S = np.array([-1.0, 1, 1])                                     # B002 is a left hand (M5 check) -> explicit reflection
-    X = {t: z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(mk), 3) / 1000.0 * S for t in set(AX_TASKS + CMC_TASKS + ("Static_Calibration",))}
-    st = np.nanmean(X["Static_Calibration"], axis=0)
+    X = {t: z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(mk), 3) / 1000.0 for t in set(AX_TASKS + CMC_TASKS + ("Static_Calibration",))}
     idx = {g: [mi[m] for m in names] for g, names in T.GROUPS.items()}
-    tpl = {g: st[idx[g]] for g in idx}
-    P = T.palm_frame({m: st[mi[m]] for m in ("Radius", "Ulna", "3DistMC", "2DistMC", "5DistMC")})
+
+    def setup():
+        st_ = np.nanmean(X["Static_Calibration"], axis=0)
+        return st_, {g: st_[idx[g]] for g in idx}, T.palm_frame({m: st_[mi[m]] for m in ("Radius", "Ulna", "3DistMC", "2DistMC", "5DistMC")})
+    st, tpl, P = setup()
+    # hand side as in m5_bham_thumb: opposition must move the distal thumb cluster toward +z (palmar) of the right-hand frame
+    dz = float(np.nanmean((np.nanmean(X["RoM_Th_Opp_Tip"][:, idx["Dist"]], axis=1) - np.nanmean(tpl["Dist"], axis=0)) @ P[:, 2]))
+    reflected = dz < 0
+    _hs = ROOT / "web/samples/m6_bham_handside.json"                    # two-cue decision (opposition + index flexion), if available
+    HAND_DECISION = None
+    if _hs.exists():
+        HAND_DECISION = json.loads(_hs.read_text()).get(pid)
+        if HAND_DECISION and HAND_DECISION.get("side"):
+            reflected = HAND_DECISION["side"] == "left"
+    if reflected:                                                  # left hand -> canonical right by explicit reflection
+        X = {t: v * np.array([-1.0, 1, 1]) for t, v in X.items()}
+        st, tpl, P = setup()
     poses = {t: {g: T.segment_poses(X[t], idx[g], tpl[g]) for g in idx} for t in X if t != "Static_Calibration"}
     rel = {t: {"MCP": T.relative(poses[t]["MC"], poses[t]["Prox"])[0], "IP": T.relative(poses[t]["Prox"], poses[t]["Dist"])[0],
                "CMC": T.relative(poses[t]["palm"], poses[t]["MC"])[0]} for t in poses}
@@ -87,7 +107,8 @@ def main():
             "point": k0, "ci95": [float(np.percentile(ks, 2.5)), float(np.percentile(ks, 97.5))], "sd": float(np.std(ks, ddof=1)),
             "m5_naive_gauss_newton_sd": 0.02, "convention": __doc__.split("k convention")[1].split('"""')[0].strip()}
     out = {"schema": "gesture-os/bham-bootstrap@1", "milestone": "M6", "participant": pid, "evidence_level": "R1",
-           "resampling_unit": "trial", "axes": axes, "cmc_k": kres,
+           "hand_reflected_to_canonical_right": bool(reflected), "hand_decision": HAND_DECISION,
+           "resampling_unit": "trial", "axes": axes, "cmc_k": kres, "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
            "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
            "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."}
     (ROOT / f"web/samples/m6_bham_bootstrap_{pid}.json").write_text(json.dumps(out, indent=1))
@@ -101,7 +122,9 @@ def main():
              + ", ".join(f"{t} {n}" for t, n in kres["n_trials"].items()) + f" | {kres['reps']} |")
     L += ["", f"Axis-direction deviation (95th percentile of bootstrap axes from the point estimate): MCP {axes['axis_direction_deviation_p95_deg']['mcp']:.1f}°, "
           f"IP {axes['axis_direction_deviation_p95_deg']['ip']:.1f}°.", "", f"k convention: {kres['convention']}", "", NOTE]
-    (ROOT / "docs/reports/m6-bham-bootstrap.md").write_text("\n".join(L) + "\n")
+    name = "m6-bham-bootstrap.md" if pid == "B002" else f"bham/m6-bham-bootstrap-{pid}.md"
+    (ROOT / "docs/reports" / name).parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/reports" / name).write_text("\n".join(L) + "\n")
     print("done")
 
 

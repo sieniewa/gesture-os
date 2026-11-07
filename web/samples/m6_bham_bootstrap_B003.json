@@ -1,0 +1,61 @@
+{
+ "schema": "gesture-os/bham-bootstrap@1",
+ "milestone": "M6",
+ "participant": "B003",
+ "evidence_level": "R1",
+ "hand_reflected_to_canonical_right": true,
+ "resampling_unit": "trial",
+ "axes": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 5,
+   "RoM_Th_Opp_Tip": 5,
+   "RoM_Th_Opp_Base": 5
+  },
+  "reps": 40,
+  "point": {
+   "mcp_incl": 23.81447936973278,
+   "ip_incl": 17.31888047035727,
+   "mcp_ip": 8.673938129618707
+  },
+  "ci95": {
+   "mcp_incl": [
+    23.234387028710955,
+    24.364405759331863
+   ],
+   "ip_incl": [
+    16.09639765352902,
+    18.08944819688688
+   ],
+   "mcp_ip": [
+    7.956336042246092,
+    9.422136074626916
+   ]
+  },
+  "axis_direction_deviation_p95_deg": {
+   "mcp": 0.8996321707757594,
+   "ip": 1.5357434516737032
+  }
+ },
+ "cmc_k": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 5,
+   "RoM_Th_ABAD_Palmar": 5,
+   "RoM_Th_ABAD_Radial": 5,
+   "RoM_Th_Opp_Tip": 5
+  },
+  "reps": 20,
+  "frames_per_fit": 203,
+  "point": 0.556794552244485,
+  "ci95": [
+   0.46458701187670703,
+   0.6361224481001807
+  ],
+  "sd": 0.04925889906466446,
+  "m5_naive_gauss_newton_sd": 0.02,
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+ },
+ "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
+ "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+}

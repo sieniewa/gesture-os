@@ -1,0 +1,162 @@
+{
+ "B002": {
+  "opp_dz_m": -0.07383611079525242,
+  "index_flex_dz_m": -0.0893712346225415,
+  "side": "left",
+  "decided_by": "index_flexion",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B003": {
+  "opp_dz_m": -0.01918843810016039,
+  "index_flex_dz_m": -0.01575395272028851,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B004": {
+  "opp_dz_m": 0.03353759194064758,
+  "index_flex_dz_m": 0.059825777727207305,
+  "side": "right",
+  "decided_by": "index_flexion",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B005": {
+  "opp_dz_m": 0.048689421369258384,
+  "index_flex_dz_m": 0.02550732354847166,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B006": {
+  "opp_dz_m": -0.0027198900030573634,
+  "index_flex_dz_m": 0.016011505811775975,
+  "side": "right",
+  "decided_by": "index_flexion",
+  "agree": false,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B007": {
+  "opp_dz_m": 0.12892482900524269,
+  "index_flex_dz_m": 0.05589236444873186,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B008": {
+  "opp_dz_m": -0.019452128479639706,
+  "index_flex_dz_m": -0.028267160795218002,
+  "side": "left",
+  "decided_by": "index_flexion",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B009": {
+  "opp_dz_m": 0.027531771531105417,
+  "index_flex_dz_m": 0.02331656639519271,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B010": {
+  "opp_dz_m": 0.06977254153612887,
+  "index_flex_dz_m": 0.0464306543258091,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B011": {
+  "opp_dz_m": -0.04663669387606361,
+  "index_flex_dz_m": -0.03599802366043992,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B012": {
+  "opp_dz_m": 0.04796911072935879,
+  "index_flex_dz_m": null,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B013": {
+  "opp_dz_m": 0.02094892985748583,
+  "index_flex_dz_m": null,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B014": {
+  "opp_dz_m": -0.08541836505976466,
+  "index_flex_dz_m": null,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B015": {
+  "opp_dz_m": -0.002315680417488954,
+  "index_flex_dz_m": null,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": true,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B016": {
+  "opp_dz_m": -0.007016519677085871,
+  "index_flex_dz_m": null,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": true,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B017": {
+  "opp_dz_m": 0.009235702387485547,
+  "index_flex_dz_m": null,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": true,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "B018": {
+  "opp_dz_m": null,
+  "index_flex_dz_m": null,
+  "side": null,
+  "agree": null,
+  "note": "no filtered static calibration in source"
+ },
+ "B019": {
+  "opp_dz_m": 0.06159193059331814,
+  "index_flex_dz_m": null,
+  "side": "right",
+  "decided_by": "opposition",
+  "agree": null,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ }
+}
