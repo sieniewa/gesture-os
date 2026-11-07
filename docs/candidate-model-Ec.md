@@ -41,6 +41,17 @@ categories (modest: MCP −10/−15°, IP −10/−20°; stress: −30°). Nothi
 | Left/right geometry preserved | **Met** (explicit reflection; pinch metrics mirror-invariant; tests) | `python/tests/` |
 | Evaluated against independent reference measurements | **Not started** (no data) | `docs/validation-plan.md` |
 
+## 4b. M3b additions (still EXPERIMENTAL; no promotion requested)
+- **Identifiability (synthetic, R0):** from 21 landmarks, β and γ are confounded (correlation ≈ −0.96) and not identifiable
+  individually, even noise-free; α is an exact offset of CMC abduction; k_flex is identifiable only with many frames at ≤ 1 mm
+  noise; participant segment lengths and base offsets are identifiable at mm level (`docs/reports/m3b-identifiability.md`).
+  **Consequence:** a calibratable Ec should fit the effective MCP/IP hinge axis directly (or fix β or γ) instead of both.
+- **Contact surfaces:** the M3a passing pulp solutions touch on the permitted pulp patches (`allowed_contact`); Ec's lateral
+  solution touches the wrong surface; most tip passes are excessive interpenetration under the capsule contact model.
+- **Tip pinch:** for ring/little the thumb IP sits on whatever upper bound is set (95/80/70°): boundary-dependent; index uses
+  IP ≈ 60° independent of the bound (`docs/reports/m3b-tip-ip-sensitivity.md`).
+- **Evidence level of everything so far: R0.** No R1/R2 data exists yet.
+
 ## 5. Known limitations
 Idealised intersecting orthogonal CMC axes; uncalibrated α, β, γ and coupling; legacy segment lengths and base positions;
 illustrative pad and capsule radii; provisional per-pinch-type thresholds; heuristic choice of the 5th DOF axis; no

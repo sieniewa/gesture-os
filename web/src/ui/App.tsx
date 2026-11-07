@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import sampleText from "../../samples/synthetic_preset_tour.json?raw";
 import { SPEC, JOINT_NAMES, RingMount, VARIANTS, applyVariant } from "../core/spec";
 import { evaluatePinch, padGeometry, solverBounds, checksForCondition } from "../core/opposition";
+import { evaluateContact } from "../core/contact";
 import study from "../../samples/m3a_study.json";
 import { OppositionPanel, STUDY_CONDITIONS } from "./OppositionPanel";
 import { forward, Handedness, JointValues } from "../core/kinematics";
@@ -39,6 +40,8 @@ export function App() {
   const [oppCondition, setOppCondition] = useState("baseline");
   const [cmcOffset, setCmcOffset] = useState<number[] | null>(null);   // set only from the Opposition tab (study condition)
   const [showPads, setShowPads] = useState(true);
+  const [contactType, setContactType] = useState("pulp");
+  const [showPatches, setShowPatches] = useState(true);
   const activeSpec = useMemo(() => {
     const base = variantId === "A" || !VARIANTS[variantId] ? SPEC : applyVariant(SPEC, VARIANTS[variantId]);
     if (!cmcOffset) return base;
@@ -151,18 +154,33 @@ export function App() {
     return evaluatePinch(manualQ, oppFinger, oppHand, activeSpec, true, oppCond?.pinch_type ?? "pulp",
       solverBounds(activeSpec, "visualization", oppCond?.thumb_lower_deg ?? undefined), "R0", checksForCondition(oppCond), oppCond?.pad_scale ?? 1);
   }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, oppHand, activeSpec, oppCond]);
+  const liveContact = useMemo(() => {
+    if (tab !== "opposition" || dataset || wristEnabled || handMode === "both") return null;
+    try { return evaluateContact(manualQ, oppFinger, contactType, oppHand, activeSpec); } catch { return null; }
+  }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, contactType, oppHand, activeSpec]);
   const annotations: Annotation[] = useMemo(() => {
-    if (tab !== "opposition" || !showPads || dataset || handMode === "both" || wristEnabled) return [];
+    if (tab !== "opposition" || dataset || handMode === "both" || wristEnabled) return [];
     const out: Annotation[] = [];
+    if (showPatches && liveContact) {
+      for (const pp of liveContact.permitted_pairs) {
+        const on = pp.thumb_point_in_patch && pp.target_point_in_patch && pp.capsule_gap_m <= 0.002;
+        for (const smp of liveContact.patch_samples.filter((x) => x.name === pp.thumb_patch || x.name === pp.target_patch))
+          for (const p of smp.points) out.push({ p, color: on ? "#6dba8c" : "#d9b25a", radius: 0.0006 });
+        out.push({ p: pp.contact_point_hand_m, color: "#ffffff", radius: 0.0015 });
+      }
+    }
+    if (!showPads) return out;
     for (const [chain, color] of [["thumb", "#e8c46a"], [oppFinger, "#7fd0c8"]] as const) {
       const g = padGeometry(manualQ, chain, oppHand, activeSpec);
       if (g) out.push({ p: g.c, dir: g.n, length: 0.022, color });
     }
     return out;
-  }, [tab, showPads, dataset, handMode, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
+  }, [tab, showPads, showPatches, liveContact, dataset, handMode, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
   const selectCondition = useCallback((c: string) => {
     setOppCondition(c);
-    setCmcOffset(STUDY_CONDITIONS.find((x) => x.id === c)?.cmc_offset_m ?? null);
+    const cond = STUDY_CONDITIONS.find((x) => x.id === c);
+    setCmcOffset(cond?.cmc_offset_m ?? null);
+    setContactType(cond?.pinch_type ?? "pulp");
   }, []);
   const loadSolution = useCallback((c: string, v: string, f: string) => {
     const st = study as any;
@@ -259,7 +277,8 @@ export function App() {
         {tab === "opposition" && (
           <OppositionPanel variant={variantId} setVariant={setVariantId} finger={oppFinger} setFinger={setOppFinger}
             condition={oppCondition} setCondition={selectCondition}
-            live={livePinch} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads} />
+            live={livePinch} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads}
+            contact={liveContact} contactType={contactType} setContactType={setContactType} showPatches={showPatches} setShowPatches={setShowPatches} />
         )}
         {tab === "export" && (
           <ExportPanel q={manualQ} handedness={handMode === "left" ? "left" : "right"} wristEnabled={wristEnabled}

@@ -2,6 +2,7 @@
 // (python/tools/m3a_study.py) and evaluates the CURRENT pose live with the same definitions. Not a validated natural pinch.
 import study from "../../samples/m3a_study.json";
 import type { PinchMetrics } from "../core/opposition";
+import type { ContactResult } from "../core/contact";
 import { OPP_PARAMS, PINCH_FINGERS } from "../core/opposition";
 import { fmtDeg, fmtMm } from "../core/format";
 
@@ -24,9 +25,13 @@ interface Props {
   condition: string; setCondition: (c: string) => void;
   live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string) => void;
   showPads: boolean; setShowPads: (b: boolean) => void;
+  contact: ContactResult | null; contactType: string; setContactType: (t: string) => void;
+  showPatches: boolean; setShowPatches: (b: boolean) => void;
 }
+const STATE_LABEL: Record<string, string> = { allowed_contact: "allowed contact", wrong_surface: "wrong surface", no_contact: "no contact", excessive_penetration: "excessive penetration" };
 
-export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, onLoadSolution, showPads, setShowPads }: Props) {
+export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, onLoadSolution, showPads, setShowPads,
+  contact, contactType, setContactType, showPatches, setShowPatches }: Props) {
   const cond = STUDY_CONDITIONS.find((c) => c.id === condition) ?? STUDY_CONDITIONS[0];
   const res = S.results?.[condition]?.[variant]?.[finger];
   const heur = S.heuristic?.[condition]?.[variant]?.[finger];
@@ -97,6 +102,31 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
                 {live.limit_contacts.map((x) => <tr key={x.joint}><td className="lbl">{x.joint}</td><td>{fmtDeg(x.value_rad, 1)}° · {fmtDeg(x.margin_rad, 1)}° from {x.nearer_bound} ({fmtDeg(x.nearer_bound === "lower" ? x.lower_rad : x.upper_rad, 0)}°)</td></tr>)}
               </tbody></table>
             )}
+          </>
+        )}
+      </section>
+
+      <section className="section">
+        <div className="section-head"><h3>Contact inspector</h3><span className="badge-diag">inferred</span></div>
+        <p className="hint">Contact location from the capsule geometry model and configurable local patches (spec/contact_surfaces.json). Inferred, not measured; patch sizes are illustrative.</p>
+        <div className="row-between">
+          <div className="seg sm" role="group" aria-label="Contact pinch type">
+            {["pulp", "tip", "lateral"].map((t) => <button key={t} className={contactType === t ? "on" : ""} disabled={t === "lateral" && finger !== "index"} onClick={() => setContactType(t)}>{t}</button>)}
+          </div>
+          <label className="check"><input type="checkbox" id="show-patches" checked={showPatches} onChange={(e) => setShowPatches(e.target.checked)} /> Patches</label>
+        </div>
+        {!contact ? <div className="notice">Contact needs a complete single-hand pose (wrist off){contactType === "lateral" ? "; lateral pinch is defined for the index finger" : ""}.</div> : (
+          <>
+            <div><span className={`verdict ${contact.contact_state === "allowed_contact" ? "ok" : "bad"}`}>{STATE_LABEL[contact.contact_state]}</span></div>
+            <table className="metric-table mono"><tbody>
+              <tr><td className="lbl">Nearest bones (thumb · target)</td><td>{["meta/prox", "prox/mid", "distal"][contact.nearest_bone_pair.thumb_link]} · {["proximal", "middle", "distal"][contact.nearest_bone_pair.target_link]} · {fmtMm(contact.nearest_bone_pair.gap_m, 1)} mm{contact.nearest_bone_pair.permitted ? "" : " (not permitted)"}</td></tr>
+              {contact.permitted_pairs.map((p) => (
+                <tr key={p.target_patch}><td className="lbl">{p.thumb_patch} ↔ {p.target_patch}</td>
+                  <td>{fmtMm(p.capsule_gap_m, 1)} mm · thumb {p.thumb_contact_local.region} s {p.thumb_contact_local.s.toFixed(2)} φ {fmtDeg(p.thumb_contact_local.phi_rad, 0)}° {p.thumb_point_in_patch ? "✓" : "✕"} · target {p.target_contact_local.region} s {p.target_contact_local.s.toFixed(2)} φ {fmtDeg(p.target_contact_local.phi_rad, 0)}° {p.target_point_in_patch ? "✓" : "✕"}</td></tr>
+              ))}
+              <tr><td className="lbl">Other collisions</td><td>{contact.collisions_excluding_permitted.length ? contact.collisions_excluding_permitted.map((c) => `${c.pair} ${fmtMm(c.penetration_m, 1)} mm`).join(", ") : "none"}</td></tr>
+              <tr><td className="lbl">Contact point (wrist-relative, diagnostic)</td><td>{contact.diagnostics.contact_point_wrist_relative_m.map((v) => fmtMm(v, 0)).join(", ")} mm</td></tr>
+            </tbody></table>
           </>
         )}
       </section>

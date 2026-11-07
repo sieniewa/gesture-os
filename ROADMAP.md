@@ -21,8 +21,12 @@ polish. Finding: E plus thumb extension yields 5 marginal passes; B never passes
 v0.2 archived + legacy regression; Bc/Ec corrected construction; SLSQP solver; sensitivity study. Finding: no pulp pinch
 without thumb extension; passes sit at joint bounds; Ec contacts over the palm. See `docs/reports/m3a-summary.md`.
 
-## M3b — Next (proposed)
-Contact-location metric, IK fitting tool, data-collection readiness, optional labelled α/β/γ re-sweep.
+## M3b — Contact surfaces, fitting, reference readiness ✅ (branch `m3b-reference-calibration`)
+ContactSurface model + inspector, IK fitting + identifiability, reference schema, pilot protocol, dataset licences, wrist conversion.
+
+## M4 — Next (proposed)
+Harmonise opposition checks onto the capsule contact surfaces; hinge-axis re-parameterisation of Bc/Ec; R1 pilot with an
+approved public dataset (licence permitting) or own pilot capture once ethics/consent are settled.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

@@ -128,6 +128,30 @@ def opposition_cases():
     return out
 
 
+def contact_cases():
+    """Contact-surface parity cases: M3a study solutions (pulp/tip/lateral, Bc/Ec) and canonical presets, both hands."""
+    from gesture_os.contact import evaluate_contact
+    out = []
+    mA = HandModel()
+    for p in ("pinch", "neutral", "fist"):
+        for hand in ("right", "left"):
+            out.append({"variant": None, "q": mA.preset(p), "finger": "index", "pinch_type": "pulp", "handedness": hand, "id": f"preset:{p}:{hand}"})
+    out.append({"variant": None, "q": mA.preset("pinch"), "finger": "index", "pinch_type": "lateral", "handedness": "right", "id": "preset:pinch:lateral"})
+    study = ROOT / "web/samples/m3a_study.json"
+    if study.exists():
+        st = json.loads(study.read_text())["results"]["constrained"]
+        for cid, pt in (("baseline", "pulp"), ("ext_stress", "pulp"), ("type_tip", "tip"), ("type_lateral", "lateral")):
+            for v in ("Bc", "Ec"):
+                for f, res in st.get(cid, {}).get(v, {}).items():
+                    hand = "left" if f in ("middle", "pinky") else "right"
+                    out.append({"variant": v, "q": res["best"]["q"], "finger": f, "pinch_type": pt, "handedness": hand, "id": f"m3a:{cid}:{v}:{f}"})
+    for c in out:
+        m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
+        c["q"] = {k: r(v) for k, v in c["q"].items()}
+        c["expected"] = evaluate_contact(m, c["q"], c["finger"], c["pinch_type"], c["handedness"])
+    return out
+
+
 def build(model: HandModel) -> dict[Path, str]:
     files = {}
     pc = {"schema": "gesture-os/parity-fixtures@1", "model_version": model.spec.raw["model_version"],
@@ -136,6 +160,8 @@ def build(model: HandModel) -> dict[Path, str]:
 
     files[ROOT / "spec/fixtures/variant_parity_cases.json"] = json.dumps(
         {"schema": "gesture-os/variant-parity-fixtures@1", "tolerance_m": 1e-9, "cases": variant_cases()}, indent=0)
+    files[ROOT / "spec/fixtures/contact_cases.json"] = json.dumps(
+        {"schema": "gesture-os/contact-fixtures@1", "cases": contact_cases()}, indent=0)
     files[ROOT / "spec/fixtures/opposition_cases.json"] = json.dumps(
         {"schema": "gesture-os/opposition-fixtures@1", "cases": opposition_cases()}, indent=0)
 
