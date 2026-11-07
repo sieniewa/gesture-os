@@ -165,9 +165,10 @@ export function App() {
     setOppCondition(c);
     setCmcOffset(STUDY_CONDITIONS.find((x) => x.id === c)?.cmc_offset_m ?? null);
   }, []);
-  const loadSolution = useCallback((c: string, v: string, f: string) => {
-    const sol = (study as any).results?.[c]?.[v]?.[f];
-    if (!sol) return;
+  const loadSolution = useCallback((c: string, v: string, f: string, polished = false) => {
+    const st = study as any;
+    const sol = polished ? { best: st.polished?.results?.[c]?.[v]?.[f] } : st.results?.[c]?.[v]?.[f];
+    if (!sol?.best) return;
     setDataset(null); setPlaying(false); setWristEnabled(false); if (handMode === "both") setHandMode("right");
     selectCondition(c); setVariantId(v); setOppFinger(f); setManualQ({ ...sol.best.q }); setTrailKey((k) => k + 1);
   }, [handMode, selectCondition]);

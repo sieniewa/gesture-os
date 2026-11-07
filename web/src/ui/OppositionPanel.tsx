@@ -22,13 +22,14 @@ const FACTOR_LABEL: Record<string, string> = {
 interface Props {
   variant: string; setVariant: (v: string) => void; finger: string; setFinger: (f: string) => void;
   condition: string; setCondition: (c: string) => void;
-  live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string) => void;
+  live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string, polished?: boolean) => void;
   showPads: boolean; setShowPads: (b: boolean) => void;
 }
 
 export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, onLoadSolution, showPads, setShowPads }: Props) {
   const cond = STUDY_CONDITIONS.find((c) => c.id === condition) ?? STUDY_CONDITIONS[0];
   const res = S.results?.[condition]?.[variant]?.[finger];
+  const pol = S.polished?.results?.[condition]?.[variant]?.[finger];
   const factors = [...new Set(STUDY_CONDITIONS.map((c) => c.factor))];
   const ck = OPP_PARAMS.checks;
   return (
@@ -53,7 +54,10 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
           ))}
         </div>
         <div className="row-between">
-          <button className="btn primary" disabled={!res} onClick={() => onLoadSolution(condition, variant, finger)}>Load best solution</button>
+          <div className="row-gap">
+            <button className="btn primary" disabled={!res} onClick={() => onLoadSolution(condition, variant, finger)}>Load best start</button>
+            <button className="btn" disabled={!pol} onClick={() => onLoadSolution(condition, variant, finger, true)} title="Stage 2: re-descended with interior objective margins; evaluated with unchanged checks">Load polished</button>
+          </div>
           <label className="check"><input type="checkbox" id="show-pads" checked={showPads} onChange={(e) => setShowPads(e.target.checked)} /> Pad markers</label>
         </div>
         {res && (
@@ -62,6 +66,7 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
               <tr><td className="lbl">Starts passing all checks</td><td>{res.passing_starts}/{res.n_starts}</td></tr>
               <tr><td className="lbl">Cost best · median · worst</td><td>{res.cost_best.toFixed(2)} · {res.cost_median.toFixed(2)} · {res.cost_worst.toFixed(2)}</td></tr>
               <tr><td className="lbl">Best start (seed) · termination</td><td>{res.best.seed} · {res.starts.find((s: any) => s.seed === res.best.seed)?.termination}</td></tr>
+              {pol && <tr><td className="lbl">Stage-2 polished</td><td className={pol.metrics.passes_provisional_checks ? "ok" : "bad"}>{pol.metrics.passes_provisional_checks ? "passes" : "fails"} provisional checks</td></tr>}
             </tbody>
           </table>
         )}
@@ -109,11 +114,12 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
                     const r = S.results?.[c.id]?.[v]?.[f];
                     if (!r) return <td key={f} className="opp-cell">—</td>;
                     const m = r.best.metrics;
+                    const pp = S.polished?.results?.[c.id]?.[v]?.[f]?.metrics?.passes_provisional_checks;
                     return (
-                      <td key={f} className={`opp-cell ${r.passing_starts > 0 ? "pass" : "fail"} ${c.id === condition && v === variant && f === finger ? "sel" : ""}`}
+                      <td key={f} className={`opp-cell ${r.passing_starts > 0 || pp ? "pass" : "fail"} ${c.id === condition && v === variant && f === finger ? "sel" : ""}`}
                         onClick={() => { setCondition(c.id); setVariant(v); setFinger(f); onLoadSolution(c.id, v, f); }}
                         title={Object.entries(m.checks).filter(([, ok]) => !ok).map(([k]) => CHECK_LABEL[k] ?? k).join(", ") || "all checks pass"}>
-                        {r.passing_starts}/{r.n_starts}<br /><span className="muted">{fmtDeg(m.normal_mismatch_rad, 0)}° · {r.cost_best.toFixed(1)}</span>
+                        {r.passing_starts}/{r.n_starts}{pp ? " · P✓" : ""}<br /><span className="muted">{fmtDeg(m.normal_mismatch_rad, 0)}° · {r.cost_best.toFixed(1)}</span>
                       </td>
                     );
                   })}
@@ -122,7 +128,7 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
             </tbody>
           </table>
         </div>
-        <p className="hint">Cell: starts passing all checks · best-start normal mismatch · best cost. Reports: docs/reports/m2b-study.md, m2b-summary.md.{S.quick ? " QUICK RUN." : ""}</p>
+        <p className="hint">Cell: starts passing all checks (P✓ = stage-2 polished solution passes) · best-start normal mismatch · best cost. Reports: docs/reports/m2b-study.md, m2b-summary.md.{S.quick ? " QUICK RUN." : ""}</p>
       </section>
     </div>
   );

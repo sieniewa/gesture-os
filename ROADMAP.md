@@ -13,7 +13,15 @@ undecided ring, versioned metrics (legacy + proposed v1). Remaining: approvals (
 Variants A–E, pinch metrics, browser Opposition tab, metric renaming, legacy splay. Finding: no variant yields a natural pinch
 under legacy bounds; see `docs/reports/m2-summary.md`.
 
-## M2b — Follow-ups awaiting ChatGPT decisions
+## M2b — Opposition diagnostics ✅ (v0.5.0, branch `m2b-opposition-diagnostics`)
+Legacy signed abduction + finger_spread, opposition revision 3, solver benchmark, matched B/E study (1,212 starts) and
+polish. Finding: E plus thumb extension yields 5 marginal passes; B never passes. See `docs/reports/m2b-summary.md`.
+
+## M3a — Next (proposed)
+Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
+v0.2 archive and parity, reference-data preparation.
+
+## M2b (original follow-up list, superseded)
 - Thumb ROM incl. IP/MCP hyperextension (literature-based visualization or anatomical bounds).
 - CMC base-position sensitivity; non-neutral companion fingers during pinch; rubric thresholds approval.
 - Decide whether a revised 4-DOF axis set (B) or a 21-DOF/coupled model (C–E) should become a GOS-Hand-1 candidate.
