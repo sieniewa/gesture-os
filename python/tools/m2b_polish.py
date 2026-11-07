@@ -46,8 +46,8 @@ def job(args):
     bnd = solver_bounds(m, bm, blo)
     nominal = checks_for(cond)
     js = moving_joints(m, finger, relax)
-    r = solve_pinch(m, finger, pinch_type=ptype, relax=relax, bounds=bnd, checks=interior(nominal), init=[q[j] for j in js], max_evals=8000)
-    ev = evaluate_pinch(m, r["q"], finger, pinch_type=ptype, bounds=bnd, relax=relax, checks=nominal)
+    r = solve_pinch(m, finger, pinch_type=ptype, relax=relax, bounds=bnd, checks=interior(nominal), init=[q[j] for j in js], max_evals=8000, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, pinch_type=ptype, bounds=bnd, relax=relax, checks=nominal, geometry="sphere-v0")
     return cond["id"], vid, finger, {"q": r["q"], "metrics": ev, "evaluations": r["evaluations"], "termination": r["termination"]}
 
 

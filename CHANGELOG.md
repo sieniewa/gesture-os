@@ -2,6 +2,32 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M4] — 2026-11-07 — unified contact geometry, effective thumb axes, first real-data integration (canonical model unchanged)
+Implements "M3b Review and M4 Authorization". Model 0.5.0 unchanged; opposition revision 5.
+### Changed
+- **Active opposition geometry = `contact-v1`** (capsules + permitted contact patches, `gesture_os/opposition_contact.py`,
+  TS `web/src/core/oppositionContact.ts`): checks contact_on_permitted_patches, surface_contact (exact permitted-bone gap),
+  patch_alignment (placeholders 30/45/40° on a capsule-consistent definition), plus the geometry-independent checks.
+  Constrained (SLSQP) and heuristic solvers run on the same geometry; whole-capsule gap, permitted-bone gap, exact patch gap
+  and an APPROXIMATE sampled patch gap are reported separately.
+- Pad/tip spheres retained verbatim as legacy `sphere-v0` (`evaluate_pinch(..., geometry="sphere-v0")`); historical tools pinned
+  to it. All 47 opposition fixtures numerically unchanged; stored M3a solutions reproduced bit-for-bit.
+- The SLSQP engine is shared (`opposition.two_phase_slsqp`); contact-v1 solves aim 1e-8 inside every constraint and take their
+  feasible flag from the evaluation.
+- Reference schema: frames may carry `derived_angles` (defined in `derived_angle_definitions`); external datasets may use
+  hand = "unknown".
+### Added
+- `gesture_os/effective_axes.py` (`m4-effective-axis-v1`): effective hinge axes (tilt/inclination per MCP/IP hinge, optional
+  axial coupling, CMC abduction zero, Ec x00 axis), exact legacy mapping, gauge and discrete-gauge handling, rank/condition
+  reports; fitter variants `Bc_eff` / `Ec_eff`; `docs/effective-axis-spec.md`; `tools/m4_axis_identifiability.py`.
+- `gesture_os/datasets/rgbhjk.py` + `tools/import_rgbhjk.py`: RGB-HJK (CC BY 4.0, R1) import, interior-angle observation
+  model, per-frame canonical fits with data-only identifiability, reachability, leave-one-subject-out and held-out-repetition
+  evaluation; Hand Lab **Real data** tab; `docs/reports/m4-rgbhjk.md`.
+- `gesture_os/datasets/bham.py` + `docs/bham-audit.md` (BHaM structure, definitions, quality, licence, suitability).
+- `spec/datasets.json` dataset registry; `docs/pilot-capture-instructions.md`; `tools/m4_contact_migration.py` +
+  `docs/reports/m4-contact-migration.md`.
+- Tests: 12 contact-v1, 16 effective-axis, 6 dataset-adapter (Python); 38 contact-v1 parity + 6 real-data (browser).
+
 ## [M3b] — 2026-11-07 — contact surfaces, IK fitting, reference-data readiness (canonical model unchanged)
 Implements "M3a Review and M3b Authorization".
 ### Added

@@ -28,6 +28,10 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `spec/contact_surfaces.json`, `gesture_os/contact.py` | Contact patches and contact-location evaluation (inferred, never measured). |
 | `gesture_os/fitting.py`, `gesture_os/reference_schema.py` | IK/parameter fitting to external observations; reference-session schema (R0/R1/R2). |
 | `docs/pilot-protocol.md`, `docs/reference-datasets.md` | Reference-data collection plan and dataset licence comparison. |
+| `gesture_os/opposition_contact.py`, `web/src/core/oppositionContact.ts` | ACTIVE opposition geometry `contact-v1` (capsules + patches, revision 5); `sphere-v0` = legacy (`geometry="sphere-v0"`). |
+| `gesture_os/effective_axes.py`, `docs/effective-axis-spec.md` | Effective (observable) thumb hinge axes; exact legacy α/β/γ mapping; gauges. Fitter variants `Bc_eff`/`Ec_eff`. |
+| `gesture_os/datasets/`, `spec/datasets.json`, `docs/dataset-registry.md` | External dataset adapters (RGB-HJK R1, BHaM) and the dataset/licence/lineage registry. Raw data never committed. |
+| `python/tools/import_rgbhjk.py`, `m4_contact_migration.py`, `m4_axis_identifiability.py` | M4 real-data import/evaluation, contact migration, axis identifiability. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -42,6 +46,9 @@ python tools/solver_benchmark.py         # solver verification (M2b)
 python tools/m3a_study.py [--quick]      # M3a Bc/Ec constrained study (~35 min)
 python tools/solver_comparison.py        # heuristic vs constrained, reachable + unreachable
 python tools/gen_legacy_fixtures.py      # re-capture archived v0.2 outputs (--check in tests)
+python tools/m4_contact_migration.py     # sphere-v0 -> contact-v1 migration (~10 min, 4 cores)
+python tools/m4_axis_identifiability.py  # effective-axis identifiability report
+python tools/import_rgbhjk.py --root <RGB-HJK dataset dir>   # needs openpyxl + the Kaggle files (not in repo)
 
 # Browser Hand Lab
 cd web && npm install
@@ -80,6 +87,11 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Synthetic data must be labelled `provenance.kind = "synthetic"`; never present synthetic errors as sensing accuracy.
 - Evidence levels: R0 synthetic (software correctness only), R1 real video/estimators (qualitative), R2 calibrated measurements
   (quantitative). Model-inferred contact is never R2 evidence. Fit models to observations, never to the opposition score.
+- Opposition pass/fail uses `contact-v1` only. Historical tools pin `geometry="sphere-v0"`; never change historical values.
+- Never fit or report independent β and γ (or α without an anchoring pose): fit effective axes, report rank/condition/std.
+- External data: register it in `spec/datasets.json` (source, DOI, version, licence, lineage, dependent outputs) before use;
+  observed estimator angles go to `derived_angles`, never `joint_angles`; unobserved joints stay null; assumptions are labelled.
+  Non-commercial datasets never feed product assets. Raw dataset files are never committed (attributed test subsets only).
 
 ## Changing the model
 1. Edit `spec/hand_model.json` (and Python/TS interpreters only if the *structure* changes — keep them line-for-line equivalent).

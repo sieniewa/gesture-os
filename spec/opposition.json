@@ -1,12 +1,20 @@
 {
  "schema": "gesture-os/opposition-params@2",
- "revision": 4,
- "status": "ILLUSTRATIVE / EXPLORATORY. Radii are not measured anthropometry. Check thresholds are provisional or explicitly undecided (see per-check status). Passing all checks is NOT a validated natural pinch.",
+ "revision": 5,
+ "status": "ILLUSTRATIVE / EXPLORATORY. Radii are not measured anthropometry. Check thresholds are provisional or explicitly undecided (see per-check status). Passing all checks is NOT a validated natural pinch. Revision 5 (M4): active pass/fail uses the unified capsule + contact-patch geometry 'contact-v1'; the pad/tip-sphere geometry is retained as LEGACY 'sphere-v0'.",
  "units": {
   "length": "m",
   "angle": "rad"
  },
  "frames": "All geometry is evaluated on the canonical right-hand FK in the palm frame (+X radial, +Y distal, +Z palmar), wrist DOFs off. Every reported quantity is mirror-invariant, so left-hand results are identical.",
+ "geometry": {
+  "active": "contact-v1",
+  "available": {
+   "sphere-v0": "LEGACY (revisions 1-4): contact = pad/tip spheres (pad, checks.normal_mismatch, checks.facing, checks_by_pinch_type). Retained verbatim ONLY to reproduce historical results (M2-M3b studies, opposition_cases fixtures). Never used for new pass/fail.",
+   "contact-v1": "ACTIVE (revision 5, M4): bones = capsules (capsules.radius_m); contact locations = patches of spec/contact_surfaces.json v1; exact segment-segment contacts; checks = checks_contact_v1 + the geometry-independent checks (no_hook, curl, sideways_tilt, self_intersection, limit_margin, thumb_palmar). The same geometry is used by the solver, the evaluation and the Hand Lab rendering."
+  },
+  "note": "Rigid capsules: no soft-tissue / pad deformation model. Contact is inferred from geometry, never measured."
+ },
  "pad": {
   "fraction_along_distal_segment": 0.6,
   "radius_m": {
@@ -241,5 +249,24 @@
     "max_rad": 0.6981317007977318
    }
   }
+ },
+ "checks_contact_v1": {
+  "status": "PROVISIONAL (M4). surface_contact keeps the revision-4 tolerance; patch_alignment re-uses the 30/45/40 deg RESEARCH PLACEHOLDERS on a new, capsule-consistent definition (they are not anatomical acceptance criteria).",
+  "contact_on_permitted_patches": {
+   "definition": "contact_state == allowed_contact (spec/contact_surfaces.json): the nearest thumb x target bone pair is a permitted pair, both exact capsule contact points lie on their patches, and the gap is within [-excessive_penetration_m, contact_tolerance_m]"
+  },
+  "surface_contact": {
+   "abs_max_m": 0.002,
+   "definition": "|permitted_bone_gap_m| = |axis distance - r_thumb - r_target| of the selected permitted bone pair (exact). Equals the patch-to-patch gap when both contact points lie on their patches."
+  },
+  "patch_alignment": {
+   "max_rad_by_pinch_type": {
+    "pulp": 0.5235987755982988,
+    "tip": 0.7853981633974483,
+    "lateral": 0.6981317007977318
+   },
+   "definition": "max(angle(d, centre normal of the thumb patch), angle(-d, centre normal of the target patch)); d = unit vector from the thumb capsule axis to the target capsule axis at their exact closest points (the shared contact normal). Centre normals: side patch cos(phi_c) n + sin(phi_c) b; cap patch t."
+  },
+  "not_applicable": "normal_mismatch and facing (sphere-v0) are undefined for touching capsules: at a capsule contact the two surface normals are exactly opposed and the contact direction is the line between closest points."
  }
 }

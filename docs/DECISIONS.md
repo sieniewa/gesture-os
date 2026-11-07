@@ -54,5 +54,16 @@ Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Revi
 | Evidence levels R0/R1/R2 | APPROVED (M3b) | `gesture_os/reference_schema.py` |
 | α, β, γ, coupling | to be estimated from data; current values exploratory defaults. M3b finding: β/γ confounded from landmarks | `docs/reports/m3b-identifiability.md` |
 | Angular placeholders pulp 30° / tip 45° / lateral 40° | APPROVED as research diagnostics only, each tied to one vector definition | `docs/opposition-spec.md` §8 |
-| Opposition vs contact geometry | OPEN: opposition checks use pad/tip spheres, contact model uses capsules (inconsistent) | `docs/opposition-spec.md` §8 |
+| Opposition vs contact geometry | RESOLVED (M4, APPROVED): active pass/fail uses the unified capsule + patch geometry `contact-v1` (opposition revision 5); pad/tip spheres retained verbatim as legacy `sphere-v0` for historical reproduction only | `docs/opposition-spec.md` §9, `gesture_os/opposition_contact.py` |
 | Legacy wrist deviation conversion | APPROVED (M3b): versioned, handedness-aware | `legacy_v02.WristConversion` |
+| Patch-alignment placeholders under contact-v1 | PROVISIONAL (M4, Claude implementation choice — **needs owner confirmation**): the 30/45/40° research placeholders are applied to the capsule-consistent definition "angle between the contact direction and the patch centre normal" (normal mismatch/facing are undefined for touching capsules) | `spec/opposition.json` checks_contact_v1 |
+| Sampled patch-to-patch distance | DIAGNOSTIC, labelled APPROXIMATE (unsigned upper bound); pass/fail uses exact capsule quantities only | `opposition_contact.py` |
+| Thumb axis parameterisation for fitting | APPROVED (M4): effective observable hinge axes (`m4-effective-axis-v1`); α/β/γ/k kept as versioned legacy with an exact mapping; β−γ, α (without anchor) and the zero offsets are gauges; discrete sign gauges resolved by `canonical()` | `docs/effective-axis-spec.md` |
+| First real reference dataset | RGB-HJK (CC BY 4.0, R1, MediaPipe estimates) integrated with adapter `rgbhjk-adapter@1` | `spec/datasets.json`, `docs/reports/m4-rgbhjk.md` |
+| RGB-HJK interpretation I1 (Trial_ID = grasp block, Grasp_ID = repetition) | INFERRED FROM DATA (posture distances 16° vs 96°) | adapter docstring |
+| RGB-HJK interpretation I2 (block → grasp name by description order) | UNVERIFIED (grip legend absent from the archive) | adapter docstring |
+| RGB-HJK interpretation I3 (angle = interior angle at the vertex landmark, 180° straight) | UNVERIFIED (consistent with value ranges; publication methods not retrieved) | adapter docstring |
+| Unobserved joints in real-data fits | DIP = null (never filled, fingertips not drawn); MCP abduction = declared assumption 0, labelled ASSUMED | `datasets/rgbhjk.py` |
+| BHaM | AUDITED (M4): CC BY 4.0, R1 (R2 candidate pending uncertainty); thumb-axis validation promising via marker clusters; small adapter only | `docs/bham-audit.md` |
+| Dataset licensing policy | APPROVED (M4): prefer CC0/MIT/CC BY 4.0; non-commercial data isolated to academic research; registry of source, version, licence, lineage, dependent outputs; raw data never committed | `spec/datasets.json` |
+| Self-recorded camera pilot | APPROVED (M4): existing smartphone (+ optional second camera); 1 participant for debugging, 3–5 volunteers only after ethics/privacy review; R1 | `docs/pilot-capture-instructions.md` |

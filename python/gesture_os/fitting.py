@@ -25,14 +25,28 @@ from .thumb_variants import build_overlay
 
 CHAINS = ["thumb", "index", "middle", "ring", "pinky"]
 DEFAULT_CMC = {"alpha": math.radians(40), "beta": math.radians(60), "gamma": math.radians(60), "k_flex": 1.0}
+# Effective-axis variants (M4, gesture_os/effective_axes.py): "Bc_eff" (4 thumb DOFs), "Ec_eff" (+ experimental x00).
+# Defaults = the exact image of DEFAULT_CMC (Ec coupling k = 1.0 only for Ec_eff, as in the legacy Ec).
+EFF_PARAMS = ("cmc_abd_zero", "axial_k", "mcp_tilt", "mcp_incl", "ip_tilt", "ip_incl", "mcp_abd_tilt")
+LEGACY_CMC_PARAMS = ("alpha", "beta", "gamma", "k_flex")
+
+
+def default_geometry(variant: str) -> dict:
+    if variant.endswith("_eff"):
+        from .effective_axes import EffectiveThumbAxes
+        from dataclasses import asdict
+        d = DEFAULT_CMC
+        e = asdict(EffectiveThumbAxes.from_legacy(d["alpha"], d["beta"], d["gamma"], d["k_flex"] if variant == "Ec_eff" else 0.0))
+        return {k: e[k] for k in EFF_PARAMS}
+    return dict(DEFAULT_CMC)
 
 
 @dataclass
 class FitConfig:
-    variant: str = "A"                       # A (canonical), Bc, Ec
+    variant: str = "A"                       # A (canonical), Bc, Ec (legacy alpha/beta/gamma), Bc_eff, Ec_eff (effective axes)
     fit_lengths: bool = False                # per-chain length scale
     fit_bases: bool = False                  # per-chain base-position offset (m)
-    fit_cmc: tuple = ()                      # subset of ("alpha", "beta", "gamma", "k_flex"); Bc/Ec only
+    fit_cmc: tuple = ()                      # Bc/Ec: subset of ("alpha","beta","gamma","k_flex"); *_eff: subset of EFF_PARAMS
     estimate_root: bool = False              # per-frame rotation vector + translation
     sigma_landmark_m: float = 0.002
     sigma_contact_m: float = 0.002
@@ -50,9 +64,15 @@ class FitConfig:
 class Fitter:
     def __init__(self, cfg: FitConfig, n_frames: int, handedness: str = "right", cmc_defaults: dict | None = None):
         self.cfg, self.F, self.hand = cfg, n_frames, handedness
-        if cfg.fit_cmc and cfg.variant not in ("Bc", "Ec"):
-            raise ValueError("CMC parameters exist only for the corrected variants Bc / Ec")
-        self.cmc0 = {**DEFAULT_CMC, **(cmc_defaults or {})}
+        if cfg.fit_cmc and cfg.variant not in ("Bc", "Ec", "Bc_eff", "Ec_eff"):
+            raise ValueError("thumb geometry parameters exist only for Bc / Ec / Bc_eff / Ec_eff")
+        allowed = EFF_PARAMS if cfg.variant.endswith("_eff") else LEGACY_CMC_PARAMS
+        bad = [p for p in cfg.fit_cmc if p not in allowed]
+        if bad:
+            raise ValueError(f"{bad} are not parameters of variant {cfg.variant} (allowed {allowed})")
+        if cfg.variant == "Bc_eff" and "mcp_abd_tilt" in cfg.fit_cmc:
+            raise ValueError("mcp_abd_tilt needs the experimental x00 joint (Ec_eff)")
+        self.cmc0 = {**default_geometry(cfg.variant), **(cmc_defaults or {})}
         self.base_model = self._model(self.cmc0, np.ones(5), np.zeros((5, 3)))
         self.joints = [j for j in self.base_model.joint_names if not j.startswith("wrist")]
         self.J = len(self.joints)
@@ -74,6 +94,10 @@ class Fitter:
         v = self.cfg.variant
         if v == "A":
             raw = copy.deepcopy(load_spec().raw)
+        elif v.endswith("_eff"):
+            from .effective_axes import EffectiveThumbAxes, build_effective_overlay
+            ov = build_effective_overlay(v, EffectiveThumbAxes(**{k: float(cmc[k]) for k in EFF_PARAMS}), mcp_abd=(v == "Ec_eff"))
+            raw = copy.deepcopy(load_spec(variant=ov).raw)
         else:
             ov = build_overlay(v, cmc["alpha"], cmc["beta"], cmc["gamma"], mcp_abd=(v == "Ec"), k_flex=cmc["k_flex"] if v == "Ec" else 0.0)
             raw = copy.deepcopy(load_spec(variant=ov).raw)
@@ -143,7 +167,7 @@ class Fitter:
         if c.fit_bases:
             r_pr.append(offsets.ravel() / c.sigma_offset_m)
         for p in c.fit_cmc:
-            sg = c.sigma_k if p == "k_flex" else c.sigma_cmc_rad
+            sg = c.sigma_k if p in ("k_flex", "axial_k") else c.sigma_cmc_rad
             r_pr.append(np.array([(cmc[p] - self.cmc0[p]) / sg]))
         lo = np.array([self.vb[j][0] for j in self.joints]); hi = np.array([self.vb[j][1] for j in self.joints])
         r_lim = (c.limit_weight * (np.maximum(lo - q, 0) + np.maximum(q - hi, 0))).ravel()
@@ -247,7 +271,7 @@ def fit(obs: np.ndarray, cfg: FitConfig, handedness: str = "right", n_starts: in
     def tol_for(name):
         if name.startswith("scale:"): return tolmap["scale"]
         if name.startswith("offset:"): return tolmap["offset_m"]
-        if name == "cmc:k_flex": return tolmap["k"]
+        if name in ("cmc:k_flex", "cmc:axial_k"): return tolmap["k"]
         if name.startswith("cmc:"): return tolmap["cmc_rad"]
         if ":root_t" in name: return tolmap["root_m"]
         if ":root_r" in name: return tolmap["root_rad"]

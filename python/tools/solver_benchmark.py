@@ -81,11 +81,11 @@ def planted_job(args):
     vid, finger, t, s = args
     m = _model(vid)
     qstar = planted_target(m, finger, t)
-    mstar = evaluate_pinch(m, qstar, finger, sensitivity=False)
+    mstar = evaluate_pinch(m, qstar, finger, sensitivity=False, geometry="sphere-v0")
     ck = planted_checks(mstar)
-    assert evaluate_pinch(m, qstar, finger, sensitivity=False, checks=ck)["passes_provisional_checks"]   # feasible by construction
-    r = solve_pinch(m, finger, seed=s, checks=ck, gap_target_m=mstar["surface_separation_m"], **BUDGET)
-    ev = evaluate_pinch(m, r["q"], finger, sensitivity=False, checks=ck)
+    assert evaluate_pinch(m, qstar, finger, sensitivity=False, checks=ck, geometry="sphere-v0")["passes_provisional_checks"]   # feasible by construction
+    r = solve_pinch(m, finger, seed=s, checks=ck, gap_target_m=mstar["surface_separation_m"], **BUDGET, geometry="sphere-v0")
+    ev = evaluate_pinch(m, r["q"], finger, sensitivity=False, checks=ck, geometry="sphere-v0")
     ok = ev["passes_provisional_checks"] and abs(ev["surface_separation_m"] - mstar["surface_separation_m"]) <= 0.002
     return {"variant": vid, "finger": finger, "target": t, "seed": s, "success": bool(ok), "cost": r["cost"],
             "failed_checks": [k for k, v in ev["checks"].items() if not v], "evaluations": r["evaluations"],

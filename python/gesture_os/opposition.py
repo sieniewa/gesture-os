@@ -1,4 +1,9 @@
-"""Thumb-opposition / pinch evaluation and exploratory solver — revision 3 (M2b).
+"""Thumb-opposition / pinch evaluation and exploratory solvers.
+
+GEOMETRY VERSIONS (spec/opposition.json "geometry"):
+  contact-v1  ACTIVE (revision 5, M4): unified capsule + contact-patch geometry, see opposition_contact.py.
+  sphere-v0   LEGACY (revisions 1-4, kept verbatim below): pad/tip spheres; only for reproducing historical results.
+Legacy text follows: revision 3 (M2b).
 Mirrored (evaluation only) in web/src/core/opposition.ts. Exact definitions: docs/opposition-spec.md and
 spec/opposition.json. Nothing here validates anatomy; "passes_provisional_checks" is NOT a validated natural pinch.
 
@@ -27,6 +32,8 @@ def load_params(path=None) -> dict:
 
 
 PARAMS = load_params()
+ACTIVE_GEOMETRY = PARAMS["geometry"]["active"]          # "contact-v1" (revision 5); "sphere-v0" = legacy revisions 1-4
+GEOMETRIES = tuple(PARAMS["geometry"]["available"])
 
 
 def _angle(a, b) -> float:
@@ -199,9 +206,20 @@ def sideways_tilt(model: HandModel, L, finger: str) -> float:
 
 def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "right", pinch_type: str = "pulp",
                    bounds: dict | None = None, relax: str = "R0", sensitivity: bool = True, checks: dict | None = None,
-                   pad_scale: float = 1.0) -> dict:
+                   pad_scale: float = 1.0, geometry: str | None = None) -> dict:
     """Complete pinch evaluation (no missing joints allowed). handedness is accepted for API symmetry; all reported
-    quantities are mirror-invariant and computed on the canonical right hand."""
+    quantities are mirror-invariant and computed on the canonical right hand.
+
+    geometry: None -> ACTIVE_GEOMETRY ("contact-v1", unified capsule + patch geometry, opposition_contact.py);
+              "sphere-v0" -> the LEGACY pad/tip-sphere evaluation of revisions 1-4 (historical reproduction only)."""
+    geometry = geometry or ACTIVE_GEOMETRY
+    if geometry not in GEOMETRIES:
+        raise ValueError(f"unknown geometry {geometry!r}; available {GEOMETRIES}")
+    if geometry != "sphere-v0":
+        from .opposition_contact import evaluate_pinch_v1
+        if pad_scale != 1.0:
+            raise ValueError("pad_scale applies to the legacy sphere-v0 geometry only")
+        return evaluate_pinch_v1(model, q, finger, pinch_type, bounds, relax, checks)
     if pinch_type not in PINCH_TYPES:
         raise ValueError(pinch_type)
     if pinch_type == "lateral" and finger != "index":
@@ -273,6 +291,7 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
     }
     out["checks"] = {k2: bool(v) for k2, v in out["checks"].items()}
     out["passes_provisional_checks"] = all(out["checks"].values())
+    out["geometry"] = "sphere-v0"
     return out
 
 
@@ -281,7 +300,8 @@ def objective(model: HandModel, q: dict, finger: str, pinch_type: str = "pulp", 
               relax: str = "R0", checks: dict | None = None, gap_target_m: float = 0.0, pad_scale: float = 1.0) -> float:
     o = PARAMS["objective"]
     ck = effective_checks(pinch_type, checks)
-    m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bounds, relax=relax, sensitivity=False, checks=ck, pad_scale=pad_scale)
+    m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bounds, relax=relax, sensitivity=False, checks=ck,
+                       pad_scale=pad_scale, geometry="sphere-v0")
     hinge = lambda x: max(0.0, x)
     J = ((m["surface_separation_m"] - gap_target_m) / o["gap_scale_m"]) ** 2
     J += (hinge(m["normal_mismatch_rad"] - (ck["normal_mismatch"].get("target_rad", 0.0))) / o["angle_scale_rad"]) ** 2
@@ -351,12 +371,19 @@ def coordinate_descent(cost, lows, highs, n_samples=250, seed=0, tol=1e-4, max_e
 
 def solve_pinch(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
                 n_samples: int = 250, seed: int = 0, tol: float = 1e-4, max_evals: int = 6000, checks: dict | None = None,
-                gap_target_m: float = 0.0, init=None, pad_scale: float = 1.0) -> dict:
-    """ONE independent start of the exploratory HEURISTIC pinch solver (see coordinate_descent)."""
+                gap_target_m: float = 0.0, init=None, pad_scale: float = 1.0, geometry: str | None = None) -> dict:
+    """ONE independent start of the exploratory HEURISTIC pinch solver (see coordinate_descent).
+    geometry None -> ACTIVE_GEOMETRY (contact-v1: opposition_contact.objective_v1); "sphere-v0" -> legacy objective."""
     bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
     js = moving_joints(model, finger, relax)
     base = base_pose(model, finger, relax)
-    cost = lambda v: objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m, pad_scale)
+    if (geometry or ACTIVE_GEOMETRY) == "sphere-v0":
+        cost = lambda v: objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m, pad_scale)
+    else:
+        from .opposition_contact import objective_v1
+        if pad_scale != 1.0 or gap_target_m != 0.0:
+            raise ValueError("pad_scale / gap_target_m apply to the legacy sphere-v0 geometry only")
+        cost = lambda v: objective_v1(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks)
     r = coordinate_descent(cost, [bnd[j][0] for j in js], [bnd[j][1] for j in js], n_samples, seed, tol, max_evals, init)
     q = {**base, **{j: float(x) for j, x in zip(js, r.pop("x"))}}
     return {"q": q, **r}
@@ -397,7 +424,7 @@ def violation_report(g: np.ndarray, labels: list[str]) -> dict:
 
 def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
                             seed: int = 0, max_evals: int = 8000, checks: dict | None = None, n_samples: int = 50,
-                            pad_scale: float = 1.0, init=None, feas_tol: float = 1e-6) -> dict:
+                            pad_scale: float = 1.0, init=None, feas_tol: float = 1e-6, geometry: str | None = None) -> dict:
     """Bounded nonlinear programme (SciPy SLSQP) with the checks as explicit inequality constraints.
 
     x = moving joints, bounds = solver bounds shrunk by the limit-margin fraction (so that check holds by construction).
@@ -406,7 +433,11 @@ def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pu
     Gradients: forward differences of ONE cached evaluation per point, so `evaluations` counts every pinch evaluation.
     Result: feasible flag, per-check violations (independent of cost), termination, evaluations, seed.
     """
-    from scipy.optimize import minimize
+    if (geometry or ACTIVE_GEOMETRY) != "sphere-v0":
+        from .opposition_contact import solve_pinch_constrained_v1
+        if pad_scale != 1.0:
+            raise ValueError("pad_scale applies to the legacy sphere-v0 geometry only")
+        return solve_pinch_constrained_v1(model, finger, pinch_type, relax, bounds, seed, max_evals, checks, n_samples, init, feas_tol)
     ck = effective_checks(pinch_type, checks)
     bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
     js = moving_joints(model, finger, relax)
@@ -416,19 +447,19 @@ def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pu
     hi = np.array([bnd[j][1] - mf * (bnd[j][1] - bnd[j][0]) for j in js])
     idx, rsum, _ = _pairs(finger, pinch_type, moving_chains(finger, relax))
     o = PARAMS["objective"]
-    evals = 0
+    counter = {"n": 0}
     cache: dict = {}
 
     def ev(x):
-        nonlocal evals
         key = np.asarray(x, float).tobytes()
         if key in cache:
             return cache[key]
-        if evals >= max_evals:
+        if counter["n"] >= counter.get("max", max_evals):
             raise BudgetExceeded()
-        evals += 1
+        counter["n"] += 1
         q = {**base, **dict(zip(js, np.clip(x, lo, hi)))}
-        m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bnd, relax=relax, sensitivity=False, checks=ck, pad_scale=pad_scale)
+        m = evaluate_pinch(model, q, finger, pinch_type=pinch_type, bounds=bnd, relax=relax, sensitivity=False, checks=ck,
+                           pad_scale=pad_scale, geometry="sphere-v0")
         L = model.forward(q, "right").landmarks
         pen = rsum - segment_distances(L[idx[:, 0]], L[idx[:, 1]], L[idx[:, 2]], L[idx[:, 3]])
         g, labels = constraint_vector(m, ck, finger, q, relax, pen, (float(L[3][2]), float(L[4][2])))
@@ -438,6 +469,26 @@ def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pu
         scale = np.array([1e-3 if lab in ("surface_contact", "no_self_intersection", "thumb_palmar") else math.radians(10) for lab in labels])
         cache[key] = (pref, g / scale, g, labels)
         return cache[key]
+
+    counter["max"] = max_evals
+    r = two_phase_slsqp(ev, lo, hi, seed, n_samples, init, feas_tol, counter)
+    x = r["x"]
+    _, _, g, labels = ev(x)
+    q = {**base, **dict(zip(js, np.clip(x, lo, hi)))}
+    rep = violation_report(g, labels)
+    return {"q": {k: float(v) for k, v in q.items()}, "feasible": bool(all(v <= 1e-9 for v in rep.values())),
+            "violations": rep, "max_violation_normalised": float(max(0.0, -np.min(ev(x)[1]))),
+            "preference": float(ev(x)[0]), "evaluations": counter["n"], "termination": r["termination"], "seed": seed,
+            "max_evals": counter["max"], "solver": "slsqp-2phase", "geometry": "sphere-v0"}
+
+
+def two_phase_slsqp(ev, lo, hi, seed, n_samples, init, feas_tol, counter) -> dict:
+    """Shared engine of the constrained solvers. ev(x) -> (preference, g_scaled, g, labels), cached, raising BudgetExceeded
+    when counter["n"] reaches counter["max"]. Phase 1: least-violation start among n_samples seeded random points (or
+    `init`), SLSQP on the total squared violation (up to 5 attempts). Phase 2: SLSQP on the preference s.t. g_scaled >= 0;
+    never returns a less feasible point than phase 1. After the budget is exhausted ONE final (reporting) evaluation is
+    allowed by raising counter["max"] by one."""
+    from scipy.optimize import minimize
 
     def fd(fun_idx, x, h=1e-6):
         f0 = ev(x)[fun_idx]
@@ -479,16 +530,9 @@ def solve_pinch_constrained(model: HandModel, finger: str, pinch_type: str = "pu
         term = "max_evaluations"
         if x is None:
             x = 0.5 * (lo + hi)
-    budget_left = max_evals - evals
-    evals_before = evals
     try:
-        _, _, g, labels = ev(x)
+        ev(x)
     except BudgetExceeded:                                       # final evaluation always allowed (reporting only)
-        max_evals += 1
-        _, _, g, labels = ev(x)
-    q = {**base, **dict(zip(js, np.clip(x, lo, hi)))}
-    rep = violation_report(g, labels)
-    return {"q": {k: float(v) for k, v in q.items()}, "feasible": bool(all(v <= 1e-9 for v in rep.values())),
-            "violations": rep, "max_violation_normalised": float(max(0.0, -np.min(ev(x)[1]))),
-            "preference": float(ev(x)[0]), "evaluations": evals, "termination": term, "seed": seed,
-            "max_evals": max_evals, "solver": "slsqp-2phase"}
+        counter["max"] = counter.get("max", counter["n"]) + 1
+        ev(x)
+    return {"x": x, "termination": term}

@@ -1,7 +1,9 @@
 // M3a opposition comparison tool. Shows the axis-corrected Bc/Ec study with the constrained solver
 // (python/tools/m3a_study.py) and evaluates the CURRENT pose live with the same definitions. Not a validated natural pinch.
 import study from "../../samples/m3a_study.json";
+import migration from "../../samples/m4_contact_migration.json";
 import type { PinchMetrics } from "../core/opposition";
+import type { PinchMetricsV1 } from "../core/oppositionContact";
 import type { ContactResult } from "../core/contact";
 import { OPP_PARAMS, PINCH_FINGERS } from "../core/opposition";
 import { fmtDeg, fmtMm } from "../core/format";
@@ -15,7 +17,9 @@ const CHECK_LABEL: Record<string, string> = {
   surface_contact: "Contact", normals_opposed: "Normals opposed", contacts_facing: "Facing", no_hook: "No hook",
   curl_within_limit: "Curl", sideways_tilt_within_limit: "Tilt", no_self_intersection: "No intersection",
   within_limit_margin: "Limit margin", thumb_palmar: "Thumb palmar",
+  contact_on_permitted_patches: "On permitted patches", patch_alignment: "Patch alignment",
 };
+const MIG = migration as any;
 const FACTOR_LABEL: Record<string, string> = {
   baseline: "Baseline (no hyperextension)", ext: "Thumb extension", cmc: "CMC ±5 mm", pad: "Pad size", curl: "Curl limit", type: "Pinch type",
 };
@@ -23,14 +27,14 @@ const FACTOR_LABEL: Record<string, string> = {
 interface Props {
   variant: string; setVariant: (v: string) => void; finger: string; setFinger: (f: string) => void;
   condition: string; setCondition: (c: string) => void;
-  live: PinchMetrics | null; onLoadSolution: (condition: string, variant: string, finger: string) => void;
+  live: PinchMetrics | null; liveV1: PinchMetricsV1 | null; onLoadSolution: (condition: string, variant: string, finger: string) => void;
   showPads: boolean; setShowPads: (b: boolean) => void;
   contact: ContactResult | null; contactType: string; setContactType: (t: string) => void;
   showPatches: boolean; setShowPatches: (b: boolean) => void;
 }
 const STATE_LABEL: Record<string, string> = { allowed_contact: "allowed contact", wrong_surface: "wrong surface", no_contact: "no contact", excessive_penetration: "excessive penetration" };
 
-export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, onLoadSolution, showPads, setShowPads,
+export function OppositionPanel({ variant, setVariant, finger, setFinger, condition, setCondition, live, liveV1, onLoadSolution, showPads, setShowPads,
   contact, contactType, setContactType, showPatches, setShowPatches }: Props) {
   const cond = STUDY_CONDITIONS.find((c) => c.id === condition) ?? STUDY_CONDITIONS[0];
   const res = S.results?.[condition]?.[variant]?.[finger];
@@ -40,8 +44,8 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
   return (
     <div className="panel-inner">
       <section className="section">
-        <div className="section-head"><h3>Opposition study · M3a</h3><span className="badge-proposed">exploratory</span></div>
-        <p className="hint">Bc (4-DOF) and Ec (5 thumb DOFs + coupled CMC rotation) use the corrected CMC axes. Constrained solver, 6 starts, identical conditions. Passing the provisional checks is not a validated natural pinch; extension-dependent results are flagged.</p>
+        <div className="section-head"><h3>Opposition study · M3a</h3><span className="badge-proposed">historical · sphere-v0</span></div>
+        <p className="hint"><b>Historical results, legacy geometry sphere-v0</b> (reproduced exactly, never altered). The active geometry is contact-v1 — see the verdict below and the re-solved table. Bc (4-DOF) and Ec (5 thumb DOFs + coupled CMC rotation) use the corrected CMC axes. Constrained solver, 6 starts, identical conditions. Passing the provisional checks is not a validated natural pinch; extension-dependent results are flagged.</p>
         <div className="seg" role="group" aria-label="Variant">
           {STUDY_VARIANTS.map((v) => <button key={v} className={variant === v ? "on" : ""} onClick={() => setVariant(v)} title={S.variants[v].description}>{v} · {S.variants[v].label}</button>)}
         </div>
@@ -78,7 +82,28 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
       </section>
 
       <section className="section">
-        <div className="section-head"><h3>Current pose · {cond?.pinch_type ?? "pulp"} · thumb–{FINGER_LABEL[finger].toLowerCase()}</h3>
+        <div className="section-head"><h3>Active verdict · contact-v1 · {cond?.pinch_type ?? "pulp"}</h3>
+          {liveV1 && <span className={`verdict ${liveV1.passes_provisional_checks ? "ok" : "bad"}`}>{liveV1.passes_provisional_checks ? "passes provisional checks" : "fails provisional checks"}</span>}</div>
+        <p className="hint">Unified capsule + contact-patch geometry (opposition revision 5) — the same geometry the solver uses and the patches drawn in 3D. Rigid capsules, no soft tissue; inferred, not measured.</p>
+        {!liveV1 ? <div className="notice">Needs a complete single-hand pose (wrist off){cond?.pinch_type === "lateral" ? "; lateral pinch is defined for the index finger" : ""}.</div> : (
+          <>
+            <div className="chips">
+              {Object.entries(liveV1.checks).map(([k, ok]) => <span key={k} className={`chip-check ${ok ? "pass" : "fail"}`}>{ok ? "✓" : "✕"} {CHECK_LABEL[k] ?? k}</span>)}
+            </div>
+            <table className="metric-table mono"><tbody>
+              <tr><td className="lbl">Contact state · selected pair</td><td>{STATE_LABEL[liveV1.contact_state] ?? liveV1.contact_state} · {liveV1.selected_pair.thumb_patch} ↔ {liveV1.selected_pair.target_patch}</td></tr>
+              <tr><td className="lbl">Permitted-bone gap (exact)</td><td>{fmtMm(liveV1.permitted_bone_gap_m, 2)} mm</td></tr>
+              <tr><td className="lbl">Patch-to-patch gap</td><td>{liveV1.patch_gap_m === null ? "— (contact point off a patch)" : `${fmtMm(liveV1.patch_gap_m, 2)} mm (exact)`} · sampled ≈ {fmtMm(liveV1.patch_gap_sampled_m, 2)} mm (approx.)</td></tr>
+              <tr><td className="lbl">Whole-capsule closest gap</td><td>{fmtMm(liveV1.whole_capsule_gap_m, 2)} mm</td></tr>
+              <tr><td className="lbl">Patch alignment (≤ {fmtDeg(OPP_PARAMS.checks_contact_v1.patch_alignment.max_rad_by_pinch_type[cond?.pinch_type ?? "pulp"], 0)}°, placeholder)</td><td>{fmtDeg(liveV1.patch_alignment_rad, 0)}° (thumb {fmtDeg(liveV1.thumb_alignment_rad, 0)}° · target {fmtDeg(liveV1.target_alignment_rad, 0)}°)</td></tr>
+              <tr><td className="lbl">Other collisions (max)</td><td>{fmtMm(liveV1.max_penetration_m, 1)} mm{liveV1.max_penetration_pair ? ` (${liveV1.max_penetration_pair})` : ""}</td></tr>
+            </tbody></table>
+          </>
+        )}
+      </section>
+
+      <section className="section">
+        <div className="section-head"><h3>Legacy sphere-v0 · current pose · thumb–{FINGER_LABEL[finger].toLowerCase()}</h3>
           {live && <span className={`verdict ${live.passes_provisional_checks ? "ok" : "bad"}`}>{live.passes_provisional_checks ? "passes provisional checks" : "fails provisional checks"}</span>}</div>
         {!live ? <div className="notice">Pinch metrics need a complete pose in a single-hand view with the wrist off.</div> : (
           <>
@@ -129,6 +154,28 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
             </tbody></table>
           </>
         )}
+      </section>
+
+      <section className="section">
+        <div className="section-head"><h3>Re-solved under contact-v1 · M4</h3><span className="muted small">feasible starts / {MIG.seeds?.length ?? 3}</span></div>
+        <div className="table-wrap">
+          <table className="table mono opp-table">
+            <thead><tr><th>condition</th><th>var</th>{PINCH_FINGERS.map((f) => <th key={f}>{FINGER_LABEL[f]}</th>)}</tr></thead>
+            <tbody>
+              {Object.entries(MIG.resolved_contact_v1 ?? {}).flatMap(([c, vv]: [string, any]) => Object.entries(vv).map(([v, ff]: [string, any]) => (
+                <tr key={`m-${c}-${v}`}><td>{c}</td><td>{v}</td>
+                  {PINCH_FINGERS.map((f) => {
+                    const r = ff[f];
+                    if (!r) return <td key={f} className="opp-cell">—</td>;
+                    return <td key={f} className={`opp-cell ${r.feasible_starts > 0 ? "pass" : "fail"}`} title={r.best.metrics.failed_checks.join(", ") || "all checks pass"}>
+                      {r.feasible_starts}/{r.n_starts}<br /><span className="muted">{STATE_LABEL[r.best.metrics.contact_state] ?? r.best.metrics.contact_state}</span></td>;
+                  })}
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+        <p className="hint">Historical sphere-v0 rows reproduced with {MIG.historical_reproduction_mismatches ?? "?"} mismatches. Report: docs/reports/m4-contact-migration.md. R0 synthetic.</p>
       </section>
 
       <section className="section">

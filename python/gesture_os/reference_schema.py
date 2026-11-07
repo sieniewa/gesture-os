@@ -4,6 +4,10 @@ Purpose: hold EXTERNAL observations (landmarks, geometry measurements, contact o
 fitting and validation, with explicit evidence level, uncertainty, validity masks, coordinate calibration and consent.
 Data minimisation: no names, contact details, birth dates, addresses, images of faces or free-text identifiers.
 
+Frames may carry `joint_angles` (GOS-Hand-1 joint values, rad) and/or `derived_angles` (other angle observables, e.g.
+landmark interior angles of an external estimator), each name defined in the top-level `derived_angle_definitions` (M4).
+Trials of an `external_dataset` may use hand = "unknown" when the source does not state it (M4).
+
 Evidence levels (owner decision, M3b):
   R0 synthetic model poses          -> numerical/software correctness only
   R1 real video / external estimators -> qualitative plausibility and estimator agreement
@@ -80,8 +84,9 @@ def validate(d: dict) -> list[str]:
         p = f"trials[{ti}]"
         if t.get("task") not in TASKS:
             e.append(f"{p}.task must be one of {TASKS}")
-        if t.get("hand") not in ("left", "right") or t.get("effort") not in ("comfortable", "maximal", "not_applicable"):
-            e.append(f"{p}: hand left|right and effort comfortable|maximal|not_applicable required")
+        hands = ("left", "right", "unknown") if kind == "external_dataset" else ("left", "right")
+        if t.get("hand") not in hands or t.get("effort") not in ("comfortable", "maximal", "not_applicable"):
+            e.append(f"{p}: hand {'|'.join(hands)} and effort comfortable|maximal|not_applicable required")
         last = -math.inf
         for fi, f in enumerate(t.get("frames", [])):
             fp = f"{p}.frames[{fi}]"
@@ -99,6 +104,11 @@ def validate(d: dict) -> list[str]:
             for j, v in (f.get("joint_angles") or {}).items():
                 if not isinstance(v, (int, float)):
                     e.append(f"{fp}.joint_angles.{j} must be a number (omit unobserved joints; never fill in)")
+            for j, v in (f.get("derived_angles") or {}).items():
+                if not isinstance(v, (int, float)) or not math.isfinite(v):
+                    e.append(f"{fp}.derived_angles.{j} must be a finite number (omit unobserved values; never fill in)")
+                elif j not in (d.get("derived_angle_definitions") or {}):
+                    e.append(f"{fp}.derived_angles.{j} has no entry in derived_angle_definitions")
             ct = f.get("contact")
             if ct:
                 if ct.get("type") not in CONTACT_TYPES or ct.get("method") not in CONTACT_METHODS:

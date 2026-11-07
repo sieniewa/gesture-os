@@ -24,9 +24,18 @@ without thumb extension; passes sit at joint bounds; Ec contacts over the palm. 
 ## M3b — Contact surfaces, fitting, reference readiness ✅ (branch `m3b-reference-calibration`)
 ContactSurface model + inspector, IK fitting + identifiability, reference schema, pilot protocol, dataset licences, wrist conversion.
 
-## M4 — Next (proposed)
-Harmonise opposition checks onto the capsule contact surfaces; hinge-axis re-parameterisation of Bc/Ec; R1 pilot with an
-approved public dataset (licence permitting) or own pilot capture once ethics/consent are settled.
+## M4 — Unified contact geometry, effective axes, first real data ✅ (branch `m4-real-data`)
+contact-v1 active (sphere-v0 legacy, historical values reproduced), effective-axis thumb parameterisation with identifiability
+reports, RGB-HJK integrated and evaluated (R1, held-out subjects and repetitions), BHaM audited with a small adapter, dataset
+registry, pilot capture instructions. Handoff: `docs/handoffs/2026-11-07-M4-real-data.md`.
+
+## M5 — Next (proposed, needs authorisation)
+1. Confirm RGB-HJK interpretations I2/I3 from the publication's methods text (or the authors); then lock the adapter.
+2. BHaM thumb-only study: functional CMC/MCP axis estimation from marker clusters on the RoM_Th_* tasks, compared with the
+   effective-axis parameters; obtain/estimate marker and IK uncertainty before any R2 claim.
+3. Phase-A self-recorded pilot (developer only): pipeline, calibration usability, session-to-session repeatability (R1).
+4. Decide the MCP reachability gap found in RGB-HJK (observed MCP interior angles beyond the model's visualization bounds /
+   palm geometry) — bounds vs geometry vs estimator artefact.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

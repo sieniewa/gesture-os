@@ -124,7 +124,7 @@ def opposition_cases():
         c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None])
         b = solver_bounds(m, c["bounds"][0], c["bounds"][1])
         c.setdefault("pad_scale", 1.0)
-        c["expected"] = evaluate_pinch(m, c["q"], c["finger"], pinch_type=c["pinch_type"], bounds=b, relax=c["relax"], pad_scale=c["pad_scale"])
+        c["expected"] = evaluate_pinch(m, c["q"], c["finger"], pinch_type=c["pinch_type"], bounds=b, relax=c["relax"], pad_scale=c["pad_scale"], geometry="sphere-v0")
     return out
 
 
@@ -152,6 +152,44 @@ def contact_cases():
     return out
 
 
+def opposition_contact_cases():
+    """contact-v1 (ACTIVE opposition geometry) parity cases: presets and M3a solutions re-evaluated, all pinch types."""
+    from gesture_os.opposition_contact import evaluate_pinch_v1
+    from gesture_os.opposition import solver_bounds
+    out = []
+    mA = HandModel()
+    for p in ("pinch", "neutral", "fist", "open"):
+        for f in ("index", "ring"):
+            out.append({"variant": None, "q": mA.preset(p), "finger": f, "pinch_type": "pulp", "id": f"preset:{p}:{f}"})
+    out.append({"variant": None, "q": mA.preset("pinch"), "finger": "index", "pinch_type": "tip", "id": "preset:pinch:tip"})
+    out.append({"variant": None, "q": mA.preset("pinch"), "finger": "index", "pinch_type": "lateral", "id": "preset:pinch:lateral"})
+    out.append({"variant": None, "q": {**mA.preset("pinch"), "index_pip_flex": 0.9, "pinky_dip_flex": 0.6}, "finger": "ring",
+                "pinch_type": "pulp", "relax": "R2", "id": "R2:ring"})
+    study = ROOT / "web/samples/m3a_study.json"
+    if study.exists():
+        st = json.loads(study.read_text())["results"]["constrained"]
+        for cid, pt in (("baseline", "pulp"), ("ext_stress", "pulp"), ("type_tip", "tip"), ("type_lateral", "lateral")):
+            for v in ("Bc", "Ec"):
+                for f, res in st.get(cid, {}).get(v, {}).items():
+                    out.append({"variant": v, "q": res["best"]["q"], "finger": f, "pinch_type": pt, "id": f"m3a:{cid}:{v}:{f}",
+                                "bounds": ["visualization", [-30, -30] if cid == "ext_stress" else None]})
+    for c in out:
+        m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
+        c["q"] = {k: r(v) for k, v in c["q"].items()}
+        c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None])
+        c["expected"] = evaluate_pinch_v1(m, c["q"], c["finger"], c["pinch_type"], solver_bounds(m, *c["bounds"]), c["relax"])
+    return out
+
+
+def _jsonable(o):
+    import numpy as _np
+    if isinstance(o, _np.ndarray):
+        return o.tolist()
+    if isinstance(o, (_np.floating, _np.integer, _np.bool_)):
+        return o.item()
+    raise TypeError(type(o))
+
+
 def build(model: HandModel) -> dict[Path, str]:
     files = {}
     pc = {"schema": "gesture-os/parity-fixtures@1", "model_version": model.spec.raw["model_version"],
@@ -160,6 +198,9 @@ def build(model: HandModel) -> dict[Path, str]:
 
     files[ROOT / "spec/fixtures/variant_parity_cases.json"] = json.dumps(
         {"schema": "gesture-os/variant-parity-fixtures@1", "tolerance_m": 1e-9, "cases": variant_cases()}, indent=0)
+    files[ROOT / "spec/fixtures/opposition_contact_cases.json"] = json.dumps(
+        {"schema": "gesture-os/opposition-contact-fixtures@1", "geometry": "contact-v1", "cases": opposition_contact_cases()},
+        indent=0, default=_jsonable)
     files[ROOT / "spec/fixtures/contact_cases.json"] = json.dumps(
         {"schema": "gesture-os/contact-fixtures@1", "cases": contact_cases()}, indent=0)
     files[ROOT / "spec/fixtures/opposition_cases.json"] = json.dumps(
