@@ -23,6 +23,11 @@ Implements "M1 Architecture Review and M2 Directives" (ChatGPT). Canonical 20-DO
 - `legacy/README.md` (archive location for the v0.2 source; ZIP pending).
 - Regression tests: legacy splay, thumb MCP radial+distal of CMC at zero pose, thumb flexion/abduction meaning on both hands,
   rigid vs similarity alignment, missing wrist reference, too few points to align, variant parity, opposition-metric parity.
+  Python 84 → 115 tests; browser 88 → 151.
+- Diagnostics: `python/tools/thumb_length_diagnostic.py` (thumb length ×1.15/×1.30, thumb hyperextension), `docs/reports/m2-summary.md`.
+
+### Fixed
+- Segment-distance routine returned NaN for degenerate (point) segments (Python and TS).
 
 ## [0.4.0] — 2026-11-07 — M1: GOS-Hand-1 baseline migration
 Implements "Architecture Clarifications for Claude Code M0" (ChatGPT). Status of each item: `docs/DECISIONS.md`.

@@ -9,6 +9,8 @@ Model 0.4.1 · legacy segment lengths for every variant · non-target fingers ne
 - pads opposed: angle(n_thumb, −n_finger) ≤ 30°; pads facing each other's centre ≤ 30°
 - no hook: DIP − PIP ≤ 10° and MCP+PIP+DIP ≤ 170°
 - no self-intersection: capsule penetration ≤ 1 mm; within limits: every used joint ≥ 5% of its range from a visualization bound
+- moderate finger abduction: |target MCP abduction| ≤ 15°; thumb palmar: thumb IP and tip not dorsal of the palm plane
+- rubric revision: 2 (added after the first M2 run showed the optimizer pinning target-finger abduction at +-30 deg and placing the thumb dorsal to the palm plane)
 
 ## Variants
 | | Model | Parameters |
@@ -23,26 +25,26 @@ Model 0.4.1 · legacy segment lengths for every variant · non-target fingers ne
 
 | Variant | Finger | Natural (prov.) | Pad gap mm | Tip sep. mm | Pad opposition ° | Facing ° | MCP/PIP/DIP ° | Penetration mm | Min limit margin | Sensitivity mm/° | Failing checks |
 |---|---|---|---:|---:|---:|---:|---|---:|---|---:|---|
-| A | index | no | 0.3 | 12.6 | 52 | 29 | 86/32/0 | 0.0 | 0% (thumb_cmc_abd) | 0.83 | pads_opposed, within_limit_margin |
-| A | middle | no | 0.6 | 14.0 | 70 | 39 | 94/33/13 | 0.0 | 0% (thumb_cmc_abd) | 0.88 | pads_opposed, pads_facing, within_limit_margin |
-| A | ring | no | 0.6 | 12.4 | 91 | 45 | 70/70/0 | 0.0 | 0% (thumb_cmc_flex) | 0.82 | pads_opposed, pads_facing, within_limit_margin |
-| A | pinky | no | 1.3 | 21.8 | 102 | 74 | 98/89/3 | 1.4 | 4% (pinky_mcp_abd) | 0.65 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| B | index | no | 0.8 | 19.8 | 39 | 40 | 32/81/61 | 1.2 | 4% (thumb_mcp_flex) | 0.79 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| B | middle | no | 0.9 | 18.4 | 53 | 42 | 50/90/35 | 1.2 | 4% (thumb_ip_flex) | 0.83 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| B | ring | no | 1.2 | 15.7 | 59 | 47 | 41/96/35 | 1.2 | 3% (thumb_ip_flex) | 0.80 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| B | pinky | no | 1.3 | 12.7 | 74 | 57 | 63/51/57 | 1.4 | 2% (thumb_ip_flex) | 0.81 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| C | index | no | 0.2 | 11.8 | 33 | 17 | 105/8/0 | 0.0 | 0% (thumb_cmc_abd) | 0.83 | pads_opposed, within_limit_margin |
-| C | middle | no | 0.3 | 11.8 | 75 | 37 | 77/62/0 | 0.0 | 0% (thumb_ip_flex) | 0.83 | pads_opposed, pads_facing, within_limit_margin |
-| C | ring | no | 0.7 | 12.9 | 89 | 44 | 79/57/3 | 0.0 | 0% (thumb_cmc_flex) | 0.82 | pads_opposed, pads_facing, within_limit_margin |
-| C | pinky | no | 1.1 | 22.3 | 87 | 57 | 94/95/2 | 1.2 | 2% (pinky_dip_flex) | 0.62 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| D | index | no | 0.5 | 19.2 | 49 | 33 | 54/56/64 | 1.1 | 3% (thumb_ip_flex) | 0.79 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| D | middle | no | 0.5 | 21.5 | 47 | 24 | 64/86/28 | 1.1 | 1% (thumb_cmc_flex) | 0.82 | pads_opposed, no_hook, no_self_intersection, within_limit_margin |
-| D | ring | no | 1.4 | 17.5 | 48 | 55 | 43/101/29 | 1.4 | 3% (thumb_cmc_flex) | 0.78 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| D | pinky | no | 3.9 | 19.4 | 76 | 86 | 91/34/46 | 1.1 | 0% (thumb_cmc_flex) | 0.70 | pad_contact, pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin |
-| E | index | no | 0.4 | 20.3 | 32 | 24 | 35/76/62 | 1.1 | 3% (thumb_mcp_abd) | 0.81 | pads_opposed, no_hook, no_self_intersection, within_limit_margin |
-| E | middle | no | 0.1 | 21.0 | 23 | 12 | 42/105/25 | 0.4 | 0% (thumb_mcp_flex) | 0.81 | no_hook, within_limit_margin |
-| E | ring | no | 0.0 | 19.6 | 23 | 12 | 48/110/13 | 0.8 | 4% (thumb_mcp_abd) | 0.78 | no_hook, within_limit_margin |
-| E | pinky | no | 0.2 | 15.4 | 14 | 34 | 38/91/41 | 1.1 | 0% (thumb_cmc_flex) | 0.75 | pads_facing, no_hook, no_self_intersection, within_limit_margin |
+| A | index | no | 0.5 | 12.8 | 59 | 35 | 83/35/1 | 0.0 | 1% (thumb_cmc_abd) | 0.83 | pads_opposed, pads_facing, within_limit_margin, moderate_finger_abduction |
+| A | middle | no | 0.3 | 14.3 | 79 | 42 | 93/30/18 | 0.0 | 0% (thumb_cmc_abd) | 0.88 | pads_opposed, pads_facing, within_limit_margin, moderate_finger_abduction |
+| A | ring | no | 0.9 | 14.6 | 100 | 50 | 53/91/7 | 1.0 | 2% (thumb_cmc_flex) | 0.81 | pads_opposed, pads_facing, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| A | pinky | no | 2.0 | 9.2 | 116 | 75 | 51/88/41 | 1.4 | 3% (thumb_ip_flex) | 0.70 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| B | index | no | 0.9 | 20.3 | 30 | 42 | 20/91/62 | 1.3 | 0% (thumb_mcp_flex) | 0.77 | pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| B | middle | no | 1.1 | 18.5 | 54 | 48 | 49/90/36 | 1.2 | 4% (thumb_ip_flex) | 0.83 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| B | ring | no | 1.4 | 15.2 | 59 | 54 | 39/97/37 | 1.3 | 4% (thumb_mcp_flex) | 0.79 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| B | pinky | no | 1.6 | 12.5 | 74 | 61 | 63/49/61 | 1.4 | 2% (thumb_ip_flex) | 0.81 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| C | index | no | 0.3 | 10.9 | 61 | 31 | 82/38/3 | 0.0 | 3% (thumb_ip_flex) | 0.81 | pads_opposed, pads_facing, within_limit_margin, moderate_finger_abduction |
+| C | middle | no | 0.6 | 17.7 | 92 | 46 | 64/71/32 | 1.0 | 4% (thumb_ip_flex) | 0.82 | pads_opposed, pads_facing, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| C | ring | no | 0.7 | 14.4 | 91 | 46 | 75/59/14 | 0.0 | 0% (thumb_cmc_flex) | 0.81 | pads_opposed, pads_facing, within_limit_margin, moderate_finger_abduction |
+| C | pinky | no | 1.2 | 23.0 | 89 | 59 | 85/102/2 | 1.3 | 2% (pinky_dip_flex) | 0.64 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| D | index | no | 0.6 | 19.3 | 49 | 38 | 53/56/65 | 1.1 | 2% (thumb_ip_flex) | 0.79 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| D | middle | no | 0.6 | 22.6 | 48 | 26 | 64/86/30 | 1.1 | 2% (thumb_ip_flex) | 0.81 | pads_opposed, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| D | ring | no | 1.5 | 17.3 | 49 | 61 | 40/105/28 | 1.4 | 4% (thumb_ip_flex) | 0.78 | pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| D | pinky | no | 3.9 | 19.4 | 76 | 86 | 91/34/46 | 1.1 | 0% (thumb_cmc_flex) | 0.70 | pad_contact, pads_opposed, pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| E | index | no | 0.4 | 20.3 | 31 | 24 | 34/78/62 | 1.1 | 3% (thumb_ip_flex) | 0.81 | pads_opposed, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
+| E | middle | no | 0.2 | 22.1 | 25 | 13 | 35/112/25 | 1.0 | 3% (thumb_ip_flex) | 0.78 | no_hook, within_limit_margin |
+| E | ring | no | 0.1 | 20.2 | 25 | 13 | 47/107/18 | 0.4 | 4% (thumb_ip_flex) | 0.79 | no_hook, within_limit_margin, moderate_finger_abduction |
+| E | pinky | no | 0.5 | 15.3 | 15 | 39 | 38/91/42 | 1.1 | 0% (thumb_cmc_flex) | 0.75 | pads_facing, no_hook, no_self_intersection, within_limit_margin, moderate_finger_abduction |
 
 Reference: the M1 **Pinch preset** (variant A, index) scores pad gap 1.1 mm, pad opposition 146°, facing 100°, failing: pads_opposed, pads_facing, no_hook, within_limit_margin.
 
@@ -56,68 +58,68 @@ Reference: the M1 **Pinch preset** (variant A, index) scores pad gap 1.1 mm, pad
 | E | 0/4  |
 
 ## Sweeps
-Best B: elevation 40°, pronation offset 60°, hinge tilt 60° (objective sum 32.09).
-Best D: k_flex 1.0, k_abd 0.0 (objective sum 43.60).
+Best B: elevation 40°, pronation offset 60°, hinge tilt 60° (objective sum 36.55).
+Best D: k_flex 1.0, k_abd 0.0 (objective sum 47.98).
 
 | B elevation ° | pronation ° | hinge tilt ° | objective sum |
 |---:|---:|---:|---:|
-| 40 | 60 | 60 | 32.09 |
-| 20 | 60 | 60 | 33.82 |
-| 20 | 30 | 60 | 34.11 |
-| 20 | 60 | 30 | 42.24 |
-| 40 | -30 | 0 | 42.77 |
-| 40 | 30 | 60 | 43.77 |
-| 40 | 60 | 30 | 45.34 |
-| 0 | 60 | 30 | 46.18 |
-| 0 | 60 | 0 | 50.40 |
-| 0 | 0 | 60 | 51.65 |
-| 0 | 30 | 60 | 52.80 |
-| 20 | 60 | 0 | 54.84 |
-| 0 | -30 | 30 | 55.64 |
-| 40 | 60 | 0 | 56.26 |
-| 20 | -30 | 0 | 57.31 |
-| 40 | 0 | 60 | 58.51 |
-| 0 | 30 | 30 | 59.05 |
-| 0 | 0 | 0 | 61.48 |
-| 0 | -30 | 60 | 62.60 |
-| 40 | -30 | 60 | 63.96 |
-| 20 | 30 | 30 | 64.40 |
-| 20 | -30 | 30 | 66.13 |
-| 40 | 30 | 30 | 66.32 |
-| 0 | -30 | 0 | 67.94 |
-| 0 | 0 | 30 | 68.60 |
-| 20 | 0 | 60 | 68.90 |
-| 0 | 30 | 0 | 69.17 |
-| 40 | 0 | 30 | 69.78 |
-| 20 | 30 | 0 | 72.38 |
-| 0 | 60 | 60 | 72.46 |
-| 20 | -30 | 60 | 73.45 |
-| 20 | 0 | 30 | 77.53 |
-| 20 | 0 | 0 | 78.69 |
-| 40 | 0 | 0 | 80.41 |
-| 40 | 30 | 0 | 80.83 |
-| 40 | -30 | 30 | 84.54 |
+| 40 | 60 | 60 | 36.55 |
+| 20 | 60 | 60 | 38.57 |
+| 20 | 30 | 60 | 42.36 |
+| 40 | -30 | 0 | 43.19 |
+| 40 | 30 | 60 | 46.69 |
+| 20 | 60 | 30 | 47.84 |
+| 40 | 60 | 30 | 48.32 |
+| 0 | 60 | 30 | 52.52 |
+| 20 | -30 | 0 | 55.69 |
+| 0 | 0 | 60 | 57.37 |
+| 0 | 60 | 0 | 57.86 |
+| 0 | 30 | 60 | 58.85 |
+| 0 | -30 | 30 | 60.50 |
+| 20 | 60 | 0 | 61.04 |
+| 20 | 0 | 60 | 62.18 |
+| 40 | 0 | 60 | 62.68 |
+| 0 | 30 | 30 | 62.69 |
+| 40 | 60 | 0 | 63.08 |
+| 20 | 30 | 30 | 64.52 |
+| 40 | -30 | 60 | 65.50 |
+| 0 | 0 | 0 | 66.92 |
+| 0 | -30 | 60 | 68.73 |
+| 20 | -30 | 30 | 69.68 |
+| 40 | 30 | 30 | 70.80 |
+| 0 | 0 | 30 | 71.18 |
+| 20 | -30 | 60 | 72.13 |
+| 0 | -30 | 0 | 72.96 |
+| 40 | 0 | 30 | 73.76 |
+| 0 | 30 | 0 | 74.36 |
+| 20 | 30 | 0 | 77.48 |
+| 0 | 60 | 60 | 78.77 |
+| 20 | 0 | 30 | 79.62 |
+| 20 | 0 | 0 | 82.37 |
+| 40 | 0 | 0 | 84.87 |
+| 40 | -30 | 30 | 85.98 |
+| 40 | 30 | 0 | 86.45 |
 
 | D k_flex | k_abd | objective sum |
 |---:|---:|---:|
-| 1.0 | 0.0 | 43.60 |
-| 0.75 | 0.5 | 46.04 |
-| 0.5 | -0.5 | 51.32 |
-| 0.5 | 0.5 | 51.57 |
-| 0.25 | 0.0 | 56.38 |
-| 0.25 | 0.5 | 60.12 |
-| -0.5 | 0.0 | 60.46 |
-| 1.0 | 0.5 | 60.69 |
-| 0.0 | 0.0 | 62.21 |
-| 0.0 | 0.5 | 62.68 |
-| 1.0 | -0.5 | 62.72 |
-| 0.75 | 0.0 | 63.29 |
-| 0.5 | 0.0 | 65.24 |
-| 0.25 | -0.5 | 65.97 |
-| -0.5 | 0.5 | 67.72 |
-| 0.75 | -0.5 | 68.76 |
-| 0.0 | -0.5 | 75.47 |
-| -0.5 | -0.5 | 96.76 |
+| 1.0 | 0.0 | 47.98 |
+| 0.5 | -0.5 | 51.89 |
+| 0.5 | 0.5 | 55.44 |
+| 1.0 | -0.5 | 56.07 |
+| 0.75 | 0.0 | 56.78 |
+| 0.75 | 0.5 | 57.70 |
+| 0.5 | 0.0 | 58.71 |
+| 0.75 | -0.5 | 60.65 |
+| 0.25 | 0.0 | 60.79 |
+| 0.0 | 0.0 | 60.81 |
+| 0.25 | -0.5 | 64.61 |
+| 0.0 | 0.5 | 65.22 |
+| -0.5 | 0.5 | 66.35 |
+| 0.25 | 0.5 | 70.42 |
+| 1.0 | 0.5 | 71.04 |
+| -0.5 | 0.0 | 76.36 |
+| -0.5 | -0.5 | 80.00 |
+| 0.0 | -0.5 | 80.59 |
 
 ## Interpretation
 See the M2 handoff (`docs/handoffs/`) for the written interpretation of these generated numbers.

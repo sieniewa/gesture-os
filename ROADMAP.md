@@ -9,6 +9,15 @@ Repository, shared model spec, Python reference, browser Hand Lab, parity tests,
 Legacy geometry, approved joint order, bounds separation, proposed thumb/wrist conventions, explicit reflection,
 undecided ring, versioned metrics (legacy + proposed v1). Remaining: approvals (see `docs/DECISIONS.md`).
 
+## M2 — Thumb opposition study ✅ (v0.4.1, branch `m2-thumb-opposition-study`)
+Variants A–E, pinch metrics, browser Opposition tab, metric renaming, legacy splay. Finding: no variant yields a natural pinch
+under legacy bounds; see `docs/reports/m2-summary.md`.
+
+## M2b — Follow-ups awaiting ChatGPT decisions
+- Thumb ROM incl. IP/MCP hyperextension (literature-based visualization or anatomical bounds).
+- CMC base-position sensitivity; non-neutral companion fingers during pinch; rubric thresholds approval.
+- Decide whether a revised 4-DOF axis set (B) or a 21-DOF/coupled model (C–E) should become a GOS-Hand-1 candidate.
+
 ## M1b — Legacy parity (blocked: needs v0.2 source in repo)
 - Archive the v0.2 SDK under `legacy/` (read-only); numerical parity tests old FK → new FK through the documented
   frame conversion (origin shift, dorsal→palmar flip, thumb axis relabelling).
