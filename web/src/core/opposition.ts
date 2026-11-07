@@ -123,13 +123,13 @@ export interface PinchMetrics {
 }
 
 export function evaluatePinch(q: JointValues, finger: string, _hand: Handedness = "right", spec: HandSpec = SPEC, sensitivity = true,
-  pinchType: PinchType = "pulp", bounds?: Record<string, [number, number]>, relax: Relax = "R0"): PinchMetrics | null {
+  pinchType: PinchType = "pulp", bounds?: Record<string, [number, number]>, relax: Relax = "R0", checks?: any): PinchMetrics | null {
   if (pinchType === "lateral" && finger !== "index") return null;
   const fk = (qq: JointValues) => forward(qq, "right", false, null, null, null, spec).landmarks;  // canonical; metrics are mirror-invariant
   const L0 = fk(q);
   if (L0.some((p) => p === null)) return null;                    // complete pose required; nothing is filled in
   const L = L0 as Vec3[];
-  const ck = OPP_PARAMS.checks;
+  const ck = checks ?? OPP_PARAMS.checks;
   const qv = (j: string) => q[j] as number;
   const T = contactOf(fk, q, L, "thumb", pinchType, true), F = contactOf(fk, q, L, finger, pinchType, false);
   const sep = norm(sub(F.c, T.c)) - (T.r + F.r);
@@ -187,7 +187,7 @@ export function evaluatePinch(q: JointValues, finger: string, _hand: Handedness 
     out.contact_sensitivity_mm_per_deg = Math.sqrt(tot / js.length);
   }
   out.checks = {
-    surface_contact: Math.abs(sep) <= ck.surface_contact.abs_max_m,
+    surface_contact: Math.abs(sep - (ck.surface_contact.target_m ?? 0)) <= ck.surface_contact.abs_max_m,
     normals_opposed: mismatch <= ck.normal_mismatch.max_rad,
     contacts_facing: facing <= ck.facing.max_rad,
     no_hook: hook <= ck.no_hook.dip_minus_pip_max_rad,
@@ -210,4 +210,12 @@ export function padGeometry(q: JointValues, chain: string, hand: Handedness = "r
   const j = DISTAL_JOINT[chain];
   const n = sub(fk({ ...q, [j]: (q[j] as number) + FD_H })[lm[3]]!, fk({ ...q, [j]: (q[j] as number) - FD_H })[lm[3]]!);
   return { c, n: unit(n) };
+}
+
+/** Check thresholds for a study condition (mirrors python tools/m2b_study.py:checks_for). */
+export function checksForCondition(cond: any): any {
+  const ck = JSON.parse(JSON.stringify(OPP_PARAMS.checks));
+  if (cond?.curl_max_deg !== undefined) ck.curl.max_rad = cond.curl_max_deg * Math.PI / 180;
+  if (cond?.tilt_max_deg !== undefined) ck.sideways_tilt.abs_max_rad = cond.tilt_max_deg * Math.PI / 180;
+  return ck;
 }

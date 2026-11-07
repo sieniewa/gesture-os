@@ -2,6 +2,29 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [0.5.0] — 2026-11-07 — M2b: legacy abduction convention, opposition revision 3, matched B/E study
+Implements "M2 Review / M2b Engineering Directives". Canonical DOF count and joint order unchanged.
+
+### Changed (BREAKING semantics for index/middle MCP abduction)
+- Stored MCP abduction (q05/q09/q13/q17) is the legacy v0.2 signed rotation: positive = toward the little finger for every
+  long finger (`joint_conventions.mcp_abd = "signed_ulnar_positive"`). Model ≤ 0.4.x stored "away from the middle finger".
+  Spread preset values for index/middle were negated accordingly (same geometry). Old files are detected by model version
+  and must be converted explicitly (`gesture_os.conventions.convert_sequence`); evaluation and the browser refuse them.
+- Opposition revision 3 (`spec/opposition.json` schema @2): three pinch types (pulp, tip, lateral), local pad frames,
+  curl = Σ positive MCP/PIP/DIP flexion, geometric sideways tilt, per-joint limit diagnostics against the solver bounds,
+  collisions for all moving chains, renamed outputs (`surface_separation_m`, `normal_mismatch_rad`, `checks`,
+  `passes_provisional_checks`).
+- Shared optimizer engine `coordinate_descent` with seeds, evaluation caps and termination reasons.
+
+### Added
+- `gesture_os/conventions.py`: `finger_spread`, `signed_from_spread`, `sequence_convention`, `convert_sequence`; sequences carry
+  `joint_conventions`.
+- Exploratory thumb MCP/IP bounds and lower-bound sensitivity; CMC perturbation; R0/R1/R2 relaxation.
+- `tools/solver_benchmark.py` (landmark IK recovery and planted-pinch feasibility), `tools/m2b_study.py`; M2 scripts archived in
+  `tools/archive_m2/`.
+- Docs: `docs/opposition-spec.md`, `docs/validation-plan.md`, M2b reports and handoff.
+- Browser Opposition tab rebuilt for the M2b study (conditions, B/E, best/median/worst, live checks under the same condition).
+
 ## [0.4.1] — 2026-11-07 — M2: thumb opposition study, metric naming, legacy splay
 Implements "M1 Architecture Review and M2 Directives" (ChatGPT). Canonical 20-DOF ordering unchanged.
 

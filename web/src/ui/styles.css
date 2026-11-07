@@ -191,3 +191,4 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .opp-table td.opp-cell.sel { outline: 1px solid var(--accent); outline-offset: -1px; }
 .opp-table td.opp-cell .muted { font-size: 10px; }
 .tab { font-size: 12.5px; }
+.select.wide { margin-left: 0; width: 100%; }

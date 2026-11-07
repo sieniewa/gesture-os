@@ -19,7 +19,9 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `web/tests/` | vitest: FK parity vs Python fixtures, metric parity, schema validation, conventions. |
 | `docs/` | Kinematic spec, decision register, handoffs, reports. |
 | `spec/variants/`, `spec/opposition.json` | Experimental thumb variants (M2) and opposition-study parameters. |
-| `python/tools/thumb_study.py` | Regenerates the M2 opposition study (variants, `web/samples/opposition_study.json`, report). Slow (~40 min, 4 cores). |
+| `python/tools/m2b_study.py` | Matched B/E opposition study (writes `web/samples/opposition_study.json`, report). Slow (~30 min, 4 cores). |
+| `python/tools/solver_benchmark.py` | Solver verification on known-reachable targets. |
+| `docs/opposition-spec.md` | Exact opposition definitions (revision 3) and thumb axis tables. |
 | `legacy/` | Read-only v0.2 reference code (archive pending). |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
@@ -30,7 +32,8 @@ cd python && pip install -e '.[dev]'     # or: pip install numpy pytest
 python -m pytest -q                      # all Python tests
 python tools/gen_fixtures.py             # regenerate fixtures after ANY model/metric change
 python tools/gen_fixtures.py --check     # verify fixtures are fresh
-python tools/thumb_study.py [--quick]    # M2 opposition study (then re-run gen_fixtures.py)
+python tools/m2b_study.py [--quick]      # M2b opposition study (then re-run gen_fixtures.py)
+python tools/solver_benchmark.py         # solver verification
 
 # Browser Hand Lab
 cd web && npm install
@@ -48,7 +51,9 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
   Left hand = explicit reflection `diag(-1,1,1)` of the canonical right hand (never presented as a rotation;
   left-hand frames have det −1). Joint angles are handedness-independent.
 - Joint order = approved legacy IDs q00–q19, w00–w01 (thumb CMC abduction is q00).
-- Finger flexion > 0 rotates toward +Z (palmar). Finger abduction > 0 = away from middle finger (middle: radial).
+- Finger flexion > 0 rotates toward +Z (palmar). Stored finger MCP abduction (q05/q09/q13/q17) is the LEGACY signed rotation:
+  > 0 = toward the little finger for EVERY finger (model ≥ 0.5.0). Anatomical outward spread is derived only via
+  `gesture_os.conventions.finger_spread`. Never invert stored data silently; convert old files with `convert_sequence`.
 - Thumb: CMC flexion → little-finger side, CMC abduction → palmar (approved conceptually, axes uncalibrated);
   MCP/IP hinge axes provisional (not anatomically approved). Wrist (approved software convention): R = Rz(−dev)·Rx(flex).
 - Never convert left-hand (reflected, det −1) frames to quaternions or compose them as SE(3) rotations.

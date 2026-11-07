@@ -1,0 +1,2744 @@
+{
+ "schema": "gesture-os/solver-benchmark@1",
+ "quick": false,
+ "budget": {
+  "n_samples": 250,
+  "max_evals": 6000
+ },
+ "starts": [
+  0,
+  1,
+  2
+ ],
+ "targets_per_case": 5,
+ "ik": {
+  "summary": {
+   "runs": 120,
+   "success_rate_per_start": 1.0,
+   "success_rate_best_of_starts": 1.0,
+   "terminations": {
+    "step_tolerance": 112,
+    "max_evaluations": 8
+   }
+  },
+  "rows": [
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.018144384295600943,
+    "success": true,
+    "evaluations": 1450,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.012074548558314734,
+    "success": true,
+    "evaluations": 1706,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.01383664505531601,
+    "success": true,
+    "evaluations": 1770,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.007484838313516158,
+    "success": true,
+    "evaluations": 1786,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.012200338565286852,
+    "success": true,
+    "evaluations": 1594,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.014469196929519715,
+    "success": true,
+    "evaluations": 1418,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.010977022302975242,
+    "success": true,
+    "evaluations": 1978,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.013181854847760367,
+    "success": true,
+    "evaluations": 1722,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.01492012301138861,
+    "success": true,
+    "evaluations": 1802,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.014968403529517543,
+    "success": true,
+    "evaluations": 1658,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.010158141648323817,
+    "success": true,
+    "evaluations": 1610,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.013841464672164528,
+    "success": true,
+    "evaluations": 1610,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.018979137076666864,
+    "success": true,
+    "evaluations": 1930,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.01898506407287226,
+    "success": true,
+    "evaluations": 1882,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.020055711577297634,
+    "success": true,
+    "evaluations": 1978,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.0161240896209763,
+    "success": true,
+    "evaluations": 1738,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.012340755635476383,
+    "success": true,
+    "evaluations": 1658,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.014456297287254855,
+    "success": true,
+    "evaluations": 1738,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.011635138097485514,
+    "success": true,
+    "evaluations": 1338,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.01312982699629612,
+    "success": true,
+    "evaluations": 1626,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.01468114596626167,
+    "success": true,
+    "evaluations": 1354,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.01650590470110323,
+    "success": true,
+    "evaluations": 2010,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.014232009032359088,
+    "success": true,
+    "evaluations": 1658,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.011373105279572545,
+    "success": true,
+    "evaluations": 2042,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.015148482639140065,
+    "success": true,
+    "evaluations": 1290,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.010997501939736238,
+    "success": true,
+    "evaluations": 1482,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.014273548419702277,
+    "success": true,
+    "evaluations": 1466,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.019786682345258377,
+    "success": true,
+    "evaluations": 1770,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.01988800657375181,
+    "success": true,
+    "evaluations": 1882,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.018104386457244923,
+    "success": true,
+    "evaluations": 2058,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.01586356468865426,
+    "success": true,
+    "evaluations": 1802,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.011921170415409308,
+    "success": true,
+    "evaluations": 1690,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.01396064352535194,
+    "success": true,
+    "evaluations": 1738,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.01170994065274963,
+    "success": true,
+    "evaluations": 1418,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.01149234330680105,
+    "success": true,
+    "evaluations": 1562,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.014525801762856585,
+    "success": true,
+    "evaluations": 1354,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.015348072471591942,
+    "success": true,
+    "evaluations": 1978,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.01342041095405209,
+    "success": true,
+    "evaluations": 1706,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.010575671725356652,
+    "success": true,
+    "evaluations": 1962,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.01764065120978975,
+    "success": true,
+    "evaluations": 1258,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.010245154656051683,
+    "success": true,
+    "evaluations": 1610,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.016976795372438264,
+    "success": true,
+    "evaluations": 1370,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.01595480071726187,
+    "success": true,
+    "evaluations": 1898,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.0191789806236073,
+    "success": true,
+    "evaluations": 1866,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.017733576635908486,
+    "success": true,
+    "evaluations": 2058,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.016849346647278277,
+    "success": true,
+    "evaluations": 1578,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.011119790848721004,
+    "success": true,
+    "evaluations": 1834,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.01165931102670552,
+    "success": true,
+    "evaluations": 1802,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.007113069056079932,
+    "success": true,
+    "evaluations": 1802,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.009270196933907633,
+    "success": true,
+    "evaluations": 1786,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.014174893967525899,
+    "success": true,
+    "evaluations": 1690,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.009030036650001476,
+    "success": true,
+    "evaluations": 1978,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.011287185074979686,
+    "success": true,
+    "evaluations": 1498,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.01205883248121256,
+    "success": true,
+    "evaluations": 1962,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.01601043251233724,
+    "success": true,
+    "evaluations": 1210,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.009458239483590206,
+    "success": true,
+    "evaluations": 1642,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.009216182436137609,
+    "success": true,
+    "evaluations": 1786,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.02066682772123195,
+    "success": true,
+    "evaluations": 1914,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.01586902519316196,
+    "success": true,
+    "evaluations": 1994,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.017887694584508958,
+    "success": true,
+    "evaluations": 1978,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.018078150050420773,
+    "success": true,
+    "evaluations": 2464,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.018628811165765504,
+    "success": true,
+    "evaluations": 2716,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.019417859541259058,
+    "success": true,
+    "evaluations": 2446,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.022104193792525477,
+    "success": true,
+    "evaluations": 2860,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.023290325307492834,
+    "success": true,
+    "evaluations": 3670,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.023862573580130667,
+    "success": true,
+    "evaluations": 4300,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.03901294825535546,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.03293244720418885,
+    "success": true,
+    "evaluations": 5902,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.03601884779959868,
+    "success": true,
+    "evaluations": 5398,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.02257259739354672,
+    "success": true,
+    "evaluations": 5920,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.019622768113527103,
+    "success": true,
+    "evaluations": 4570,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.06659017199455329,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.013727566563715522,
+    "success": true,
+    "evaluations": 3040,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.018097083098791777,
+    "success": true,
+    "evaluations": 2752,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.014370956851252024,
+    "success": true,
+    "evaluations": 2698,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.01809231901479164,
+    "success": true,
+    "evaluations": 2464,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.019233340181983628,
+    "success": true,
+    "evaluations": 2716,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.019578001201681898,
+    "success": true,
+    "evaluations": 2446,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.02273457688364514,
+    "success": true,
+    "evaluations": 3040,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.026144421221791975,
+    "success": true,
+    "evaluations": 3706,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.024535452898410217,
+    "success": true,
+    "evaluations": 4372,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.038894739436335646,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.03332393504734354,
+    "success": true,
+    "evaluations": 5920,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.03659339092268591,
+    "success": true,
+    "evaluations": 5398,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.022575563448568266,
+    "success": true,
+    "evaluations": 5902,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.019849388088852494,
+    "success": true,
+    "evaluations": 4570,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.06667170716110622,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.015797467367775354,
+    "success": true,
+    "evaluations": 3076,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.01853626324914092,
+    "success": true,
+    "evaluations": 2698,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.015137354709400423,
+    "success": true,
+    "evaluations": 2716,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.018080777678148988,
+    "success": true,
+    "evaluations": 2464,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.01912210136321437,
+    "success": true,
+    "evaluations": 2716,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.019456199658633475,
+    "success": true,
+    "evaluations": 2446,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.02036863420449028,
+    "success": true,
+    "evaluations": 2932,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.025446188021621935,
+    "success": true,
+    "evaluations": 3706,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.024027832496588936,
+    "success": true,
+    "evaluations": 4372,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.039041497004007816,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.033014365785344904,
+    "success": true,
+    "evaluations": 5920,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.03479727070113944,
+    "success": true,
+    "evaluations": 5398,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.02257324274581118,
+    "success": true,
+    "evaluations": 5902,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.019670975958278512,
+    "success": true,
+    "evaluations": 4570,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.06660553745825813,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.01547153612507174,
+    "success": true,
+    "evaluations": 3076,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.01819800624810737,
+    "success": true,
+    "evaluations": 2698,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.014931263264514282,
+    "success": true,
+    "evaluations": 2842,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 0,
+    "rms_mm": 0.018056627484639383,
+    "success": true,
+    "evaluations": 2464,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 1,
+    "rms_mm": 0.018559531140519166,
+    "success": true,
+    "evaluations": 2752,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 2,
+    "rms_mm": 0.019159570160336255,
+    "success": true,
+    "evaluations": 2446,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 0,
+    "rms_mm": 0.023081587955621576,
+    "success": true,
+    "evaluations": 3688,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 1,
+    "rms_mm": 0.022599886913413244,
+    "success": true,
+    "evaluations": 3670,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 2,
+    "rms_mm": 0.024431053816222417,
+    "success": true,
+    "evaluations": 4282,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 0,
+    "rms_mm": 0.03716543016227368,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 1,
+    "rms_mm": 0.032313302474775624,
+    "success": true,
+    "evaluations": 5938,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 2,
+    "rms_mm": 0.029361490460975644,
+    "success": true,
+    "evaluations": 5056,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 0,
+    "rms_mm": 0.022567513883269663,
+    "success": true,
+    "evaluations": 5920,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 1,
+    "rms_mm": 0.01925264628680973,
+    "success": true,
+    "evaluations": 4570,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 2,
+    "rms_mm": 0.0664655754421904,
+    "success": true,
+    "evaluations": 6010,
+    "termination": "max_evaluations"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 0,
+    "rms_mm": 0.01633489489804528,
+    "success": true,
+    "evaluations": 2446,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 1,
+    "rms_mm": 0.017667838881108032,
+    "success": true,
+    "evaluations": 2590,
+    "termination": "step_tolerance"
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 2,
+    "rms_mm": 0.014240231005580353,
+    "success": true,
+    "evaluations": 2716,
+    "termination": "step_tolerance"
+   }
+  ]
+ },
+ "planted": {
+  "summary": {
+   "runs": 120,
+   "success_rate_per_start": 0.75,
+   "success_rate_best_of_starts": 1.0,
+   "terminations": {
+    "step_tolerance": 9,
+    "max_evaluations": 111
+   }
+  },
+  "rows": [
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.024240127759132802,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.83126665325092
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 1,
+    "success": false,
+    "cost": 0.023881983621823467,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.83126665325092
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.010079331670245687,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.83126665325092
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 0,
+    "success": true,
+    "cost": 0.015356862115906277,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 107.0662842162066
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.018159161815627472,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 107.0662842162066
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.03274750236168495,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 107.0662842162066
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.013216059281237334,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 94.68459956427317
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.01639807641518561,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 94.68459956427317
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 2,
+    "seed": 2,
+    "success": false,
+    "cost": 0.01683476447248667,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 94.68459956427317
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.010242693601580317,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 35.08970130231713
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 1,
+    "success": false,
+    "cost": 0.15978309529762788,
+    "failed_checks": [
+     "normals_opposed",
+     "contacts_facing",
+     "curl_within_limit",
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 35.08970130231713
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.014244782546574231,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 35.08970130231713
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 0,
+    "success": false,
+    "cost": 0.029511653407982036,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 71.90096281516948
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.016392738987978415,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 71.90096281516948
+   },
+   {
+    "variant": "B",
+    "finger": "index",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.019649026241625702,
+    "failed_checks": [],
+    "evaluations": 5754,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 71.90096281516948
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.016990233940993908,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 70.54390692531058
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.024529093776196432,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 70.54390692531058
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.014594560931991189,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 70.54390692531058
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 0,
+    "success": true,
+    "cost": 0.020840628107272798,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 129.48113172454077
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.012846498517535587,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 129.48113172454077
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.02631265060842346,
+    "failed_checks": [],
+    "evaluations": 2010,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 129.48113172454077
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.012994786240009893,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 116.28535451069948
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.018827588449461603,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 116.28535451069948
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.018630831979965966,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 116.28535451069948
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.010882168771584532,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 53.33312859072516
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 1,
+    "success": true,
+    "cost": 0.016921791612411148,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 53.33312859072516
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 3,
+    "seed": 2,
+    "success": false,
+    "cost": 0.01895476195083938,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 53.33312859072516
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 0,
+    "success": true,
+    "cost": 0.025030675048177617,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 88.5076141308398
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.019749583315153106,
+    "failed_checks": [],
+    "evaluations": 2954,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 88.5076141308398
+   },
+   {
+    "variant": "B",
+    "finger": "middle",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.019011988076134526,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 88.5076141308398
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.000783878124750746,
+    "failed_checks": [],
+    "evaluations": 4682,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 73.16822336265955
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.012404401049524085,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 73.16822336265955
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.011620343512955048,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 73.16822336265955
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 0,
+    "success": true,
+    "cost": 0.018561025877152346,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 134.80272080330627
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.019397416419778386,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 134.80272080330627
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.02706260562216264,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 134.80272080330627
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.017546525340283014,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 118.39973138027254
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.019153997808787647,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 118.39973138027254
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 2,
+    "seed": 2,
+    "success": false,
+    "cost": 0.017506858479220733,
+    "failed_checks": [
+     "sideways_tilt_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 118.39973138027254
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.009083929965899538,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 65.94771788696248
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 1,
+    "success": false,
+    "cost": 0.027009922595236293,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 65.94771788696248
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 3,
+    "seed": 2,
+    "success": false,
+    "cost": 0.02349615534014317,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 986,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 65.94771788696248
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 0,
+    "success": true,
+    "cost": 0.034817414504314005,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 95.52292576261004
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.023357137005443614,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 95.52292576261004
+   },
+   {
+    "variant": "B",
+    "finger": "ring",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.015214117498864048,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 95.52292576261004
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.01625296214458144,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 75.97513947382868
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.01772834146102803,
+    "failed_checks": [],
+    "evaluations": 714,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 75.97513947382868
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.01514225734279015,
+    "failed_checks": [],
+    "evaluations": 3482,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 75.97513947382868
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 0,
+    "success": true,
+    "cost": 0.015297847419595952,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 135.25591624875253
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.01723474747693431,
+    "failed_checks": [],
+    "evaluations": 2634,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 135.25591624875253
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 2,
+    "success": false,
+    "cost": 0.017297631094783716,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 135.25591624875253
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.01641338283113361,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 113.98623518037475
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 1,
+    "success": false,
+    "cost": 0.018251049059384874,
+    "failed_checks": [
+     "no_hook"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 113.98623518037475
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.02048032912435407,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 113.98623518037475
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.01581824009651358,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 78.15412489215846
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 1,
+    "success": false,
+    "cost": 0.02881512305314143,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 78.15412489215846
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.024120256436742243,
+    "failed_checks": [],
+    "evaluations": 1514,
+    "termination": "step_tolerance",
+    "planted_separation_mm": 78.15412489215846
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 0,
+    "success": false,
+    "cost": 0.03320571276582394,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 98.5564688866748
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.039546357899278115,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 98.5564688866748
+   },
+   {
+    "variant": "B",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.023599309316853837,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 98.5564688866748
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 0,
+    "success": false,
+    "cost": 0.012951335101727336,
+    "failed_checks": [
+     "no_hook"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 72.54777834189463
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.017319467028602372,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 72.54777834189463
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.011600685682399515,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 72.54777834189463
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 0,
+    "success": false,
+    "cost": 0.01762739172851562,
+    "failed_checks": [
+     "sideways_tilt_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 126.15028970662159
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 1,
+    "success": false,
+    "cost": 0.014426979331063775,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 126.15028970662159
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.010196205963358585,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 126.15028970662159
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.022011055070966387,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.14785084709477
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.006238993095467082,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.14785084709477
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.018324410320678455,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 55.14785084709477
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.02529333183582935,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 22.507540261676812
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 1,
+    "success": true,
+    "cost": 0.020850316990935158,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 22.507540261676812
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.01449803237239063,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 22.507540261676812
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 0,
+    "success": false,
+    "cost": 0.02366713448968031,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 69.2939720880765
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 1,
+    "success": false,
+    "cost": 0.02715555912049186,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 69.2939720880765
+   },
+   {
+    "variant": "E",
+    "finger": "index",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.03866346589694019,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 69.2939720880765
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.03278089652357696,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 88.69471507177242
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 1,
+    "success": false,
+    "cost": 0.022093830274658027,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 88.69471507177242
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 0,
+    "seed": 2,
+    "success": false,
+    "cost": 0.009898632207996054,
+    "failed_checks": [
+     "no_hook"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 88.69471507177242
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 0,
+    "success": false,
+    "cost": 0.023518008650024666,
+    "failed_checks": [
+     "no_hook"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 153.04807775863065
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 1,
+    "success": false,
+    "cost": 0.029963865888898218,
+    "failed_checks": [
+     "sideways_tilt_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 153.04807775863065
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.012205054636903847,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 153.04807775863065
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.01076736246969782,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 74.91151443828866
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 1,
+    "success": false,
+    "cost": 0.018153667384342605,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 74.91151443828866
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.017013892737190266,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 74.91151443828866
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.013125495808718465,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 40.96713598855532
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 1,
+    "success": true,
+    "cost": 0.022789144635602724,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 40.96713598855532
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.01933238600621363,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 40.96713598855532
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 0,
+    "success": false,
+    "cost": 0.05508443315852518,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 79.92954506881705
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 1,
+    "success": false,
+    "cost": 0.036545698065806,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 79.92954506881705
+   },
+   {
+    "variant": "E",
+    "finger": "middle",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.020839209352354397,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 79.92954506881705
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.014963298346753301,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 93.36383635050417
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.026394274460909112,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 93.36383635050417
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 0,
+    "seed": 2,
+    "success": true,
+    "cost": 0.023766489277982687,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 93.36383635050417
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 0,
+    "success": true,
+    "cost": 0.019794606303837347,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 158.99250278523235
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.022967315862015333,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 158.99250278523235
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 1,
+    "seed": 2,
+    "success": false,
+    "cost": 0.032848225623760476,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 158.99250278523235
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 0,
+    "success": false,
+    "cost": 0.02659682229849279,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 80.5203393253221
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.005590369259431575,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 80.5203393253221
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.011861857466725594,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 80.5203393253221
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.01351098479004263,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 57.074409085830794
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 1,
+    "success": true,
+    "cost": 0.02416804182167324,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 57.074409085830794
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.01677848838828271,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 57.074409085830794
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 0,
+    "success": false,
+    "cost": 0.05244829060890619,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 89.62486430609178
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.04748569367981782,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 89.62486430609178
+   },
+   {
+    "variant": "E",
+    "finger": "ring",
+    "target": 4,
+    "seed": 2,
+    "success": true,
+    "cost": 0.03386770734855064,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 89.62486430609178
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 0,
+    "success": true,
+    "cost": 0.006611821670409994,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 97.53960344367766
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 1,
+    "success": true,
+    "cost": 0.00806213946628679,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 97.53960344367766
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 0,
+    "seed": 2,
+    "success": false,
+    "cost": 0.02328339319231371,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 97.53960344367766
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 0,
+    "success": false,
+    "cost": 0.02038398830101892,
+    "failed_checks": [
+     "within_limit_margin"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 155.97507455336358
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 1,
+    "success": true,
+    "cost": 0.02433252764146102,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 155.97507455336358
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 1,
+    "seed": 2,
+    "success": true,
+    "cost": 0.023352377586891435,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 155.97507455336358
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 0,
+    "success": true,
+    "cost": 0.0206279705459774,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 84.64298067868178
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 1,
+    "success": true,
+    "cost": 0.014432971522750438,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 84.64298067868178
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 2,
+    "seed": 2,
+    "success": true,
+    "cost": 0.013957292662331205,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 84.64298067868178
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 0,
+    "success": true,
+    "cost": 0.020756075926992572,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 73.07791443680273
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 1,
+    "success": true,
+    "cost": 0.026869394335812164,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 73.07791443680273
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 3,
+    "seed": 2,
+    "success": true,
+    "cost": 0.01686471141720097,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 73.07791443680273
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 0,
+    "success": true,
+    "cost": 0.03325378423041363,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 96.40505437372789
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 1,
+    "success": true,
+    "cost": 0.021713716777087822,
+    "failed_checks": [],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 96.40505437372789
+   },
+   {
+    "variant": "E",
+    "finger": "pinky",
+    "target": 4,
+    "seed": 2,
+    "success": false,
+    "cost": 0.028518809542658403,
+    "failed_checks": [
+     "curl_within_limit"
+    ],
+    "evaluations": 6010,
+    "termination": "max_evaluations",
+    "planted_separation_mm": 96.40505437372789
+   }
+  ]
+ },
+ "runtime_s": 330.3
+}

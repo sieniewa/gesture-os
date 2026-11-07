@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import sampleText from "../../samples/synthetic_preset_tour.json?raw";
 import { SPEC, JOINT_NAMES, RingMount, VARIANTS, applyVariant } from "../core/spec";
-import { evaluatePinch, padGeometry } from "../core/opposition";
+import { evaluatePinch, padGeometry, solverBounds, checksForCondition } from "../core/opposition";
 import study from "../../samples/opposition_study.json";
-import { OppositionPanel } from "./OppositionPanel";
+import { OppositionPanel, STUDY_CONDITIONS } from "./OppositionPanel";
 import { forward, Handedness, JointValues } from "../core/kinematics";
 import { evaluateSequences, frameMetrics } from "../core/metrics";
 import { parseDataset, Loaded, SchemaError } from "../core/schema";
@@ -36,8 +36,19 @@ export function App() {
   const [ringMount, setRingMount] = useState<RingMount | null>(null); // hypothetical; real placement UNDECIDED
   const [variantId, setVariantId] = useState("A");                     // A = canonical approved model
   const [oppFinger, setOppFinger] = useState("index");
+  const [oppCondition, setOppCondition] = useState("baseline");
+  const [cmcOffset, setCmcOffset] = useState<number[] | null>(null);   // set only from the Opposition tab (study condition)
   const [showPads, setShowPads] = useState(true);
-  const activeSpec = useMemo(() => (variantId === "A" || !VARIANTS[variantId] ? SPEC : applyVariant(SPEC, VARIANTS[variantId])), [variantId]);
+  const activeSpec = useMemo(() => {
+    const base = variantId === "A" || !VARIANTS[variantId] ? SPEC : applyVariant(SPEC, VARIANTS[variantId]);
+    if (!cmcOffset) return base;
+    const s = JSON.parse(JSON.stringify(base));
+    const th = s.chains.find((c: any) => c.name === "thumb");
+    th.base_position = th.base_position.map((v: number, i: number) => v + cmcOffset[i]);
+    s.variant = { ...(s.variant ?? { variant_id: variantId, label: "canonical", status: "" }), label: `${s.variant?.label ?? "canonical"} · CMC offset (${cmcOffset.map((v) => (v * 1000).toFixed(0)).join(", ")}) mm` };
+    return s;
+  }, [variantId, cmcOffset]);
+  const oppCond = STUDY_CONDITIONS.find((c) => c.id === oppCondition);
   useEffect(() => {
     // variants may add joints (e.g. thumb_mcp_abd): give them their neutral value so manual poses stay complete
     setManualQ((q) => { const o = { ...q }; for (const j of activeSpec.joints) if (!(j.name in o)) o[j.name] = 0; return o; });
@@ -135,8 +146,12 @@ export function App() {
   const setJoint = useCallback((name: string, v: number) => setManualQ((q) => ({ ...q, [name]: v })), []);
   const applyPreset = useCallback((p: string) => setManualQ({ ...activeSpec.presets[p] }), [activeSpec]);
   const oppHand = handMode === "left" ? "left" : "right";
-  const livePinch = useMemo(() => (tab === "opposition" && !dataset && !wristEnabled ? evaluatePinch(manualQ, oppFinger, oppHand, activeSpec) : null),
-    [tab, dataset, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
+  const livePinch = useMemo(() => {
+    if (tab !== "opposition" || dataset || wristEnabled || handMode === "both") return null;
+    const [bm, blo] = oppCond?.bounds ?? ["visualization", null];
+    return evaluatePinch(manualQ, oppFinger, oppHand, activeSpec, true, oppCond?.pinch_type ?? "pulp",
+      solverBounds(activeSpec, bm, blo ?? undefined), oppCond?.relax ?? "R0", checksForCondition(oppCond));
+  }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, oppHand, activeSpec, oppCond]);
   const annotations: Annotation[] = useMemo(() => {
     if (tab !== "opposition" || !showPads || dataset || handMode === "both" || wristEnabled) return [];
     const out: Annotation[] = [];
@@ -146,14 +161,18 @@ export function App() {
     }
     return out;
   }, [tab, showPads, dataset, handMode, wristEnabled, manualQ, oppFinger, oppHand, activeSpec]);
-  const loadSolution = useCallback((v: string, f: string) => {
-    const sol = (study as any).results?.[v]?.[f];
+  const selectCondition = useCallback((c: string) => {
+    setOppCondition(c);
+    setCmcOffset(STUDY_CONDITIONS.find((x) => x.id === c)?.cmc_offset_m ?? null);
+  }, []);
+  const loadSolution = useCallback((c: string, v: string, f: string) => {
+    const sol = (study as any).results?.[c]?.[v]?.[f];
     if (!sol) return;
     setDataset(null); setPlaying(false); setWristEnabled(false); if (handMode === "both") setHandMode("right");
-    setVariantId(v); setOppFinger(f); setManualQ({ ...sol.q }); setTrailKey((k) => k + 1);
-  }, [handMode]);
+    selectCondition(c); setVariantId(v); setOppFinger(f); setManualQ({ ...sol.best.q }); setTrailKey((k) => k + 1);
+  }, [handMode, selectCondition]);
   const reset = useCallback(() => {
-    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW); setRingMount(null); setVariantId("A");
+    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW); setRingMount(null); setVariantId("A"); setCmcOffset(null); setOppCondition("baseline");
     setTrailKey((k) => k + 1); setViewKey((k) => k + 1);
   }, []);
   const copyFrameToManual = useCallback(() => {
@@ -239,6 +258,7 @@ export function App() {
         )}
         {tab === "opposition" && (
           <OppositionPanel variant={variantId} setVariant={setVariantId} finger={oppFinger} setFinger={setOppFinger}
+            condition={oppCondition} setCondition={selectCondition}
             live={livePinch} onLoadSolution={loadSolution} showPads={showPads} setShowPads={setShowPads} />
         )}
         {tab === "export" && (

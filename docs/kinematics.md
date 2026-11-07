@@ -1,4 +1,4 @@
-# Gesture OS Hand Lab — kinematic specification (model 0.4.1)
+# Gesture OS Hand Lab — kinematic specification (model 0.5.0)
 
 Normative data: `spec/hand_model.json`. Reference code: `python/gesture_os/kinematics.py`.
 Port: `web/src/core/kinematics.ts` (parity-tested to 1e-9 m against Python fixtures).

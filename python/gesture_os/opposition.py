@@ -248,7 +248,7 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
             tot += (g * 1000.0 * math.pi / 180.0) ** 2
         out["contact_sensitivity_mm_per_deg"] = math.sqrt(tot / len(js))
     out["checks"] = {
-        "surface_contact": abs(sep) <= ck["surface_contact"]["abs_max_m"],
+        "surface_contact": abs(sep - ck["surface_contact"].get("target_m", 0.0)) <= ck["surface_contact"]["abs_max_m"],
         "normals_opposed": mismatch <= ck["normal_mismatch"]["max_rad"],
         "contacts_facing": facing <= ck["facing"]["max_rad"],
         "no_hook": hook <= ck["no_hook"]["dip_minus_pip_max_rad"],
@@ -295,46 +295,55 @@ def objective(model: HandModel, q: dict, finger: str, pinch_type: str = "pulp", 
 
 
 # ------------------------------------------------------------------------------------------------ solver
-def solve_pinch(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
-                n_samples: int = 250, seed: int = 0, tol: float = 1e-4, max_evals: int = 6000, checks: dict | None = None,
-                gap_target_m: float = 0.0, init: np.ndarray | None = None) -> dict:
-    """ONE independent start: best of n_samples random poses (seeded) within bounds, then coordinate descent with step
-    halving. Returns q, cost, evaluations, termination reason ('step_tolerance' or 'max_evaluations') and seed."""
-    bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
-    js = moving_joints(model, finger, relax)
-    base = base_pose(model, finger, relax)
+def coordinate_descent(cost, lows, highs, n_samples=250, seed=0, tol=1e-4, max_evals=6000, init=None) -> dict:
+    """The optimizer engine used by every M2b solve (and by tools/solver_benchmark.py).
+    Best of n_samples seeded uniform samples within [lows, highs] (or `init`), then coordinate descent with step
+    halving 0.1 -> tol, capped at max_evals. Termination: 'step_tolerance' | 'max_evaluations'."""
     rng = np.random.default_rng(seed)
+    lows, highs = np.asarray(lows, float), np.asarray(highs, float)
     evals = 0
 
-    def cost(v):
+    def f(v):
         nonlocal evals
         evals += 1
-        return objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m)
+        return cost(v)
 
     if init is not None:
-        v, c = np.array(init, dtype=float), cost(init)
+        v = np.clip(np.asarray(init, float), lows, highs); c = f(v)
     else:
-        best = None
+        c, v = math.inf, None
         for _ in range(n_samples):
-            s = np.array([rng.uniform(*bnd[j]) for j in js])
-            cs = cost(s)
-            if best is None or cs < best[0]:
-                best = (cs, s)
-        c, v = best
+            s_ = rng.uniform(lows, highs)
+            cs = f(s_)
+            if cs < c:
+                c, v = cs, s_
     step, term = 0.1, "step_tolerance"
     while step > tol:
         if evals >= max_evals:
             term = "max_evaluations"
             break
         improved = False
-        for k in range(len(js)):
+        for k in range(len(v)):
             for sgn in (-1, 1):
                 w = v.copy()
-                w[k] = min(max(w[k] + sgn * step, bnd[js[k]][0]), bnd[js[k]][1])
-                cw = cost(w)
+                w[k] = min(max(w[k] + sgn * step, lows[k]), highs[k])
+                cw = f(w)
                 if cw < c:
                     v, c, improved = w, cw, True
         if not improved:
             step /= 2
-    return {"q": {**base, **{j: float(x) for j, x in zip(js, v)}}, "cost": float(c), "evaluations": evals,
-            "termination": term, "seed": seed, "n_samples": n_samples, "max_evals": max_evals, "tol": tol}
+    return {"x": v, "cost": float(c), "evaluations": evals, "termination": term, "seed": seed,
+            "n_samples": n_samples, "max_evals": max_evals, "tol": tol}
+
+
+def solve_pinch(model: HandModel, finger: str, pinch_type: str = "pulp", relax: str = "R0", bounds: dict | None = None,
+                n_samples: int = 250, seed: int = 0, tol: float = 1e-4, max_evals: int = 6000, checks: dict | None = None,
+                gap_target_m: float = 0.0, init=None) -> dict:
+    """ONE independent start of the exploratory pinch solver (see coordinate_descent)."""
+    bnd = bounds or {k: tuple(v) for k, v in model.spec.visualization_bounds.items()}
+    js = moving_joints(model, finger, relax)
+    base = base_pose(model, finger, relax)
+    cost = lambda v: objective(model, {**base, **dict(zip(js, v))}, finger, pinch_type, bnd, relax, checks, gap_target_m)
+    r = coordinate_descent(cost, [bnd[j][0] for j in js], [bnd[j][1] for j in js], n_samples, seed, tol, max_evals, init)
+    q = {**base, **{j: float(x) for j, x in zip(js, r.pop("x"))}}
+    return {"q": q, **r}
