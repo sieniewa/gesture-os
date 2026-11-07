@@ -88,26 +88,36 @@ def variant_cases():
 
 
 def opposition_cases():
-    """Pinch-metric parity cases: presets for the canonical model + study solutions for each variant (if present)."""
+    """Pinch-metric parity cases (revision 3): pinch types x relaxation x bounds on presets and solved study poses."""
+    from gesture_os.opposition import solver_bounds, base_pose
     out = []
     mA = HandModel()
+    pinch = mA.preset("pinch")
     for p in ("pinch", "neutral", "open"):
         for f in ("index", "pinky"):
-            out.append({"variant": None, "finger": f, "q": mA.preset(p), "handedness": "right", "id": f"preset:{p}:{f}"})
+            out.append({"variant": None, "finger": f, "q": mA.preset(p), "id": f"preset:{p}:{f}:pulp", "pinch_type": "pulp"})
+    out.append({"variant": None, "finger": "index", "q": pinch, "id": "preset:pinch:index:tip", "pinch_type": "tip"})
+    out.append({"variant": None, "finger": "index", "q": pinch, "id": "preset:pinch:index:lateral", "pinch_type": "lateral"})
+    out.append({"variant": None, "finger": "middle", "q": {**base_pose(mA, "middle", "R1"), **{k: pinch[k] for k in pinch if k.startswith("thumb")}},
+                "id": "R1:middle", "pinch_type": "pulp", "relax": "R1"})
+    out.append({"variant": None, "finger": "ring", "q": {**base_pose(mA, "ring", "R2"), "index_pip_flex": 0.9, "pinky_dip_flex": 0.6},
+                "id": "R2:ring", "pinch_type": "pulp", "relax": "R2"})
+    out.append({"variant": None, "finger": "index", "q": dict(pinch, thumb_ip_flex=-0.3, thumb_mcp_flex=-0.1), "id": "exploration-bounds",
+                "pinch_type": "pulp", "bounds": ["exploration", None]})
+    out.append({"variant": None, "finger": "index", "q": dict(pinch, thumb_ip_flex=-0.5), "id": "lower-35",
+                "pinch_type": "pulp", "bounds": ["visualization", -35]})
     study = ROOT / "web/samples/opposition_study.json"
     if study.exists():
         st = json.loads(study.read_text())
-        for vid, per in st["results"].items():
-            if not (ROOT / f"spec/variants/{vid}.json").exists():
-                continue
-            for f, rr in per.items():
-                out.append({"variant": vid, "finger": f, "q": rr["q"], "handedness": "left" if f == "ring" else "right",
-                            "id": f"study:{vid}:{f}"})
+        for row in st.get("cases_for_parity", []):
+            out.append({"variant": row["variant"], "finger": row["finger"], "q": row["q"], "id": f"study:{row['id']}",
+                        "pinch_type": row["pinch_type"], "relax": row["relax"], "bounds": row["bounds"]})
     for c in out:
         m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
         c["q"] = {k: r(v) for k, v in c["q"].items()}          # round FIRST so both sides evaluate identical inputs
-        ev = evaluate_pinch(m, c["q"], c["finger"], c["handedness"])
-        c["expected"] = ev
+        c.setdefault("relax", "R0"); c.setdefault("bounds", ["visualization", None])
+        b = solver_bounds(m, c["bounds"][0], c["bounds"][1])
+        c["expected"] = evaluate_pinch(m, c["q"], c["finger"], pinch_type=c["pinch_type"], bounds=b, relax=c["relax"])
     return out
 
 

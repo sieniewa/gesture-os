@@ -19,6 +19,7 @@ export interface PoseFrame {
 export interface PoseSequence {
   schema: typeof SEQ_SCHEMA; units: typeof UNITS; label?: string; handedness: "left" | "right";
   participant_id?: string; session_id?: string;
+  joint_conventions?: { mcp_abd: string };
   wrist_enabled?: boolean; model?: Record<string, unknown>; calibration?: { scale?: number; segment_lengths?: Record<string, number[]> };
   provenance: Provenance; frames: PoseFrame[];
 }
@@ -32,12 +33,25 @@ function checkUnits(u: unknown) {
     throw new SchemaError(`units must be m/rad/ns, got ${JSON.stringify(u)}`);
 }
 
+export const SIGNED_ABD = "signed_ulnar_positive";
+/** Mirrors python gesture_os.conventions.sequence_convention: explicit field, else model < 0.5 -> legacy spread. */
+export function sequenceConvention(d: any): string {
+  const jc = d?.joint_conventions?.mcp_abd;
+  if (jc) return jc;
+  const [maj, min] = String(d?.model?.version ?? "0.5.0").split(".").map((x: string) => parseInt(x, 10));
+  return maj === 0 && min < 5 ? "spread_away_from_middle" : SIGNED_ABD;
+}
+
 export function validateSequence(d: any, where = "sequence"): PoseSequence {
   if (d?.schema !== SEQ_SCHEMA) throw new SchemaError(`${where}: expected schema ${SEQ_SCHEMA}`);
   checkUnits(d.units);
   if (d.handedness !== "left" && d.handedness !== "right") throw new SchemaError(`${where}: handedness must be left|right`);
   if (!d.provenance || !KINDS.includes(d.provenance.kind)) throw new SchemaError(`${where}: provenance.kind must be one of ${KINDS.join(", ")}`);
   if (!Array.isArray(d.frames)) throw new SchemaError(`${where}: frames must be an array`);
+  const conv = sequenceConvention(d);
+  if (conv !== SIGNED_ABD)
+    throw new SchemaError(`${where}: MCP abduction uses the "${conv}" convention (model ${d?.model?.version ?? "?"}). This lab expects "${SIGNED_ABD}" `
+      + "(model >= 0.5.0). Convert explicitly with python: gesture_os.conventions.convert_sequence(). Values were not changed.");
   d.frames.forEach((f: any, i: number) => {
     if (typeof f?.t_ns !== "number" || typeof f?.joints !== "object") throw new SchemaError(`${where}: frame ${i} needs t_ns and joints`);
     for (const [k, v] of Object.entries(f.status ?? {}))

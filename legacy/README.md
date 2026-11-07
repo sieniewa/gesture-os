@@ -9,7 +9,11 @@ Planned use (M2/M1b):
    the documented conversion (origin shift 0.060 m, +Z dorsal → +Z palmar, thumb CMC axis relabelling, natural splay).
 3. Keep the legacy desktop viewer here as archived code; it is no longer maintained.
 
-## Open question to verify against the source
+## Resolved (M2b): legacy abduction sign
+The owner confirmed from the v0.2 source that positive MCP abduction moves every long finger ulnar-ward. Model 0.5.0 stores
+this legacy signed rotation canonically; see `gesture_os/conventions.py`. Original note kept below.
+
+## Original question
 Per the clarification, legacy finger FK is `R = Rz(natural_splay + MCP_abduction) @ Rx(-MCP_flexion)` in a +Z-dorsal frame.
 If that is applied with the same sign for every finger, legacy **positive MCP abduction moves every finger ulnar-ward**
 (toward −X). The current model defines positive abduction as *away from the middle finger* (index radial, ring/little

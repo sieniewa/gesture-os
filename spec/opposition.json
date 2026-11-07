@@ -1,10 +1,12 @@
 {
- "schema": "gesture-os/opposition-params@1",
- "status": "ILLUSTRATIVE parameters for the M2 thumb-opposition study. Radii are not measured anthropometry; rubric thresholds are Claude's PROVISIONAL proposal for review, not acceptance criteria.",
+ "schema": "gesture-os/opposition-params@2",
+ "revision": 3,
+ "status": "ILLUSTRATIVE / EXPLORATORY. Radii are not measured anthropometry. Check thresholds are provisional or explicitly undecided (see per-check status). Passing all checks is NOT a validated natural pinch.",
  "units": {
   "length": "m",
   "angle": "rad"
  },
+ "frames": "All geometry is evaluated on the canonical right-hand FK in the palm frame (+X radial, +Y distal, +Z palmar), wrist DOFs off. Every reported quantity is mirror-invariant, so left-hand results are identical.",
  "pad": {
   "fraction_along_distal_segment": 0.6,
   "radius_m": {
@@ -14,7 +16,34 @@
    "ring": 0.0066,
    "pinky": 0.006
   },
-  "normal_definition": "unit direction of fingertip motion for positive flexion of the most distal joint (thumb IP, finger DIP), computed by central finite difference h = 1e-6 rad"
+  "tip_radius_scale": 0.8,
+  "local_frame": "origin = pad centre; n (normal) = unit d(tip)/d(q_distal_flex) by central difference h=1e-6 rad (pad side); t (axial) = unit(tip - distal joint); b (lateral) = t x n (points radial for a long finger at neutral)."
+ },
+ "pinch_types": {
+  "pulp": {
+   "description": "pulp-to-pulp: thumb pad centre vs target pad centre; contact normals n_thumb vs n_finger",
+   "fingers": [
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+   ]
+  },
+  "tip": {
+   "description": "tip-to-tip: thumb tip vs target tip (radius = tip_radius_scale * pad radius); contact normals = axial directions t (tips point at each other)",
+   "fingers": [
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+   ]
+  },
+  "lateral": {
+   "description": "lateral (key) pinch: thumb pad vs the radial side of the index MIDDLE phalanx (centre = PIP-DIP midpoint, normal = b of that segment, radius = its capsule radius)",
+   "fingers": [
+    "index"
+   ]
+  }
  },
  "capsules": {
   "radius_m": {
@@ -75,30 +104,119 @@
     17
    ]
   ],
-  "excluded": "pairs sharing a landmark; thumb metacarpal vs palm capsules (thenar attachment); finger proximal phalanges vs palm capsules (knuckle-row overlap artefact at neutral); thumb distal vs target-finger distal (the intended contact pair)",
-  "checked": "every non-excluded pair that involves a thumb segment or a target-finger segment"
+  "checked": "every non-excluded segment pair in which at least one segment belongs to a MOVING chain (thumb, target finger, and non-target fingers in relaxation conditions R1/R2)",
+  "excluded": "pairs sharing a landmark; thumb metacarpal vs palm (thenar attachment); finger proximal phalanges vs palm (knuckle-row artefact at neutral); thumb distal vs the intended contact segment (target distal for pulp/tip, index middle for lateral)"
  },
- "rubric": {
-  "pad_gap_abs_max_m": 0.002,
-  "pad_opposition_angle_max_rad": 0.5235987755982988,
-  "pad_facing_angle_max_rad": 0.5235987755982988,
-  "dip_minus_pip_max_rad": 0.17453292519943295,
-  "finger_total_flexion_max_rad": 2.9670597283903604,
-  "penetration_max_m": 0.001,
-  "limit_margin_min_fraction": 0.05,
-  "finger_abduction_abs_max_rad": 0.2617993877991494,
-  "thumb_palmar_min_z_m": 0.0
+ "checks": {
+  "surface_contact": {
+   "status": "UNDECIDED threshold",
+   "abs_max_m": 0.002,
+   "definition": "|surface separation| = | |c_t - c_f| - (r_t + r_f) |"
+  },
+  "normal_mismatch": {
+   "status": "RETAINED metric; threshold provisional",
+   "max_rad": 0.5235987755982988,
+   "definition": "angle(n_thumb, -n_finger): deviation from opposing contact normals"
+  },
+  "facing": {
+   "status": "provisional",
+   "max_rad": 0.5235987755982988,
+   "definition": "max(angle(n_t, c_f - c_t), angle(n_f, c_t - c_f))"
+  },
+  "no_hook": {
+   "status": "provisional",
+   "dip_minus_pip_max_rad": 0.17453292519943295,
+   "definition": "DIP flexion - PIP flexion of the target finger"
+  },
+  "curl": {
+   "status": "EXPLORATORY, NOT APPROVED",
+   "max_rad": 2.9670597283903604,
+   "sensitivity_deg": [
+    120,
+    150,
+    170,
+    190
+   ],
+   "definition": "sum of positive MCP, PIP and DIP flexion of the target finger: max(0,q_mcp)+max(0,q_pip)+max(0,q_dip). A total limit alone can hide an extreme single-joint bend; per-joint angles are always reported."
+  },
+  "sideways_tilt": {
+   "status": "UNDECIDED",
+   "abs_max_rad": 0.2617993877991494,
+   "sensitivity_deg": [
+    15,
+    25,
+    35
+   ],
+   "definition": "signed angle (radial +) between the target proximal phalanx direction (MCP->PIP) and the finger's neutral sagittal plane (spanned by its rest direction and the palm normal +Z, through the MCP), in the palm frame: asin(u . x_rest), x_rest = rest_y x Z normalised"
+  },
+  "self_intersection": {
+   "status": "REQUIRED (geometry v1, illustrative radii)",
+   "penetration_max_m": 0.001
+  },
+  "limit_margin": {
+   "status": "REQUIRED diagnostic",
+   "min_fraction": 0.05,
+   "definition": "min over moving joints of distance to the nearer bound / range, using the bounds the solver used"
+  },
+  "thumb_palmar": {
+   "status": "provisional",
+   "min_z_m": 0.0,
+   "definition": "min palm-frame Z of thumb IP and tip landmarks"
+  }
  },
  "objective": {
-  "description": "Solver cost = sum of squared normalised rubric violations + small regulariser. Not a validated comfort model.",
+  "description": "Solver cost = sum of squared normalised check violations + boundary-proximity penalty + small regulariser (+ R2 smoothness). Not a comfort or validity model.",
   "gap_scale_m": 0.002,
   "angle_scale_rad": 0.5235987755982988,
   "hook_scale_rad": 0.17453292519943295,
   "penetration_scale_m": 0.001,
   "limit_scale_fraction": 0.05,
+  "tilt_scale_rad": 0.17453292519943295,
+  "palmar_scale_m": 0.005,
   "regulariser_weight": 0.01,
-  "abduction_scale_rad": 0.17453292519943295,
-  "palmar_scale_m": 0.005
+  "r2_smoothness_weight": 0.05
  },
- "rubric_revision": "2 (added after the first M2 run showed the optimizer pinning target-finger abduction at +-30 deg and placing the thumb dorsal to the palm plane)"
+ "solver_bounds": {
+  "visualization": "spec joints[].visualization_bounds (legacy M1 slider ranges)",
+  "exploration_overrides_rad": {
+   "thumb_mcp_flex": [
+    -0.2617993877991494,
+    1.5707963267948966
+   ],
+   "thumb_ip_flex": [
+    -0.3490658503988659,
+    1.6580627893946132
+   ]
+  },
+  "lower_bound_sensitivity_deg": [
+   0,
+   -10,
+   -20,
+   -35
+  ],
+  "status": "ENGINEERING EXPLORATION limits authorised in M2b for IK only; NOT anatomical ROM, not user defaults",
+  "hyperextension_report_threshold_rad": -0.08726646259971647
+ },
+ "relaxation": {
+  "R0": {
+   "description": "non-target fingers straight (legacy)"
+  },
+  "R1": {
+   "description": "non-target fingers fixed at modest flexion",
+   "posture_rad": {
+    "mcp_flex": 0.3490658503988659,
+    "pip_flex": 0.4363323129985824,
+    "dip_flex": 0.17453292519943295,
+    "mcp_abd": 0.0
+   }
+  },
+  "R2": {
+   "description": "non-target MCP/PIP/DIP flexion optimised under bounds, collisions, no-hook and smoothness (pull toward the R1 posture)"
+  }
+ },
+ "cmc_perturbation": {
+  "local_m": 0.005,
+  "stress_m": 0.01,
+  "status": "EXPLORATORY perturbations, not anatomical tolerances"
+ }
 }

@@ -70,6 +70,8 @@ describe("schema validation", () => {
     expect(() => parseDataset(seq({ provenance: { kind: "great" } }))).toThrow(SchemaError);
     expect(() => parseDataset(seq({ frames: [{ t_ns: 0, joints: {}, status: { a: "guessed" } }] }))).toThrow(SchemaError);
     expect(() => parseDataset("{")).toThrow(SchemaError);
+    expect(() => parseDataset(seq({ model: { version: "0.4.1" } }))).toThrow(/convert_sequence/);
+    expect(() => parseDataset(seq({ model: { version: "0.4.1" }, joint_conventions: { mcp_abd: "signed_ulnar_positive" } }))).not.toThrow();
   });
 });
 

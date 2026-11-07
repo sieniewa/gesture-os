@@ -5,7 +5,7 @@ import pytest
 from gesture_os import HandModel
 from gesture_os.spec import load_spec, apply_variant
 from gesture_os.kinematics import rotation_angle
-from gesture_os.opposition import evaluate_pinch, segment_distances, capsule_pairs, PARAMS
+from gesture_os.opposition import evaluate_pinch, segment_distances, capsule_pairs, PARAMS, solver_bounds, solve_pinch
 
 MCP_ABD = {"name": "thumb_mcp_abd", "legacy_id": "x00", "group": "thumb", "optional": False, "experimental": True,
            "visualization_bounds": [-0.35, 0.35], "anatomical_bounds": None}
@@ -81,18 +81,18 @@ def test_contact_pair_excluded():
     assert any(l.startswith("thumb3-middle") for l in labels)
 
 
-def test_pad_normals_and_m1_pinch_is_not_natural(model):
+def test_pad_normals_and_m1_pinch_fails_checks(model):
     m = evaluate_pinch(model, model.preset("pinch"), "index")
     assert m["tip_separation_m"] < 0.002                                 # tips coincide ...
-    assert not m["natural_provisional"]                                  # ... but the pinch is not natural
-    assert not m["rubric"]["pads_opposed"] and not m["rubric"]["no_hook"]
-    assert math.degrees(m["pad_opposition_angle_rad"]) > 90
+    assert not m["passes_provisional_checks"]                            # ... but the checks fail
+    assert not m["checks"]["normals_opposed"] and not m["checks"]["no_hook"]
+    assert math.degrees(m["normal_mismatch_rad"]) > 90
 
 
 def test_pinch_metrics_mirror_invariant(model):
     q = model.preset("pinch")
     r, l = evaluate_pinch(model, q, "index", "right"), evaluate_pinch(model, q, "index", "left")
-    for k in ("pad_gap_m", "pad_opposition_angle_rad", "pad_facing_angle_rad", "max_penetration_m", "contact_sensitivity_mm_per_deg"):
+    for k in ("surface_separation_m", "normal_mismatch_rad", "pad_facing_angle_rad", "max_penetration_m", "contact_sensitivity_mm_per_deg", "sideways_tilt_rad"):
         assert l[k] == pytest.approx(r[k], abs=1e-9)
 
 
@@ -118,9 +118,91 @@ def test_segment_distance_degenerate_both_orders():
 def test_rubric_rev2_thumb_palmar_and_finger_abduction(model):
     q = dict(model.preset("neutral"), thumb_cmc_abd=-0.5)                # thumb swung dorsal of the palm plane
     m = evaluate_pinch(model, q, "index", sensitivity=False)
-    assert m["thumb_min_palmar_z_m"] < 0 and not m["rubric"]["thumb_palmar"]
+    assert m["thumb_min_palmar_z_m"] < 0 and not m["checks"]["thumb_palmar"]
     q2 = dict(model.preset("neutral"), thumb_cmc_abd=0.5, index_mcp_abd=0.5)
     m2 = evaluate_pinch(model, q2, "index", sensitivity=False)
-    assert m2["rubric"]["thumb_palmar"] and not m2["rubric"]["moderate_finger_abduction"]
-    assert set(m2["rubric"]) == {"pad_contact", "pads_opposed", "pads_facing", "no_hook", "no_self_intersection",
-                                 "within_limit_margin", "moderate_finger_abduction", "thumb_palmar"}
+    assert m2["checks"]["thumb_palmar"] and not m2["checks"]["sideways_tilt_within_limit"]
+    assert set(m2["checks"]) == {"surface_contact", "normals_opposed", "contacts_facing", "no_hook", "curl_within_limit",
+                                 "sideways_tilt_within_limit", "no_self_intersection", "within_limit_margin", "thumb_palmar"}
+
+
+
+# ------------------------------------------------------------------ revision 3 definitions
+def test_curl_counts_only_positive_flexion(model):
+    q = dict(model.preset("neutral"), index_mcp_flex=0.5, index_pip_flex=0.8, index_dip_flex=0.0)
+    q2 = dict(q, index_dip_flex=0.0)
+    m = evaluate_pinch(model, q, "index", sensitivity=False)
+    assert m["curl_rad"] == pytest.approx(1.3)
+    assert m["target_flexion_rad"] == {"mcp": 0.5, "pip": 0.8, "dip": 0.0}
+
+
+def test_sideways_tilt_geometric_definition(model):
+    m0 = evaluate_pinch(model, model.preset("neutral"), "index", sensitivity=False)
+    assert m0["sideways_tilt_rad"] == pytest.approx(0, abs=1e-12)           # neutral = in its sagittal plane
+    q = dict(model.preset("neutral"), index_mcp_abd=-0.3)                   # signed: negative = radial
+    assert evaluate_pinch(model, q, "index", sensitivity=False)["sideways_tilt_rad"] == pytest.approx(0.3, abs=1e-9)
+    q2 = dict(model.preset("neutral"), index_mcp_abd=-0.3, index_mcp_flex=1.0)
+    t2 = evaluate_pinch(model, q2, "index", sensitivity=False)["sideways_tilt_rad"]
+    assert 0 < t2 < 0.3 + 1e-9                                              # flexion after abduction keeps |tilt| <= |abd|
+    q3 = dict(model.preset("neutral"), ring_mcp_abd=0.2)
+    assert evaluate_pinch(model, q3, "ring", sensitivity=False)["sideways_tilt_rad"] == pytest.approx(-0.2, abs=1e-9)
+
+
+def test_pad_frames_orthonormal_and_lateral_points_radial(model):
+    m = evaluate_pinch(model, model.preset("neutral"), "index", sensitivity=False)
+    f = {k: np.array(v) for k, v in m["pad_frames"]["index"].items()}
+    assert np.allclose([f["n"] @ f["t"], f["n"] @ f["b"], f["t"] @ f["b"]], 0, atol=1e-6)
+    assert f["n"][2] > 0.99 and f["b"][0] > 0.99                           # pad faces palmar, lateral axis radial
+
+
+def test_pinch_types(model):
+    q = model.preset("pinch")
+    tip = evaluate_pinch(model, q, "index", pinch_type="tip", sensitivity=False)
+    pulp = evaluate_pinch(model, q, "index", pinch_type="pulp", sensitivity=False)
+    lat = evaluate_pinch(model, q, "index", pinch_type="lateral", sensitivity=False)
+    assert tip["surface_separation_m"] != pulp["surface_separation_m"] != lat["surface_separation_m"]
+    assert tip["surface_separation_m"] < 0                                  # M1 Pinch preset: tips coincide (overlap)
+    with pytest.raises(ValueError):
+        evaluate_pinch(model, q, "middle", pinch_type="lateral")
+    assert "thumb3-index2" not in [p[6] for p in capsule_pairs("index", "lateral")]
+    assert "thumb3-index3" in [p[6] for p in capsule_pairs("index", "lateral")]
+
+
+def test_limit_diagnostics_use_solver_bounds(model):
+    q = dict(model.preset("neutral"), thumb_ip_flex=-0.3)
+    vis = evaluate_pinch(model, q, "index", sensitivity=False)
+    exp = evaluate_pinch(model, q, "index", bounds=solver_bounds(model, "exploration"), sensitivity=False)
+    ipv = next(x for x in vis["joint_limits"] if x["joint"] == "thumb_ip_flex")
+    ipe = next(x for x in exp["joint_limits"] if x["joint"] == "thumb_ip_flex")
+    assert ipv["margin_rad"] == pytest.approx(-0.3) and ipv["nearer_bound"] == "lower"   # outside visualization range
+    assert ipe["margin_rad"] == pytest.approx(math.radians(20) - 0.3)
+    assert "thumb_ip_flex" in vis["thumb_hyperextension"]
+    b = solver_bounds(model, "visualization", thumb_lower_deg=-35)
+    assert b["thumb_mcp_flex"][0] == pytest.approx(math.radians(-35)) and b["thumb_ip_flex"][0] == pytest.approx(math.radians(-35))
+
+
+@pytest.mark.parametrize("joint", ["thumb_mcp_flex", "thumb_ip_flex"])
+def test_negative_thumb_flexion_is_extension(model, joint):
+    """Negative MCP/IP flexion must rotate the thumb tip opposite to positive flexion (unit check for hyperextension)."""
+    L0 = model.forward(model.preset("neutral")).landmarks[4]
+    Lp = model.forward(dict(model.preset("neutral"), **{joint: 0.3})).landmarks[4]
+    Lm = model.forward(dict(model.preset("neutral"), **{joint: -0.3})).landmarks[4]
+    assert np.dot(Lp - L0, Lm - L0) < 0
+    to_little = model.forward(model.preset("neutral")).landmarks[17] - model.forward(model.preset("neutral")).landmarks[5]
+    assert np.dot(Lp - L0, to_little) > 0 > np.dot(Lm - L0, to_little)  # flexion ulnar, extension radial
+
+
+def test_relaxation_conditions(model):
+    from gesture_os.opposition import base_pose, moving_joints, moving_chains
+    assert base_pose(model, "index", "R0") == model.preset("neutral")
+    b1 = base_pose(model, "index", "R1")
+    assert b1["middle_mcp_flex"] > 0 and b1["index_mcp_flex"] == 0
+    assert len(moving_joints(model, "index", "R2")) == len(moving_joints(model, "index", "R0")) + 9
+    assert moving_chains("index", "R1") == ("thumb", "index", "middle", "ring", "pinky")
+    m = evaluate_pinch(model, b1, "index", relax="R1", sensitivity=False)
+    assert m["max_penetration_m"] == 0.0                                    # R1 posture itself is collision-free
+
+
+def test_solver_reports_budget_and_termination(model):
+    r = solve_pinch(model, "index", n_samples=5, seed=3, max_evals=40)
+    assert r["termination"] == "max_evaluations" and r["evaluations"] >= 40 and r["seed"] == 3

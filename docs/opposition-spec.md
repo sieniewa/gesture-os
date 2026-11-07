@@ -1,0 +1,120 @@
+# Opposition specification — revision 3 (M2b)
+
+Auditable definitions of every opposition/pinch quantity. Normative parameters: `spec/opposition.json`
+(schema `gesture-os/opposition-params@2`, revision 3). Reference implementation: `python/gesture_os/opposition.py`;
+browser port (evaluation only): `web/src/core/opposition.ts`, parity-tested.
+
+> Exploratory engineering tool. Radii are illustrative, not measured anthropometry. Thresholds are provisional or
+> explicitly undecided. `passes_provisional_checks = true` is **not** a validated natural pinch; no anatomical claim
+> can be made until results are compared with independently measured reference poses (`docs/validation-plan.md`).
+
+## 1. Frames and evaluation convention
+All quantities are computed on the canonical right-hand FK in the palm frame (+X radial, +Y distal, +Z palmar,
+origin at WRIST), wrist DOFs off. Every reported quantity is invariant under the left-hand reflection, so left-hand
+results equal right-hand results (tested).
+
+## 2. Contact geometry per pinch type
+| Type | Thumb contact | Target contact | Contact normals | Excluded collision pair |
+|---|---|---|---|---|
+| `pulp` (pulp-to-pulp) | pad centre c = IP + 0.6·(tip − IP), radius 8.5 mm | pad centre on the distal phalanx (0.6 from DIP), finger pad radius | pad normals n | thumb distal – target distal |
+| `tip` (tip-to-tip) | thumb tip landmark, radius 0.8 × pad radius | target tip landmark, radius 0.8 × pad radius | axial directions t (tips point at each other) | thumb distal – target distal |
+| `lateral` (key pinch, index only) | thumb pad (as pulp) | midpoint of index PIP–DIP, radius = middle-phalanx capsule radius | thumb n vs lateral axis b of the index middle phalanx (radial side) | thumb distal – index middle |
+
+**Local pad frame** (each distal or contact segment): n = unit ∂tip/∂q_distal_flex (central difference, h = 1e-6 rad;
+the side the pad faces); t = unit(tip − distal joint); b = t × n (radial for a long finger at neutral).
+
+## 3. Reported quantities (always exported)
+| Key | Definition | Unit |
+|---|---|---|
+| `surface_separation_m` (= legacy `pad_gap_m`) | ‖c_t − c_f‖ − (r_t + r_f); < 0 means overlap | m |
+| `tip_separation_m` | ‖thumb tip − target tip‖ (landmarks 4 and 4k+4) | m |
+| `normal_mismatch_rad` (= `pad_opposition_angle_rad`) | angle(n_t, −n_f): deviation from opposing contact normals | rad |
+| `pad_facing_angle_rad` | max(angle(n_t, c_f − c_t), angle(n_f, c_t − c_f)) | rad |
+| `target_flexion_rad` | individual MCP, PIP, DIP flexion of the target finger | rad |
+| `curl_rad` | max(0, MCP) + max(0, PIP) + max(0, DIP) | rad |
+| `dip_minus_pip_rad` | DIP − PIP flexion | rad |
+| `sideways_tilt_rad` | signed (radial +) asin(u · x_rest): u = unit(PIP − MCP); x_rest = the finger's rest-frame x axis (rest_y × Z), i.e. the angle out of the neutral sagittal plane | rad |
+| `finger_abduction_abs_rad` | \|q_mcp_abd\| (stored signed legacy angle) | rad |
+| `thumb_min_palmar_z_m` | min Z of thumb IP and tip | m |
+| `max_penetration_m`, `penetrating_pairs[]` | capsule penetration depth = r₁ + r₂ − segment distance, for every checked pair (§4) | m |
+| `joint_limits[]` | per moving joint: value, lower, upper, margin (rad and fraction of range), nearer bound, using the solver's bounds | rad |
+| `limit_contacts[]` | joints with margin < 5 % of range | — |
+| `thumb_hyperextension` | thumb MCP/IP values below −5° | rad |
+| `contact_sensitivity_mm_per_deg` | RMS over thumb + target joints of ‖∂(c_f − c_t)/∂q_j‖ (first-order stability proxy) | mm/° |
+| `pad_frames` | n, t, b for thumb and target | unit vectors |
+
+## 4. Collision model (geometry v1, illustrative)
+Capsules on all 15 phalanges plus 7 palm capsules (0–5, 0–9, 0–13, 0–17, 5–9, 9–13, 13–17; radius 12 mm). Checked:
+every pair with at least one segment in a **moving** chain (thumb and target; plus all non-target fingers under R1/R2).
+Excluded: pairs sharing a landmark; thumb metacarpal vs palm (thenar attachment); finger proximal phalanges vs palm
+(knuckle-row overlap at neutral); the intended contact pair (§2).
+
+## 5. Checks (pass/fail flags; thresholds configurable)
+| Check | Status | Threshold | Sensitivity reported |
+|---|---|---|---|
+| `surface_contact` | UNDECIDED threshold | \|separation\| ≤ 2 mm | continuous separation always reported |
+| `normals_opposed` | metric RETAINED; threshold provisional | mismatch ≤ 30° | — |
+| `contacts_facing` | provisional | ≤ 30° | — |
+| `no_hook` | provisional | DIP − PIP ≤ 10° | — |
+| `curl_within_limit` | EXPLORATORY, not approved | curl ≤ 170° | 120°, 150°, 170°, 190° |
+| `sideways_tilt_within_limit` | UNDECIDED | \|tilt\| ≤ 15° | 15°, 25°, 35° |
+| `no_self_intersection` | REQUIRED (geometry v1) | penetration ≤ 1 mm | — |
+| `within_limit_margin` | REQUIRED diagnostic | margin ≥ 5 % of range | per-joint list |
+| `thumb_palmar` | provisional | thumb IP/tip Z ≥ 0 | — |
+
+## 6. Solver (exploratory IK)
+One **independent start** = best of N random poses (seeded, uniform within the solver bounds), then coordinate descent with
+step halving from 0.1 rad to 1e-4 rad, capped at `max_evals`. Termination: `step_tolerance` or `max_evaluations`.
+Cost = Σ squared normalised violations of the checks (one-sided, except separation, which is two-sided) + 5 % boundary-proximity
+hinge + 0.01 × centred regulariser (+ R2 smoothness toward the R1 posture, weight 0.05). Variables: thumb joints + target
+MCP flex/abd, PIP, DIP (+ non-target MCP/PIP/DIP flexion under R2).
+
+**Solver bounds:** `visualization` = legacy M1 slider ranges; `exploration` = thumb MCP −15…90°, IP −20…95° (M2b
+engineering limits, not anatomical ROM). Lower-bound sensitivity: 0°, −10°, −20°, −35°.
+**Relaxation:** R0 non-target straight; R1 non-target fixed at MCP 20°, PIP 25°, DIP 10° (collision-free, tested);
+R2 non-target flexion optimised.
+
+## 7. Thumb joint axes and positive signs (generated from the spec and variant files)
+Axes are given in the palm frame at the zero pose, with the sign folded in; "positive direction" is the unit motion of
+the thumb tip for a small positive joint value at the zero pose. CMC axes act in order (column-vector post-multiplication).
+
+| Variant | Link | Rotation (in order) | Joint / angle | World axis at zero pose (palm frame) | Positive direction (tip motion at zero pose) |
+|---|---|---|---|---|---|
+| A | CMC | Rz | thumb_cmc_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| A | CMC | Rx | thumb_cmc_abd (sign +1) | (+0.573, -0.819, +0.000) | (-0.00, -0.00, +1.00) |
+| A | MCP | Rz | thumb_mcp_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| A | IP | Rz | thumb_ip_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| B | CMC | Rz | thumb_cmc_flex (sign +1) | (+0.233, -0.894, +0.383) | (-0.74, +0.09, +0.66) |
+| B | CMC | Rx | thumb_cmc_abd (sign +1) | (+0.743, -0.090, -0.663) | (+0.23, -0.89, +0.38) |
+| B | MCP | Ry | fixed +60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| B | MCP | Rz | thumb_mcp_flex (sign +1) | (+0.760, -0.525, -0.383) | (-0.17, -0.73, +0.66) |
+| B | MCP | Ry | fixed -60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| B | IP | Ry | fixed +60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| B | IP | Rz | thumb_ip_flex (sign +1) | (+0.760, -0.525, -0.383) | (-0.17, -0.73, +0.66) |
+| B | IP | Ry | fixed -60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| C | CMC | Rz | thumb_cmc_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| C | CMC | Rx | thumb_cmc_abd (sign +1) | (+0.573, -0.819, +0.000) | (-0.00, -0.00, +1.00) |
+| C | MCP | Rx | thumb_mcp_abd (sign +1) | (+0.573, -0.819, +0.000) | (-0.00, -0.00, +1.00) |
+| C | MCP | Rz | thumb_mcp_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| C | IP | Rz | thumb_ip_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| D | CMC | Rz | thumb_cmc_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| D | CMC | Rx | thumb_cmc_abd (sign +1) | (+0.573, -0.819, +0.000) | (-0.00, -0.00, +1.00) |
+| D | CMC | Ry | coupled: 1·thumb_cmc_flex + 0·thumb_cmc_abd | (+0.819, +0.573, +0.000) | axial rotation about the metacarpal (moves IP/tip, not the MCP landmark) |
+| D | MCP | Rx | thumb_mcp_abd (sign +1) | (+0.573, -0.819, +0.000) | (-0.00, -0.00, +1.00) |
+| D | MCP | Rz | thumb_mcp_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| D | IP | Rz | thumb_ip_flex (sign +1) | (+0.000, +0.000, +1.000) | (-0.57, +0.82, +0.00) |
+| E | CMC | Rz | thumb_cmc_flex (sign +1) | (+0.233, -0.894, +0.383) | (-0.74, +0.09, +0.66) |
+| E | CMC | Rx | thumb_cmc_abd (sign +1) | (+0.743, -0.090, -0.663) | (+0.23, -0.89, +0.38) |
+| E | CMC | Ry | coupled: 1·thumb_cmc_flex + 0·thumb_cmc_abd | (+0.628, +0.439, +0.643) | axial rotation about the metacarpal (moves IP/tip, not the MCP landmark) |
+| E | MCP | Rx | thumb_mcp_abd (sign +1) | (+0.743, -0.090, -0.663) | (+0.23, -0.89, +0.38) |
+| E | MCP | Ry | fixed +60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| E | MCP | Rz | thumb_mcp_flex (sign +1) | (+0.760, -0.525, -0.383) | (-0.17, -0.73, +0.66) |
+| E | MCP | Ry | fixed -60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| E | IP | Ry | fixed +60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+| E | IP | Rz | thumb_ip_flex (sign +1) | (+0.760, -0.525, -0.383) | (-0.17, -0.73, +0.66) |
+| E | IP | Ry | fixed -60° | (+0.628, +0.439, +0.643) | constant (hinge-tilt conjugation) |
+
+**Observation (conflict to review):** in variants **B and E** (sweep-selected base: 40° palmar elevation, 60° pronation
+offset), positive CMC abduction moves the thumb tip mostly **proximally** ((+0.23, −0.89, +0.38)), and CMC flexion moves it
+ulnar and palmar. The approved *conceptual* definitions ("CMC flexion → little-finger side; CMC abduction → out of the palm
+plane") hold cleanly only for A, C and D. Any adoption of B/E axes must re-label or re-derive the CMC DOF meanings.

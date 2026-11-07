@@ -1,6 +1,6 @@
 [project]
 name = "gesture-os"
-version = "0.3.0"
+version = "0.5.0"
 description = "Gesture OS Hand Lab — Python research SDK (computational reference implementation)"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]

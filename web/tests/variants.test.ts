@@ -4,7 +4,7 @@ import vfx from "../../spec/fixtures/variant_parity_cases.json";
 import ofx from "../../spec/fixtures/opposition_cases.json";
 import { forward, Handedness } from "../src/core/kinematics";
 import { SPEC, VARIANTS, applyVariant, JOINT_NAMES } from "../src/core/spec";
-import { evaluatePinch } from "../src/core/opposition";
+import { evaluatePinch, solverBounds } from "../src/core/opposition";
 
 const specFor = (vid: string | null) => (vid ? applyVariant(SPEC, VARIANTS[vid]) : SPEC);
 
@@ -27,20 +27,28 @@ describe("variant overlays", () => {
   }
 });
 
-describe("opposition metrics parity", () => {
+describe("opposition metrics parity (revision 3)", () => {
   for (const c of (ofx as any).cases as any[]) {
     it(c.id, () => {
-      const m = evaluatePinch(c.q, c.finger, c.handedness, specFor(c.variant))!;
+      const spec = specFor(c.variant);
+      const b = solverBounds(spec, c.bounds[0], c.bounds[1] ?? undefined);
+      const m = evaluatePinch(c.q, c.finger, "right", spec, true, c.pinch_type, b, c.relax)!;
       const e = c.expected;
-      for (const k of ["tip_separation_m", "pad_gap_m", "max_penetration_m", "min_limit_margin_fraction", "finger_total_flexion_rad", "dip_minus_pip_rad"])
+      for (const k of ["tip_separation_m", "surface_separation_m", "max_penetration_m", "min_limit_margin_fraction", "curl_rad",
+        "finger_total_flexion_rad", "dip_minus_pip_rad", "sideways_tilt_rad", "thumb_min_palmar_z_m"])
         expect(Math.abs((m as any)[k] - e[k]), k).toBeLessThan(1e-9);
-      for (const k of ["pad_opposition_angle_rad", "pad_facing_angle_rad"]) expect(Math.abs((m as any)[k] - e[k]), k).toBeLessThan(1e-6);
+      for (const k of ["normal_mismatch_rad", "pad_facing_angle_rad"]) expect(Math.abs((m as any)[k] - e[k]), k).toBeLessThan(1e-6);
       expect(Math.abs(m.contact_sensitivity_mm_per_deg! - e.contact_sensitivity_mm_per_deg)).toBeLessThan(1e-4);
       expect(m.limiting_joint).toBe(e.limiting_joint);
       expect(m.max_penetration_pair).toBe(e.max_penetration_pair);
-      expect([...m.penetrating_pairs].sort()).toEqual([...e.penetrating_pairs].sort());
-      expect(m.rubric).toEqual(e.rubric);
-      expect(m.natural_provisional).toBe(e.natural_provisional);
+      expect(m.penetrating_pairs.map((p) => p.pair).sort()).toEqual(e.penetrating_pairs.map((p: any) => p.pair).sort());
+      expect(m.joint_limits.map((x) => x.joint)).toEqual(e.joint_limits.map((x: any) => x.joint));
+      m.joint_limits.forEach((x, i) => { expect(Math.abs(x.margin_rad - e.joint_limits[i].margin_rad)).toBeLessThan(1e-9); expect(x.nearer_bound).toBe(e.joint_limits[i].nearer_bound); });
+      expect(Object.keys(m.thumb_hyperextension).sort()).toEqual(Object.keys(e.thumb_hyperextension).sort());
+      for (const side of Object.keys(e.pad_frames)) for (const ax of ["n", "t", "b"])
+        (m.pad_frames[side] as any)[ax].forEach((v: number, i: number) => expect(Math.abs(v - e.pad_frames[side][ax][i])).toBeLessThan(1e-6));
+      expect(m.checks).toEqual(e.checks);
+      expect(m.passes_provisional_checks).toBe(e.passes_provisional_checks);
     });
   }
 });

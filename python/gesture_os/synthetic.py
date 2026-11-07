@@ -25,7 +25,7 @@ def preset_tour(model: HandModel, order=("neutral", "open", "spread", "point", "
     frames.append(PoseFrame(t_ns=t, joints={n: pb[n] for n in names}))
     return PoseSequence(handedness=handedness, frames=frames, label="Preset tour (synthetic)",
                         provenance=Provenance(kind="synthetic", source="gesture_os.synthetic.preset_tour",
-                                              generator="gesture_os 0.3.0", notes="Smooth interpolation between presets."))
+                                              generator="gesture_os 0.5.0", notes="Smooth interpolation between presets."))
 
 
 def noisy_prediction(model: HandModel, ref: PoseSequence, sigma_rad=0.06, bias_rad=0.03, seed=7,
@@ -56,6 +56,6 @@ def noisy_prediction(model: HandModel, ref: PoseSequence, sigma_rad=0.06, bias_r
                              tracking_valid=not (i % 60 == 59)))
     return PoseSequence(handedness=ref.handedness, frames=out, label="Synthetic noisy estimate",
                         provenance=Provenance(kind="synthetic", source="gesture_os.synthetic.noisy_prediction",
-                                              generator="gesture_os 0.3.0", sensing_modality="none",
+                                              generator="gesture_os 0.5.0", sensing_modality="none",
                                               notes=f"AR(1) noise sigma={sigma_rad} rad, bias={bias_rad} rad, seed={seed}. "
                                                     "Errors are artificial and NOT indicative of any sensor."))

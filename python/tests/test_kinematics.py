@@ -64,11 +64,15 @@ def test_pip_dip_flexion_planar(model):
     assert abs(np.dot(n / np.linalg.norm(n), L[3] - L[2])) < 1e-12
 
 
-@pytest.mark.parametrize("finger,expected_sign", [("index", +1), ("middle", +1), ("ring", -1), ("pinky", -1)])
-def test_abduction_direction(model, finger, expected_sign):
-    dx = (model.forward(neutral(model, **{f"{finger}_mcp_abd": 0.3})).landmarks[TIP[finger]][0]
-          - model.forward(model.preset("neutral")).landmarks[TIP[finger]][0])
-    assert np.sign(dx) == expected_sign and abs(dx) > 5e-3
+@pytest.mark.parametrize("finger", ["index", "middle", "ring", "pinky"])
+@pytest.mark.parametrize("hand", ["right", "left"])
+def test_signed_abduction_is_ulnar_positive_for_every_finger(model, finger, hand):
+    """Legacy v0.2 signed MCP rotation (model >= 0.5.0): positive q moves the tip toward the little finger."""
+    L0 = model.forward(model.preset("neutral"), hand).landmarks
+    L = model.forward(neutral(model, **{f"{finger}_mcp_abd": 0.3}), hand).landmarks
+    toward_little = L0[17] - L0[5]
+    toward_little /= np.linalg.norm(toward_little)
+    assert np.dot(L[TIP[finger]] - L0[TIP[finger]], toward_little) > 5e-3
 
 
 def test_spread_preset_increases_tip_spacing(model):

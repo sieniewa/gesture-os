@@ -9,6 +9,6 @@ from .kinematics import HandModel, FKResult
 from .schema import PoseFrame, PoseSequence, Provenance, load_json, save_json
 from . import metrics, synthetic, adapters
 
-__version__ = "0.3.0"
+__version__ = "0.5.0"
 __all__ = ["load_spec", "HandSpec", "HandModel", "FKResult", "PoseFrame", "PoseSequence",
            "Provenance", "load_json", "save_json", "metrics", "synthetic", "adapters"]
