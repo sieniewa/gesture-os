@@ -1,7 +1,7 @@
 # Engineering handoff — M0 persistent foundation (2026-11-07)
 
 **Implemented**
-- Private GitHub repo `sieniewa/gesture-os-at-github.com-new` as source of truth (rename to `gesture-os` recommended).
+- Private GitHub repo `sieniewa/gesture-os` as source of truth.
 - `spec/hand_model.json`: single data-driven kinematic spec (20 finger + 2 optional wrist DOFs, 21 MediaPipe landmarks, frames, presets) interpreted by both implementations.
 - Python reference SDK `gesture_os` (FK, frames, handedness, calibration, schemas with provenance/status/uncertainty, metrics, synthetic data, adapters).
 - Browser Hand Lab (React + Three.js) with joint controls, presets, left/right/both hands, dataset explorer, reference-vs-prediction overlay, metrics, frames/labels/trajectories, provenance/validity, export.
