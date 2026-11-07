@@ -44,3 +44,15 @@ describe("opposition metrics parity", () => {
     });
   }
 });
+
+import { segmentDistance } from "../src/core/opposition";
+describe("segment distance edge cases", () => {
+  it("parallel, crossing, collinear gap, degenerate points", () => {
+    expect(segmentDistance([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0])).toBeCloseTo(1, 12);
+    expect(segmentDistance([0, 0, 0], [1, 0, 0], [0.5, -1, 1], [0.5, 1, 1])).toBeCloseTo(1, 12);
+    expect(segmentDistance([0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0])).toBeCloseTo(1, 12);
+    expect(segmentDistance([0, 0, 0], [0, 0, 0], [0, 2, 0], [0, 3, 0])).toBeCloseTo(2, 12);
+    expect(segmentDistance([0, 2, 0], [0, 3, 0], [0, 0, 0], [0, 0, 0])).toBeCloseTo(2, 12);
+    expect(segmentDistance([1, 0, 0], [1, 0, 0], [0, 0, 0], [0, 0, 0])).toBeCloseTo(1, 12);
+  });
+});

@@ -193,7 +193,9 @@ def write_report(o):
          f"- pad contact: |pad gap| ≤ {rub['pad_gap_abs_max_m']*1000:.0f} mm (pad centres at {o['params']['pad']['fraction_along_distal_segment']:.0%} of the distal segment, illustrative pad radii)",
          f"- pads opposed: angle(n_thumb, −n_finger) ≤ {D(rub['pad_opposition_angle_max_rad']):.0f}°; pads facing each other's centre ≤ {D(rub['pad_facing_angle_max_rad']):.0f}°",
          f"- no hook: DIP − PIP ≤ {D(rub['dip_minus_pip_max_rad']):.0f}° and MCP+PIP+DIP ≤ {D(rub['finger_total_flexion_max_rad']):.0f}°",
-         f"- no self-intersection: capsule penetration ≤ {rub['penetration_max_m']*1000:.0f} mm; within limits: every used joint ≥ {rub['limit_margin_min_fraction']:.0%} of its range from a visualization bound", "",
+         f"- no self-intersection: capsule penetration ≤ {rub['penetration_max_m']*1000:.0f} mm; within limits: every used joint ≥ {rub['limit_margin_min_fraction']:.0%} of its range from a visualization bound",
+         f"- moderate finger abduction: |target MCP abduction| ≤ {D(rub['finger_abduction_abs_max_rad']):.0f}°; thumb palmar: thumb IP and tip not dorsal of the palm plane",
+         f"- rubric revision: {o['params'].get('rubric_revision', '1')}", "",
          "## Variants", "| | Model | Parameters |", "|---|---|---|"]
     for k, v in o["variants"].items():
         ps = ", ".join(f"{a} = {(round(D(b)) if a.endswith('_rad') else b)}{'°' if a.endswith('_rad') else ''}" for a, b in v["parameters"].items()) or "—"

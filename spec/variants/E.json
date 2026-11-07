@@ -6,11 +6,11 @@
  "base_model_version": "0.4.1",
  "description": "EXPLORATORY combination (not requested): variant B axes/neutral orientation + C's MCP abduction + D's coupling.",
  "parameters": {
-  "neutral_elevation_rad": 0.0,
+  "neutral_elevation_rad": 0.6981317007977318,
   "pronation_offset_rad": 1.0471975511965976,
-  "mcp_ip_hinge_tilt_rad": 0.0,
-  "k_flex": 0.25,
-  "k_abd": -0.5
+  "mcp_ip_hinge_tilt_rad": 1.0471975511965976,
+  "k_flex": 1.0,
+  "k_abd": 0.0
  },
  "chain_overrides": {
   "thumb": {
@@ -32,11 +32,11 @@
        "terms": [
         {
          "joint": "thumb_cmc_flex",
-         "coef": 0.25
+         "coef": 1.0
         },
         {
          "joint": "thumb_cmc_abd",
-         "coef": -0.5
+         "coef": 0.0
         }
        ],
        "offset": 0.0
@@ -53,9 +53,19 @@
        "sign": 1
       },
       {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
        "axis": "z",
        "joint": "thumb_mcp_flex",
        "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
       }
      ],
      "length": 0.027,
@@ -64,9 +74,19 @@
     {
      "rotations": [
       {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
        "axis": "z",
        "joint": "thumb_ip_flex",
        "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
       }
      ],
      "length": 0.026,
@@ -74,14 +94,14 @@
     }
    ],
    "rest_y": [
-    0.81923192051904,
-    0.573462344363328,
-    0.0
+    0.627568060339299,
+    0.439297642237509,
+    0.642787609686539
    ],
    "rest_z_hint": [
-    0.496632958332422,
-    -0.709475654760603,
-    0.5
+    0.233336894347749,
+    -0.893782899549874,
+    0.383022221559489
    ]
   }
  },

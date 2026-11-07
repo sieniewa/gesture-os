@@ -12,6 +12,7 @@ const FINGER_LABEL: Record<string, string> = { index: "Index", middle: "Middle",
 const CHECK_LABEL: Record<string, string> = {
   pad_contact: "Pad contact", pads_opposed: "Pads opposed", pads_facing: "Pads facing", no_hook: "No hook",
   no_self_intersection: "No intersection", within_limit_margin: "Limit margin",
+  moderate_finger_abduction: "Finger abd ≤ 15°", thumb_palmar: "Thumb palmar",
 };
 
 interface Props {
@@ -57,6 +58,7 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, live, 
                 <tr><td className="lbl">Pad opposition (≤ {fmtDeg(rub.pad_opposition_angle_max_rad, 0)}°)</td><td>{fmtDeg(live.pad_opposition_angle_rad, 0)}°</td></tr>
                 <tr><td className="lbl">Pad facing (≤ {fmtDeg(rub.pad_facing_angle_max_rad, 0)}°)</td><td>{fmtDeg(live.pad_facing_angle_rad, 0)}°</td></tr>
                 <tr><td className="lbl">Finger flexion total · DIP−PIP</td><td>{fmtDeg(live.finger_total_flexion_rad, 0)}° · {fmtDeg(live.dip_minus_pip_rad, 0)}°</td></tr>
+                <tr><td className="lbl">Finger abduction · thumb palmar z</td><td>{fmtDeg(live.finger_abduction_abs_rad, 0)}° · {fmtMm(live.thumb_min_palmar_z_m, 1)} mm</td></tr>
                 <tr><td className="lbl">Max penetration</td><td>{fmtMm(live.max_penetration_m, 1)} mm{live.max_penetration_pair ? ` (${live.max_penetration_pair})` : ""}</td></tr>
                 <tr><td className="lbl">Min limit margin</td><td>{(live.min_limit_margin_fraction * 100).toFixed(0)}% ({live.limiting_joint})</td></tr>
                 <tr><td className="lbl">Contact sensitivity</td><td>{live.contact_sensitivity_mm_per_deg?.toFixed(2)} mm/°</td></tr>

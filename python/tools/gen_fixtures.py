@@ -105,8 +105,8 @@ def opposition_cases():
                             "id": f"study:{vid}:{f}"})
     for c in out:
         m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
+        c["q"] = {k: r(v) for k, v in c["q"].items()}          # round FIRST so both sides evaluate identical inputs
         ev = evaluate_pinch(m, c["q"], c["finger"], c["handedness"])
-        c["q"] = {k: r(v) for k, v in c["q"].items()}
         c["expected"] = ev
     return out
 

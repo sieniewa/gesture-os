@@ -6,8 +6,8 @@
  "base_model_version": "0.4.1",
  "description": "Variant C plus CMC axial rotation about the metacarpal coupled to CMC flexion/abduction: axial = k_flex*cmc_flex + k_abd*cmc_abd (positive turns the thumb pad toward the palm). Coefficients chosen by grid sweep. No new independent DOF.",
  "parameters": {
-  "k_flex": 0.25,
-  "k_abd": -0.5
+  "k_flex": 1.0,
+  "k_abd": 0.0
  },
  "chain_overrides": {
   "thumb": {
@@ -29,11 +29,11 @@
        "terms": [
         {
          "joint": "thumb_cmc_flex",
-         "coef": 0.25
+         "coef": 1.0
         },
         {
          "joint": "thumb_cmc_abd",
-         "coef": -0.5
+         "coef": 0.0
         }
        ],
        "offset": 0.0

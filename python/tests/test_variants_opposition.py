@@ -107,3 +107,20 @@ def test_variant_files_load_and_keep_canonical_order(model, vid):
     assert m.joint_names[:22] == model.joint_names
     assert m.spec.raw["variant"]["status"].startswith("EXPERIMENTAL")
     assert m.forward(m.preset("neutral")).valid.all()
+
+
+def test_segment_distance_degenerate_both_orders():
+    P = lambda *v: np.array([v], dtype=float)
+    assert segment_distances(P(0, 2, 0), P(0, 3, 0), P(0, 0, 0), P(0, 0, 0))[0] == pytest.approx(2.0)
+    assert segment_distances(P(1, 0, 0), P(1, 0, 0), P(0, 0, 0), P(0, 0, 0))[0] == pytest.approx(1.0)
+
+
+def test_rubric_rev2_thumb_palmar_and_finger_abduction(model):
+    q = dict(model.preset("neutral"), thumb_cmc_abd=-0.5)                # thumb swung dorsal of the palm plane
+    m = evaluate_pinch(model, q, "index", sensitivity=False)
+    assert m["thumb_min_palmar_z_m"] < 0 and not m["rubric"]["thumb_palmar"]
+    q2 = dict(model.preset("neutral"), thumb_cmc_abd=0.5, index_mcp_abd=0.5)
+    m2 = evaluate_pinch(model, q2, "index", sensitivity=False)
+    assert m2["rubric"]["thumb_palmar"] and not m2["rubric"]["moderate_finger_abduction"]
+    assert set(m2["rubric"]) == {"pad_contact", "pads_opposed", "pads_facing", "no_hook", "no_self_intersection",
+                                 "within_limit_margin", "moderate_finger_abduction", "thumb_palmar"}

@@ -47,11 +47,19 @@ def segment_distances(P1, Q1, P2, Q2) -> np.ndarray:
     f = np.einsum("ij,ij->i", d2, r)
     c = np.einsum("ij,ij->i", d1, r)
     b = np.einsum("ij,ij->i", d1, d2)
+    EPS = 1e-18
+    a_ok, e_ok = a > EPS, e > EPS
+    sa, se = np.where(a_ok, a, 1.0), np.where(e_ok, e, 1.0)
     denom = a * e - b * b
-    s = np.where(denom > 1e-18, np.clip((b * f - c * e) / np.where(denom > 1e-18, denom, 1.0), 0.0, 1.0), 0.0)
-    t = (b * s + f) / e
-    s = np.where(t < 0, np.clip(-c / a, 0.0, 1.0), np.where(t > 1, np.clip((b - c) / a, 0.0, 1.0), s))
+    s = np.where(denom > EPS, np.clip((b * f - c * e) / np.where(denom > EPS, denom, 1.0), 0.0, 1.0), 0.0)
+    t = (b * s + f) / se
+    s = np.where(t < 0, np.clip(-c / sa, 0.0, 1.0), np.where(t > 1, np.clip((b - c) / sa, 0.0, 1.0), s))
     t = np.clip(t, 0.0, 1.0)
+    # degenerate segments (Ericson 5.1.9): first is a point -> s = 0; second is a point -> t = 0
+    s = np.where(~a_ok, 0.0, s)
+    t = np.where(~a_ok & e_ok, np.clip(f / se, 0.0, 1.0), t)
+    s = np.where(a_ok & ~e_ok, np.clip(-c / sa, 0.0, 1.0), s)
+    t = np.where(~e_ok, 0.0, t)
     C1 = P1 + d1 * s[:, None]
     C2 = P2 + d2 * t[:, None]
     return np.linalg.norm(C1 - C2, axis=1)
@@ -124,6 +132,8 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
     opp = _angle(nt, -nf)
     facing = max(_angle(nt, cf - ct), _angle(nf, ct - cf))
     total = q[f"{finger}_mcp_flex"] + q[f"{finger}_pip_flex"] + q[f"{finger}_dip_flex"]
+    abd = abs(q[f"{finger}_mcp_abd"])
+    thumb_z = float(min(L[3][2], L[4][2]))   # palm-frame Z (palmar +); reflection only flips X, wrist off
     hook = q[f"{finger}_dip_flex"] - q[f"{finger}_pip_flex"]
     idx, rsum, labels = _pairs(finger)
     d = segment_distances(L[idx[:, 0]], L[idx[:, 1]], L[idx[:, 2]], L[idx[:, 3]])
@@ -137,6 +147,7 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
         "finger": finger, "tip_separation_m": float(np.linalg.norm(L[4] - L[CHAIN_LM[finger][3]])),
         "pad_gap_m": gap, "pad_opposition_angle_rad": opp, "pad_facing_angle_rad": facing,
         "finger_total_flexion_rad": float(total), "dip_minus_pip_rad": float(hook),
+        "finger_abduction_abs_rad": float(abd), "thumb_min_palmar_z_m": thumb_z,
         "max_penetration_m": max_pen, "max_penetration_pair": labels[k] if max_pen > 0 else None,
         "penetrating_pairs": [labels[i] for i in np.nonzero(pen > rub["penetration_max_m"])[0]],
         "min_limit_margin_fraction": float(margins[lim_j]), "limiting_joint": lim_j,
@@ -159,6 +170,8 @@ def evaluate_pinch(model: HandModel, q: dict, finger: str, handedness: str = "ri
         "no_hook": hook <= rub["dip_minus_pip_max_rad"] and total <= rub["finger_total_flexion_max_rad"],
         "no_self_intersection": max_pen <= rub["penetration_max_m"],
         "within_limit_margin": margins[lim_j] >= rub["limit_margin_min_fraction"],
+        "moderate_finger_abduction": abd <= rub["finger_abduction_abs_max_rad"],
+        "thumb_palmar": thumb_z >= rub["thumb_palmar_min_z_m"],
     }
     out["rubric"] = {k: bool(v) for k, v in out["rubric"].items()}
     out["natural_provisional"] = all(out["rubric"].values())
@@ -175,6 +188,8 @@ def objective(model: HandModel, q: dict, finger: str) -> float:
     J += (max(0.0, m["finger_total_flexion_rad"] - rub["finger_total_flexion_max_rad"]) / o["hook_scale_rad"]) ** 2
     J += (max(0.0, m["max_penetration_m"] - rub["penetration_max_m"]) / o["penetration_scale_m"]) ** 2
     J += (max(0.0, rub["limit_margin_min_fraction"] - m["min_limit_margin_fraction"]) / o["limit_scale_fraction"]) ** 2
+    J += (max(0.0, m["finger_abduction_abs_rad"] - rub["finger_abduction_abs_max_rad"]) / o["abduction_scale_rad"]) ** 2
+    J += (max(0.0, rub["thumb_palmar_min_z_m"] - m["thumb_min_palmar_z_m"]) / o["palmar_scale_m"]) ** 2
     vb = model.spec.visualization_bounds
     J += o["regulariser_weight"] * sum(((q[j] - 0.5 * (vb[j][0] + vb[j][1])) / (0.5 * (vb[j][1] - vb[j][0]))) ** 2
                                        for j in pinch_joints(model, finger))

@@ -17,12 +17,19 @@ const angle = (a: Vec3, b: Vec3) => Math.acos(Math.max(-1, Math.min(1, dot(a, b)
 export function segmentDistance(p1: Vec3, q1: Vec3, p2: Vec3, q2: Vec3): number {
   const d1 = sub(q1, p1), d2 = sub(q2, p2), r = sub(p1, p2);
   const a = dot(d1, d1), e = dot(d2, d2), f = dot(d2, r), c = dot(d1, r), b = dot(d1, d2);
-  const denom = a * e - b * b;
-  let s = denom > 1e-18 ? Math.min(Math.max((b * f - c * e) / denom, 0), 1) : 0;
-  let t = (b * s + f) / e;
-  if (t < 0) s = Math.min(Math.max(-c / a, 0), 1);
-  else if (t > 1) s = Math.min(Math.max((b - c) / a, 0), 1);
-  t = Math.min(Math.max(t, 0), 1);
+  const EPS = 1e-18, clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
+  let s: number, t: number;
+  if (a <= EPS && e <= EPS) { s = 0; t = 0; }                 // both segments are points
+  else if (a <= EPS) { s = 0; t = clamp01(f / e); }          // first is a point
+  else if (e <= EPS) { t = 0; s = clamp01(-c / a); }         // second is a point
+  else {
+    const denom = a * e - b * b;
+    s = denom > EPS ? clamp01((b * f - c * e) / denom) : 0;
+    t = (b * s + f) / e;
+    if (t < 0) s = clamp01(-c / a);
+    else if (t > 1) s = clamp01((b - c) / a);
+    t = clamp01(t);
+  }
   return norm(sub(add(p1, scale(d1, s)), add(p2, scale(d2, t))));
 }
 
@@ -58,7 +65,7 @@ export function pinchJoints(spec: HandSpec, finger: string): string[] {
 
 export interface PinchMetrics {
   finger: string; tip_separation_m: number; pad_gap_m: number; pad_opposition_angle_rad: number; pad_facing_angle_rad: number;
-  finger_total_flexion_rad: number; dip_minus_pip_rad: number; max_penetration_m: number; max_penetration_pair: string | null;
+  finger_total_flexion_rad: number; dip_minus_pip_rad: number; finger_abduction_abs_rad: number; thumb_min_palmar_z_m: number; max_penetration_m: number; max_penetration_pair: string | null;
   penetrating_pairs: string[]; min_limit_margin_fraction: number; limiting_joint: string; contact_sensitivity_mm_per_deg?: number;
   rubric: Record<string, boolean>; natural_provisional: boolean;
 }
@@ -84,6 +91,8 @@ export function evaluatePinch(q: JointValues, finger: string, hand: Handedness =
   const qv = (j: string) => q[j] as number;
   const total = qv(`${finger}_mcp_flex`) + qv(`${finger}_pip_flex`) + qv(`${finger}_dip_flex`);
   const hook = qv(`${finger}_dip_flex`) - qv(`${finger}_pip_flex`);
+  const abd = Math.abs(qv(`${finger}_mcp_abd`));
+  const thumbZ = Math.min(P[3][2], P[4][2]);
   const rub = OPP_PARAMS.rubric;
   let maxPen = -Infinity, maxLab = "";
   const penetrating: string[] = [];
@@ -101,7 +110,7 @@ export function evaluatePinch(q: JointValues, finger: string, hand: Handedness =
   }
   const out: PinchMetrics = {
     finger, tip_separation_m: norm(sub(P[4], P[CHAIN_LM[finger][3]])), pad_gap_m: gap, pad_opposition_angle_rad: opp, pad_facing_angle_rad: facing,
-    finger_total_flexion_rad: total, dip_minus_pip_rad: hook, max_penetration_m: mp, max_penetration_pair: mp > 0 ? maxLab : null,
+    finger_total_flexion_rad: total, dip_minus_pip_rad: hook, finger_abduction_abs_rad: abd, thumb_min_palmar_z_m: thumbZ, max_penetration_m: mp, max_penetration_pair: mp > 0 ? maxLab : null,
     penetrating_pairs: penetrating, min_limit_margin_fraction: limM, limiting_joint: limJ,
     rubric: {}, natural_provisional: false,
   };
@@ -123,6 +132,8 @@ export function evaluatePinch(q: JointValues, finger: string, hand: Handedness =
     no_hook: hook <= rub.dip_minus_pip_max_rad && total <= rub.finger_total_flexion_max_rad,
     no_self_intersection: mp <= rub.penetration_max_m,
     within_limit_margin: limM >= rub.limit_margin_min_fraction,
+    moderate_finger_abduction: abd <= rub.finger_abduction_abs_max_rad,
+    thumb_palmar: thumbZ >= rub.thumb_palmar_min_z_m,
   };
   out.natural_provisional = Object.values(out.rubric).every(Boolean);
   return out;
