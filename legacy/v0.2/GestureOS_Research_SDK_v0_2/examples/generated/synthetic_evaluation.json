@@ -1,0 +1,63 @@
+{
+  "samples": 120,
+  "mpjpe_mm": {
+    "n": 2520,
+    "mean": 1.6769003396821132,
+    "median": 1.4090345176404815,
+    "p95": 4.953739542113194
+  },
+  "fingertip_error_mm": {
+    "n": 600,
+    "mean": 3.2211149049780903,
+    "median": 2.9741939418135024,
+    "p95": 6.400821999540302
+  },
+  "joint_angle_mae_deg": {
+    "n": 2400,
+    "mean": 1.182251433437824,
+    "median": 1.018424464972036,
+    "p95": 2.936552143984038
+  },
+  "per_fingertip_mm": {
+    "thumb": {
+      "n": 120,
+      "mean": 3.0573270410382234,
+      "median": 2.8641733100169406,
+      "p95": 6.458490608967759
+    },
+    "index": {
+      "n": 120,
+      "mean": 3.3632442982183384,
+      "median": 3.144430144873545,
+      "p95": 5.993857121422912
+    },
+    "middle": {
+      "n": 120,
+      "mean": 3.4562844462163804,
+      "median": 3.322609328225429,
+      "p95": 6.581237511943883
+    },
+    "ring": {
+      "n": 120,
+      "mean": 3.4358629029175707,
+      "median": 3.247062360093226,
+      "p95": 6.532950259238648
+    },
+    "little": {
+      "n": 120,
+      "mean": 2.7928558364999385,
+      "median": 2.4520865477591327,
+      "p95": 5.324422826595649
+    }
+  },
+  "coverage": {
+    "landmarks_fraction": 1.0,
+    "joints_fraction": 1.0
+  },
+  "status": "evaluated",
+  "notes": "Synthetic tests do not establish sensing accuracy. Error metrics exclude invalid reference/prediction pairs; coverage reports exclusions.",
+  "dataset": "SYNTHETIC_FK_ONLY",
+  "hardware_tested": false,
+  "requirement_status": "UNTESTED_ON_REAL_DATA",
+  "warning": "These metrics are synthetic numerical tests and MUST NOT be reported as wearable sensing performance."
+}

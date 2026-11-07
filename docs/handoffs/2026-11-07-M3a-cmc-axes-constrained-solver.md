@@ -32,8 +32,11 @@ extension. Details: `docs/reports/m3a-summary.md`.
    handedness-dependent (+ = ulnar for right hand, radial for left).
 9. **Python/browser parity:** pytest **297 passed**; vitest **193 passed**: FK, variants (incl. Bc, Ec, L02), opposition
    metrics for all pinch types, pad scales, separate MCP/IP extension bounds, and 16 M3a study poses (all < 1e-9 m / 1e-6 rad).
-10. **CI and limitations:** CI for the final commit not yet observed (WIP commits were expected to fail; CI now installs SciPy).
-    Limitations below.
+10. **CI and limitations:** CI FAILED on the M3a branch and on merge commit b6e24d4 (`sieniewa/gesture-os#4`). Cause: the
+    archived v0.2 SDK ships its own `.gitignore` (`examples/generated/`), so 3 archive files were never committed and the
+    checksum regression test failed in CI's clean checkout (it passed locally, where the files existed). Fixed on branch
+    `fix-ci-legacy-archive` (files force-added; clearer test message). Verified in a fresh clone: pytest 297 passed, fixtures
+    fresh, npm ci + typecheck + vitest 193 passed + build OK. Limitations below.
 11. **Candidate-model specification:** `docs/candidate-model-Ec.md`, marked EXPERIMENTAL. Promotion criteria status: semantics
     met; reachable-case solving partly; plausible configurations NOT met; extension independence NOT met; independent
     measurements not started. **No promotion requested.**

@@ -16,7 +16,10 @@ def test_archive_untouched_and_fixtures_fresh():
     sums = (ROOT / "legacy/v0.2/SHA256SUMS").read_text().splitlines()
     for line in sums:
         digest, rel = line.split(maxsplit=1)
-        assert hashlib.sha256((ROOT / "legacy/v0.2" / rel).read_bytes()).hexdigest() == digest, rel
+        f = ROOT / "legacy/v0.2" / rel
+        assert f.exists(), (f"archive file missing from checkout: {rel} (the archived SDK has its own .gitignore; "
+                            "archive files must be committed with `git add -f`)")
+        assert hashlib.sha256(f.read_bytes()).hexdigest() == digest, rel
     r = subprocess.run([sys.executable, str(ROOT / "python/tools/gen_legacy_fixtures.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 
