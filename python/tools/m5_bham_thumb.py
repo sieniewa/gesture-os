@@ -256,20 +256,22 @@ def main():
         if tm != "missing" and f"{t}/InverseKinematics" in z.files:
             cols = tm["InverseKinematics"]["attrs"]["Columns"]
             ik_screen[t] = T.ik_artefacts(z[f"{t}/InverseKinematics"], cols)
-    ikfe = z["RoM_Th_FE/InverseKinematics"]; cols = meta["tasks"]["RoM_Th_FE"]["InverseKinematics"]["attrs"]["Columns"]
-    tt = z["RoM_Th_FE/FilteredTrajectories"][:, 1]
-    hfe = T.hinge_axis(rel["RoM_Th_FE"]["MCP"][0])
-    Rr = rel["RoM_Th_FE"]["MCP"][0]
-    from scipy.spatial.transform import Rotation as Rot
-    v = np.isfinite(Rr).all(axis=(1, 2))
-    th = np.full(len(Rr), np.nan)
-    th[v] = Rot.from_matrix(Rr[v]).as_rotvec() @ hfe["axis"]
-    ik_mp = np.interp(tt, ikfe[:, 0], ikfe[:, cols.index("mp_flexion")])
-    okk = np.isfinite(th)
-    corr = float(np.corrcoef(th[okk], ik_mp[okk])[0, 1])
-    ik_vs_marker = {"task": "RoM_Th_FE", "pearson_r_marker_mcp_angle_vs_ik_mp_flexion": corr,
-                    "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
-
+    if "RoM_Th_FE/InverseKinematics" in z.files:
+        ikfe = z["RoM_Th_FE/InverseKinematics"]; cols = meta["tasks"]["RoM_Th_FE"]["InverseKinematics"]["attrs"]["Columns"]
+        tt = z["RoM_Th_FE/FilteredTrajectories"][:, 1]
+        hfe = T.hinge_axis(rel["RoM_Th_FE"]["MCP"][0])
+        Rr = rel["RoM_Th_FE"]["MCP"][0]
+        from scipy.spatial.transform import Rotation as Rot
+        v = np.isfinite(Rr).all(axis=(1, 2))
+        th = np.full(len(Rr), np.nan)
+        th[v] = Rot.from_matrix(Rr[v]).as_rotvec() @ hfe["axis"]
+        ik_mp = np.interp(tt, ikfe[:, 0], ikfe[:, cols.index("mp_flexion")])
+        okk = np.isfinite(th)
+        corr = float(np.corrcoef(th[okk], ik_mp[okk])[0, 1])
+        ik_vs_marker = {"task": "RoM_Th_FE", "pearson_r_marker_mcp_angle_vs_ik_mp_flexion": corr,
+                        "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
+    else:
+        ik_vs_marker = {"task": "RoM_Th_FE", "note": "no InverseKinematics array in the source for this task (IK comparison skipped)"}
     out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M5", "participant": pid, "evidence_level": "R1",
            "evidence_sources": {"marker_positions": "observed (optical mocap, Filtered = gap-filled/filtered by the dataset authors)",
                                 "segment_poses": "derived (rigid cluster fit)", "functional_axes_centres": "fitted (this study)",
@@ -371,7 +373,8 @@ def report(o):
         if fl:
             L.append(f"- **{t}: flagged** — " + "; ".join(fl))
     iv = o["ik_vs_marker"]
-    L += [f"- RoM_Th_FE: marker-derived MCP hinge angle vs IK `mp_flexion`: r = {iv['pearson_r_marker_mcp_angle_vs_ik_mp_flexion']:.3f}; ranges {iv['marker_mcp_range_deg']:.0f}° (markers) vs {iv['ik_mp_range_deg']:.0f}° (IK).",
+    L += [(f"- RoM_Th_FE: marker-derived MCP hinge angle vs IK `mp_flexion`: r = {iv['pearson_r_marker_mcp_angle_vs_ik_mp_flexion']:.3f}; ranges {iv['marker_mcp_range_deg']:.0f}° (markers) vs {iv['ik_mp_range_deg']:.0f}° (IK)."
+           if "pearson_r_marker_mcp_angle_vs_ik_mp_flexion" in iv else f"- RoM_Th_FE: {iv['note']}."),
           "", "IK angles are a model fit (ARMS hand model); they are screened, not used as ground truth."]
     name = "m5-bham-thumb.md" if o["participant"] == "B002" else f"bham/m6-bham-thumb-{o['participant']}.md"
     (ROOT / "docs/reports" / name).parent.mkdir(parents=True, exist_ok=True)
