@@ -15,6 +15,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "python" / "tools"))
 from gesture_os import HandModel, synthetic, metrics  # noqa: E402
 from gesture_os.spec import load_spec  # noqa: E402
 from gesture_os.opposition import evaluate_pinch  # noqa: E402
@@ -158,8 +159,10 @@ def main():
     stale = []
     for p, txt in files.items():
         if check:
-            if not p.exists() or p.read_text() != txt:
-                stale.append(str(p.relative_to(ROOT)))
+            from fixture_compare import same_json_text
+            problems = ["missing"] if not p.exists() else same_json_text(p.read_text(), txt)
+            if problems:
+                stale.append(f"{p.relative_to(ROOT)}: {problems}")
         else:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(txt)
