@@ -52,6 +52,9 @@ def build() -> str:
 if __name__ == "__main__":
     txt = build()
     if "--check" in sys.argv:
-        sys.exit(0 if OUT.exists() and OUT.read_text() == txt else (print("STALE legacy fixtures") or 1))
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from fixture_compare import same_json_text
+        problems = ["missing"] if not OUT.exists() else same_json_text(OUT.read_text(), txt)
+        sys.exit(0 if not problems else (print("STALE legacy fixtures:", problems) or 1))
     OUT.write_text(txt)
     print("wrote", OUT.relative_to(ROOT))

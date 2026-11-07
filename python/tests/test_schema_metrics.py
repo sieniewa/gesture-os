@@ -234,3 +234,14 @@ def test_incompatible_model_frames_rejected(model):
     b.model = {"id": "some-other-model"}
     with pytest.raises(ValueError, match="incompatible"):
         metrics.evaluate_sequences(model, a, b)
+
+
+def test_fixture_compare_tolerates_last_bit_noise_but_not_real_changes():
+    sys.path.insert(0, str(ROOT / "python" / "tools"))
+    from fixture_compare import same_json_text
+    a = '{"x": [0.123456789012, 1], "s": "a", "b": true}'
+    assert same_json_text(a, '{"x": [0.123456789013, 1], "s": "a", "b": true}') == []     # 1e-12 noise: fine
+    assert same_json_text(a, '{"x": [0.1234568, 1], "s": "a", "b": true}')                 # real change: reported
+    assert same_json_text(a, '{"x": [0.123456789012, 2], "s": "a", "b": true}')            # integer change
+    assert same_json_text(a, '{"x": [0.123456789012, 1], "s": "b", "b": true}')            # string change
+    assert same_json_text(a, '{"x": [0.123456789012], "s": "a", "b": true}')               # structure change
