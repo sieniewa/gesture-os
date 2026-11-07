@@ -1,0 +1,90 @@
+{
+ "schema": "gesture-os/hand-model-variant@1",
+ "variant_id": "Bc",
+ "label": "4-DOF, corrected CMC axes (M2 B parameters)",
+ "status": "EXPERIMENTAL (M3a, axis-corrected construction) - not part of the approved 20-DOF GOS-Hand-1 baseline; not validated anatomy",
+ "base_model_version": "0.5.0",
+ "construction": "m3a-corrected-cmc-v1",
+ "description": "Variant B re-implemented with the axis-corrected construction: elevation and pronation applied AFTER the CMC rotations (CMC flexion about the palm normal, abduction about the in-plane perpendicular axis).",
+ "parameters": {
+  "neutral_elevation_rad": 0.6981317007977318,
+  "pronation_offset_rad": 1.0471975511965976,
+  "mcp_ip_hinge_tilt_rad": 1.0471975511965976,
+  "k_flex": 0.0,
+  "k_abd": 0.0
+ },
+ "chain_overrides": {
+  "thumb": {
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_cmc_flex",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "thumb_cmc_abd",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "terms": [],
+       "offset": 0.6981317007977318
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      }
+     ],
+     "length": 0.036,
+     "landmark": 2
+    },
+    {
+     "rotations": [
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
+       "axis": "z",
+       "joint": "thumb_mcp_flex",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
+      }
+     ],
+     "length": 0.027,
+     "landmark": 3
+    },
+    {
+     "rotations": [
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": 1.0471975511965976
+      },
+      {
+       "axis": "z",
+       "joint": "thumb_ip_flex",
+       "sign": 1
+      },
+      {
+       "axis": "y",
+       "terms": [],
+       "offset": -1.0471975511965976
+      }
+     ],
+     "length": 0.026,
+     "landmark": 4
+    }
+   ]
+  }
+ }
+}

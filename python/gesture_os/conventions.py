@@ -14,8 +14,13 @@ SPREAD_SIGN = {"index": -1, "middle": -1, "ring": 1, "pinky": 1}
 FINGERS = list(SPREAD_SIGN)
 
 
-def finger_spread(q: dict) -> dict[str, float | None]:
-    """Anatomical outward spread per finger (rad) from canonical signed MCP abduction."""
+def finger_spread(q: dict, handedness: str = "right") -> dict[str, float | None]:
+    """Anatomical outward spread per finger (rad) from canonical signed MCP abduction.
+    Explicit left/right mapping: stored joint angles are handedness-independent (the left hand is a reflection of the
+    canonical right hand), so the SAME sign table applies to both hands; `handedness` is validated, not used to flip signs.
+    In world coordinates: right hand +X = radial, left hand -X = radial. Middle finger: + = radial, - = ulnar."""
+    if handedness not in ("right", "left"):
+        raise ValueError("handedness must be right or left")
     out = {}
     for f, s in SPREAD_SIGN.items():
         v = q.get(f"{f}_mcp_abd")
@@ -23,8 +28,10 @@ def finger_spread(q: dict) -> dict[str, float | None]:
     return out
 
 
-def signed_from_spread(spread: dict) -> dict[str, float | None]:
-    """Canonical signed MCP abduction from per-finger spread values (keys: finger names)."""
+def signed_from_spread(spread: dict, handedness: str = "right") -> dict[str, float | None]:
+    """Canonical signed MCP abduction from per-finger spread values (keys: finger names). Same table for both hands."""
+    if handedness not in ("right", "left"):
+        raise ValueError("handedness must be right or left")
     return {f"{f}_mcp_abd": (None if spread.get(f) is None else SPREAD_SIGN[f] * float(spread[f])) for f in FINGERS}
 
 

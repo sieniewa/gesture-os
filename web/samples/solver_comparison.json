@@ -1,0 +1,3067 @@
+{
+ "schema": "gesture-os/solver-comparison@1",
+ "quick": false,
+ "max_evals": 8000,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "rows": [
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -0.1268195939007899,
+   "evaluations": 1114,
+   "termination": "step_tolerance",
+   "runtime_s": 1.82
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.07597366006986683,
+   "evaluations": 2586,
+   "termination": "step_tolerance",
+   "runtime_s": 4.59
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": 0.005251388870586293,
+   "evaluations": 3466,
+   "termination": "step_tolerance",
+   "runtime_s": 5.44
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.08943992318850846,
+   "evaluations": 778,
+   "termination": "step_tolerance",
+   "runtime_s": 1.54
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.34060696252867506,
+   "evaluations": 1722,
+   "termination": "step_tolerance",
+   "runtime_s": 3.09
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "no_hook",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.05928118995231213,
+   "evaluations": 3178,
+   "termination": "step_tolerance",
+   "runtime_s": 5.3
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.06546721669834638,
+   "evaluations": 922,
+   "termination": "step_tolerance",
+   "runtime_s": 1.58
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.07143169853998654,
+   "evaluations": 1338,
+   "termination": "step_tolerance",
+   "runtime_s": 2.01
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.03596232027278795,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 13.34
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.73789867724746,
+   "evaluations": 666,
+   "termination": "step_tolerance",
+   "runtime_s": 1.16
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.70992081078202,
+   "evaluations": 762,
+   "termination": "step_tolerance",
+   "runtime_s": 1.25
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 26.17828478739597,
+   "evaluations": 1066,
+   "termination": "step_tolerance",
+   "runtime_s": 1.69
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -220.14356210191087,
+   "evaluations": 682,
+   "termination": "step_tolerance",
+   "runtime_s": 1.06
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -222.9185996119386,
+   "evaluations": 698,
+   "termination": "step_tolerance",
+   "runtime_s": 1.63
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -222.91844293417682,
+   "evaluations": 810,
+   "termination": "step_tolerance",
+   "runtime_s": 1.32
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.058966240621252664,
+   "evaluations": 3002,
+   "termination": "step_tolerance",
+   "runtime_s": 5.79
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.1409785335213659,
+   "evaluations": 2778,
+   "termination": "step_tolerance",
+   "runtime_s": 5.19
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "no_hook",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": 0.060185749759758544,
+   "evaluations": 3578,
+   "termination": "step_tolerance",
+   "runtime_s": 6.61
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.41793681476072486,
+   "evaluations": 1562,
+   "termination": "step_tolerance",
+   "runtime_s": 2.63
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.11169452603282393,
+   "evaluations": 1050,
+   "termination": "step_tolerance",
+   "runtime_s": 1.69
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "no_hook",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.12956099036171703,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 13.61
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.16604835682007546,
+   "evaluations": 1914,
+   "termination": "step_tolerance",
+   "runtime_s": 3.35
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.04712155008303187,
+   "evaluations": 1546,
+   "termination": "step_tolerance",
+   "runtime_s": 2.9
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.18797386406500805,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 13.94
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 25.49118693547465,
+   "evaluations": 5130,
+   "termination": "step_tolerance",
+   "runtime_s": 8.62
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.7482081228352,
+   "evaluations": 1690,
+   "termination": "step_tolerance",
+   "runtime_s": 2.99
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 25.433154582349022,
+   "evaluations": 2634,
+   "termination": "step_tolerance",
+   "runtime_s": 4.13
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -199.79725431541328,
+   "evaluations": 714,
+   "termination": "step_tolerance",
+   "runtime_s": 1.51
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -195.3733728084085,
+   "evaluations": 730,
+   "termination": "step_tolerance",
+   "runtime_s": 1.24
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -195.37319649735545,
+   "evaluations": 794,
+   "termination": "step_tolerance",
+   "runtime_s": 1.4
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.01423717181917028,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 12.12
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.09200800313288737,
+   "evaluations": 3562,
+   "termination": "step_tolerance",
+   "runtime_s": 5.32
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.07959543566149474,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 12.82
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.5237832708780837,
+   "evaluations": 826,
+   "termination": "step_tolerance",
+   "runtime_s": 1.49
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.16090320679851278,
+   "evaluations": 2362,
+   "termination": "step_tolerance",
+   "runtime_s": 4.48
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "contacts_facing",
+    "no_hook",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.19432245340730847,
+   "evaluations": 4474,
+   "termination": "step_tolerance",
+   "runtime_s": 7.72
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2397496889829237,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 13.03
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.19360311447655376,
+   "evaluations": 2090,
+   "termination": "step_tolerance",
+   "runtime_s": 3.53
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.3717874493945894,
+   "evaluations": 5962,
+   "termination": "step_tolerance",
+   "runtime_s": 9.68
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.04349692547658823,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 12.67
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.009538494603333891,
+   "evaluations": 1066,
+   "termination": "step_tolerance",
+   "runtime_s": 1.82
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.04028409413622813,
+   "evaluations": 8010,
+   "termination": "max_evaluations",
+   "runtime_s": 13.24
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.48871568344628635,
+   "evaluations": 1210,
+   "termination": "step_tolerance",
+   "runtime_s": 1.93
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "no_hook",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.27425274426017,
+   "evaluations": 1722,
+   "termination": "step_tolerance",
+   "runtime_s": 2.51
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.32946821947449356,
+   "evaluations": 5242,
+   "termination": "step_tolerance",
+   "runtime_s": 8.66
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2138475123292516,
+   "evaluations": 3018,
+   "termination": "step_tolerance",
+   "runtime_s": 5.28
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.21482006136867848,
+   "evaluations": 1514,
+   "termination": "step_tolerance",
+   "runtime_s": 2.54
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.36625366084469535,
+   "evaluations": 5354,
+   "termination": "step_tolerance",
+   "runtime_s": 8.87
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.009060820098466538,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.6
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.000886156445611963,
+   "evaluations": 1546,
+   "termination": "step_tolerance",
+   "runtime_s": 2.73
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": 0.02479175740005557,
+   "evaluations": 7864,
+   "termination": "step_tolerance",
+   "runtime_s": 13.27
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.13466321707636397,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.41
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2414554862468915,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 14.66
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -0.025944934154975563,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.79
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -0.02563475957927802,
+   "evaluations": 1186,
+   "termination": "step_tolerance",
+   "runtime_s": 1.82
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2974883771099113,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.57
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2891300257969673,
+   "evaluations": 3076,
+   "termination": "step_tolerance",
+   "runtime_s": 5.61
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_hook",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.777701188233006,
+   "evaluations": 700,
+   "termination": "step_tolerance",
+   "runtime_s": 1.27
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.784030482530895,
+   "evaluations": 754,
+   "termination": "step_tolerance",
+   "runtime_s": 1.19
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.882637493351385,
+   "evaluations": 646,
+   "termination": "step_tolerance",
+   "runtime_s": 1.14
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -221.41327998882042,
+   "evaluations": 862,
+   "termination": "step_tolerance",
+   "runtime_s": 1.37
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -221.41334243432772,
+   "evaluations": 898,
+   "termination": "step_tolerance",
+   "runtime_s": 1.67
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -226.3235013779518,
+   "evaluations": 754,
+   "termination": "step_tolerance",
+   "runtime_s": 1.34
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.03910753417174506,
+   "evaluations": 8008,
+   "termination": "step_tolerance",
+   "runtime_s": 12.92
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.016400823501350192,
+   "evaluations": 1402,
+   "termination": "step_tolerance",
+   "runtime_s": 2.23
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.13143062873424705,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.63
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.11104962551278241,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.22
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.26879218968686724,
+   "evaluations": 1960,
+   "termination": "step_tolerance",
+   "runtime_s": 3.55
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.019897682773328818,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.73
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.14388056354948386,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.74
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.2083337836479432,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.96
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.07546897288172871,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.83
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 25.62234416030932,
+   "evaluations": 826,
+   "termination": "step_tolerance",
+   "runtime_s": 1.51
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.956144624065665,
+   "evaluations": 610,
+   "termination": "step_tolerance",
+   "runtime_s": 1.15
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 24.711224500705313,
+   "evaluations": 664,
+   "termination": "step_tolerance",
+   "runtime_s": 1.16
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -201.6690933024703,
+   "evaluations": 1078,
+   "termination": "step_tolerance",
+   "runtime_s": 1.43
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -201.66937049668516,
+   "evaluations": 1150,
+   "termination": "step_tolerance",
+   "runtime_s": 2.03
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "within_limit_margin",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -198.15476795260756,
+   "evaluations": 772,
+   "termination": "step_tolerance",
+   "runtime_s": 1.09
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -0.002454371825721946,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.45
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.003080964467300218,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.26
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.02651398385383752,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.72
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.061689194347194776,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.43
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.08299283856536,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.38
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.050090529780097426,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 14.23
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.22690270945965874,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 13.11
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.1910337202298551,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.19
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.09157240830369451,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 14.31
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "no_hook",
+    "sideways_tilt_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": -0.008040849139412387,
+   "evaluations": 3202,
+   "termination": "step_tolerance",
+   "runtime_s": 6.2
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.010271789124105535,
+   "evaluations": 4102,
+   "termination": "step_tolerance",
+   "runtime_s": 7.3
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.03341238138346303,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 14.07
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "no_self_intersection",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.07973028224142475,
+   "evaluations": 898,
+   "termination": "step_tolerance",
+   "runtime_s": 1.4
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.0668651642491691,
+   "evaluations": 1258,
+   "termination": "step_tolerance",
+   "runtime_s": 1.87
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.026424431058338915,
+   "evaluations": 4822,
+   "termination": "step_tolerance",
+   "runtime_s": 8.01
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.06376153390764971,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.25
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit",
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.04836705503644123,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.98
+  },
+  {
+   "solver": "heuristic",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "within_limit_margin"
+   ],
+   "separation_error_mm": 0.06945302466938863,
+   "evaluations": 8008,
+   "termination": "max_evaluations",
+   "runtime_s": 12.92
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000000367777,
+   "evaluations": 281,
+   "termination": "converged",
+   "runtime_s": 0.75
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": -1.265584916135487,
+   "evaluations": 218,
+   "termination": "converged",
+   "runtime_s": 0.45
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": -1.2647758147872057,
+   "evaluations": 434,
+   "termination": "converged",
+   "runtime_s": 0.96
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999988184816,
+   "evaluations": 249,
+   "termination": "converged",
+   "runtime_s": 0.51
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 1.9999999999951237,
+   "evaluations": 288,
+   "termination": "converged",
+   "runtime_s": 0.68
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 2.0000000003658065,
+   "evaluations": 733,
+   "termination": "converged",
+   "runtime_s": 1.27
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999748135,
+   "evaluations": 328,
+   "termination": "converged",
+   "runtime_s": 0.61
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 1.9999890989320646,
+   "evaluations": 738,
+   "termination": "converged",
+   "runtime_s": 1.67
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999885456,
+   "evaluations": 253,
+   "termination": "converged",
+   "runtime_s": 0.66
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.707719508585704,
+   "evaluations": 5584,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 12.6
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.70508470437596,
+   "evaluations": 8000,
+   "termination": "max_evaluations",
+   "runtime_s": 18.52
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.708904501742662,
+   "evaluations": 8000,
+   "termination": "max_evaluations",
+   "runtime_s": 18.86
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -227.3681724183088,
+   "evaluations": 832,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.19
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -227.36808089444398,
+   "evaluations": 663,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 1.11
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "index",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -227.36830273949445,
+   "evaluations": 827,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 1.75
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999996915125,
+   "evaluations": 198,
+   "termination": "converged",
+   "runtime_s": 0.58
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999597424,
+   "evaluations": 285,
+   "termination": "converged",
+   "runtime_s": 1.13
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": -1.999999992958787,
+   "evaluations": 1103,
+   "termination": "converged",
+   "runtime_s": 2.49
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 1.9999997341773323,
+   "evaluations": 592,
+   "termination": "converged",
+   "runtime_s": 1.22
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "no_hook",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 2.0000000000010636,
+   "evaluations": 1068,
+   "termination": "converged",
+   "runtime_s": 1.82
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000000881673,
+   "evaluations": 524,
+   "termination": "converged",
+   "runtime_s": 1.42
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000000016396,
+   "evaluations": 239,
+   "termination": "converged",
+   "runtime_s": 0.53
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.000000000320204,
+   "evaluations": 729,
+   "termination": "converged",
+   "runtime_s": 1.54
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000006051843,
+   "evaluations": 444,
+   "termination": "converged",
+   "runtime_s": 1.01
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 28.029222299383665,
+   "evaluations": 1321,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.4
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 28.029219811664397,
+   "evaluations": 1489,
+   "termination": "slsqp: Inequality constraints incompatible",
+   "runtime_s": 3.56
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 28.02920280613676,
+   "evaluations": 1575,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 4.54
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -206.44372484531053,
+   "evaluations": 832,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 1.9
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -201.04916456185805,
+   "evaluations": 602,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 1.53
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -201.04869236839858,
+   "evaluations": 725,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.09
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999986785033,
+   "evaluations": 229,
+   "termination": "converged",
+   "runtime_s": 0.5
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": -2.0000000000096607,
+   "evaluations": 787,
+   "termination": "converged",
+   "runtime_s": 1.84
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -1.99987001692295,
+   "evaluations": 337,
+   "termination": "converged",
+   "runtime_s": 1.17
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999836349720301,
+   "evaluations": 296,
+   "termination": "converged",
+   "runtime_s": 0.83
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 1.9999751364609963,
+   "evaluations": 501,
+   "termination": "converged",
+   "runtime_s": 0.9
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999993791280506,
+   "evaluations": 405,
+   "termination": "converged",
+   "runtime_s": 0.85
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999920082,
+   "evaluations": 337,
+   "termination": "converged",
+   "runtime_s": 0.55
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 1.9999999880189328,
+   "evaluations": 722,
+   "termination": "converged",
+   "runtime_s": 1.43
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.998377917077479,
+   "evaluations": 428,
+   "termination": "converged",
+   "runtime_s": 0.78
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999837854925429,
+   "evaluations": 363,
+   "termination": "converged",
+   "runtime_s": 1.01
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999999868462582,
+   "evaluations": 344,
+   "termination": "converged",
+   "runtime_s": 0.72
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000000015286,
+   "evaluations": 505,
+   "termination": "converged",
+   "runtime_s": 0.77
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999909672,
+   "evaluations": 350,
+   "termination": "converged",
+   "runtime_s": 0.66
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999998082385,
+   "evaluations": 323,
+   "termination": "converged",
+   "runtime_s": 0.93
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 2.0000000000104934,
+   "evaluations": 316,
+   "termination": "converged",
+   "runtime_s": 0.64
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 2.0000000006519247,
+   "evaluations": 1222,
+   "termination": "converged",
+   "runtime_s": 5.95
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "curl_within_limit"
+   ],
+   "separation_error_mm": 1.9999991749666406,
+   "evaluations": 396,
+   "termination": "converged",
+   "runtime_s": 0.78
+  },
+  {
+   "solver": "constrained",
+   "variant": "Bc",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit"
+   ],
+   "separation_error_mm": 1.9999999976788168,
+   "evaluations": 189,
+   "termination": "converged",
+   "runtime_s": 0.29
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999728241250347,
+   "evaluations": 672,
+   "termination": "converged",
+   "runtime_s": 3.97
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "sideways_tilt_within_limit"
+   ],
+   "separation_error_mm": 1.9999999999979756,
+   "evaluations": 314,
+   "termination": "converged",
+   "runtime_s": 1.24
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999888059640536,
+   "evaluations": 1175,
+   "termination": "converged",
+   "runtime_s": 8.34
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "no_hook"
+   ],
+   "separation_error_mm": 2.000000000023608,
+   "evaluations": 218,
+   "termination": "converged",
+   "runtime_s": 1.76
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999999999987359,
+   "evaluations": 322,
+   "termination": "converged",
+   "runtime_s": 2.29
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "no_hook"
+   ],
+   "separation_error_mm": 1.9999999999768399,
+   "evaluations": 211,
+   "termination": "converged",
+   "runtime_s": 1.52
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.4722114491213314,
+   "evaluations": 405,
+   "termination": "converged",
+   "runtime_s": 2.66
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.998672408333034,
+   "evaluations": 432,
+   "termination": "converged",
+   "runtime_s": 3.56
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999873315,
+   "evaluations": 591,
+   "termination": "converged",
+   "runtime_s": 3.81
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_hook",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.707587963292983,
+   "evaluations": 5158,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 17.62
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.76196078375373,
+   "evaluations": 4780,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 12.56
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.71019965021004,
+   "evaluations": 5317,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 16.52
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -228.21673740640972,
+   "evaluations": 1325,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 3.44
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -228.21673708615194,
+   "evaluations": 1143,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.62
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "index",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -228.2167692032287,
+   "evaluations": 1718,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 5.85
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999990138748936,
+   "evaluations": 320,
+   "termination": "converged",
+   "runtime_s": 2.32
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999917333780037,
+   "evaluations": 336,
+   "termination": "converged",
+   "runtime_s": 2.03
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999900229043244,
+   "evaluations": 457,
+   "termination": "converged",
+   "runtime_s": 3.53
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999999995257823,
+   "evaluations": 343,
+   "termination": "converged",
+   "runtime_s": 2.42
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000001628577,
+   "evaluations": 248,
+   "termination": "converged",
+   "runtime_s": 1.82
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000000005707,
+   "evaluations": 170,
+   "termination": "converged",
+   "runtime_s": 1.31
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.000000059447088,
+   "evaluations": 618,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 4.76
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999998894236,
+   "evaluations": 449,
+   "termination": "converged",
+   "runtime_s": 3.21
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999963798,
+   "evaluations": 428,
+   "termination": "converged",
+   "runtime_s": 3.24
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.52176837848566,
+   "evaluations": 6187,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 26.51
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.53098601647311,
+   "evaluations": 3677,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 9.69
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "curl_within_limit",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": 24.509911436345593,
+   "evaluations": 4723,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 17.5
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -204.9389988865563,
+   "evaluations": 899,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.33
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 1,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "normals_opposed",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection",
+    "thumb_palmar"
+   ],
+   "separation_error_mm": -204.93909816996415,
+   "evaluations": 985,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.51
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "middle",
+   "case": "U2",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact",
+    "contacts_facing",
+    "sideways_tilt_within_limit",
+    "no_self_intersection"
+   ],
+   "separation_error_mm": -207.75794658254065,
+   "evaluations": 952,
+   "termination": "slsqp: Positive directional derivative for linesearch",
+   "runtime_s": 2.41
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999839539536213,
+   "evaluations": 362,
+   "termination": "converged",
+   "runtime_s": 2.11
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.99933329528168,
+   "evaluations": 312,
+   "termination": "converged",
+   "runtime_s": 1.53
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999976377581274,
+   "evaluations": 444,
+   "termination": "converged",
+   "runtime_s": 2.18
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 0,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000001417635,
+   "evaluations": 987,
+   "termination": "converged",
+   "runtime_s": 6.99
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9995697833416481,
+   "evaluations": 368,
+   "termination": "converged",
+   "runtime_s": 2.17
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P1",
+   "seed": 2,
+   "success": false,
+   "failed_checks": [
+    "surface_contact"
+   ],
+   "separation_error_mm": 2.0000000004089524,
+   "evaluations": 146,
+   "termination": "converged",
+   "runtime_s": 1.09
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999939551427,
+   "evaluations": 188,
+   "termination": "converged",
+   "runtime_s": 1.58
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999997033120915,
+   "evaluations": 622,
+   "termination": "converged",
+   "runtime_s": 5.29
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "ring",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999995344575,
+   "evaluations": 321,
+   "termination": "converged",
+   "runtime_s": 2.64
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": -1.9999795138982701,
+   "evaluations": 487,
+   "termination": "converged",
+   "runtime_s": 4.32
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9996070663152454,
+   "evaluations": 612,
+   "termination": "converged",
+   "runtime_s": 5.49
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P0",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": -1.9999916497633607,
+   "evaluations": 751,
+   "termination": "converged",
+   "runtime_s": 6.6
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9168182099898874,
+   "evaluations": 309,
+   "termination": "converged",
+   "runtime_s": 2.63
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999999997102417,
+   "evaluations": 582,
+   "termination": "converged",
+   "runtime_s": 4.92
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P1",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.999999999455035,
+   "evaluations": 396,
+   "termination": "converged",
+   "runtime_s": 3.58
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 0,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999998571578,
+   "evaluations": 149,
+   "termination": "converged",
+   "runtime_s": 1.46
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 1,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999999629758,
+   "evaluations": 804,
+   "termination": "converged",
+   "runtime_s": 3.34
+  },
+  {
+   "solver": "constrained",
+   "variant": "Ec",
+   "finger": "pinky",
+   "case": "P2",
+   "seed": 2,
+   "success": true,
+   "failed_checks": [],
+   "separation_error_mm": 1.9999999688241343,
+   "evaluations": 221,
+   "termination": "converged",
+   "runtime_s": 1.0
+  }
+ ],
+ "runtime_s": 250.0
+}

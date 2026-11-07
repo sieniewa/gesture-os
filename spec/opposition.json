@@ -1,6 +1,6 @@
 {
  "schema": "gesture-os/opposition-params@2",
- "revision": 3,
+ "revision": 4,
  "status": "ILLUSTRATIVE / EXPLORATORY. Radii are not measured anthropometry. Check thresholds are provisional or explicitly undecided (see per-check status). Passing all checks is NOT a validated natural pinch.",
  "units": {
   "length": "m",
@@ -17,7 +17,8 @@
    "pinky": 0.006
   },
   "tip_radius_scale": 0.8,
-  "local_frame": "origin = pad centre; n (normal) = unit d(tip)/d(q_distal_flex) by central difference h=1e-6 rad (pad side); t (axial) = unit(tip - distal joint); b (lateral) = t x n (points radial for a long finger at neutral)."
+  "local_frame": "origin = pad centre; n (normal) = unit d(tip)/d(q_distal_flex) by central difference h=1e-6 rad (pad side); t (axial) = unit(tip - distal joint); b (lateral) = t x n (points radial for a long finger at neutral).",
+  "scale_definition": "pad_scale multiplies pad and tip radii (sensitivity study); capsule radii unchanged"
  },
  "pinch_types": {
   "pulp": {
@@ -218,5 +219,27 @@
   "local_m": 0.005,
   "stress_m": 0.01,
   "status": "EXPLORATORY perturbations, not anatomical tolerances"
+ },
+ "checks_by_pinch_type": {
+  "status": "PROVISIONAL per-type contact references (M3a). Not anatomically approved; values illustrative.",
+  "pulp": {},
+  "tip": {
+   "normal_mismatch": {
+    "max_rad": 0.7853981633974483,
+    "definition": "angle(t_thumb, -t_finger): distal axes pointing at each other"
+   },
+   "facing": {
+    "max_rad": 0.7853981633974483
+   }
+  },
+  "lateral": {
+   "normal_mismatch": {
+    "max_rad": 0.6981317007977318,
+    "definition": "angle(n_thumb, -b_index_middle): thumb pad against the radial side"
+   },
+   "facing": {
+    "max_rad": 0.6981317007977318
+   }
+  }
  }
 }

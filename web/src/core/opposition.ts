@@ -77,16 +77,27 @@ export function movingJoints(spec: HandSpec, finger: string, relax: Relax): stri
   return js;
 }
 
-export function solverBounds(spec: HandSpec, mode: "visualization" | "exploration" = "visualization", thumbLowerDeg?: number): Record<string, [number, number]> {
+export function solverBounds(spec: HandSpec, mode: "visualization" | "exploration" = "visualization", thumbLowerDeg?: number | [number, number]): Record<string, [number, number]> {
   const b: Record<string, [number, number]> = { ...visBounds(spec) };
   if (mode === "exploration") for (const [j, v] of Object.entries(OPP_PARAMS.solver_bounds.exploration_overrides_rad as Record<string, [number, number]>)) b[j] = v;
-  if (thumbLowerDeg !== undefined) for (const j of ["thumb_mcp_flex", "thumb_ip_flex"]) b[j] = [thumbLowerDeg * Math.PI / 180, b[j][1]];
+  if (thumbLowerDeg !== undefined && thumbLowerDeg !== null) {
+    const lows = Array.isArray(thumbLowerDeg) ? thumbLowerDeg : [thumbLowerDeg, thumbLowerDeg];
+    (["thumb_mcp_flex", "thumb_ip_flex"]).forEach((j, i) => { b[j] = [lows[i] * Math.PI / 180, b[j][1]]; });
+  }
   return b;
 }
 
 interface Contact { c: Vec3; n: Vec3; r: number; frame: { n: Vec3; t: Vec3; b: Vec3 } }
 
-function contactOf(fk: (q: JointValues) => (Vec3 | null)[], q: JointValues, L: Vec3[], chain: string, type: PinchType, asThumb: boolean): Contact {
+/** Base checks with per-pinch-type overrides (mirrors python effective_checks). */
+export function effectiveChecks(type: PinchType, checks?: any): any {
+  if (checks) return checks;
+  const ck = JSON.parse(JSON.stringify(OPP_PARAMS.checks));
+  for (const [k, v] of Object.entries((OPP_PARAMS.checks_by_pinch_type ?? {})[type] ?? {})) ck[k] = { ...ck[k], ...(v as object) };
+  return ck;
+}
+
+function contactOf(fk: (q: JointValues) => (Vec3 | null)[], q: JointValues, L: Vec3[], chain: string, type: PinchType, asThumb: boolean, padScale = 1): Contact {
   const lm = CHAIN_LM[chain];
   const pad = OPP_PARAMS.pad;
   const qv = (j: string) => q[j] as number;
@@ -103,7 +114,7 @@ function contactOf(fk: (q: JointValues) => (Vec3 | null)[], q: JointValues, L: V
   const j = DISTAL_JOINT[chain];
   const n = unit(sub(fk({ ...q, [j]: qv(j) + FD_H })[lm[3]]!, fk({ ...q, [j]: qv(j) - FD_H })[lm[3]]!));
   const frame = { n, t, b: cross(t, n) };
-  const r = pad.radius_m[chain];
+  const r = pad.radius_m[chain] * padScale;
   if (type === "tip") return { c: T, n: t, r: r * pad.tip_radius_scale, frame };
   return { c: add(J, scale(sub(T, J), pad.fraction_along_distal_segment)), n, r, frame };
 }
@@ -123,15 +134,15 @@ export interface PinchMetrics {
 }
 
 export function evaluatePinch(q: JointValues, finger: string, _hand: Handedness = "right", spec: HandSpec = SPEC, sensitivity = true,
-  pinchType: PinchType = "pulp", bounds?: Record<string, [number, number]>, relax: Relax = "R0", checks?: any): PinchMetrics | null {
+  pinchType: PinchType = "pulp", bounds?: Record<string, [number, number]>, relax: Relax = "R0", checks?: any, padScale = 1): PinchMetrics | null {
   if (pinchType === "lateral" && finger !== "index") return null;
   const fk = (qq: JointValues) => forward(qq, "right", false, null, null, null, spec).landmarks;  // canonical; metrics are mirror-invariant
   const L0 = fk(q);
   if (L0.some((p) => p === null)) return null;                    // complete pose required; nothing is filled in
   const L = L0 as Vec3[];
-  const ck = checks ?? OPP_PARAMS.checks;
+  const ck = effectiveChecks(pinchType, checks);
   const qv = (j: string) => q[j] as number;
-  const T = contactOf(fk, q, L, "thumb", pinchType, true), F = contactOf(fk, q, L, finger, pinchType, false);
+  const T = contactOf(fk, q, L, "thumb", pinchType, true, padScale), F = contactOf(fk, q, L, finger, pinchType, false, padScale);
   const sep = norm(sub(F.c, T.c)) - (T.r + F.r);
   const mismatch = angle(T.n, scale(F.n, -1));
   const facing = Math.max(angle(T.n, sub(F.c, T.c)), angle(F.n, sub(T.c, F.c)));
@@ -179,7 +190,7 @@ export function evaluatePinch(q: JointValues, finger: string, _hand: Handedness 
       const rel = (d: number) => {
         const qq = { ...q, [j]: qv(j) + d };
         const LL = fk(qq) as Vec3[];
-        return sub(contactOf(fk, qq, LL, finger, pinchType, false).c, contactOf(fk, qq, LL, "thumb", pinchType, true).c);
+        return sub(contactOf(fk, qq, LL, finger, pinchType, false, padScale).c, contactOf(fk, qq, LL, "thumb", pinchType, true, padScale).c);
       };
       const g = norm(sub(rel(FD_H), rel(-FD_H))) / (2 * FD_H);
       tot += (g * 1000 * Math.PI / 180) ** 2;

@@ -81,3 +81,29 @@ def test_evaluation_refuses_mixed_conventions(model):
                      joint_conventions={"mcp_abd": LEGACY_SPREAD})
     with pytest.raises(ValueError, match="conventions differ"):
         metrics.evaluate_sequences(model, a, b)
+
+
+# ------------------------------------------------------------------ M3a: all four fingers, both hands, neutral and splayed
+RADIAL_WORLD_X = {"right": 1.0, "left": -1.0}
+SPREAD_DIR = {"index": "radial", "middle": "radial", "ring": "ulnar", "pinky": "ulnar"}   # positive spread direction
+TIPS = {"index": 8, "middle": 12, "ring": 16, "pinky": 20}
+
+
+@pytest.mark.parametrize("hand", ["right", "left"])
+@pytest.mark.parametrize("finger", list(TIPS))
+@pytest.mark.parametrize("start", ["neutral", "spread"])
+def test_spread_and_signed_abduction_directions(model, hand, finger, start):
+    base = model.preset(start)
+    q_sp = dict(base); q_sp.update({k: v + base[k] for k, v in signed_from_spread({finger: 0.15}, hand).items() if v is not None})
+    q_sg = dict(base, **{f"{finger}_mcp_abd": base[f"{finger}_mcp_abd"] + 0.15})
+    L0 = model.forward(base, hand).landmarks[TIPS[finger]]
+    dx_spread = (model.forward(q_sp, hand).landmarks[TIPS[finger]][0] - L0[0]) * RADIAL_WORLD_X[hand]   # + = radial
+    dx_signed = (model.forward(q_sg, hand).landmarks[TIPS[finger]][0] - L0[0]) * RADIAL_WORLD_X[hand]
+    assert dx_signed < -1e-3                                                       # stored +abd: ulnar for every finger
+    assert (dx_spread > 1e-3) == (SPREAD_DIR[finger] == "radial")                  # +spread: outward (middle: radial)
+    assert finger_spread(q_sp, hand)[finger] == pytest.approx(finger_spread(base, hand)[finger] + 0.15)
+
+
+def test_spread_mapping_rejects_unknown_hand():
+    with pytest.raises(ValueError):
+        finger_spread({}, "both")

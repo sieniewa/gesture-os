@@ -1,0 +1,22 @@
+requirement_ids,test_id,test_description,implementation_status,real_data_status
+T01-T04,V01,Wrist orientation and rate validation,not_implemented,untested
+T05-T10,V02,Independent joint and fingertip error,synthetic_fk_metric_only,untested
+T11-T15,V03,Ring relative and anchored position,frame_contract_only,untested
+GV01-GV22,V04,Gesture confusion and negative use,not_implemented,untested
+CT01-CT13,V05,Multi target context and routing,not_implemented,untested
+CI01-CI16,V06,Clutch scroll drag and cancellation,not_implemented,untested
+DC01-DC26,V07,PC phone smart home integrations,not_implemented,untested
+FB01-FB24,V08,Haptics and truthful status feedback,not_implemented,untested
+ES01-ES25,V09,Disconnection replay permissions and fault injection,not_implemented,untested
+PA01-PA25,V10,Calibration personalization and profiles,reference_geometry_only,untested
+NF01-NF05,V11,Comfort and fit,not_implemented,untested
+NF06-NF10,V12,Battery charging latency and thermal,not_implemented,untested
+NF11-NF16,V13,Durability environment and daily reliability,not_implemented,untested
+NF17-NF18,V14,Diagnostics secure updates and recovery,synthetic_report_only,untested
+SR01-SR03,RS01,Canonical model and frame contracts,implemented_reference,not_applicable
+SR04-SR05,RS02,Validity masks uncertainty and provenance,partial,untested
+SR06-SR08,RS03,Shared datasets and group splits,partial,untested
+SR09,RS04,Timestamp alignment,exact_match_check_only,untested
+SR10,RS05,Joint fingertip and MPJPE metrics,implemented_reference,untested
+SR11,RS06,Confusable pose observability analysis,not_implemented,untested
+SR12,RS07,Reproducibility checks,synthetic_tests_only,untested
