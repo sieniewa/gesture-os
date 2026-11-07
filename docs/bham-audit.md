@@ -58,11 +58,23 @@ and uncalibrated. Consequences:
 | RoM_Th_ABAD_Palmar | 1292 | cmc_abduction −28…12° |
 | RoM_Th_Opp_Tip / _Base | 1614 / 1536 | cmc_flexion −18…21°, mp_flexion up to 53°, ip_flexion up to 79° (base) |
 | RoM_Ind_ABAD | 1555 | **thumb cmc_flexion −131°, cmc_abduction −132° during an index task: IK artefact** |
-| Isometric_LP_50MVC / TP_50MVC | 8023 / 6994 | **26–29 % of hand-marker samples missing in the "filtered" trajectories** |
+| Isometric_LP_50MVC / TP_50MVC | 8023 / 6994 | 26–29 % of hand-marker samples missing in the "filtered" trajectories — **corrected in M5:** these are whole long-finger markers (middle/ring/little phalanges, e.g. 3Prox, 3Med, 4Med) missing for the entire task; all thumb-cluster, palm and wrist markers are present in every frame |
 
 Markers are skin-mounted (soft-tissue artefact) and are not joint centres. The IK output is a model fit. Neither
 measurement uncertainty nor IK marker residuals were found in the files inspected. **Therefore BHaM is classified R1
 until an uncertainty statement is available (R2 candidate).** It must not be treated as perfect ground truth.
+
+## 4b. M5 corrections and additions (participant B002)
+
+- **Recorded hand.** The hand recorded for B002 is the LEFT hand: during opposition the distal thumb moves dorsally in a
+  right-hand construction. The M5 study converts it to the canonical right hand by the explicit reflection
+  diag(−1,1,1), never by a rotation.
+- **Filtered vs original trajectories.** The filtered trajectories are the original marker data in a frame rotated by
+  180° (the dictionary says "rotated"). After one rigid alignment per task they agree with the originals to about
+  0.5 mm RMS.
+- **Original export marker lists.** Each original export carries its own marker list: absent markers, and unlabelled
+  points `*48…` in the isometric tasks. The adapter maps markers by name, never by column position.
+- **Functional thumb-axis study:** `docs/reports/m5-bham-thumb.md`.
 
 ## 5. Suitability
 

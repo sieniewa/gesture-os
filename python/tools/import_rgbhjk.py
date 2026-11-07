@@ -1,23 +1,15 @@
-"""RGB-HJK import, canonical-model fit and held-out evaluation (M4). Evidence level R1 (MediaPipe estimates).
+"""RGB-HJK M5 import: semantic audit, observation-space comparison, MCP investigation, held-out evaluation (R1).
 
-  python tools/import_rgbhjk.py --root "<extracted dir>/RGB-HJK dataset" [--subjects 01,02] [--hz 5]
-  (requires openpyxl to read the workbooks; the dataset itself is NOT committed — see docs/dataset-registry.md)
+  python tools/import_rgbhjk.py --root "<extracted dir>/RGB-HJK dataset" [--hz 5]
+  (needs openpyxl and the Kaggle files — not in the repository; see spec/datasets.json)
 
-Writes: web/samples/rgbhjk_summary.json, web/samples/rgbhjk_handlab.json (one subject, one repetition per block, for the
-Hand Lab), docs/examples/reference_session_rgbhjk_S01_R1.json (schema example, 2 Hz, CC BY 4.0 attribution),
-docs/reports/m4-rgbhjk.md.
-
-Steps: structure + checksums; block-semantics evidence (I1); per-angle noise estimate (robust first differences within
-holds); per-frame canonical fits (AngleFitter) on Processed frames downsampled to --hz; residuals, identifiability,
-reachability (|residual| > 3 sigma); held-out evaluation:
-  H1 leave-one-SUBJECT-out : grasp-block templates from 9 subjects predict the 10th subject's observed angles
-  H2 held-out REPETITIONS  : templates from repetitions 1-3 predict repetitions 4-5 of the same subject
-  each in two spaces: (a) observed-angle space (mean angle), (b) model space (mean fitted q -> h(q)).
-These numbers describe posture repeatability and model representability; they are NOT sensing or tracking accuracy.
+Writes: web/samples/rgbhjk_summary.json, web/samples/rgbhjk_handlab.json, docs/examples/reference_session_rgbhjk_S01_R1.json,
+docs/reports/m5-rgbhjk-semantics.md (ID/angle semantics evidence) and docs/reports/m5-rgbhjk.md (results, MCP
+investigation, before/after vs the M4 PRE_SEMANTIC_AUDIT outputs). Adapter: rgbhjk-adapter@2.
+Held-out numbers describe posture repeatability and model representability only — not accuracy of any kind.
 """
 from __future__ import annotations
 import argparse, glob, hashlib, json, math, os, sys, time
-from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 
@@ -28,15 +20,13 @@ from gesture_os.datasets import rgbhjk as R  # noqa: E402
 from gesture_os.reference_schema import validate  # noqa: E402
 
 D = math.degrees
+FINGERS = {"Index_MCP": "index", "Middle_MCP": "middle", "Ring_MCP": "ring", "Little_MCP": "pinky"}
 
 
-def read_subject(path):
+def read(path):
     import openpyxl
-    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    rows = list(wb["Data"].iter_rows(values_only=True))
-    meta_rows = list(wb["Metadata"].iter_rows(values_only=True))
-    meta = dict(zip(meta_rows[0], meta_rows[1])) if len(meta_rows) > 1 else {}
-    return list(rows[0]), rows[1:], {k: (v if isinstance(v, (int, float, str)) else str(v)) for k, v in meta.items()}
+    rows = list(openpyxl.load_workbook(path, read_only=True, data_only=True)["Data"].iter_rows(values_only=True))
+    return list(rows[0]), rows[1:]
 
 
 def sha256(p):
@@ -48,234 +38,351 @@ def sha256(p):
 
 
 def noise_sigma(frames):
-    """Robust per-angle noise: 1.4826 * MAD of first differences / sqrt(2), within consecutive frames of one hold."""
     out = {}
     for c in R.COLUMNS:
-        d = []
-        for a, b in zip(frames, frames[1:]):
-            if (a["block"], a["repetition"]) == (b["block"], b["repetition"]) and c in a["angles_rad"] and c in b["angles_rad"] \
-                    and b["t_ns"] - a["t_ns"] < 0.06e9:
-                d.append(b["angles_rad"][c] - a["angles_rad"][c])
+        d = [b[R.QUANTITY][c] - a[R.QUANTITY][c] for a, b in zip(frames, frames[1:])
+             if (a["block"], a["repetition"]) == (b["block"], b["repetition"]) and c in a[R.QUANTITY] and c in b[R.QUANTITY]
+             and b["t_ns"] - a["t_ns"] < 0.06e9]
         d = np.array(d)
         out[c] = float(1.4826 * np.median(np.abs(d - np.median(d))) / math.sqrt(2)) if len(d) else float("nan")
     return out
 
 
-def downsample(frames, hz):
-    out, last = [], {}
-    for f in frames:
-        k = (f["block"], f["repetition"])
-        if f["angles_rad"] and (k not in last or f["t_ns"] - last[k] >= 1e9 / hz):
-            out.append(f); last[k] = f["t_ns"]
-    return out
+def vec(f):
+    return np.array([f[R.QUANTITY].get(c, np.nan) for c in R.COLUMNS])
 
 
-def fit_trial(args):
-    subj, key, frames, sigma = args
-    af = R.AngleFitter(HandModel(), sigma_obs_rad=sigma)
-    res, x0 = [], None
-    for f in frames:
-        r = af.fit(f["angles_rad"], x0)
-        x0 = [r["q"][j] for j in R.FIT_JOINTS]
-        res.append({"t_ns": f["t_ns"], "obs": f["angles_rad"], "q": r["q"], "resid": r["residual_rad"],
-                    "ident": r["identifiable"], "at_bound": r["at_bound"]})
-    return subj, key, res
-
-
-def block_semantics(frames_by_subj):
-    w, a = [], []
-    for fr in frames_by_subj.values():
-        M = {}
+# ------------------------------------------------------------------------------------------------ semantics
+def semantics(proc, raw):
+    within, across, pos_means, blk_means = [], [], {}, {}
+    for s, fr in proc.items():
+        G = {}
         for f in fr:
-            if f["angles_rad"]:
-                M.setdefault(f["grasp_id"], []).append([f["angles_rad"][c] for c in R.COLUMNS if c in f["angles_rad"]])
-        X = {g: np.degrees(np.mean(v, axis=0)) for g, v in M.items() if len(v)}
-        ids = sorted(X)
-        for i in ids:
-            for j in ids:
+            if f[R.QUANTITY]:
+                G.setdefault(f["source_grasp_id"], []).append(vec(f))
+        M = {g: np.nanmean(v, axis=0) for g, v in G.items()}
+        for i in M:
+            for j in M:
                 if i < j:
-                    d = float(np.linalg.norm(X[i] - X[j]))
-                    if (i - 1) // 5 == (j - 1) // 5: w.append(d)
-                    if (i - 1) % 5 == (j - 1) % 5: a.append(d)
-    return {"mean_distance_within_trial_block_deg": float(np.mean(w)), "mean_distance_same_position_across_blocks_deg": float(np.mean(a)),
-            "conclusion": "Trial_ID groups similar postures (grasp block); Grasp_ID position within a block does not"}
+                    d = float(np.linalg.norm(M[i] - M[j]))
+                    if (i - 1) // 5 == (j - 1) // 5: within.append(d)
+                    if (i - 1) % 5 == (j - 1) % 5: across.append(d)
+        for g, m in M.items():
+            pos_means.setdefault((g - 1) % 5 + 1, []).append(m)
+            blk_means.setdefault((g - 1) // 5 + 1, []).append(m)
+    # id structure in the files
+    ids = {"trial_ids": sorted({f["source_trial_id"] for fr in proc.values() for f in fr}),
+           "grasp_id_range": [min(f["source_grasp_id"] for fr in proc.values() for f in fr), max(f["source_grasp_id"] for fr in proc.values() for f in fr)],
+           "grasp_ids_per_trial_consistent": all(f["source_trial_id"] == (f["source_grasp_id"] - 1) // 5 + 1 for fr in proc.values() for f in fr if f[R.QUANTITY])}
+    # sticky labels in raw: rest rows whose Grasp_ID belongs to the previous trial
+    sticky = sum(1 for fr in raw.values() for f in fr if not f[R.QUANTITY] and f["source_trial_id"] != (f["source_grasp_id"] - 1) // 5 + 1)
+    sig = lambda dd: {k: dict(zip(R.COLUMNS, np.round(np.nanmean(v, axis=0), 1).tolist())) for k, v in sorted(dd.items())}
+    sd = lambda dd: {k: float(np.mean(np.nanstd(v, axis=0))) for k, v in sorted(dd.items())}
+    return {"id_structure": ids, "raw_rest_rows_with_previous_trial_grasp_id": sticky,
+            "posture_distance_deg": {"within_trial_id": float(np.mean(within)), "same_position_across_trial_ids": float(np.mean(across))},
+            "mean_by_trial_id_deg": sig(blk_means), "mean_by_position_in_trial_deg": sig(pos_means),
+            "between_instance_sd_by_trial_id_deg": sd(blk_means), "between_instance_sd_by_position_deg": sd(pos_means),
+            "conclusion": "Trial_ID behaves as the grasp category and Grasp_ID as the instance counter (repetitions); the literal "
+                          "Table 5 wording (Trial_ID = trial index, Grasp_ID = grasp category) does not match the recorded values."}
 
 
-def heldout(fits, model):
-    """Template prediction of observed angles. fits[subj][(block, rep)] = list of per-frame results."""
-    af = R.AngleFitter(model)
+# -------------------------------------------------------------------------------------------- held-out audit
+def heldout(proc, hz, grouping):
+    """Angle-space template prediction (observation space). grouping: 'block' (data-driven) or 'position'
+    (paper-literal reading where the category would vary within a Trial_ID)."""
+    items = []
+    for s, fr in proc.items():
+        last = {}
+        for f in fr:
+            if not f[R.QUANTITY]:
+                continue
+            k = (f["block"], f["repetition"])
+            if k in last and f["t_ns"] - last[k] < 1e9 / hz:
+                continue
+            last[k] = f["t_ns"]
+            g = f["block"] if grouping == "block" else f["repetition"]
+            items.append((s, f["block"], f["repetition"], g, f["t_ns"], vec(f)))
 
-    def templates(items):
-        obs, qs = {}, {}
-        for (s, (b, rp)), rr in items:
-            for r in rr:
-                obs.setdefault(b, []).append([r["obs"].get(c, np.nan) for c in R.COLUMNS])
-                qs.setdefault(b, []).append([r["q"][j] for j in R.FIT_JOINTS])
-        T_obs = {b: np.nanmean(v, axis=0) for b, v in obs.items()}
-        T_mod = {b: af.h(np.mean(v, axis=0)) for b, v in qs.items()}
-        return T_obs, T_mod
+    def run(train, test):
+        T = {}
+        for it in train:
+            T.setdefault(it[3], []).append(it[5])
+        T = {g: np.nanmean(v, axis=0) for g, v in T.items()}
+        e = np.array([T[it[3]] - it[5] for it in test])
+        return float(np.sqrt(np.nanmean(e ** 2))), np.sqrt(np.nanmean(e ** 2, axis=0))
+    loso = []
+    for s in sorted(proc):
+        tr = [i for i in items if i[0] != s]; te = [i for i in items if i[0] == s]
+        loso.append({"held_out_subject": s, "rmse_deg": run(tr, te)[0], "n": len(te)})
+    reps = []
+    for s in sorted(proc):
+        tr = [i for i in items if i[0] == s and i[2] <= 3]; te = [i for i in items if i[0] == s and i[2] >= 4]
+        if grouping == "position":            # position = repetition here: a split by repetition cannot be evaluated
+            break
+        reps.append({"subject": s, "rmse_deg": run(tr, te)[0], "n": len(te)})
+    # leakage audit
+    keys_tr_te_overlap = 0
+    for s in sorted(proc):
+        tr = {(i[0], i[4]) for i in items if i[0] == s and i[2] <= 3}; te = {(i[0], i[4]) for i in items if i[0] == s and i[2] >= 4}
+        keys_tr_te_overlap += len(tr & te)
+    inst_blocks = {}
+    for s, fr in proc.items():
+        for f in fr:
+            if f[R.QUANTITY]:
+                inst_blocks.setdefault((s, f["source_grasp_id"]), set()).add(f["block"])
+    dup = 0
+    seen = {}
+    for i in items:
+        key = (i[0], tuple(np.round(i[5], 9)))
+        if key in seen and seen[key] != (i[1], i[2]):
+            dup += 1
+        seen.setdefault(key, (i[1], i[2]))
+    m = lambda L: {"mean": float(np.mean([x["rmse_deg"] for x in L])), "min": float(np.min([x["rmse_deg"] for x in L])),
+                   "max": float(np.max([x["rmse_deg"] for x in L]))} if L else None
+    return {"grouping": grouping, "loso": loso, "loso_summary": m(loso), "repetitions_4_5": reps, "repetitions_summary": m(reps),
+            "leakage_audit": {"frames_in_both_train_and_test": keys_tr_te_overlap,
+                              "instances_spanning_more_than_one_block": sum(1 for v in inst_blocks.values() if len(v) > 1),
+                              "identical_angle_vectors_across_different_instances": dup,
+                              "note": "LOSO splits by subject (no shared frames by construction); repetition split by source Grasp_ID instance"}}
 
-    def score(T, items):
-        err = []
-        for (s, (b, rp)), rr in items:
-            for r in rr:
-                y = np.array([r["obs"].get(c, np.nan) for c in R.COLUMNS])
-                err.append(T[b] - y)
-        e = np.degrees(np.array(err))
-        return {"rmse_deg_per_angle": dict(zip(R.COLUMNS, np.sqrt(np.nanmean(e ** 2, axis=0)).round(3).tolist())),
-                "rmse_deg_all": float(np.sqrt(np.nanmean(e ** 2))), "n_frames": len(err)}
 
-    allitems = [((s, k), rr) for s, d in fits.items() for k, rr in d.items()]
-    loso = {"angle_space": [], "model_space": []}
-    for s in sorted(fits):
-        tr = [it for it in allitems if it[0][0] != s]; te = [it for it in allitems if it[0][0] == s]
-        To, Tm = templates(tr)
-        loso["angle_space"].append({"held_out_subject": s, **score(To, te)})
-        loso["model_space"].append({"held_out_subject": s, **score(Tm, te)})
-    rep = {"angle_space": [], "model_space": []}
-    for s in sorted(fits):
-        tr = [it for it in allitems if it[0][0] == s and it[0][1][1] <= 3]
-        te = [it for it in allitems if it[0][0] == s and it[0][1][1] >= 4]
-        if tr and te:
-            To, Tm = templates(tr)
-            rep["angle_space"].append({"subject": s, **score(To, te)})
-            rep["model_space"].append({"subject": s, **score(Tm, te)})
-    summ = lambda L: {"mean_rmse_deg": float(np.mean([x["rmse_deg_all"] for x in L])), "min": float(np.min([x["rmse_deg_all"] for x in L])),
-                      "max": float(np.max([x["rmse_deg_all"] for x in L]))}
-    return {"leave_one_subject_out": loso, "heldout_repetitions_4_5": rep,
-            "summary": {"loso_angle": summ(loso["angle_space"]), "loso_model": summ(loso["model_space"]),
-                        "reps_angle": summ(rep["angle_space"]), "reps_model": summ(rep["model_space"])}}
+# ---------------------------------------------------------------------------------------- MCP investigation
+def mcp_investigation(proc, model, sigma):
+    im = R.IncludedAngleModel(model)
+    neutral = im.neutral_angles()
+    grid = np.radians(np.arange(-60.0, 120.01, 0.25))
+    vb = model.spec.visualization_bounds
+    out = {}
+    for col, fing in FINGERS.items():
+        curve0 = im.mcp_curve(fing, grid, 0.0)
+        kmax = int(np.argmax(curve0))
+        # with abduction free in +-30 deg (diagnostic box, NOT anatomical ROM)
+        best_any = max(float(np.max(im.mcp_curve(fing, grid[::4], a))) for a in np.radians(np.arange(-30, 30.1, 5)))
+        obs = np.array([f[R.QUANTITY][col] for fr in proc.values() for f in fr if col in f[R.QUANTITY]])
+        subj = np.array([s for s, fr in proc.items() for f in fr if col in f[R.QUANTITY]])
+        blk = np.array([f["block"] for fr in proc.values() for f in fr if col in f[R.QUANTITY]])
+        thr0 = D(curve0[kmax])
+        # conditional flexion (abd = 0): the extension-side root for obs between neutral and max, flexion side otherwise
+        def cond_flex(o):
+            o = math.radians(o)
+            if o > curve0[kmax]:
+                return None
+            d = curve0 - o
+            right = [i for i in range(kmax, len(grid) - 1) if d[i] * d[i + 1] <= 0]
+            i = right[0] if right else None
+            if i is None:
+                return None
+            t = d[i] / (d[i] - d[i + 1]) if d[i] != d[i + 1] else 0.0
+            return float(grid[i] + t * (grid[i + 1] - grid[i]))
+        cf = np.array([np.nan if (v := cond_flex(o)) is None else v for o in obs])
+        lo, hi = vb[f"{fing}_mcp_flex"]
+        per_subject = {s: {"frac_above_model_neutral": float(np.mean(obs[subj == s] > D(neutral[col]))),
+                           "frac_above_model_max_abd0": float(np.mean(obs[subj == s] > thr0)),
+                           "p95_obs_deg": float(np.percentile(obs[subj == s], 95))} for s in sorted(set(subj))}
+        per_block = {int(b): {"frac_above_model_neutral": float(np.mean(obs[blk == b] > D(neutral[col]))),
+                              "frac_above_model_max_abd0": float(np.mean(obs[blk == b] > thr0))} for b in sorted(set(blk))}
+        out[col] = {"model_neutral_included_deg": D(neutral[col]), "model_max_included_abd0_deg": thr0,
+                    "flex_at_model_max_abd0_deg": D(grid[kmax]), "model_max_included_abd_pm30_deg": D(best_any),
+                    "observed": {"n": int(len(obs)), "p50": float(np.median(obs)), "p95": float(np.percentile(obs, 95)), "max": float(obs.max())},
+                    "frac_obs_above_model_neutral": float(np.mean(obs > D(neutral[col]))),
+                    "frac_obs_above_model_max_abd0": float(np.mean(obs > thr0)),
+                    "frac_obs_above_model_max_abd_pm30": float(np.mean(obs > D(best_any))),
+                    "frac_obs_beyond_3sigma_above_model_max_abd0": float(np.mean(obs > thr0 + 3 * D(sigma))),
+                    "conditional_flex_abd0_deg": {"p05": float(np.nanpercentile(np.degrees(cf), 5)), "p50": float(np.nanpercentile(np.degrees(cf), 50)),
+                                                  "frac_extension": float(np.nanmean(cf < 0)), "frac_undefined": float(np.mean(np.isnan(cf)))},
+                    "diagnostic_vis_bound_proximity": {"vis_bounds_deg": [D(lo), D(hi)],
+                                                       "frac_conditional_flex_below_vis_lower": float(np.nanmean(cf < lo)),
+                                                       "note": "UI-only bounds; not a feasibility limit"},
+                    "per_subject": per_subject, "per_block": per_block}
+    return {"model_neutral_included_deg": {k: D(v) for k, v in neutral.items()}, "mcp": out,
+            "note": "Observation space. 'model_max_included_abd0' = largest included angle the model can produce with MCP abduction 0 at ANY "
+                    "flexion; observations above it need abduction (or a different palm geometry) — they are not a bound effect."}
+
+
+def planar_check(proc, model):
+    im = R.IncludedAngleModel(model)
+    res, amb = [], []
+    n = 0
+    for fr in proc.values():
+        for f in fr[::25]:
+            if not f[R.QUANTITY]:
+                continue
+            r = im.planar_fit(f["angles_rad"])
+            res += list(r["residual_rad"].values()); amb += list(r["sign_ambiguous"].values()); n += 1
+    return {"frames_checked": n, "max_abs_residual_deg": float(np.degrees(np.max(np.abs(res)))), "frac_sign_ambiguous_near_180": float(np.mean(amb)),
+            "note": "planar joints: included angle = 180 deg - |q| exactly in GOS-Hand-1; zero residual is an identity, not validation"}
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--root", required=True)
-    ap.add_argument("--subjects", default="")
-    ap.add_argument("--hz", type=float, default=5.0)
+    ap = argparse.ArgumentParser(); ap.add_argument("--root", required=True); ap.add_argument("--hz", type=float, default=5.0)
     a = ap.parse_args()
     t0 = time.time()
-    files = sorted(glob.glob(os.path.join(a.root, "Processed", "Subject*.xlsx")))
-    if a.subjects:
-        want = {f"Subject{s}.xlsx" for s in a.subjects.split(",")}
-        files = [f for f in files if os.path.basename(f) in want]
-    raw_files = sorted(glob.glob(os.path.join(a.root, "Raw", "Subject*.xlsx")))
-    manifest = {os.path.relpath(p, a.root): sha256(p) for p in files + raw_files + [os.path.join(a.root, "cleaning_summary.json")] if os.path.exists(p)}
-    frames, metas, raw_counts = {}, {}, {}
-    for p in files:
-        sid = os.path.basename(p)[7:9]
-        h, rows, meta = read_subject(p)
-        frames[sid] = R.rows_from_table(h, rows)
-        metas[sid] = meta
+    proc, raw, sha = {}, {}, {}
+    for p in sorted(glob.glob(os.path.join(a.root, "Processed", "Subject*.xlsx"))):
+        s = os.path.basename(p)[7:9]
+        proc[s] = R.rows_from_table(*read(p)); sha[os.path.relpath(p, a.root)] = sha256(p)
         rp = os.path.join(a.root, "Raw", os.path.basename(p))
-        if os.path.exists(rp):
-            hr, rr, _ = read_subject(rp)
-            fr = R.rows_from_table(hr, rr)
-            raw_counts[sid] = {"raw_rows": len(fr), "raw_rows_all_nan": sum(1 for f in fr if not f["angles_rad"]),
-                               "raw_rows_partial": sum(1 for f in fr if f["angles_rad"] and len(f["angles_rad"]) < 11)}
-    print(f"read {len(frames)} subjects in {time.time() - t0:.0f}s", flush=True)
-    sigma = {s: noise_sigma(fr) for s, fr in frames.items()}
-    sig_all = float(np.nanmedian([v for d in sigma.values() for v in d.values()]))
-    sig_fit = max(sig_all, math.radians(1.0))
-    jobs = []
-    for s, fr in frames.items():
-        ds = downsample(fr, a.hz)
-        by = {}
-        for f in ds:
-            by.setdefault((f["block"], f["repetition"]), []).append(f)
-        jobs += [(s, k, v, sig_fit) for k, v in sorted(by.items())]
-    fits = {}
-    with Pool(4) as p:
-        for s, k, res in p.imap_unordered(fit_trial, jobs, chunksize=1):
-            fits.setdefault(s, {})[k] = res
-    print(f"fitted {sum(len(v) for d in fits.values() for v in d.values())} frames in {time.time() - t0:.0f}s", flush=True)
-    allr = [r for d in fits.values() for v in d.values() for r in v]
-    resid = np.degrees(np.array([[r["resid"].get(c, np.nan) for c in R.COLUMNS] for r in allr]))
-    thr = 3 * D(sig_fit)
-    reach = {c: {"rmse_deg": float(np.sqrt(np.nanmean(resid[:, i] ** 2))), "p95_abs_deg": float(np.nanpercentile(np.abs(resid[:, i]), 95)),
-                 "fraction_beyond_3sigma": float(np.nanmean(np.abs(resid[:, i]) > thr))} for i, c in enumerate(R.COLUMNS)}
-    ident = {j: float(np.mean([r["ident"][j] for r in allr])) for j in R.FIT_JOINTS}
-    bound = {j: float(np.mean([j in r["at_bound"] for r in allr])) for j in R.FIT_JOINTS}
-    ho = heldout(fits, HandModel())
-    implaus = {c: float(np.mean([f["angles_rad"][c] < math.radians(30) for fr in frames.values() for f in fr if c in f["angles_rad"]]))
-               for c in R.COLUMNS}
-    obs_range = {c: {"min_deg": float(np.nanmin(v)), "max_deg": float(np.nanmax(v))} for c, v in
-                 ((c, np.degrees([f["angles_rad"][c] for fr in frames.values() for f in fr if c in f["angles_rad"]])) for c in R.COLUMNS)}
-    summary = {"schema": "gesture-os/rgbhjk-evaluation@1", "milestone": "M4", "adapter": R.ADAPTER_VERSION, "source": R.SOURCE,
-               "evidence_level": "R1", "reference_method": "MediaPipe Hands landmarks from monocular RGB -> interior angles (dataset authors)",
-               "interpretation": R.INTERPRETATION, "comparable_mapping": R.COMPARABLE, "unobserved_joints": R.UNOBSERVED,
-               "declared_assumptions": R.ASSUMPTIONS, "file_sha256": manifest, "subjects": sorted(frames),
-               "subject_metadata_kept": {s: {k: metas[s].get(k) for k in ("Total_Trials", "Total_Grips", "Effective_FPS_avg", "Active_Hold_Frames")} for s in metas},
-               "raw_file_counts": raw_counts, "block_semantics_evidence": block_semantics(frames),
-               "noise_sigma_deg": {s: {c: round(D(v), 3) for c, v in d.items()} for s, d in sigma.items()},
-               "noise_sigma_used_deg": D(sig_fit), "fit_hz": a.hz, "n_fitted_frames": len(allr),
-               "observed_range_deg": obs_range, "fraction_interior_angle_below_30deg": implaus,
-               "implausibility_note": "interior angles < 30 deg (joint folded beyond 150 deg) are not physiologically plausible for these joints; they indicate estimator artefacts (they are kept, not removed)",
-               "residuals": reach, "identifiable_fraction": ident, "at_visualization_bound_fraction": bound,
-               "heldout": ho, "runtime_s": round(time.time() - t0, 1),
-               "disclaimer": "R1: estimator-derived angles from monocular video. Residuals and held-out errors describe model "
-                             "representability and posture repeatability, NOT anatomical accuracy and NOT wearable sensing accuracy."}
+        raw[s] = R.rows_from_table(*read(rp)); sha[os.path.relpath(rp, a.root)] = sha256(rp)
+    model = HandModel()
+    sig = {s: noise_sigma(fr) for s, fr in proc.items()}
+    sig_med = {c: float(np.nanmedian([sig[s][c] for s in sig])) for c in R.COLUMNS}
+    sigma_used = max(float(np.median(list(sig_med.values()))), 1.0)
+    sem = semantics(proc, raw)
+    ho_block = heldout(proc, a.hz, "block"); ho_pos = heldout(proc, a.hz, "position")
+    mcp = mcp_investigation(proc, model, math.radians(sigma_used))
+    planar = planar_check(proc, model)
+    implaus = {c: float(np.mean([f[R.QUANTITY][c] < 30 for fr in proc.values() for f in fr if c in f[R.QUANTITY]])) for c in R.COLUMNS}
+    m4 = json.loads((ROOT / "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json").read_text())
+    summary = {"schema": "gesture-os/rgbhjk-evaluation@2", "milestone": "M5", "adapter": R.ADAPTER_VERSION, "mapping": R.MAPPING_VERSION,
+               "source": R.SOURCE, "evidence_level": "R1", "quantity": R.QUANTITY, "triplets": R.TRIPLETS, "triplet_status": R.TRIPLET_STATUS,
+               "interpretation": R.INTERPRETATION, "observability": R.OBSERVABILITY, "not_inferred": R.NOT_INFERRED,
+               "file_sha256": sha, "subjects": sorted(proc), "noise_sigma_deg_median_by_angle": sig_med, "noise_sigma_used_deg": sigma_used,
+               "semantics": sem, "heldout_data_driven_grouping": ho_block, "heldout_paper_literal_position_grouping": ho_pos,
+               "mcp_investigation": mcp, "planar_identity_check": planar, "fraction_included_angle_below_30deg": implaus,
+               "m4_reference": {"file": "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json", "residuals": m4["residuals"],
+                                "at_visualization_bound_fraction": m4["at_visualization_bound_fraction"],
+                                "identifiable_fraction": m4["identifiable_fraction"], "heldout_summary": m4["heldout"]["summary"]},
+               "runtime_s": round(time.time() - t0, 1),
+               "disclaimer": "R1 estimator-derived included angles. Results describe measurement semantics, model representability and posture "
+                             "repeatability — not anatomical accuracy and not wearable sensing accuracy."}
     (ROOT / "web/samples/rgbhjk_summary.json").write_text(json.dumps(summary, indent=1))
-    # Hand Lab sample: first subject, repetition 1 of each block
-    s0 = sorted(fits)[0]
-    af = R.AngleFitter(HandModel())
-    hl = {"schema": "gesture-os/handlab-reference@1", "source": R.SOURCE, "evidence_level": "R1", "subject": f"RGBHJK-S{s0}",
-          "adapter": R.ADAPTER_VERSION, "interpretation": R.INTERPRETATION, "columns": R.COLUMNS, "fit_joints": R.FIT_JOINTS,
-          "unobserved_joints": [j for j in R.UNOBSERVED if j not in R.ASSUMPTIONS], "assumed": R.ASSUMPTIONS, "hz": a.hz, "trials": []}
-    for (b, rp), rr in sorted(fits[s0].items()):
-        if rp != 1:
-            continue
-        hl["trials"].append({"block": b, "label": R.GRASPS[b][0], "label_status": R.INTERPRETATION["I2_block_to_grasp"]["status"],
-                             "frames": [{"t_s": round((r["t_ns"] - rr[0]["t_ns"]) / 1e9, 3), "observed_deg": {c: round(D(v), 2) for c, v in r["obs"].items()},
-                                         "q": {j: round(v, 5) for j, v in r["q"].items()},
-                                         "residual_deg": {c: round(D(v), 2) for c, v in r["resid"].items()},
-                                         "non_identifiable": [j for j, ok in r["ident"].items() if not ok], "at_bound": r["at_bound"]} for r in rr]})
-    (ROOT / "web/samples/rgbhjk_handlab.json").write_text(json.dumps(hl, separators=(",", ":")))
-    sess = R.to_reference_session(s0, frames[s0], "processed", max_hz=2.0)
-    probs = validate(sess)
-    assert not probs, probs
+    s0 = sorted(proc)[0]
+    sess = R.to_reference_session(s0, proc[s0], "processed", {c: math.radians(v) for c, v in sig_med.items()}, max_hz=2.0)
+    probs = validate(sess); assert not probs, probs[:5]
     (ROOT / "docs/examples/reference_session_rgbhjk_S01_R1.json").write_text(json.dumps(sess, indent=0))
-    write_report(summary)
+    write_handlab(proc[s0], s0, model, a.hz, sigma_used, mcp)
+    write_reports(summary)
     print(f"done in {time.time() - t0:.0f}s")
 
 
-def write_report(o):
-    L = ["# M4: RGB-HJK real-data integration (generated by `python/tools/import_rgbhjk.py`)", "",
-         "> " + o["disclaimer"], "",
-         f"Source: {o['source']['name']} — publication doi:{o['source']['doi_publication']}, data doi:{o['source']['doi_dataset']} "
-         f"(Kaggle `{o['source']['kaggle_ref']}`), licence {o['source']['licence']}. Adapter `{o['adapter']}`. Evidence level **R1**; "
-         f"reference method: {o['reference_method']}.", "",
-         f"Subjects {', '.join(o['subjects'])}; fitted frames {o['n_fitted_frames']} (Processed, downsampled to {o['fit_hz']} Hz); runtime {o['runtime_s']} s.", "",
-         "## Interpretation applied (and its status)", ""]
-    for k, v in o["interpretation"].items():
-        L.append(f"- **{k}** — {v['statement']} — `{v['status']}`")
-    b = o["block_semantics_evidence"]
-    L += ["", f"Block-semantics evidence: mean posture distance within a Trial_ID block {b['mean_distance_within_trial_block_deg']:.1f}° vs "
-          f"same position across blocks {b['mean_distance_same_position_across_blocks_deg']:.1f}°.", "",
-          "## Mapping to GOS-Hand-1", "", "| observed angle | constrains | note |", "|---|---|---|"]
-    for k, v in o["comparable_mapping"].items():
-        L.append(f"| {k} | {', '.join(v['joints'])} | {v['note']} |")
-    L += ["", f"Unobserved (returned as null, never filled in): {', '.join(j for j in o['unobserved_joints'] if j not in o['declared_assumptions'])}. "
-          f"Declared assumption for display/fit only: MCP abduction = 0 ({', '.join(o['declared_assumptions'])}).", "",
-          f"## Residuals of the per-frame canonical fit (σ_obs used {o['noise_sigma_used_deg']:.2f}°, robust within-hold estimate)", "",
-          "| angle | observed range ° | frames < 30° (implausible) | residual RMSE ° | p95 |res| ° | frames beyond 3σ |", "|---|---|---:|---:|---:|---:|"]
-    for c, v in o["residuals"].items():
-        r = o["observed_range_deg"][c]
-        L.append(f"| {c} | {r['min_deg']:.1f} – {r['max_deg']:.1f} | {100 * o['fraction_interior_angle_below_30deg'][c]:.2f} % | {v['rmse_deg']:.2f} | {v['p95_abs_deg']:.2f} | {100 * v['fraction_beyond_3sigma']:.1f} % |")
-    L += ["", o["implausibility_note"] + "."]
-    L += ["", "| joint | identifiable (data-only, tol 5°) | at a visualization bound |", "|---|---:|---:|"]
-    for j in o["identifiable_fraction"]:
-        L.append(f"| {j} | {100 * o['identifiable_fraction'][j]:.0f} % of frames | {100 * o['at_visualization_bound_fraction'][j]:.0f} % |")
-    h = o["heldout"]["summary"]
-    L += ["", "## Held-out evaluation (template prediction of observed angles; R1, not accuracy)", "",
-          "| protocol | angle-space template RMSE ° (mean, min–max over folds) | model-space template RMSE ° |", "|---|---|---|",
-          f"| leave-one-subject-out (10 folds) | {h['loso_angle']['mean_rmse_deg']:.2f} ({h['loso_angle']['min']:.2f}–{h['loso_angle']['max']:.2f}) | "
-          f"{h['loso_model']['mean_rmse_deg']:.2f} ({h['loso_model']['min']:.2f}–{h['loso_model']['max']:.2f}) |",
-          f"| held-out repetitions 4–5 (per subject) | {h['reps_angle']['mean_rmse_deg']:.2f} ({h['reps_angle']['min']:.2f}–{h['reps_angle']['max']:.2f}) | "
-          f"{h['reps_model']['mean_rmse_deg']:.2f} ({h['reps_model']['min']:.2f}–{h['reps_model']['max']:.2f}) |", "",
-          "Angle-space template = mean observed angle per grasp block over the training folds; model-space template = mean fitted "
-          "joint vector mapped through the canonical model's observation function. Differences between the two quantify what is "
-          "lost by representing the postures with GOS-Hand-1 (with abduction held at 0)."]
-    (ROOT / "docs/reports/m4-rgbhjk.md").write_text("\n".join(L) + "\n")
+def write_handlab(frames, s0, model, hz, sigma, mcp):
+    im = R.IncludedAngleModel(model)
+    trials = {}
+    last = {}
+    for f in frames:
+        if not f[R.QUANTITY] or f["repetition"] != 1:
+            continue
+        k = f["block"]
+        if k in last and f["t_ns"] - last[k] < 1e9 / hz:
+            continue
+        last[k] = f["t_ns"]
+        pl = im.planar_fit(f["angles_rad"])
+        cond = {}
+        for col, fing in FINGERS.items():
+            if col in f["angles_rad"]:
+                c = im.conditional_mcp_flex(fing, f["angles_rad"][col])
+                ext = [r for r in c["roots_rad"] if r >= c["flex_at_max_rad"]]
+                cond[f"{fing}_mcp_flex"] = round(ext[0], 5) if ext else None
+        tr = trials.setdefault(k, {"block": k, "label": f"grasp block {k} (name unresolved)", "frames": [], "t0": f["t_ns"]})
+        tr["frames"].append({"t_s": round((f["t_ns"] - tr["t0"]) / 1e9, 3), "observed_deg": {c: round(v, 3) for c, v in f[R.QUANTITY].items()},
+                             "planar_q": {j: round(v, 5) for j, v in pl["q"].items()}, "conditional_mcp_flex_abd0": cond})
+    out = {"schema": "gesture-os/handlab-reference@2", "adapter": R.ADAPTER_VERSION, "mapping": R.MAPPING_VERSION, "source": R.SOURCE,
+           "evidence_level": "R1", "subject": f"RGBHJK-S{s0}", "quantity": R.QUANTITY, "columns": R.COLUMNS, "triplets": R.TRIPLETS,
+           "interpretation": R.INTERPRETATION, "not_inferred": R.NOT_INFERRED, "hz": hz, "noise_sigma_deg": sigma,
+           "model_neutral_included_deg": mcp["model_neutral_included_deg"],
+           "model_max_included_abd0_deg": {c: v["model_max_included_abd0_deg"] for c, v in mcp["mcp"].items()},
+           "conditional_display": {"thumb_cmc_flex": 0.0, "thumb_cmc_abd": 0.0, "mcp_abd": 0.0,
+                                   "note": "CONDITIONAL DISPLAY ONLY: CMC and MCP abduction are not observed; shown at stated assumptions when the user enables it"},
+           "trials": [{k2: v for k2, v in t.items() if k2 != "t0"} for _, t in sorted(trials.items())]}
+    (ROOT / "web/samples/rgbhjk_handlab.json").write_text(json.dumps(out, separators=(",", ":")))
+
+
+def write_reports(o):
+    s = o["semantics"]
+    L = ["# M5: RGB-HJK source semantics (generated by `python/tools/import_rgbhjk.py`)", "",
+         f"Source: publication doi:{o['source']['doi_publication']}, data doi:{o['source']['doi_dataset']}, {o['source']['licence']}. Adapter `{o['adapter']}`, mapping `{o['mapping']}`.", "",
+         "## 1. Measured quantity", "",
+         "Publication §2.5 (owner review, M5): the **three-dimensional included angle** at a joint between the vectors to its proximal and distal "
+         "landmarks; 180° = collinear. Stored verbatim as `included_angle_3d_deg`. It is not an anatomical flexion angle at multi-axis joints.", "",
+         "| column | landmark triplet (proximal, joint, distal) | what it constrains in GOS-Hand-1 |", "|---|---|---|"]
+    for c in R.COLUMNS:
+        L.append(f"| {c} | {tuple(o['triplets'][c])} | {o['observability'][c]['observable']} |")
+    L += ["", f"Triplet status: {o['triplet_status']}. Not inferred from these data: {', '.join(o['not_inferred'])}.", "",
+          "## 2. Identifier meaning: publication vs files", "",
+          "| source | Trial_ID | Grasp_ID |", "|---|---|---|",
+          "| publication Table 5 (wording) | trial index | grasp category |",
+          f"| files | values {s['id_structure']['trial_ids']} | values {s['id_structure']['grasp_id_range'][0]}–{s['id_structure']['grasp_id_range'][1]}, "
+          f"five consecutive values per Trial_ID (consistent in every active row: {s['id_structure']['grasp_ids_per_trial_consistent']}) |", "",
+          f"- Mean posture distance between instances **within one Trial_ID: {s['posture_distance_deg']['within_trial_id']:.1f}°**; "
+          f"between the same position in different Trial_IDs: **{s['posture_distance_deg']['same_position_across_trial_ids']:.1f}°**.",
+          f"- Between-subject SD of instance means: by Trial_ID {', '.join(f'{v:.1f}' for v in s['between_instance_sd_by_trial_id_deg'].values())}°; "
+          f"by position {', '.join(f'{v:.1f}' for v in s['between_instance_sd_by_position_deg'].values())}°.",
+          f"- Raw rest rows carrying the previous Trial's Grasp_ID: {s['raw_rest_rows_with_previous_trial_grasp_id']} (running counter behaviour).", "",
+          "Mean included angle (°) per Trial_ID (all subjects):", "", "| Trial_ID | " + " | ".join(R.COLUMNS) + " |", "|---|" + "---:|" * len(R.COLUMNS)]
+    for k, v in s["mean_by_trial_id_deg"].items():
+        L.append(f"| {k} | " + " | ".join(f"{v[c]:.0f}" for c in R.COLUMNS) + " |")
+    L += ["", "Mean included angle (°) per position within a Trial_ID:", "", "| position | " + " | ".join(R.COLUMNS) + " |", "|---|" + "---:|" * len(R.COLUMNS)]
+    for k, v in s["mean_by_position_in_trial_deg"].items():
+        L.append(f"| {k} | " + " | ".join(f"{v[c]:.0f}" for c in R.COLUMNS) + " |")
+    L += ["", "**Conclusion.** " + s["conclusion"] + " The adapter therefore groups by Trial_ID (grasp block) and keeps both original IDs "
+          "verbatim; the conflict is flagged (`CONFLICT_RESOLVED_BY_DATA`) and author confirmation is requested.", "",
+          "**Grasp names.** The block signatures do not confirm the description order (e.g. block 1 lacks the uniform deep MCP+PIP flexion "
+          "expected of a power grasp; block 5 — MCP flexion with straight PIPs and an extended thumb IP — is compatible with a lateral pinch "
+          "on a book but this is not proof). Names are left UNRESOLVED; outputs use 'grasp block k'.", "",
+          "## 3. Leakage audit of the held-out splits", ""]
+    la = o["heldout_data_driven_grouping"]["leakage_audit"]
+    L += [f"- frames in both train and test (repetition split): {la['frames_in_both_train_and_test']}",
+          f"- source instances spanning more than one block: {la['instances_spanning_more_than_one_block']}",
+          f"- identical angle vectors in different instances: {la['identical_angle_vectors_across_different_instances']}",
+          f"- {la['note']}."]
+    (ROOT / "docs/reports/m5-rgbhjk-semantics.md").write_text("\n".join(L) + "\n")
+
+    m4, hb, hp, mc = o["m4_reference"], o["heldout_data_driven_grouping"], o["heldout_paper_literal_position_grouping"], o["mcp_investigation"]
+    L = ["# M5: RGB-HJK re-evaluation after the semantic audit (generated by `python/tools/import_rgbhjk.py`)", "", "> " + o["disclaimer"], "",
+         f"Adapter `{o['adapter']}` (M4 used `rgbhjk-adapter@1`, outputs kept as `*_M4_PRE_SEMANTIC_AUDIT`). Subjects {len(o['subjects'])}; "
+         f"within-hold noise σ (median over angles) {o['noise_sigma_used_deg']:.2f}°.", "",
+         "## 1. What changed and why", "",
+         "| item | M4 (PRE_SEMANTIC_AUDIT) | M5 | reason |", "|---|---|---|---|",
+         "| measured quantity | 'interior angle' hypothesis H1 (UNVERIFIED) | 3D included angle, §2.5 (CONFIRMED); originals kept verbatim | publication |",
+         "| Trial_ID / Grasp_ID | block / repetition (inferred) | same grouping, now flagged as conflicting with Table 5 wording | evidence §2 of the semantics report |",
+         "| grasp names | description order (UNVERIFIED) | not assigned | signatures do not confirm the order |",
+         "| MCP | fitted flexion with abduction 0 **and a penalty at the visualization bounds** | compared in observation space; conditional flexion only as a labelled diagnostic | bounds are UI-only; one scalar cannot give two DOF |",
+         "| thumb CMC | fitted flex/abd pair (non-identifiable) | not decomposed | insufficient observation |", "",
+         "## 2. Before / after", "", "| metric | M4 | M5 | explanation |", "|---|---|---|---|"]
+    for col, fing in FINGERS.items():
+        a = mc["mcp"][col]
+        L.append(f"| {col}: frames 'beyond 3σ' | {100 * m4['residuals'][col]['fraction_beyond_3sigma']:.1f} % (fit residual with bound penalty) | "
+                 f"{100 * a['frac_obs_beyond_3sigma_above_model_max_abd0']:.1f} % above the model's abduction-0 maximum + 3σ | "
+                 f"M4 residuals were created by the UI-bound penalty; M5 measures geometric reachability |")
+        L.append(f"| {fing}_mcp_flex: 'at visualization bound' | {100 * m4['at_visualization_bound_fraction'][f'{fing}_mcp_flex']:.0f} % | "
+                 f"{100 * a['diagnostic_vis_bound_proximity']['frac_conditional_flex_below_vis_lower']:.0f} % of conditional flexions below the UI lower bound (diagnostic) | bounds no longer act as constraints |")
+    L.append(f"| planar joints residual | ≈0 | max {o['planar_identity_check']['max_abs_residual_deg']:.2e}° | identity (180° − |q|), not validation |")
+    L.append(f"| thumb CMC identifiable | {100 * m4['identifiable_fraction']['thumb_cmc_flex']:.0f} % / {100 * m4['identifiable_fraction']['thumb_cmc_abd']:.0f} % | not decomposed | one scalar for two DOF |")
+    L.append(f"| held-out subject (LOSO) | {m4['heldout_summary']['loso_angle']['mean_rmse_deg']:.2f}° (angle space) | {hb['loso_summary']['mean']:.2f}° "
+             f"({hb['loso_summary']['min']:.2f}–{hb['loso_summary']['max']:.2f}) | M5 uses all processed frames at {5:.0f} Hz without the fit step (M4: fitted frames) |")
+    L.append(f"| held-out repetitions 4–5 | {m4['heldout_summary']['reps_angle']['mean_rmse_deg']:.2f}° | {hb['repetitions_summary']['mean']:.2f}° | same grouping; no leakage found |")
+    L.append(f"| LOSO with the paper-literal grouping (category = position in Trial) | — | {hp['loso_summary']['mean']:.2f}° | grouping that mixes grasps: much worse, consistent with the ID conflict |")
+    L += ["", "## 3. MCP discrepancy investigation (observation space)", "",
+          "| angle | model at neutral (q=0) | model max, abd 0 (at flexion) | model max, abd ±30° | observed p50 / p95 / max | obs > neutral | obs > max(abd 0) | obs > max(abd ±30°) | conditional |flexion| p05 / p50 (abd 0) |",
+          "|---|---:|---:|---:|---|---:|---:|---:|---|"]
+    for col in FINGERS:
+        a = mc["mcp"][col]
+        L.append(f"| {col} | {a['model_neutral_included_deg']:.1f}° | {a['model_max_included_abd0_deg']:.1f}° ({a['flex_at_model_max_abd0_deg']:.1f}°) | {a['model_max_included_abd_pm30_deg']:.1f}° | "
+                 f"{a['observed']['p50']:.1f} / {a['observed']['p95']:.1f} / {a['observed']['max']:.1f}° | {100 * a['frac_obs_above_model_neutral']:.1f} % | "
+                 f"{100 * a['frac_obs_above_model_max_abd0']:.1f} % | {100 * a['frac_obs_above_model_max_abd_pm30']:.1f} % | "
+                 f"{a['conditional_flex_abd0_deg']['p05']:.1f} / {a['conditional_flex_abd0_deg']['p50']:.1f}° |")
+    L += ["", "Per-subject fraction of frames above the model's abduction-0 maximum:", "", "| angle | " + " | ".join(o["subjects"]) + " |", "|---|" + "---:|" * len(o["subjects"])]
+    for col in FINGERS:
+        ps = mc["mcp"][col]["per_subject"]
+        L.append(f"| {col} | " + " | ".join(f"{100 * ps[s]['frac_above_model_max_abd0']:.1f}" for s in o["subjects"]) + " |")
+    L += ["", "Per-block fraction above the model's abduction-0 maximum:", "", "| angle | " + " | ".join(f"block {b}" for b in mc["mcp"]["Index_MCP"]["per_block"]) + " |",
+          "|---|" + "---:|" * len(mc["mcp"]["Index_MCP"]["per_block"])]
+    for col in FINGERS:
+        pb = mc["mcp"][col]["per_block"]
+        L.append(f"| {col} | " + " | ".join(f"{100 * v['frac_above_model_max_abd0']:.1f}" for v in pb.values()) + " |")
+    L += ["", mc["note"], "",
+          "**Reading.** With abduction 0 the model's MCP included angle is largest at q = 0 (the neutral configuration): flexion and extension "
+          "both tilt the proximal phalanx out of the palm plane and REDUCE the angle, so the sign of MCP flexion is not observable from this "
+          "quantity and the conditional value is reported as a magnitude. Observations above the neutral value therefore cannot be explained "
+          "by extension or by any flexion bound: they need the finger to lie closer to the wrist→MCP line than the model's neutral splay "
+          "(in-plane offset between the finger rest direction and the wrist→MCP line). Allowing MCP abduction in a ±30° diagnostic box makes "
+          "all but about 1 % of frames reachable; the remainder (≈180°, perfectly collinear) is consistent with estimator artefacts. "
+          "The effect depends strongly on the subject and the grasp block. Classification (directive §3): primarily **model neutral "
+          "configuration / splay geometry and unobserved abduction**, with a small **reference-tracking artefact** tail; not an angle-definition "
+          "or conversion error (definitions now identical on both sides) and not evidence of a physical range limit. No geometry, ROM or "
+          "visualization bound was changed.", "",
+          f"Implausible values (included angle < 30°) kept and flagged: " + ", ".join(f"{c} {100 * v:.2f} %" for c, v in o["fraction_included_angle_below_30deg"].items() if v > 0) + "."]
+    (ROOT / "docs/reports/m5-rgbhjk.md").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

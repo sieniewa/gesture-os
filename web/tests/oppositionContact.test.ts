@@ -13,7 +13,7 @@ describe("contact-v1 opposition parity", () => {
   for (const c of (fx as any).cases as any[]) {
     it(c.id, () => {
       const spec = specFor(c.variant);
-      const r = evaluatePinchV1(c.q, c.finger, spec, c.pinch_type, solverBounds(spec, c.bounds[0], c.bounds[1] ?? undefined), c.relax)!;
+      const r = evaluatePinchV1(c.q, c.finger, spec, c.pinch_type, solverBounds(spec, c.bounds[0], c.bounds[1] ?? undefined), c.relax, c.checks ?? undefined)!;
       const e = c.expected;
       expect(r.geometry).toBe("contact-v1");
       expect(r.contact_state).toBe(e.contact_state);
@@ -23,6 +23,11 @@ describe("contact-v1 opposition parity", () => {
       for (const k of ["patch_alignment_rad", "thumb_alignment_rad", "target_alignment_rad", "sideways_tilt_rad", "curl_rad"] as const)
         close(r[k] as number, e[k], 1e-6, k);
       expect(r.patch_gap_exact).toBe(e.patch_gap_exact);
+      expect(r.alignment_check_metric).toBe(e.alignment_check_metric);
+      expect(r.normal_opposition_basis).toBe(e.normal_opposition_basis);
+      close(r.normal_opposition_error_rad, e.normal_opposition_error_rad, 1e-7, "normal opposition");
+      close(r.nearest_allowed_patch_distance_m, e.nearest_allowed_patch_distance_m, 1e-9, "nearest patch distance");
+      r.normal_opposition_points_m.forEach((p, i) => p.forEach((v, k) => close(v, e.normal_opposition_points_m[i][k], 1e-9, "no point")));
       if (e.patch_gap_m === null) expect(r.patch_gap_m).toBeNull(); else close(r.patch_gap_m!, e.patch_gap_m, 1e-9, "patch gap");
       expect(r.thumb_point_in_patch).toBe(e.thumb_point_in_patch);
       expect(r.target_point_in_patch).toBe(e.target_point_in_patch);

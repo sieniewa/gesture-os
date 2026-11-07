@@ -29,13 +29,18 @@ contact-v1 active (sphere-v0 legacy, historical values reproduced), effective-ax
 reports, RGB-HJK integrated and evaluated (R1, held-out subjects and repetitions), BHaM audited with a small adapter, dataset
 registry, pilot capture instructions. Handoff: `docs/handoffs/2026-11-07-M4-real-data.md`.
 
-## M5 — Next (proposed, needs authorisation)
-1. Confirm RGB-HJK interpretations I2/I3 from the publication's methods text (or the authors); then lock the adapter.
-2. BHaM thumb-only study: functional CMC/MCP axis estimation from marker clusters on the RoM_Th_* tasks, compared with the
-   effective-axis parameters; obtain/estimate marker and IK uncertainty before any R2 claim.
-3. Phase-A self-recorded pilot (developer only): pipeline, calibration usability, session-to-session repeatability (R1).
-4. Decide the MCP reachability gap found in RGB-HJK (observed MCP interior angles beyond the model's visualization bounds /
-   palm geometry) — bounds vs geometry vs estimator artefact.
+## M5 — Trustworthy real-data interpretation, first thumb validation ✅ (branch `m5-real-data-semantics`; Phase-A recording pending)
+RGB-HJK semantics corrected (included angles, ID conflict documented, M4 outputs kept as PRE_SEMANTIC_AUDIT), MCP gap
+reassessed in observation space, contact-v1 normal-opposition metric (revision 6), BHaM functional thumb-axis study on B002
+with C/Beff/Eeff and CMC model comparison, Phase-A capture tooling. Handoff: `docs/handoffs/2026-11-07-M5-real-data-semantics.md`.
+
+## M6 — Next (proposed, needs authorisation)
+1. Phase-A recording by the developer (two sessions), processed with `tools/process_capture.py` (R1).
+2. BHaM thumb study across participants (needs an approved credential path for the Kaggle range reads); participant
+   variation of functional axes and CMC coupling; marker-uncertainty model (static-trial repeatability, cluster RMS).
+3. Decide whether effective hinge axes with non-parallel MCP/IP and inclined hinges become the default experimental
+   thumb (evidence so far: one participant).
+4. Author confirmation of RGB-HJK Trial_ID/Grasp_ID semantics and grasp names.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

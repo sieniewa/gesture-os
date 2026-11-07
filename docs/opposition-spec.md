@@ -174,3 +174,51 @@ contact-v1:
 - with extension, Bc/Ec index/middle and Ec ring reach allowed contact;
 - tip is feasible for all Ec fingers and for Bc middle;
 - lateral is wrong surface for both variants.
+
+## 10. Revision 6 (M5): contact-v1 angular compatibility = `contact-v1/normal-opposition@1`
+
+**Approved definition (owner, M5).** For allowed contact patches with outward unit normals `n_thumb`, `n_target` in the
+same Euclidean frame:
+
+```
+alignment_error = acos(clamp(-dot(n_thumb, n_target), -1, 1))        0° = exactly opposed
+```
+
+**Where the normals are evaluated** (`opposition_contact.normal_opposition`, TS `oppositionContact.ts`):
+
+| basis | condition | points | normals |
+|---|---|---|---|
+| `capsule_contact` | both exact capsule contact points lie on their allowed patches | the exact capsule contact points | outward surface normals there: +d (thumb), −d (target) |
+| `nearest_allowed_patch_points` | otherwise | nearest points of the two allowed patches: alternating **exact** projections onto each patch, starting from the best pair of the deterministic sample grids (a local minimum) | side patch: radial direction; cap patch: (p − B)/r (curved-surface normal) |
+
+In the second case the angle is reported as **potential contact compatibility, not proof of contact**
+(`normal_opposition_note`).
+
+**Consequence (stated explicitly).** For touching or interpenetrating capsules whose exact contact points lie on both
+patches, the outward normals are +d and −d, so the error is 0 by construction. The metric therefore discriminates only
+configurations whose closest points leave the allowed patches. It is kept separate from the other quantities:
+
+- gap/penetration: `permitted_bone_gap_m`, `whole_capsule_gap_m`;
+- patch membership: `contact_on_permitted_patches`;
+- sideways tilt;
+- collisions;
+- contact location and provenance;
+- the revision-5 patch-centre offset, `contact-v1/patch-centre-offset@1`, now a diagnostic.
+
+**Thresholds.** 30° pulp, 45° tip and 40° lateral are provisional diagnostic placeholders **for this metric only**. They
+are not equivalent to the sphere-v0 normal-mismatch/facing metrics.
+
+**Versioning.** `spec/opposition.json` → `checks_contact_v1.alignment_check_metric = "contact-v1/normal-opposition@1"`
+(revision 6). The revision-5 check set is reproduced with
+`checks={"alignment_check": {"metric": "contact-v1/patch-centre-offset@1"}}`. `tools/m4_contact_migration.py` pins it,
+and the stored M4 values reproduce exactly (34/34 rows).
+
+**Tests** (`python/tests/test_opposition_contact.py`, 5 new):
+- zero error at in-patch contact;
+- off-patch case against a dense exact search (agreement within 0.1 mm, points verified to lie on their patches, unit
+  normals);
+- cap normals equal (p − B)/r and respect the cone;
+- projection exactness against dense samples;
+- metric IDs and revision-5 reproduction.
+
+Browser parity: 41 cases, 29 of them off-patch (`spec/fixtures/opposition_contact_cases.json`).

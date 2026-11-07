@@ -109,6 +109,11 @@ def validate(d: dict) -> list[str]:
                     e.append(f"{fp}.derived_angles.{j} must be a finite number (omit unobserved values; never fill in)")
                 elif j not in (d.get("derived_angle_definitions") or {}):
                     e.append(f"{fp}.derived_angles.{j} has no entry in derived_angle_definitions")
+            for j, v in (f.get("derived_angle_valid") or {}).items():
+                if not isinstance(v, bool):
+                    e.append(f"{fp}.derived_angle_valid.{j} must be a boolean")
+                elif v != (j in (f.get("derived_angles") or {})):
+                    e.append(f"{fp}.derived_angle_valid.{j} disagrees with the presence of derived_angles.{j}")
             ct = f.get("contact")
             if ct:
                 if ct.get("type") not in CONTACT_TYPES or ct.get("method") not in CONTACT_METHODS:

@@ -21,6 +21,8 @@ import m3a_study as M3  # noqa: E402
 from gesture_os.opposition import PARAMS, evaluate_pinch, solve_pinch_constrained, solver_bounds  # noqa: E402
 
 QUICK = "--quick" in sys.argv
+# M5: opposition revision 6 changed the contact-v1 angular check; this historical (M4, revision 5) tool pins the old one.
+REV5 = {"alignment_check": {"metric": "contact-v1/patch-centre-offset@1"}}
 SEEDS = [0] if QUICK else [0, 1, 2]
 BUDGET = 1200 if QUICK else 3000
 CONDS = ["baseline", "ext_modest_b", "ext_stress", "type_tip", "type_lateral"]
@@ -68,7 +70,7 @@ def historical_and_rescored():
                         and old["checks"] == b["metrics"]["checks"]
                         and abs(old["surface_separation_m"] - b["metrics"]["surface_separation_m"]) < 1e-12)
                 mismatches += not same
-                new = evaluate_pinch(m, b["q"], f, pinch_type=pt, bounds=bnd)
+                new = evaluate_pinch(m, b["q"], f, pinch_type=pt, bounds=bnd, checks=REV5)
                 out.append({"condition": cid, "variant": v, "finger": f, "pinch_type": pt,
                             "historical_sphere_v0": {"passes": b["metrics"]["passes_provisional_checks"],
                                                      "passing_starts": res["passing_starts"], "n_starts": res["n_starts"],
@@ -86,8 +88,8 @@ def job(args):
     pt = c.get("pinch_type", "pulp")
     bnd = solver_bounds(m, "visualization", c.get("thumb_lower_deg"))
     t0 = time.time()
-    r = solve_pinch_constrained(m, f, pinch_type=pt, bounds=bnd, seed=seed, max_evals=BUDGET)
-    e = evaluate_pinch(m, r["q"], f, pinch_type=pt, bounds=bnd)
+    r = solve_pinch_constrained(m, f, pinch_type=pt, bounds=bnd, seed=seed, max_evals=BUDGET, checks=REV5)
+    e = evaluate_pinch(m, r["q"], f, pinch_type=pt, bounds=bnd, checks=REV5)
     assert r["feasible"] == e["passes_provisional_checks"]
     return {"variant": v, "condition": cid, "finger": f, "seed": seed, "q": r["q"], "feasible": r["feasible"],
             "violations": r["violations"], "evaluations": r["evaluations"], "termination": r["termination"],

@@ -1,43 +1,42 @@
-// Real external data sample (RGB-HJK, R1): the browser FK of each fitted pose reproduces the Python model-predicted
-// interior angles (cross-language observation-model parity), unobserved DIP joints stay null (fingertips not drawn),
-// and no joint angle is invented.
+// RGB-HJK Hand Lab sample (M5, adapter v2, R1): browser FK reproduces the observed INCLUDED angles where the model
+// can (planar joints exactly; MCP under the labelled conditional assumption), unobservable joints stay null by default,
+// and fingertips are never drawn.
 import { describe, it, expect } from "vitest";
 import sample from "../samples/rgbhjk_handlab.json";
-import { forward, JointValues } from "../src/core/kinematics";
-import { SPEC } from "../src/core/spec";
+import { forward } from "../src/core/kinematics";
 import { dot, norm, sub, Vec3 } from "../src/core/math";
+import { realPose } from "../src/ui/RealDataPanel";
 
 const H = sample as any;
-const DEF: Record<string, [number, number, number]> = {
-  Thumb_CMC: [0, 1, 2], Thumb_MCP: [1, 2, 3], Thumb_IP: [2, 3, 4], Index_MCP: [0, 5, 6], Index_PIP: [5, 6, 7],
-  Middle_MCP: [0, 9, 10], Middle_PIP: [9, 10, 11], Ring_MCP: [0, 13, 14], Ring_PIP: [13, 14, 15], Little_MCP: [0, 17, 18], Little_PIP: [17, 18, 19],
-};
-const interior = (L: (Vec3 | null)[], [a, b, c]: [number, number, number]) => {
+const incl = (L: (Vec3 | null)[], [a, b, c]: number[]) => {
   const u = sub(L[a]!, L[b]!), v = sub(L[c]!, L[b]!);
   return Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (norm(u) * norm(v))))) * 180 / Math.PI;
 };
+const PLANAR = ["Thumb_MCP", "Thumb_IP", "Index_PIP", "Middle_PIP", "Ring_PIP", "Little_PIP"];
+const MCP: Record<string, string> = { Index_MCP: "index", Middle_MCP: "middle", Ring_MCP: "ring", Little_MCP: "pinky" };
 
-describe("RGB-HJK Hand Lab sample", () => {
-  it("is labelled R1 with its interpretation status", () => {
+describe("RGB-HJK Hand Lab sample (adapter v2)", () => {
+  it("declares quantity, R1 and the unresolved/conflict statuses", () => {
+    expect(H.adapter).toBe("rgbhjk-adapter@2");
+    expect(H.quantity).toBe("included_angle_3d_deg");
     expect(H.evidence_level).toBe("R1");
-    expect(H.source.licence).toBe("CC BY 4.0");
-    expect(H.interpretation.I2_block_to_grasp.status).toBe("UNVERIFIED");
-    expect(H.unobserved_joints).toEqual(expect.arrayContaining(["index_dip_flex", "pinky_dip_flex"]));
+    expect(H.interpretation.I1_ids.status).toBe("CONFLICT_RESOLVED_BY_DATA");
+    expect(H.interpretation.I2_block_names.status).toBe("UNRESOLVED");
+    expect(H.not_inferred).toEqual(expect.arrayContaining(["thumb_cmc_flex", "thumb_cmc_abd", "index_mcp_abd", "index_dip_flex"]));
   });
   for (const t of H.trials as any[]) {
-    it(`block ${t.block}: browser FK reproduces predicted angles; fingertips not drawn`, () => {
+    it(`${t.label}: default pose infers nothing; conditional pose reproduces included angles`, () => {
       for (const f of t.frames.filter((_: any, i: number) => i % 4 === 0)) {
-        const q: JointValues = {};
-        for (const j of SPEC.joints) q[j.name] = j.name.startsWith("wrist") ? 0 : null;
-        Object.assign(q, H.assumed, f.q);
-        for (const j of H.unobserved_joints) q[j] = null;
-        const L = forward(q, "right").landmarks;
-        for (const tip of [8, 12, 16, 20]) expect(L[tip]).toBeNull();          // DIP unobserved -> tip invalid
-        expect(L[4]).not.toBeNull();                                              // thumb fully observed
-        for (const [c, def] of Object.entries(DEF)) {
-          if (!(c in f.observed_deg)) continue;
-          const predicted = f.observed_deg[c] + f.residual_deg[c];               // python: residual = model - observed
-          expect(Math.abs(interior(L, def) - predicted), c).toBeLessThan(0.02);   // sample rounded to 0.01 deg
+        const L0 = forward(realPose(f, false), "right").landmarks;
+        for (const i of [2, 3, 4, 6, 7, 8, 10, 12, 16, 20]) expect(L0[i]).toBeNull();   // CMC/MCP not decomposed
+        const L = forward(realPose(f, true), "right").landmarks;
+        for (const tip of [8, 12, 16, 20]) expect(L[tip]).toBeNull();                    // DIP never drawn
+        const drawn = (c: string) => H.triplets[c].every((i: number) => L[i] !== null);   // null MCP (unreachable) hides that finger
+        for (const c of PLANAR) if (c in f.observed_deg && drawn(c)) expect(Math.abs(incl(L, H.triplets[c]) - f.observed_deg[c]), c).toBeLessThan(1e-3);   // sample q rounded to 1e-5 rad
+        for (const [c, fing] of Object.entries(MCP)) {
+          const q = f.conditional_mcp_flex_abd0[`${fing}_mcp_flex`];
+          if (q === null || !(c in f.observed_deg)) continue;
+          expect(Math.abs(incl(L, H.triplets[c]) - f.observed_deg[c]), c).toBeLessThan(0.02);   // grid-interpolated root
         }
       }
     });
