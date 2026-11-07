@@ -1,4 +1,4 @@
-import { SPEC, VIS_BOUNDS, LEGACY_IDS } from "../core/spec";
+import { SPEC, HandSpec, visBounds } from "../core/spec";
 import type { JointValues } from "../core/kinematics";
 import type { JointStatus } from "../core/schema";
 import { RAD2DEG, jointLabel } from "../core/format";
@@ -14,20 +14,21 @@ interface Props {
   q: JointValues; driven: boolean; units: Units; setUnits: (u: Units) => void; setJoint: (n: string, v: number) => void;
   applyPreset: (p: string) => void; handMode: HandMode; setHandMode: (h: HandMode) => void;
   wristEnabled: boolean; setWristEnabled: (b: boolean) => void; onReset: () => void; onNeutral: () => void;
-  status?: Record<string, JointStatus>; onCopyFrame: () => void; onCloseDataset: () => void;
+  status?: Record<string, JointStatus>; onCopyFrame: () => void; onCloseDataset: () => void; spec?: HandSpec;
 }
 
-function JointRow({ name, value, units, disabled, onChange, status }: {
+function JointRow({ name, value, units, disabled, onChange, status, bounds, legacyId, experimental }: {
   name: string; value: number | null | undefined; units: Units; disabled: boolean; onChange: (v: number) => void; status?: JointStatus;
+  bounds: [number, number]; legacyId: string; experimental?: boolean;
 }) {
-  const [lo, hi] = VIS_BOUNDS[name];
+  const [lo, hi] = bounds;
   const f = units === "deg" ? RAD2DEG : 1;
   const missing = value === null || value === undefined || Number.isNaN(value);
   const st: JointStatus = missing ? "unavailable" : status ?? "measured";
   const step = units === "deg" ? 0.5 : 0.005;
   return (
     <div className={`joint-row ${missing ? "is-missing" : ""}`}>
-      <label htmlFor={`j-${name}`} className="joint-name" title={`${LEGACY_IDS[name]} · ${name}`}><span className="qid mono">{LEGACY_IDS[name]}</span>{jointLabel(name)}</label>
+      <label htmlFor={`j-${name}`} className={`joint-name ${experimental ? "exp" : ""}`} title={`${legacyId} · ${name}${experimental ? " · EXPERIMENTAL" : ""}`}><span className="qid mono">{legacyId}</span>{jointLabel(name)}</label>
       <input
         id={`j-${name}`} type="range" min={lo * f} max={hi * f} step={step} disabled={disabled || missing}
         value={missing ? (lo * f + hi * f) / 2 : (value as number) * f}
@@ -48,6 +49,8 @@ function JointRow({ name, value, units, disabled, onChange, status }: {
 }
 
 export function PosePanel(p: Props) {
+  const spec = p.spec ?? SPEC;
+  const vb = visBounds(spec);
   return (
     <div className="panel-inner">
       <section className="section">
@@ -60,6 +63,7 @@ export function PosePanel(p: Props) {
           ))}
         </div>
         <div className="preset-grid">
+          {spec.variant && <div className="variant-chip" title={spec.variant.status}>Experimental variant {spec.variant.variant_id}: {spec.variant.label}</div>}
           {PRESETS.map((n) => (
             <button key={n} className="btn" disabled={p.driven} onClick={() => p.applyPreset(n)}>{n[0].toUpperCase() + n.slice(1)}</button>
           ))}
@@ -86,9 +90,10 @@ export function PosePanel(p: Props) {
       {GROUPS.map((g) => (
         <section className="section" key={g.id}>
           <div className="section-head"><h3>{g.title}</h3></div>
-          {SPEC.joints.filter((j) => j.group === g.id).map((j) => (
+          {spec.joints.filter((j) => j.group === g.id).map((j) => (
             <JointRow key={j.name} name={j.name} value={p.q[j.name]} units={p.units} disabled={p.driven}
-              onChange={(v) => p.setJoint(j.name, v)} status={p.status?.[j.name]} />
+              onChange={(v) => p.setJoint(j.name, v)} status={p.status?.[j.name]}
+              bounds={vb[j.name]} legacyId={j.legacy_id} experimental={j.experimental} />
           ))}
         </section>
       ))}
@@ -101,9 +106,9 @@ export function PosePanel(p: Props) {
             <span>{p.wristEnabled ? "on" : "off"}</span>
           </label>
         </div>
-        {p.wristEnabled ? SPEC.joints.filter((j) => j.group === "wrist").map((j) => (
+        {p.wristEnabled ? spec.joints.filter((j) => j.group === "wrist").map((j) => (
           <JointRow key={j.name} name={j.name} value={p.q[j.name] ?? 0} units={p.units} disabled={p.driven}
-            onChange={(v) => p.setJoint(j.name, v)} status={p.status?.[j.name]} />
+            onChange={(v) => p.setJoint(j.name, v)} status={p.status?.[j.name]} bounds={vb[j.name]} legacyId={j.legacy_id} />
         )) : <p className="hint">Off: palm frame = forearm frame. Wrist joints are not modelled.</p>}
       </section>
     </div>

@@ -211,3 +211,38 @@ def test_root_transform(model):
     a = model.forward(model.preset("pinch"))
     b = model.forward(model.preset("pinch"), root=root)
     assert np.allclose(b.landmarks, (rot("y", 0.8) @ a.landmarks.T).T + root["position"], atol=1e-14)
+
+
+# ---------------------------------------------------------------- M2 legacy regression (verified v0.2 values)
+@pytest.mark.parametrize("finger,splay", [("index", -0.100), ("middle", -0.025), ("ring", 0.040), ("pinky", 0.120)])
+def test_legacy_natural_splay_restored(model, finger, splay):
+    base = {"index": 5, "middle": 9, "ring": 13, "pinky": 17}[finger]
+    L = model.forward(model.preset("neutral")).landmarks
+    d = L[base + 3] - L[base]
+    d /= np.linalg.norm(d)
+    # legacy Rz_legacy(s) @ +Y in the palm plane = (-sin s, cos s, 0); negative splay points radially (+X)
+    assert np.allclose(d, [-math.sin(splay), math.cos(splay), 0.0], atol=1e-12)
+    assert math.atan2(-d[0], d[1]) == pytest.approx(splay, abs=1e-12)
+
+
+@pytest.mark.parametrize("hand", ["right", "left"])
+def test_zero_pose_thumb_mcp_radial_and_distal_of_cmc(model, hand):
+    L = model.forward(model.preset("neutral"), hand).landmarks
+    radial = 1.0 if hand == "right" else -1.0     # world +X is radial only for the right hand
+    v = L[2] - L[1]
+    assert v[0] * radial > 0.02 and v[1] > 0.01
+
+
+@pytest.mark.parametrize("hand", ["right", "left"])
+def test_thumb_cmc_flexion_toward_little_finger_each_hand(model, hand):
+    L0 = model.forward(model.preset("neutral"), hand).landmarks
+    L = model.forward(neutral(model, thumb_cmc_flex=0.6), hand).landmarks
+    to_little = L0[17] - L0[5]                       # index MCP -> little MCP: ulnar direction of that hand
+    assert np.dot(L[4] - L0[4], to_little) > 0
+
+
+@pytest.mark.parametrize("hand", ["right", "left"])
+def test_thumb_cmc_abduction_palmar_each_hand(model, hand):
+    L0 = model.forward(model.preset("neutral"), hand).landmarks
+    L = model.forward(neutral(model, thumb_cmc_abd=0.6), hand).landmarks
+    assert L[4][2] - L0[4][2] > 0.03                 # +Z palmar for both hands (reflection only flips X)

@@ -1,7 +1,7 @@
 {
  "schema": "gesture-os/hand-model@1",
  "model_id": "gos-handlab-kinematic",
- "model_version": "0.4.0",
+ "model_version": "0.4.1",
  "status": "GOS-Hand-1 simplified 20+2 DOF baseline. Segment lengths and base positions are LEGACY v0.2 SDK defaults (coordinate-converted, uncalibrated, NOT anatomically approved). Anatomical ROM and calibrated thumb CMC axes are UNDECIDED. Finger rest splay directions are v0.3 reconstructions.",
  "units": {
   "length": "m",
@@ -454,9 +454,9 @@
     0.0
    ],
    "rest_y": [
-    0.1,
-    1,
-    0
+    0.099833416646828,
+    0.995004165278026,
+    0.0
    ],
    "rest_z_hint": [
     0,
@@ -502,7 +502,8 @@
      "length": 0.02,
      "landmark": 8
     }
-   ]
+   ],
+   "legacy_natural_splay_rad": -0.1
   },
   {
    "name": "middle",
@@ -513,9 +514,9 @@
     0.0
    ],
    "rest_y": [
-    0.0,
-    1,
-    0
+    0.024997395914712,
+    0.999687516275703,
+    0.0
    ],
    "rest_z_hint": [
     0,
@@ -561,7 +562,8 @@
      "length": 0.021,
      "landmark": 12
     }
-   ]
+   ],
+   "legacy_natural_splay_rad": -0.025
   },
   {
    "name": "ring",
@@ -572,9 +574,9 @@
     0.0
    ],
    "rest_y": [
-    -0.08,
-    1,
-    0
+    -0.039989334186634,
+    0.999200106660978,
+    0.0
    ],
    "rest_z_hint": [
     0,
@@ -620,7 +622,8 @@
      "length": 0.02,
      "landmark": 16
     }
-   ]
+   ],
+   "legacy_natural_splay_rad": 0.04
   },
   {
    "name": "pinky",
@@ -631,9 +634,9 @@
     0.0
    ],
    "rest_y": [
-    -0.18,
-    1,
-    0
+    -0.119712207288919,
+    0.992808635853866,
+    0.0
    ],
    "rest_z_hint": [
     0,
@@ -679,7 +682,8 @@
      "length": 0.018,
      "landmark": 20
     }
-   ]
+   ],
+   "legacy_natural_splay_rad": 0.12
   }
  ],
  "skeleton_edges": [
@@ -932,8 +936,8 @@
  "geometry_source": {
   "segment_lengths": "legacy v0.2 SDK defaults (uncalibrated)",
   "base_positions": "legacy v0.2 defaults converted to wrist-origin/+Z-palmar (origin shift 0.060 m, dorsal->palmar sign flip) by ChatGPT; not re-measured",
-  "finger_rest_directions": "v0.3 reconstruction (legacy values not supplied)",
-  "thumb_rest_direction": "legacy (0.030, 0.021, 0.000) m, assumed X unchanged by conversion"
+  "finger_rest_directions": "LEGACY v0.2 Geometry.natural_splay_rad (index -0.100, middle -0.025, ring +0.040, little +0.120 rad; verified by ChatGPT from v0.2 source). Legacy R = Rz_legacy(splay + abd) @ Rx(-flex) in +Z-dorsal frame; rest direction in palm plane = (-sin s, cos s, 0). Illustrative, not measured.",
+  "thumb_rest_direction": "LEGACY v0.2 thumb_base_direction_m (0.030, 0.021, 0.000): radial and distal; X sign unchanged by the dorsal->palmar Z flip (verified by ChatGPT)."
  },
  "handedness": {
   "canonical": "right",

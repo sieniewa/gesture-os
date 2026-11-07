@@ -15,7 +15,9 @@ export interface ViewOptions {
   showIndices: boolean; showNames: boolean; showWorldAxes: boolean; showGrid: boolean;
   showPalmFrame: boolean; showRingFrame: boolean; showJointFrames: boolean; trajectory: TrajectoryMode;
 }
-interface Props { hands: HandDraw[]; options: ViewOptions; trailResetKey: number; viewResetKey: number; onDropFile?: (f: File) => void }
+/** Generic geometric annotations (e.g. pad centres and normals). Renderer stays sensor-agnostic. */
+export interface Annotation { p: Vec3; dir?: Vec3; length?: number; color: string; radius?: number }
+interface Props { hands: HandDraw[]; options: ViewOptions; trailResetKey: number; viewResetKey: number; onDropFile?: (f: File) => void; annotations?: Annotation[] }
 
 const FINGER_OF: number[] = [0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5];
 const FINGER_COLORS = ["#c8ccd2", "#d2b07c", "#8fb0d4", "#9cc29a", "#bd9cc4", "#d49a8e"];
@@ -173,7 +175,8 @@ class HandRig {
   }
 }
 
-export function Viewport({ hands, options, trailResetKey, viewResetKey, onDropFile }: Props) {
+export function Viewport({ hands, options, trailResetKey, viewResetKey, onDropFile, annotations }: Props) {
+  const annoGroup = useRef<THREE.Group | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const ctx = useRef<{
     scene: THREE.Scene; camera: THREE.PerspectiveCamera; controls: OrbitControls; rigs: Map<string, HandRig>;
@@ -237,6 +240,8 @@ export function Viewport({ hands, options, trailResetKey, viewResetKey, onDropFi
     const loop = () => { controls.update(); render(); raf = requestAnimationFrame(loop); };
     loop();
     ctx.current = { scene, camera, controls, rigs: new Map(), grid, axes, render };
+    annoGroup.current = new THREE.Group();
+    scene.add(annoGroup.current);
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); controls.dispose(); renderer.dispose();
       el.removeChild(renderer.domElement); el.removeChild(labels.domElement); ctx.current = null;
@@ -270,6 +275,27 @@ export function Viewport({ hands, options, trailResetKey, viewResetKey, onDropFi
     c.grid.visible = options.showGrid;
     c.axes.visible = options.showWorldAxes;
   }, [hands, options]);
+
+  useEffect(() => {
+    const g = annoGroup.current;
+    if (!g) return;
+    for (const c of [...g.children]) {
+      g.remove(c);
+      c.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose?.(); });
+    }
+    for (const a of annotations ?? []) {
+      const sph = new THREE.Mesh(new THREE.SphereGeometry(a.radius ?? 0.0022, 14, 10), new THREE.MeshBasicMaterial({ color: a.color, depthTest: false }));
+      sph.position.set(a.p[0], a.p[1], a.p[2]);
+      sph.renderOrder = 6;
+      g.add(sph);
+      if (a.dir) {
+        const arrow = new THREE.ArrowHelper(new THREE.Vector3(...a.dir).normalize(), new THREE.Vector3(...a.p), a.length ?? 0.02, a.color, 0.005, 0.003);
+        (arrow.line.material as THREE.Material).depthTest = false; (arrow.cone.material as THREE.Material).depthTest = false;
+        arrow.renderOrder = 6;
+        g.add(arrow);
+      }
+    }
+  }, [annotations]);
 
   return (
     <div

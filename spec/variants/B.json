@@ -1,0 +1,67 @@
+{
+ "schema": "gesture-os/hand-model-variant@1",
+ "variant_id": "B",
+ "label": "4-DOF, revised axes and neutral orientation",
+ "status": "EXPERIMENTAL - not part of the approved 20-DOF GOS-Hand-1 baseline; not validated anatomy",
+ "base_model_version": "0.4.1",
+ "description": "Same 4 DOFs and legacy lengths; neutral metacarpal elevation, fixed axial pronation offset and MCP/IP hinge tilt chosen by grid sweep (best total objective over the four fingers). Uncalibrated.",
+ "parameters": {
+  "neutral_elevation_rad": 0.0,
+  "pronation_offset_rad": 1.0471975511965976,
+  "mcp_ip_hinge_tilt_rad": 0.0
+ },
+ "chain_overrides": {
+  "thumb": {
+   "rest_y": [
+    0.81923192051904,
+    0.573462344363328,
+    0.0
+   ],
+   "rest_z_hint": [
+    0.496632958332422,
+    -0.709475654760603,
+    0.5
+   ],
+   "links": [
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_cmc_flex",
+       "sign": 1
+      },
+      {
+       "axis": "x",
+       "joint": "thumb_cmc_abd",
+       "sign": 1
+      }
+     ],
+     "length": 0.036,
+     "landmark": 2
+    },
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_mcp_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.027,
+     "landmark": 3
+    },
+    {
+     "rotations": [
+      {
+       "axis": "z",
+       "joint": "thumb_ip_flex",
+       "sign": 1
+      }
+     ],
+     "length": 0.026,
+     "landmark": 4
+    }
+   ]
+  }
+ }
+}

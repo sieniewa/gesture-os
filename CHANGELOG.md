@@ -2,6 +2,28 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [0.4.1] — 2026-11-07 — M2: thumb opposition study, metric naming, legacy splay
+Implements "M1 Architecture Review and M2 Directives" (ChatGPT). Canonical 20-DOF ordering unchanged.
+
+### Changed
+- Finger rest directions restored to the verified legacy `natural_splay_rad` values (−0.100 / −0.025 / +0.040 / +0.120 rad).
+- `gos-bench-1-proposed-v1` → **`gos-bench-1-v1`** (approved). Report identifiers: `mpjpe_root_relative_mm` (primary),
+  `mpjpe_rigid_aligned_mm` (new diagnostic, no scale), `pa_mpjpe_similarity_mm` (renamed diagnostic, with scale); other v1
+  length fields now `_mm`. Sequences declaring different model ids are rejected as frame-incompatible.
+- FK results carry explicit `chirality` (`right-handed` / `left-handed-reflected`).
+- FK caches each chain's constant rest basis (bit-identical results, ~2× faster).
+
+### Added
+- General rotation entries (offset + coupled terms) in both interpreters; experimental variant overlays (`spec/variants/`).
+- Variants A–D (+ exploratory E) for the thumb opposition study; pinch-quality metrics (`gesture_os/opposition.py`,
+  `web/src/core/opposition.ts`): pad gap, pad opposition/facing angles, curl/hook, capsule self-intersection,
+  visualization-bound margin, contact sensitivity; provisional rubric (`spec/opposition.json`).
+- `python/tools/thumb_study.py`, `web/samples/opposition_study.json`, `docs/reports/m2-thumb-opposition.md`.
+- Browser **Opposition** tab: variant/finger selection, solved postures, live rubric, pad-normal markers, comparison table.
+- `legacy/README.md` (archive location for the v0.2 source; ZIP pending).
+- Regression tests: legacy splay, thumb MCP radial+distal of CMC at zero pose, thumb flexion/abduction meaning on both hands,
+  rigid vs similarity alignment, missing wrist reference, too few points to align, variant parity, opposition-metric parity.
+
 ## [0.4.0] — 2026-11-07 — M1: GOS-Hand-1 baseline migration
 Implements "Architecture Clarifications for Claude Code M0" (ChatGPT). Status of each item: `docs/DECISIONS.md`.
 

@@ -3,7 +3,7 @@ import { FINGER_JOINTS, JOINT_NAMES, TIPS, LANDMARK_NAMES } from "../core/spec";
 import type { Loaded } from "../core/schema";
 import { statusOf } from "../core/schema";
 import type { FrameMetrics, SequenceEvaluation } from "../core/metrics";
-import { fmtDeg, fmtMm, fmtRad, fmtS } from "../core/format";
+import { fmtDeg, fmtMm, fmtMmV, fmtRad, fmtS } from "../core/format";
 import type { Units } from "./App";
 
 interface Props {
@@ -23,7 +23,7 @@ function Sparkline({ evaluation, frame, onSeek }: { evaluation: SequenceEvaluati
     const g = c.getContext("2d")!;
     g.scale(dpr, dpr);
     g.clearRect(0, 0, w, h);
-    const vals = evaluation.per_frame.map((f) => (f.v1_excluded ? null : f.v1_mpjpe_m ?? null));
+    const vals = evaluation.per_frame.map((f) => (f.v1_excluded || f.v1_mpjpe_root_relative_mm == null ? null : f.v1_mpjpe_root_relative_mm / 1000));
     const max = Math.max(1e-6, ...vals.filter((v): v is number => v !== null));
     const n = vals.length;
     const x = (i: number) => (n <= 1 ? 0 : (i / (n - 1)) * (w - 2) + 1);
@@ -143,29 +143,30 @@ export function DatasetPanel(p: Props) {
               <div className="metric-caption">Current frame</div>
               {p.current === "excluded" ? <div className="notice">Frame excluded: tracking marked invalid.</div> : p.current && (
                 <div className="metrics">
-                  <Metric label="MPJPE 1–20" value={fmtMm(p.current.v1.mpjpe_m, 2)} unit="mm" n={`n=${p.current.v1.n_pairs}`} />
+                  <Metric label="MPJPE 1–20" value={fmtMmV(p.current.v1.mpjpe_root_relative_mm, 2)} unit="mm" n={`n=${p.current.v1.n_pairs}`} />
                   <Metric label="Fingertip" value={fmtMm(p.current.fingertip_error_m, 2)} unit="mm" n={`n=${p.current.n_fingertips}`} />
                   <Metric label="Joint MAE" value={ang(p.current.joint_mae_rad)} unit={angU} n={`n=${p.current.n_joints}`} />
                 </div>
               )}
 
-              <div className="metric-group-title"><span className="metric-caption">Session · GOS-Bench-1 v1</span><span className="badge-proposed" title={v1.status}>proposed</span></div>
+              <div className="metric-group-title"><span className="metric-caption">Session · GOS-Bench-1 v1</span><span className="badge-approved" title={v1.status}>approved</span></div>
               <div className="metrics">
-                <Metric label="MPJPE" value={fmtMm(v1.mpjpe_m, 2)} unit="mm" n={`${c.frames_scored} frames`} />
-                <Metric label="Fingertip" value={fmtMm(v1.fingertip_error_m, 2)} unit="mm" />
+                <Metric label="MPJPE root-rel." value={fmtMmV(v1.mpjpe_root_relative_mm, 2)} unit="mm" n={`${c.frames_scored} frames`} />
+                <Metric label="Fingertip" value={fmtMmV(v1.fingertip_error_mm, 2)} unit="mm" />
                 <Metric label="Joint MAE" value={ang(v1.joint_mae_rad)} unit={angU} n={`n=${c.joint_pairs}`} />
               </div>
               <table className="metric-table mono">
                 <tbody>
-                  <tr><td className="lbl">MPJPE pooled · median · P95</td><td>{fmtMm(v1.mpjpe_pooled_m, 2)} · {fmtMm(v1.mpjpe_median_m, 2)} · {fmtMm(v1.mpjpe_p95_m, 2)} mm</td></tr>
+                  <tr><td className="lbl">MPJPE pooled · median · P95</td><td>{fmtMmV(v1.mpjpe_root_relative_pooled_mm, 2)} · {fmtMmV(v1.mpjpe_root_relative_median_mm, 2)} · {fmtMmV(v1.mpjpe_root_relative_p95_mm, 2)} mm</td></tr>
                   <tr><td className="lbl">Coverage landmarks · joints</td><td>{pct(v1.coverage_landmarks)} · {pct(v1.coverage_joints)}</td></tr>
                   <tr><td className="lbl">PCK@5/10/20/25 mm (cond.)</td><td>{["5", "10", "20", "25"].map((t) => pct(v1.pck_conditional[t])).join(" ")}</td></tr>
                   <tr><td className="lbl">PCK@5/10/20/25 mm (end-to-end)</td><td>{["5", "10", "20", "25"].map((t) => pct(v1.pck_end_to_end[t])).join(" ")}</td></tr>
                   <tr><td className="lbl">PCK-AUC 0–50 mm cond. · e2e</td><td>{v1.pck_auc_conditional?.toFixed(3) ?? "—"} · {v1.pck_auc_end_to_end?.toFixed(3) ?? "—"}</td></tr>
-                  <tr><td className="lbl">Fingertip T · I · M · R · L</td><td>{["thumb", "index", "middle", "ring", "pinky"].map((n) => fmtMm(v1.fingertip_error_per_finger_m[n], 1)).join(" · ")} mm</td></tr>
-                  <tr><td className="lbl">Thumb opposition I · M · R · L</td><td>{["index", "middle", "ring", "pinky"].map((n) => fmtMm(v1.thumb_opposition_err_m[n], 1)).join(" · ")} mm</td></tr>
-                  <tr><td className="lbl">PA-MPJPE <span className="badge-diag">diagnostic</span></td><td>{fmtMm(v1.pa_mpjpe_m_diagnostic, 2)} mm</td></tr>
-                  <tr><td className="lbl">Bone-length std (max)</td><td>{fmtMm(v1.bone_length_std_max_m, 3)} mm</td></tr>
+                  <tr><td className="lbl">Fingertip T · I · M · R · L</td><td>{["thumb", "index", "middle", "ring", "pinky"].map((n) => fmtMmV(v1.fingertip_error_per_finger_mm[n], 1)).join(" · ")} mm</td></tr>
+                  <tr><td className="lbl">Thumb opposition I · M · R · L</td><td>{["index", "middle", "ring", "pinky"].map((n) => fmtMmV(v1.thumb_opposition_err_mm[n], 1)).join(" · ")} mm</td></tr>
+                  <tr><td className="lbl">Rigid-aligned MPJPE <span className="badge-diag">diagnostic</span></td><td>{fmtMmV(v1.mpjpe_rigid_aligned_mm, 2)} mm</td></tr>
+                  <tr><td className="lbl">PA-MPJPE similarity <span className="badge-diag">diagnostic</span></td><td>{fmtMmV(v1.pa_mpjpe_similarity_mm, 2)} mm</td></tr>
+                  <tr><td className="lbl">Bone-length std (max)</td><td>{fmtMmV(v1.bone_length_std_max_mm, 3)} mm</td></tr>
                   <tr><td className="lbl">Frames ref-valid · scored</td><td>{c.frames_ref_valid} · {c.frames_scored} of {c.frames}</td></tr>
                 </tbody>
               </table>

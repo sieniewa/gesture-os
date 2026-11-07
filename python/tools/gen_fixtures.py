@@ -16,6 +16,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 from gesture_os import HandModel, synthetic, metrics  # noqa: E402
+from gesture_os.spec import load_spec  # noqa: E402
+from gesture_os.opposition import evaluate_pinch  # noqa: E402
 from gesture_os.schema import comparison_to_json  # noqa: E402
 
 
@@ -65,11 +67,60 @@ def cases(model: HandModel):
     return out
 
 
+def variant_cases():
+    """FK parity cases for every experimental variant overlay in spec/variants/."""
+    out = []
+    for vp in sorted((ROOT / "spec/variants").glob("*.json")):
+        vid = vp.stem
+        m = HandModel(load_spec(variant=vid))
+        lim = m.spec.visualization_bounds
+        rng = np.random.default_rng(99)
+        qs = [("neutral", m.preset("neutral"))]
+        for i in range(6):
+            qs.append((f"random:{i}", {n: float(rng.uniform(*lim[n])) for n in m.joint_names}))
+        for name, q in qs:
+            hand = "left" if name.endswith(("1", "3", "5")) else "right"
+            res = m.forward(q, hand, False)
+            out.append({"id": f"variant:{vid}:{name}", "variant": vid, "q": {k: r(v) for k, v in q.items()}, "handedness": hand,
+                        "wrist_enabled": False,
+                        "expected": {"landmarks": [[r(v) for v in row] if ok else None for row, ok in zip(res.landmarks, res.valid)]}})
+    return out
+
+
+def opposition_cases():
+    """Pinch-metric parity cases: presets for the canonical model + study solutions for each variant (if present)."""
+    out = []
+    mA = HandModel()
+    for p in ("pinch", "neutral", "open"):
+        for f in ("index", "pinky"):
+            out.append({"variant": None, "finger": f, "q": mA.preset(p), "handedness": "right", "id": f"preset:{p}:{f}"})
+    study = ROOT / "web/samples/opposition_study.json"
+    if study.exists():
+        st = json.loads(study.read_text())
+        for vid, per in st["results"].items():
+            if not (ROOT / f"spec/variants/{vid}.json").exists():
+                continue
+            for f, rr in per.items():
+                out.append({"variant": vid, "finger": f, "q": rr["q"], "handedness": "left" if f == "ring" else "right",
+                            "id": f"study:{vid}:{f}"})
+    for c in out:
+        m = HandModel(load_spec(variant=c["variant"])) if c["variant"] else mA
+        ev = evaluate_pinch(m, c["q"], c["finger"], c["handedness"])
+        c["q"] = {k: r(v) for k, v in c["q"].items()}
+        c["expected"] = ev
+    return out
+
+
 def build(model: HandModel) -> dict[Path, str]:
     files = {}
     pc = {"schema": "gesture-os/parity-fixtures@1", "model_version": model.spec.raw["model_version"],
           "tolerance_m": 1e-9, "cases": cases(model)}
     files[ROOT / "spec/fixtures/parity_cases.json"] = json.dumps(pc, indent=0)
+
+    files[ROOT / "spec/fixtures/variant_parity_cases.json"] = json.dumps(
+        {"schema": "gesture-os/variant-parity-fixtures@1", "tolerance_m": 1e-9, "cases": variant_cases()}, indent=0)
+    files[ROOT / "spec/fixtures/opposition_cases.json"] = json.dumps(
+        {"schema": "gesture-os/opposition-fixtures@1", "cases": opposition_cases()}, indent=0)
 
     ref = synthetic.preset_tour(model)
     ref.provenance.created = "fixture"

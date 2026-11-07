@@ -46,7 +46,7 @@ describe("metrics parity with Python", () => {
     (fx as any).per_frame.forEach((pf: any, i: number) => {
       const g: any = ev.per_frame[i];
       expect(g.v1_excluded).toBe(pf.v1_excluded);
-      if (!pf.v1_excluded) { close(g.v1_mpjpe_m, pf.v1_mpjpe_m, 1e-12); expect(g.v1_n_pairs).toBe(pf.v1_n_pairs); }
+      if (!pf.v1_excluded) { close(g.v1_mpjpe_root_relative_mm, pf.v1_mpjpe_root_relative_mm, 1e-9); expect(g.v1_n_pairs).toBe(pf.v1_n_pairs); }
     });
   });
   it("identical poses give zero error; missing joints are excluded and counted", () => {
@@ -90,5 +90,9 @@ describe("metric helpers", () => {
     const A = procrustesAlign(Y, X)!;
     A.forEach((p, i) => p.forEach((v, k) => expect(Math.abs(v - X[i][k])).toBeLessThan(1e-12)));
     expect(procrustesAlign(X.slice(0, 2), X.slice(0, 2))).toBeNull();
+    const rigid = procrustesAlign(Y, X, false)!;                 // rigid cannot remove the 1.3 scale
+    expect(rigid.some((p, i) => Math.abs(p[0] - X[i][0]) > 1e-4)).toBe(true);
+    const Z = X.map((p) => { const r = R(p); return [r[0] + 0.1, r[1] - 0.2, r[2] + 0.05] as Vec3; });
+    procrustesAlign(Z, X, false)!.forEach((p, i) => p.forEach((v, k) => expect(Math.abs(v - X[i][k])).toBeLessThan(1e-12)));
   });
 });

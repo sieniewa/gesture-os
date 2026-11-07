@@ -93,23 +93,24 @@ def test_v1_excludes_wrist_from_mean(model):
     m = metrics.frame_metrics(model, a, b)
     tip = 2 * 0.020 * math.sin(0.05)
     assert m["v1"]["n_pairs"] == 20
-    assert m["v1"]["mpjpe_m"] == pytest.approx(tip / 20, abs=1e-12)
+    assert m["v1"]["mpjpe_root_relative_mm"] == pytest.approx(1000 * tip / 20, abs=1e-9)
     assert m["mpjpe_m"] == pytest.approx(tip / 21, abs=1e-12)          # legacy unchanged: 21 incl. wrist
-    assert m["v1"]["per_finger_tip_err_m"]["index"] == pytest.approx(tip, abs=1e-12)
+    assert m["v1"]["per_finger_tip_err_mm"]["index"] == pytest.approx(1000 * tip, abs=1e-9)
 
 
 def test_v1_identical_sequence_is_perfect(model):
     qs = [model.preset(p) for p in ("open", "fist", "pinch")]
     ev = metrics.evaluate_sequences(model, _seq(model, qs), _seq(model, qs))
     v1 = ev["v1"]
-    assert v1["mpjpe_m"] == pytest.approx(0, abs=1e-15)
+    assert v1["mpjpe_root_relative_mm"] == pytest.approx(0, abs=1e-12)
     assert all(v == 1.0 for v in v1["pck_conditional"].values())
     assert v1["pck_auc_conditional"] == pytest.approx(1.0)
     assert v1["coverage_landmarks"] == 1.0 and v1["coverage_joints"] == 1.0
-    assert v1["pa_mpjpe_m_diagnostic"] == pytest.approx(0, abs=1e-12)
-    assert all(v == pytest.approx(0, abs=1e-15) for v in v1["thumb_opposition_err_m"].values())
-    assert v1["counts"]["landmark_pairs"] == 60 and v1["status"].startswith("PROPOSED")
-    assert ev["metric_versions"] == {"legacy": "gos-handlab-legacy-v0", "v1": "gos-bench-1-proposed-v1"}
+    assert v1["pa_mpjpe_similarity_mm"] == pytest.approx(0, abs=1e-9)
+    assert v1["mpjpe_rigid_aligned_mm"] == pytest.approx(0, abs=1e-9)
+    assert all(v == pytest.approx(0, abs=1e-12) for v in v1["thumb_opposition_err_mm"].values())
+    assert v1["counts"]["landmark_pairs"] == 60 and v1["status"].startswith("APPROVED")
+    assert ev["metric_versions"] == {"legacy": "gos-handlab-legacy-v0", "v1": "gos-bench-1-v1"}
 
 
 def test_v1_missing_predictions_reduce_coverage_not_error(model):
@@ -121,7 +122,7 @@ def test_v1_missing_predictions_reduce_coverage_not_error(model):
     assert v1["coverage_landmarks"] == pytest.approx(19 / 20)
     assert v1["pck_conditional"]["5"] == 1.0
     assert v1["pck_end_to_end"]["5"] == pytest.approx(19 / 20)       # missing counts as failure end-to-end
-    assert v1["fingertip_error_per_finger_m"]["pinky"] is None
+    assert v1["fingertip_error_per_finger_mm"]["pinky"] is None
     assert v1["coverage_joints"] == pytest.approx(19 / 20)
 
 
@@ -140,9 +141,9 @@ def test_session_mean_is_mean_of_frame_means(model):
     ref = _seq(model, [a, a, dict(a, index_pip_flex=None)])
     pred = _seq(model, [dict(b, index_dip_flex=0.2), b, b])
     ev = metrics.evaluate_sequences(model, ref, pred)
-    fm = [r["v1_mpjpe_m"] for r in ev["per_frame"]]
-    assert ev["v1"]["mpjpe_m"] == pytest.approx(sum(fm) / 3)
-    assert ev["v1"]["mpjpe_pooled_m"] == pytest.approx(fm[0] * 20 / (20 + 20 + 18))
+    fm = [r["v1_mpjpe_root_relative_mm"] for r in ev["per_frame"]]
+    assert ev["v1"]["mpjpe_root_relative_mm"] == pytest.approx(sum(fm) / 3)
+    assert ev["v1"]["mpjpe_root_relative_pooled_mm"] == pytest.approx(fm[0] * 20 / (20 + 20 + 18))
 
 
 def test_percentile_matches_numpy():
@@ -177,9 +178,9 @@ def test_benchmark_participant_macro_vs_pooled_micro(model):
         {"participant_id": "P2", "session_id": "S1", "reference": _seq(model, [q] * 18), "prediction": _seq(model, [q] * 18)},
     ]
     b = evaluate_benchmark(model, items)
-    e1 = metrics.evaluate_sequences(model, items[0]["reference"], items[0]["prediction"])["v1"]["mpjpe_m"]
-    assert b["primary_participant_macro"]["mpjpe_m"] == pytest.approx(e1 / 2)
-    assert b["secondary_pooled_micro"]["mpjpe_m"] == pytest.approx(e1 * 2 / 20)
+    e1 = metrics.evaluate_sequences(model, items[0]["reference"], items[0]["prediction"])["v1"]["mpjpe_root_relative_mm"]
+    assert b["primary_participant_macro"]["mpjpe_root_relative_mm"] == pytest.approx(e1 / 2)
+    assert b["secondary_pooled_micro"]["mpjpe_root_relative_mm"] == pytest.approx(e1 * 2 / 20)
     assert b["counts"] == {"participants": 2, "sessions": 2, "landmark_pairs": 400}
 
 
@@ -188,3 +189,48 @@ def test_participant_session_ids_roundtrip(tmp_path, model):
     save_json(s, tmp_path / "x.json")
     back = load_json(tmp_path / "x.json")
     assert back.participant_id == "P7" and back.session_id == "S3"
+
+
+def test_rigid_vs_similarity_alignment():
+    rng = np.random.default_rng(5)
+    X = rng.normal(size=(21, 3)) * 0.05
+    Y = 1.2 * (rot("y", 0.4) @ X.T).T + [0.03, 0.0, -0.02]
+    sim = procrustes_align(Y, X, scale=True)
+    rig = procrustes_align(Y, X, scale=False)
+    assert np.allclose(sim, X, atol=1e-12)                       # similarity removes the 1.2 scale
+    assert not np.allclose(rig, X, atol=1e-4)                    # rigid cannot remove scale
+    Z = (rot("y", 0.4) @ X.T).T + [0.03, 0.0, -0.02]            # pure rigid motion
+    assert np.allclose(procrustes_align(Z, X, scale=False), X, atol=1e-12)
+
+
+def test_scaled_prediction_separates_metrics(model):
+    q = model.preset("point")
+    ref = _seq(model, [q]); pred = _seq(model, [q])
+    pred.calibration = {"scale": 1.1}
+    v1 = metrics.evaluate_sequences(model, ref, pred)["v1"]
+    assert v1["mpjpe_root_relative_mm"] > 5                      # true scale error visible in primary metric
+    assert v1["mpjpe_rigid_aligned_mm"] > 1                      # rigid fit cannot hide scale
+    assert v1["pa_mpjpe_similarity_mm"] == pytest.approx(0, abs=1e-9)   # similarity fit hides it (diagnostic only)
+
+
+def test_missing_wrist_reference_and_insufficient_alignment_points(model):
+    q = dict(model.preset("open"), wrist_flex=0.0, wrist_dev=0.0)
+    p = dict(q, wrist_flex=None)                                 # prediction: wrist DOF missing -> only landmark 0 valid
+    ref = _seq(model, [q]); ref.wrist_enabled = True
+    pred = _seq(model, [p]); pred.wrist_enabled = True
+    v1 = metrics.evaluate_sequences(model, ref, pred)["v1"]
+    assert v1["coverage_landmarks"] == 0.0 and v1["counts"]["landmark_pairs"] == 0
+    assert v1["mpjpe_root_relative_mm"] is None
+    assert v1["mpjpe_rigid_aligned_mm"] is None and v1["pa_mpjpe_similarity_mm"] is None   # < 3 points: no alignment
+    assert v1["pck_end_to_end"]["25"] == 0.0 and v1["pck_conditional"]["25"] is None
+    ref2 = _seq(model, [p]); ref2.wrist_enabled = True           # invalid ground truth: not counted against the model
+    v1b = metrics.evaluate_sequences(model, ref2, ref)["v1"]
+    assert v1b["counts"]["reference_landmarks"] == 0 and v1b["coverage_landmarks"] is None
+
+
+def test_incompatible_model_frames_rejected(model):
+    q = model.preset("open")
+    a, b = _seq(model, [q]), _seq(model, [q])
+    b.model = {"id": "some-other-model"}
+    with pytest.raises(ValueError, match="incompatible"):
+        metrics.evaluate_sequences(model, a, b)

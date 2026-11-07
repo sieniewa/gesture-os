@@ -1,0 +1,99 @@
+{
+ "schema": "gesture-os/opposition-params@1",
+ "status": "ILLUSTRATIVE parameters for the M2 thumb-opposition study. Radii are not measured anthropometry; rubric thresholds are Claude's PROVISIONAL proposal for review, not acceptance criteria.",
+ "units": {
+  "length": "m",
+  "angle": "rad"
+ },
+ "pad": {
+  "fraction_along_distal_segment": 0.6,
+  "radius_m": {
+   "thumb": 0.0085,
+   "index": 0.0068,
+   "middle": 0.007,
+   "ring": 0.0066,
+   "pinky": 0.006
+  },
+  "normal_definition": "unit direction of fingertip motion for positive flexion of the most distal joint (thumb IP, finger DIP), computed by central finite difference h = 1e-6 rad"
+ },
+ "capsules": {
+  "radius_m": {
+   "thumb": [
+    0.01,
+    0.009,
+    0.0085
+   ],
+   "index": [
+    0.0085,
+    0.0075,
+    0.0068
+   ],
+   "middle": [
+    0.0088,
+    0.0078,
+    0.007
+   ],
+   "ring": [
+    0.0083,
+    0.0073,
+    0.0066
+   ],
+   "pinky": [
+    0.0075,
+    0.0066,
+    0.006
+   ],
+   "palm": 0.012
+  },
+  "palm_edges": [
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    13,
+    17
+   ]
+  ],
+  "excluded": "pairs sharing a landmark; thumb metacarpal vs palm capsules (thenar attachment); finger proximal phalanges vs palm capsules (knuckle-row overlap artefact at neutral); thumb distal vs target-finger distal (the intended contact pair)",
+  "checked": "every non-excluded pair that involves a thumb segment or a target-finger segment"
+ },
+ "rubric": {
+  "pad_gap_abs_max_m": 0.002,
+  "pad_opposition_angle_max_rad": 0.5235987755982988,
+  "pad_facing_angle_max_rad": 0.5235987755982988,
+  "dip_minus_pip_max_rad": 0.17453292519943295,
+  "finger_total_flexion_max_rad": 2.9670597283903604,
+  "penetration_max_m": 0.001,
+  "limit_margin_min_fraction": 0.05
+ },
+ "objective": {
+  "description": "Solver cost = sum of squared normalised rubric violations + small regulariser. Not a validated comfort model.",
+  "gap_scale_m": 0.002,
+  "angle_scale_rad": 0.5235987755982988,
+  "hook_scale_rad": 0.17453292519943295,
+  "penetration_scale_m": 0.001,
+  "limit_scale_fraction": 0.05,
+  "regulariser_weight": 0.01
+ }
+}
