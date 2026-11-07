@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import fx from "../../spec/fixtures/metrics_cases.json";
-import sample from "../public/samples/synthetic_preset_tour.json";
+import sample from "../samples/synthetic_preset_tour.json";
 import { evaluateSequences, frameMetrics } from "../src/core/metrics";
 import { parseDataset, SchemaError } from "../src/core/schema";
 import { SPEC } from "../src/core/spec";

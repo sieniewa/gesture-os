@@ -6,7 +6,7 @@
 Outputs:
   spec/fixtures/parity_cases.json      FK landmarks + frames for representative configs
   spec/fixtures/metrics_cases.json     metric values for a synthetic comparison
-  web/public/samples/synthetic_preset_tour.json   pose-comparison sample (SYNTHETIC)
+  web/samples/synthetic_preset_tour.json   pose-comparison sample (SYNTHETIC)
 """
 from __future__ import annotations
 import json, math, sys
@@ -72,10 +72,10 @@ def build(model: HandModel) -> dict[Path, str]:
     pred = synthetic.noisy_prediction(model, ref)
     pred.provenance.created = "fixture"
     cmp = comparison_to_json(ref, pred, label="Synthetic preset tour — reference vs. artificial noisy estimate")
-    files[ROOT / "web/public/samples/synthetic_preset_tour.json"] = json.dumps(cmp, indent=0)
+    files[ROOT / "web/samples/synthetic_preset_tour.json"] = json.dumps(cmp, indent=0)
     ev = metrics.evaluate_sequences(model, ref, pred)
     files[ROOT / "spec/fixtures/metrics_cases.json"] = json.dumps(
-        {"schema": "gesture-os/metrics-fixtures@1", "input": "web/public/samples/synthetic_preset_tour.json",
+        {"schema": "gesture-os/metrics-fixtures@1", "input": "web/samples/synthetic_preset_tour.json",
          "tolerance": 1e-9, "aggregate": ev["aggregate"], "per_frame": ev["per_frame"]}, indent=0)
     return files
 

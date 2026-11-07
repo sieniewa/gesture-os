@@ -1,6 +1,6 @@
 {
 "schema": "gesture-os/metrics-fixtures@1",
-"input": "web/public/samples/synthetic_preset_tour.json",
+"input": "web/samples/synthetic_preset_tour.json",
 "tolerance": 1e-09,
 "aggregate": {
 "joint_mae_rad": 0.04983022779768414,
