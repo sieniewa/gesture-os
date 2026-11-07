@@ -17,7 +17,14 @@ under legacy bounds; see `docs/reports/m2-summary.md`.
 Legacy signed abduction + finger_spread, opposition revision 3, solver benchmark, matched B/E study (1,212 starts) and
 polish. Finding: E plus thumb extension yields 5 marginal passes; B never passes. See `docs/reports/m2b-summary.md`.
 
-## M3a — Next (proposed)
+## M3a — Corrected CMC axes + constrained solver ✅ (branch `m3a-cmc-axes-constrained-solver`)
+v0.2 archived + legacy regression; Bc/Ec corrected construction; SLSQP solver; sensitivity study. Finding: no pulp pinch
+without thumb extension; passes sit at joint bounds; Ec contacts over the palm. See `docs/reports/m3a-summary.md`.
+
+## M3b — Next (proposed)
+Contact-location metric, IK fitting tool, data-collection readiness, optional labelled α/β/γ re-sweep.
+
+## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
 v0.2 archive and parity, reference-data preparation.
 

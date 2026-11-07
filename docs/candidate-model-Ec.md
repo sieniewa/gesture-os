@@ -35,9 +35,9 @@ categories (modest: MCP −10/−15°, IP −10/−20°; stress: −30°). Nothi
 |---|---|---|
 | Correct joint-motion semantics | **Met for CMC flex/abd** (idealised axes) | `docs/reports/m3a-fd-sign-report.md` |
 | Consistently solves known-reachable cases | **Partly**: constrained solver 88 % best-of-3, 63 % per start on planted pinches | `docs/reports/m3a-solver-comparison.md` |
-| Plausible finger and thumb configurations | **Open**: see the M3a study | `docs/reports/m3a-summary.md` |
-| No dependence on extreme extension in representative poses | **Open**: see the M3a study (extension categories) | `docs/reports/m3a-summary.md` |
-| Passes collision and joint-limit checks under documented assumptions | **Open** (illustrative capsule model) | `docs/opposition-spec.md` |
+| Plausible finger and thumb configurations | **Not met**: every pass has ≥ 3 joints at the edge of their range; pulp contacts lie over the palm (43–73 mm from the wrist, proximal to the MCP row) | `docs/reports/m3a-summary.md` §5 |
+| No dependence on extreme extension in representative poses | **Not met**: no pulp pass without extension; all pulp passes use the full extension allowed | `docs/reports/m3a-summary.md` §3 |
+| Passes collision and joint-limit checks under documented assumptions | **Only at bounds** (illustrative capsule model, 5 % margin) | `docs/reports/m3a-study.md` |
 | Left/right geometry preserved | **Met** (explicit reflection; pinch metrics mirror-invariant; tests) | `python/tests/` |
 | Evaluated against independent reference measurements | **Not started** (no data) | `docs/validation-plan.md` |
 

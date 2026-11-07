@@ -2,7 +2,7 @@
 
 > Exploratory kinematic study with illustrative geometry/radii and provisional per-type checks. 'passes' is not a validated natural pinch; extension-dependent passes are flagged.
 
-Seeds [0, 1] · budget 1500 evaluations/start · runtime 76.7 s · **QUICK RUN**
+Seeds [0, 1, 2, 3, 4, 5] · budget 8000 evaluations/start · runtime 1863.5 s
 
 Cell: passing starts/6 · best start: normal mismatch · curl · tilt · thumb MCP/IP ° (E = extension, ⚠ = within 2° of its bound) · failed checks with violation.
 
@@ -10,40 +10,117 @@ Cell: passing starts/6 · best start: normal mismatch · curl · tilt · thumb M
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | **0/2** · mis 41° · curl 183° · tilt -21° · th 5/5 · surface contact +0.7mm, normals opposed +11.3°, contacts facing +26.5°, curl +12.7°, sideways tilt +5.7°, no self intersection +0.8mm | **0/2** · mis 43° · curl 184° · tilt -16° · th 5/5 · surface contact +0.9mm, normals opposed +13.5°, contacts facing +31.8°, curl +13.6°, sideways tilt +0.6°, no self intersection +0.5mm | **0/2** · mis 73° · curl 179° · tilt +4° · th 5/5 · surface contact +6.1mm, normals opposed +42.9°, contacts facing +69.6°, no hook +6.3°, curl +8.7° | **0/2** · mis 112° · curl 185° · tilt +4° · th 60/90 · surface contact +11.4mm, normals opposed +82.3°, contacts facing +60.9°, curl +14.6° |
-| Ec | **0/2** · mis 47° · curl 126° · tilt +12° · th 5/5 · surface contact +0.1mm, normals opposed +17.5°, contacts facing +5.8° | **0/2** · mis 88° · curl 142° · tilt +4° · th 5/5 · surface contact +0.4mm, normals opposed +57.8°, contacts facing +28.7° | **0/2** · mis 83° · curl 206° · tilt +4° · th 62/90 · normals opposed +52.7°, contacts facing +42.6°, curl +35.8°, no self intersection +1.7mm | **0/2** · mis 98° · curl 197° · tilt +4° · th 54/86 · surface contact +1.1mm, normals opposed +67.8°, contacts facing +70.1°, curl +26.7°, no self intersection +0.3mm |
+| Bc | **0/6** · mis 45° · curl 175° · tilt +19° · th 5/5 · surface contact +0.0mm, normals opposed +15.5°, contacts facing +0.4°, curl +4.5°, sideways tilt +3.6°, no self intersection +0.2mm | **0/6** · mis 43° · curl 184° · tilt -16° · th 5/5 · surface contact +0.9mm, normals opposed +13.5°, contacts facing +31.8°, curl +13.6°, sideways tilt +0.6°, no self intersection +0.5mm | **0/6** · mis 73° · curl 179° · tilt +4° · th 5/5 · surface contact +6.1mm, normals opposed +42.9°, contacts facing +69.6°, no hook +6.3°, curl +8.7° | **0/6** · mis 112° · curl 185° · tilt +4° · th 60/90 · surface contact +11.4mm, normals opposed +82.3°, contacts facing +60.9°, curl +14.6° |
+| Ec | **0/6** · mis 47° · curl 126° · tilt +12° · th 5/5 · surface contact +0.1mm, normals opposed +17.5°, contacts facing +5.8° | **0/6** · mis 73° · curl 142° · tilt +4° · th 6/5 · surface contact +1.5mm, normals opposed +43.0°, contacts facing +26.9° | **0/6** · mis 84° · curl 137° · tilt +4° · th 26/5 · surface contact +1.5mm, normals opposed +54.2°, contacts facing +24.5° | **0/6** · mis 102° · curl 131° · tilt +4° · th 54/5 · surface contact +1.9mm, normals opposed +72.5°, contacts facing +23.1° |
+
+### ext_modest_a (ext)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 31° · curl 170° · tilt +15° · th -5E/-5E · surface contact +0.0mm, normals opposed +1.4°, contacts facing +0.0°, curl +0.3°, sideways tilt +0.4°, no self intersection +0.0mm | **0/6** · mis 32° · curl 171° · tilt +21° · th -5E/-5E · surface contact +0.0mm, normals opposed +1.6°, contacts facing +6.4°, curl +0.5°, sideways tilt +5.9°, no self intersection +0.2mm | **0/6** · mis 61° · curl 175° · tilt +4° · th -5E/-5E · surface contact +3.0mm, normals opposed +31.1°, contacts facing +60.2°, no hook +7.2°, curl +4.7° | **0/6** · mis 116° · curl 183° · tilt +3° · th 57/90 · surface contact +11.2mm, normals opposed +85.8°, contacts facing +60.6°, curl +12.9° |
+| Ec | **1/6** · mis 30° · curl 129° · tilt +6° · th -5E/-5E · all pass | **0/6** · mis 65° · curl 144° · tilt +3° · th -5E/-5E · surface contact +0.2mm, normals opposed +34.7°, contacts facing +6.9° | **0/6** · mis 79° · curl 137° · tilt +4° · th 30/-5E · surface contact +1.4mm, normals opposed +49.2°, contacts facing +23.4° | **0/6** · mis 99° · curl 195° · tilt +4° · th 54/86 · surface contact +1.2mm, normals opposed +68.6°, contacts facing +69.6°, curl +25.3°, no self intersection +0.2mm |
 
 ### ext_modest_b (ext)
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | **0/2** · mis 24° · curl 161° · tilt +15° · th -10E/-14E · sideways tilt +0.0° | **1/2** · mis 23° · curl 170° · tilt +15° · th -10E/-14E · all pass | **0/2** · mis 52° · curl 171° · tilt +4° · th -10E/-14E · surface contact +1.8mm, normals opposed +21.7°, contacts facing +51.0°, no hook +6.1°, curl +1.3° | **0/2** · mis 24° · curl 152° · tilt +26° · th -10E/-14E · surface contact +13.1mm, contacts facing +67.1°, no hook +26.8°, sideways tilt +10.6°, no self intersection +2.8mm |
-| Ec | **0/2** · mis 42° · curl 172° · tilt -5° · th -10E/-14E · surface contact +0.2mm, normals opposed +11.8°, contacts facing +25.4°, no hook +5.3°, curl +2.1°, no self intersection +0.3mm | **0/2** · mis 45° · curl 174° · tilt +2° · th -10E/-14E · surface contact +0.2mm, normals opposed +14.7°, contacts facing +26.4°, no hook +5.4°, curl +3.7°, no self intersection +0.3mm | **0/2** · mis 74° · curl 137° · tilt +4° · th 34/-14E · surface contact +1.2mm, normals opposed +44.4°, contacts facing +22.3° | **0/2** · mis 99° · curl 195° · tilt +4° · th 54/86 · surface contact +1.2mm, normals opposed +68.6°, contacts facing +69.6°, curl +25.3°, no self intersection +0.2mm |
+| Bc | **0/6** · mis 24° · curl 161° · tilt +15° · th -10E/-14E · sideways tilt +0.0° | **1/6** · mis 23° · curl 170° · tilt +15° · th -10E/-14E · all pass | **0/6** · mis 52° · curl 171° · tilt +4° · th -10E/-14E · surface contact +1.8mm, normals opposed +21.7°, contacts facing +51.0°, no hook +6.1°, curl +1.3° | **0/6** · mis 24° · curl 152° · tilt +26° · th -10E/-14E · surface contact +13.1mm, contacts facing +67.1°, no hook +26.8°, sideways tilt +10.6°, no self intersection +2.8mm |
+| Ec | **3/6** · mis 16° · curl 129° · tilt +1° · th -10E/-14E · all pass | **0/6** · mis 37° · curl 148° · tilt +16° · th -10E/-14E · surface contact +0.1mm, normals opposed +6.6°, contacts facing +2.3°, sideways tilt +1.3° | **0/6** · mis 74° · curl 137° · tilt +4° · th 34/-14E · surface contact +1.2mm, normals opposed +44.4°, contacts facing +22.3° | **0/6** · mis 99° · curl 195° · tilt +4° · th 54/86 · surface contact +1.2mm, normals opposed +68.8°, contacts facing +69.5°, curl +25.2°, no self intersection +0.1mm |
+
+### ext_stress (ext)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **3/6** · mis 14° · curl 154° · tilt +15° · th -24E/-24E · all pass | **1/6** · mis 11° · curl 162° · tilt +15° · th -24E/-24E · all pass | **0/6** · mis 27° · curl 175° · tilt -4° · th -24E/-24E · surface contact +1.2mm, contacts facing +32.8°, curl +4.7°, no self intersection +1.0mm | **0/6** · mis 113° · curl 185° · tilt +3° · th 60/89 · surface contact +11.4mm, normals opposed +83.3°, contacts facing +60.8°, curl +14.6° |
+| Ec | **4/6** · mis 7° · curl 134° · tilt -4° · th -24E/-24E · all pass | **4/6** · mis 15° · curl 149° · tilt -0° · th -24E/-24E · all pass | **4/6** · mis 29° · curl 155° · tilt +2° · th -24E/-24E · all pass | **0/6** · mis 44° · curl 129° · tilt +4° · th -24E/-24E · surface contact +0.6mm, normals opposed +14.5°, contacts facing +45.4°, no hook +1.4° |
+
+### cmc_X-5mm (cmc)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 47° · curl 176° · tilt +18° · th 5/5 · surface contact +0.0mm, normals opposed +17.1°, contacts facing +0.2°, curl +5.6°, sideways tilt +2.8°, no self intersection +0.2mm | **0/6** · mis 42° · curl 185° · tilt -16° · th 5/5 · surface contact +0.7mm, normals opposed +12.3°, contacts facing +26.5°, curl +15.3°, sideways tilt +0.8°, no self intersection +0.9mm | **0/6** · mis 67° · curl 182° · tilt +3° · th 5/5 · surface contact +3.3mm, normals opposed +36.9°, contacts facing +59.6°, no hook +9.4°, curl +11.8° | **0/6** · mis 110° · curl 185° · tilt +3° · th 63/90 · surface contact +9.6mm, normals opposed +79.5°, contacts facing +57.8°, curl +14.9° |
+| Ec | **0/6** · mis 45° · curl 124° · tilt +8° · th 5/5 · surface contact +0.1mm, normals opposed +15.2°, contacts facing +6.3° | **0/6** · mis 71° · curl 142° · tilt +3° · th 5/5 · surface contact +1.4mm, normals opposed +41.3°, contacts facing +27.3° | **0/6** · mis 81° · curl 137° · tilt +4° · th 22/5 · surface contact +1.5mm, normals opposed +51.1°, contacts facing +25.1° | **0/6** · mis 96° · curl 128° · tilt +4° · th 50/5 · surface contact +1.8mm, normals opposed +66.5°, contacts facing +23.1° |
+
+### cmc_X+5mm (cmc)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 43° · curl 173° · tilt +19° · th 5/5 · surface contact +0.0mm, normals opposed +13.0°, contacts facing +0.6°, curl +3.3°, sideways tilt +4.0°, no self intersection +0.2mm | **0/6** · mis 51° · curl 190° · tilt -3° · th 5/5 · surface contact +1.1mm, normals opposed +21.1°, contacts facing +35.2°, curl +20.3°, no self intersection +0.6mm | **0/6** · mis 122° · curl 187° · tilt +2° · th 52/90 · surface contact +7.4mm, normals opposed +91.6°, contacts facing +54.6°, curl +17.2° | **0/6** · mis 115° · curl 184° · tilt +4° · th 57/90 · surface contact +13.6mm, normals opposed +84.5°, contacts facing +63.6°, curl +14.5° |
+| Ec | **0/6** · mis 62° · curl 134° · tilt +4° · th 5/5 · surface contact +1.5mm, normals opposed +32.2°, contacts facing +28.4° | **0/6** · mis 87° · curl 153° · tilt +4° · th 5/5 · surface contact +0.0mm, normals opposed +56.6°, contacts facing +50.2° | **0/6** · mis 89° · curl 138° · tilt +4° · th 30/5 · surface contact +1.4mm, normals opposed +58.9°, contacts facing +22.7° | **0/6** · mis 110° · curl 134° · tilt +4° · th 58/5 · surface contact +2.1mm, normals opposed +79.6°, contacts facing +25.2° |
+
+### cmc_Y-5mm (cmc)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 45° · curl 174° · tilt +19° · th 5/5 · surface contact +0.0mm, normals opposed +14.9°, contacts facing +0.5°, curl +4.1°, sideways tilt +3.5°, no self intersection +0.2mm | **0/6** · mis 41° · curl 186° · tilt -15° · th 5/5 · surface contact +0.8mm, normals opposed +10.9°, contacts facing +26.6°, curl +15.5°, no self intersection +0.8mm | **0/6** · mis 67° · curl 181° · tilt +4° · th 5/5 · surface contact +4.9mm, normals opposed +37.0°, contacts facing +66.3°, no hook +4.5°, curl +11.2° | **0/6** · mis 116° · curl 183° · tilt +3° · th 57/90 · surface contact +15.7mm, normals opposed +85.5°, contacts facing +60.3°, curl +12.6° |
+| Ec | **0/6** · mis 51° · curl 131° · tilt +13° · th 5/5 · surface contact +0.2mm, normals opposed +21.4°, contacts facing +7.4° | **0/6** · mis 88° · curl 141° · tilt +4° · th 5/5 · surface contact +0.4mm, normals opposed +58.3°, contacts facing +22.9° | **0/6** · mis 95° · curl 141° · tilt +3° · th 31/5 · surface contact +2.0mm, normals opposed +64.6°, contacts facing +29.8° | **0/6** · mis 110° · curl 137° · tilt +4° · th 57/5 · surface contact +2.6mm, normals opposed +80.2°, contacts facing +30.3° |
+
+### cmc_Y+5mm (cmc)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 42° · curl 183° · tilt -21° · th 5/5 · surface contact +0.7mm, normals opposed +12.3°, contacts facing +28.8°, curl +12.9°, sideways tilt +6.0°, no self intersection +0.9mm | **0/6** · mis 47° · curl 187° · tilt -13° · th 5/5 · surface contact +1.0mm, normals opposed +17.1°, contacts facing +33.8°, curl +16.8°, no self intersection +0.6mm | **0/6** · mis 106° · curl 196° · tilt +1° · th 69/90 · surface contact +4.0mm, normals opposed +76.4°, contacts facing +52.1°, curl +26.2°, no self intersection +1.4mm | **0/6** · mis 107° · curl 187° · tilt +4° · th 64/90 · surface contact +7.5mm, normals opposed +76.8°, contacts facing +60.6°, curl +17.3° |
+| Ec | **0/6** · mis 44° · curl 121° · tilt +12° · th 5/5 · surface contact +0.1mm, normals opposed +13.9°, contacts facing +4.3° | **0/6** · mis 65° · curl 139° · tilt +4° · th 5/5 · surface contact +0.8mm, normals opposed +35.2°, contacts facing +18.8° | **0/6** · mis 78° · curl 133° · tilt +4° · th 23/5 · surface contact +0.9mm, normals opposed +48.3°, contacts facing +15.1° | **0/6** · mis 96° · curl 125° · tilt +4° · th 51/5 · surface contact +1.5mm, normals opposed +66.2°, contacts facing +18.2° |
+
+### cmc_Z-5mm (cmc)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 52° · curl 175° · tilt +18° · th 5/5 · surface contact +0.0mm, normals opposed +22.0°, contacts facing +1.0°, curl +5.0°, sideways tilt +3.0°, no self intersection +0.4mm | **0/6** · mis 46° · curl 187° · tilt -12° · th 5/5 · surface contact +0.8mm, normals opposed +15.8°, contacts facing +29.8°, curl +17.3°, no self intersection +0.9mm | **0/6** · mis 69° · curl 184° · tilt +4° · th 5/5 · surface contact +5.5mm, normals opposed +38.7°, contacts facing +68.4°, no hook +1.9°, curl +14.4° | **0/6** · mis 120° · curl 186° · tilt +3° · th 52/90 · surface contact +11.1mm, normals opposed +89.6°, contacts facing +61.8°, curl +15.9° |
+| Ec | **0/6** · mis 52° · curl 132° · tilt +15° · th 5/5 · surface contact +0.2mm, normals opposed +22.2°, contacts facing +6.1° | **0/6** · mis 72° · curl 146° · tilt +4° · th 5/5 · surface contact +1.1mm, normals opposed +41.5°, contacts facing +22.8° | **0/6** · mis 83° · curl 141° · tilt +4° · th 22/5 · surface contact +1.3mm, normals opposed +53.1°, contacts facing +21.0° | **0/6** · mis 102° · curl 134° · tilt +4° · th 50/5 · surface contact +1.7mm, normals opposed +71.8°, contacts facing +22.1° |
 
 ### cmc_Z+5mm (cmc)
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | **0/2** · mis 40° · curl 173° · tilt +17° · th 5/5 · surface contact +0.0mm, normals opposed +10.2°, contacts facing +0.2°, curl +3.0°, sideways tilt +2.3°, no self intersection +0.1mm | **0/2** · mis 43° · curl 183° · tilt -15° · th 5/5 · surface contact +0.9mm, normals opposed +13.2°, contacts facing +32.4°, curl +13.1°, sideways tilt +0.1°, no self intersection +0.6mm | **0/2** · mis 77° · curl 173° · tilt +4° · th 5/5 · surface contact +6.8mm, normals opposed +47.1°, contacts facing +70.8°, no hook +10.5°, curl +2.7° | **0/2** · mis 107° · curl 182° · tilt +4° · th 66/90 · surface contact +11.6mm, normals opposed +76.6°, contacts facing +60.1°, curl +12.4° |
-| Ec | **0/2** · mis 74° · curl 130° · tilt +4° · th 40/5 · surface contact +1.5mm, normals opposed +43.5°, contacts facing +27.4° | **0/2** · mis 78° · curl 138° · tilt +3° · th 11/5 · surface contact +1.8mm, normals opposed +47.7°, contacts facing +30.7° | **0/2** · mis 88° · curl 134° · tilt +4° · th 31/5 · surface contact +1.7mm, normals opposed +57.5°, contacts facing +26.6° | **0/2** · mis 97° · curl 193° · tilt +4° · th 61/82 · surface contact +1.3mm, normals opposed +66.8°, contacts facing +68.9°, curl +23.2° |
+| Bc | **0/6** · mis 40° · curl 173° · tilt +17° · th 5/5 · surface contact +0.0mm, normals opposed +10.2°, contacts facing +0.2°, curl +3.0°, sideways tilt +2.3°, no self intersection +0.1mm | **0/6** · mis 43° · curl 183° · tilt -15° · th 5/5 · surface contact +0.9mm, normals opposed +13.2°, contacts facing +32.4°, curl +13.1°, sideways tilt +0.1°, no self intersection +0.6mm | **0/6** · mis 77° · curl 173° · tilt +4° · th 5/5 · surface contact +6.8mm, normals opposed +47.1°, contacts facing +70.8°, no hook +10.5°, curl +2.7° | **0/6** · mis 105° · curl 183° · tilt +4° · th 67/90 · surface contact +11.7mm, normals opposed +74.8°, contacts facing +60.4°, curl +13.4° |
+| Ec | **0/6** · mis 42° · curl 118° · tilt +10° · th 5/5 · surface contact +0.1mm, normals opposed +12.4°, contacts facing +5.0° | **0/6** · mis 88° · curl 137° · tilt +4° · th 5/5 · surface contact +0.4mm, normals opposed +58.2°, contacts facing +31.6° | **0/6** · mis 76° · curl 201° · tilt +4° · th 71/90 · normals opposed +46.0°, contacts facing +37.2°, curl +30.6°, no self intersection +1.5mm | **0/6** · mis 104° · curl 128° · tilt +4° · th 59/5 · surface contact +2.0mm, normals opposed +74.1°, contacts facing +24.8° |
 
 ### pad_x0.8 (pad)
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | **0/2** · mis 41° · curl 185° · tilt -21° · th 5/7 · surface contact +1.1mm, normals opposed +11.4°, contacts facing +31.5°, curl +14.8°, sideways tilt +6.3°, no self intersection +1.3mm | **0/2** · mis 43° · curl 186° · tilt -16° · th 5/5 · surface contact +1.6mm, normals opposed +13.1°, contacts facing +37.8°, curl +16.0°, sideways tilt +0.6°, no self intersection +1.1mm | **0/2** · mis 76° · curl 176° · tilt +4° · th 5/5 · surface contact +8.5mm, normals opposed +46.3°, contacts facing +73.5°, no hook +4.7°, curl +6.3° | **0/2** · mis 115° · curl 183° · tilt +3° · th 57/90 · surface contact +14.1mm, normals opposed +84.7°, contacts facing +61.1°, curl +13.5° |
-| Ec | **0/2** · mis 50° · curl 130° · tilt +12° · th 5/5 · surface contact +0.2mm, normals opposed +20.1°, contacts facing +5.7° | **0/2** · mis 81° · curl 143° · tilt +3° · th 11/5 · surface contact +1.9mm, normals opposed +50.9°, contacts facing +30.0° | **0/2** · mis 91° · curl 139° · tilt +4° · th 30/5 · surface contact +1.8mm, normals opposed +61.0°, contacts facing +26.9° | **0/2** · mis 103° · curl 196° · tilt +4° · th 55/78 · surface contact +1.2mm, normals opposed +73.4°, contacts facing +69.8°, curl +25.8° |
+| Bc | **0/6** · mis 46° · curl 174° · tilt +19° · th 5/5 · surface contact +0.1mm, normals opposed +15.6°, contacts facing +1.7°, curl +4.4°, sideways tilt +4.2°, no self intersection +0.2mm | **0/6** · mis 43° · curl 186° · tilt -16° · th 5/5 · surface contact +1.6mm, normals opposed +13.1°, contacts facing +37.8°, curl +16.0°, sideways tilt +0.6°, no self intersection +1.1mm | **0/6** · mis 129° · curl 183° · tilt +1° · th 44/90 · surface contact +8.7mm, normals opposed +99.0°, contacts facing +53.7°, curl +13.4° | **0/6** · mis 115° · curl 183° · tilt +3° · th 57/90 · surface contact +14.1mm, normals opposed +84.7°, contacts facing +61.1°, curl +13.5° |
+| Ec | **0/6** · mis 50° · curl 130° · tilt +12° · th 5/5 · surface contact +0.2mm, normals opposed +20.1°, contacts facing +5.7° | **0/6** · mis 81° · curl 143° · tilt +3° · th 11/5 · surface contact +1.9mm, normals opposed +50.9°, contacts facing +30.0° | **0/6** · mis 91° · curl 139° · tilt +4° · th 30/5 · surface contact +1.8mm, normals opposed +61.0°, contacts facing +26.8° | **0/6** · mis 103° · curl 197° · tilt +4° · th 56/78 · surface contact +1.2mm, normals opposed +72.5°, contacts facing +70.2°, curl +26.6°, no self intersection +0.1mm |
+
+### pad_x1.2 (pad)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 42° · curl 182° · tilt -20° · th 5/5 · surface contact +0.4mm, normals opposed +11.8°, contacts facing +21.6°, curl +12.0°, sideways tilt +4.6°, no self intersection +0.5mm | **0/6** · mis 44° · curl 183° · tilt -14° · th 5/5 · surface contact +0.5mm, normals opposed +14.0°, contacts facing +26.0°, curl +12.8°, no self intersection +0.2mm | **0/6** · mis 70° · curl 180° · tilt +4° · th 5/5 · surface contact +4.0mm, normals opposed +39.5°, contacts facing +64.5°, no hook +8.2°, curl +10.4° | **0/6** · mis 109° · curl 186° · tilt +4° · th 63/90 · surface contact +8.8mm, normals opposed +78.5°, contacts facing +60.3°, curl +16.1° |
+| Ec | **0/6** · mis 45° · curl 122° · tilt +13° · th 5/5 · surface contact +0.1mm, normals opposed +15.0°, contacts facing +5.6° | **0/6** · mis 67° · curl 141° · tilt +4° · th 5/5 · surface contact +1.0mm, normals opposed +37.3°, contacts facing +23.3° | **0/6** · mis 87° · curl 201° · tilt +1° · th 55/90 · normals opposed +56.7°, contacts facing +41.4°, curl +31.5°, no self intersection +1.0mm | **0/6** · mis 97° · curl 127° · tilt +4° · th 51/5 · surface contact +1.6mm, normals opposed +67.1°, contacts facing +20.1° |
+
+### curl_150 (curl)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 50° · curl 159° · tilt +22° · th 5/5 · surface contact +0.0mm, normals opposed +20.0°, contacts facing +0.5°, curl +9.0°, sideways tilt +7.5°, no self intersection +0.2mm | **0/6** · mis 52° · curl 173° · tilt -16° · th 5/5 · surface contact +1.0mm, normals opposed +21.9°, contacts facing +32.2°, curl +23.3°, sideways tilt +1.4°, no self intersection +0.8mm | **0/6** · mis 77° · curl 174° · tilt +4° · th 5/5 · surface contact +5.9mm, normals opposed +47.4°, contacts facing +69.2°, no hook +1.6°, curl +24.1° | **0/6** · mis 114° · curl 184° · tilt +4° · th 58/90 · surface contact +11.3mm, normals opposed +83.9°, contacts facing +60.6°, curl +33.6° |
+| Ec | **0/6** · mis 47° · curl 126° · tilt +12° · th 5/5 · surface contact +0.1mm, normals opposed +17.5°, contacts facing +5.7° | **0/6** · mis 88° · curl 142° · tilt +4° · th 5/5 · surface contact +0.4mm, normals opposed +57.8°, contacts facing +28.7° | **0/6** · mis 84° · curl 137° · tilt +4° · th 26/5 · surface contact +1.5mm, normals opposed +54.2°, contacts facing +24.5° | **0/6** · mis 102° · curl 131° · tilt +4° · th 54/5 · surface contact +1.9mm, normals opposed +72.5°, contacts facing +23.1° |
+
+### curl_190 (curl)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 38° · curl 199° · tilt -18° · th 5/19 · surface contact +0.5mm, normals opposed +7.8°, contacts facing +22.6°, curl +8.8°, sideways tilt +2.9°, no self intersection +0.7mm | **0/6** · mis 35° · curl 196° · tilt -13° · th 5/5 · surface contact +0.8mm, normals opposed +5.2°, contacts facing +30.2°, curl +6.4°, no self intersection +0.6mm | **0/6** · mis 70° · curl 181° · tilt +4° · th 5/5 · surface contact +6.2mm, normals opposed +40.3°, contacts facing +69.8°, no hook +9.0° | **0/6** · mis 111° · curl 185° · tilt +3° · th 61/90 · surface contact +11.5mm, normals opposed +81.0°, contacts facing +61.1° |
+| Ec | **0/6** · mis 47° · curl 126° · tilt +12° · th 5/5 · surface contact +0.1mm, normals opposed +17.5°, contacts facing +5.7° | **0/6** · mis 73° · curl 142° · tilt +4° · th 6/5 · surface contact +1.5mm, normals opposed +43.1°, contacts facing +26.9° | **0/6** · mis 77° · curl 216° · tilt +4° · th 59/90 · normals opposed +47.3°, contacts facing +43.7°, curl +25.7°, no self intersection +1.5mm | **0/6** · mis 102° · curl 131° · tilt +4° · th 54/5 · surface contact +1.9mm, normals opposed +72.5°, contacts facing +23.1° |
 
 ### type_tip (type)
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | **0/2** · mis 54° · curl 155° · tilt +0° · th 5/5 · surface contact +0.1mm, normals opposed +9.0°, contacts facing +3.2°, no hook +4.0°, no self intersection +0.2mm | **0/2** · mis 45° · curl 170° · tilt -2° · th 5/5 · surface contact +0.0mm, normals opposed +0.1°, contacts facing +0.0°, curl +0.1°, no self intersection +0.0mm | **0/2** · mis 109° · curl 172° · tilt +0° · th 5/90 · surface contact +2.0mm, normals opposed +64.1°, contacts facing +41.8°, curl +1.6° | **0/2** · mis 94° · curl 173° · tilt +2° · th 25/90 · surface contact +7.1mm, normals opposed +48.5°, contacts facing +43.0°, curl +3.5° |
-| Ec | **0/2** · mis 55° · curl 173° · tilt -4° · th 42/90 · surface contact +0.0mm, normals opposed +10.1°, contacts facing +0.7°, curl +3.5° | **0/2** · mis 50° · curl 172° · tilt +2° · th 33/90 · surface contact +0.0mm, normals opposed +4.9°, contacts facing +0.4°, curl +1.7° | **1/2** · mis 45° · curl 170° · tilt +3° · th 19/90 · all pass | **2/2** · mis 38° · curl 162° · tilt +4° · th 11/90 · all pass |
+| Bc | **0/6** · mis 54° · curl 155° · tilt +0° · th 5/5 · surface contact +0.1mm, normals opposed +8.9°, contacts facing +3.2°, no hook +4.1°, no self intersection +0.2mm | **0/6** · mis 45° · curl 170° · tilt -2° · th 5/5 · surface contact +0.0mm, normals opposed +0.1°, contacts facing +0.0°, curl +0.1°, no self intersection +0.0mm | **0/6** · mis 109° · curl 172° · tilt +0° · th 5/90 · surface contact +2.0mm, normals opposed +64.1°, contacts facing +41.8°, curl +1.6° | **0/6** · mis 94° · curl 173° · tilt +2° · th 25/90 · surface contact +7.1mm, normals opposed +48.5°, contacts facing +43.0°, curl +3.5° |
+| Ec | **0/6** · mis 33° · curl 167° · tilt +15° · th 5/60 · no hook +0.0° | **5/6** · mis 42° · curl 170° · tilt +11° · th 5/5 · all pass | **3/6** · mis 45° · curl 170° · tilt +3° · th 19/90 · all pass | **6/6** · mis 38° · curl 162° · tilt +4° · th 11/90 · all pass |
+
+### type_lateral (type)
+
+| Variant | index | middle | ring | pinky |
+|---|---|---|---|---|
+| Bc | **0/6** · mis 62° · curl 178° · tilt +4° · th 5/90 · surface contact +0.6mm, normals opposed +21.7°, contacts facing +18.1°, curl +7.7°, no self intersection +0.3mm | — | — | — |
+| Ec | **0/6** · mis 83° · curl 125° · tilt +4° · th 19/90 · surface contact +1.4mm, normals opposed +43.1°, contacts facing +50.9°, no self intersection +0.8mm | — | — | — |
 
 ### Heuristic solver at baseline (same seeds and budget)
 
 | Variant | index | middle | ring | pinky |
 |---|---|---|---|---|
-| Bc | 0/2 | 0/2 | 0/2 | 0/2 |
-| Ec | 0/2 | 0/2 | 0/2 | 0/2 |
+| Bc | 0/6 | 0/6 | 0/6 | 0/6 |
+| Ec | 0/6 | 0/6 | 0/6 | 0/6 |
