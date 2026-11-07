@@ -3,7 +3,7 @@
 Status values: **APPROVED** (by owner/ChatGPT), **PROPOSED** (implemented provisionally, needs approval),
 **UNDECIDED** (not implemented or kept null), **LEGACY** (carried over from v0.2 for compatibility, not approved as anatomy).
 Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Review and M2 Directives" and
-"M2 Review / M2b Engineering Directives" (ChatGPT, 2026-11-07).
+"M2 Review / M2b Engineering Directives" and "M2b Review / M3a Authorization" (ChatGPT, 2026-11-07).
 
 | Topic | Status | Implementation (model 0.4.0) |
 |---|---|---|
@@ -32,7 +32,7 @@ Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Revi
 | Benchmark report units: `_mm` fields in millimetres | Claude implementation choice following the requested identifiers; internal computation stays in metres | v1 |
 | Browser-first UI, desktop viewer archived | APPROVED | `web/`; `legacy/` (archive pending ZIP) |
 | Legacy MCP abduction sign | CONFIRMED by owner from v0.2 source: ulnar-positive for every long finger. Stored canonical q05/q09/q13/q17 = legacy signed rotation (model 0.5.0) | `spec.joint_conventions`, `gesture_os/conventions.py` |
-| Semantic `finger_spread` (outward from middle ray) | REQUIRED by M2b; middle finger defined radial-positive (Claude's choice, to confirm) | `conventions.finger_spread` |
+| Semantic `finger_spread` (outward from middle ray) | APPROVED (M3a): index + radial, middle + radial / − ulnar, ring/little + ulnar; same table for both hands | `conventions.finger_spread` |
 | Conversion of model ≤ 0.4 data | Explicit only (`convert_sequence`); evaluation and browser refuse mixed/old conventions | `conventions.py`, `schema.ts` |
 | Opposition checks and radii | Revision 3: exact definitions in `docs/opposition-spec.md`. Curl EXPLORATORY; tilt UNDECIDED; contact threshold UNDECIDED; normal mismatch RETAINED metric; radii ILLUSTRATIVE; self-collision and limit diagnostics REQUIRED | `spec/opposition.json` |
 | Thumb MCP/IP exploration bounds (−15…90°, −20…95°) and lower-bound sensitivity | AUTHORISED for exploratory IK only; not anatomical ROM | `opposition.solver_bounds` |
@@ -43,3 +43,10 @@ Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Revi
 | Frame → session → participant → macro averaging; pooled secondary | APPROVED | `evaluate_sequences`, `evaluate_benchmark` |
 | PCK@5/10/20/25 mm, PCK-AUC 0–50 mm | APPROVED AS DIAGNOSTICS (no thresholds) | v1 |
 | Fingertip ≤ 25 mm, joint MAE ≤ 15°, finger ID ≥ 95 % | Existing targets (from GOS-Bench-1) | reported only; no pass/fail logic yet |
+| v0.2 source | ARCHIVED verbatim (`legacy/v0.2/`, SHA-256 recorded); regression via explicit reflection diag(1,1,−1) | `legacy/README.md`, `gesture_os/legacy_v02.py` |
+| Legacy wrist deviation | v0.2 +dev = ulnar (right) / radial (left); current + = radial for both hands. Conversion is handedness-aware | `legacy_v02.legacy_q_to_current` |
+| Legacy thumb q00/q01 | v0.2 q00 moves in-plane (= current CMC flexion), q01 out-of-plane (= current CMC abduction) | `legacy/README.md` |
+| Constrained solver | APPROVED (M3a); SLSQP two-phase; heuristic kept as comparison baseline | `opposition.solve_pinch_constrained` |
+| Thumb extension policy | control (none) · modest (MCP −10/−15°, IP −10/−20°) · stress (−30°) · beyond −30° not authorised | `tools/m3a_study.py` |
+| Pinch types | all three in scope: pulp (first), tip (second), lateral (third); per-type provisional thresholds | `spec/opposition.json` checks_by_pinch_type |
+| Variant E promotion | NOT requested; criteria tracked in `docs/candidate-model-Ec.md` | — |

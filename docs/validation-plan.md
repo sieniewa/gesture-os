@@ -35,6 +35,20 @@ evaluated yet; dataset names are deliberately not listed until the licence and s
    thresholds only from this evidence, with a held-out participant split.
 4. Report with GOS-Bench-1 v1 conventions (participant-macro primary, pooled secondary).
 
+## 4b. M3a proposal: validating realistic pinch poses against independently measured geometry
+1. **Per-participant geometry first.** Measure segment lengths, MCP/CMC base positions and natural splay in a flat-hand pose;
+   build participant-specific model instances (calibration override). Never reuse the legacy defaults for comparison.
+2. **Reference pinch library.** For each participant and hand: pulp-to-pulp with each long finger (priority: index, middle),
+   tip-to-tip (index, middle), lateral (index); 3 repetitions, 3 s holds; record the contact type by protocol.
+3. **Model fitting, not optimisation-to-checks.** Fit Bc, Ec (and A) to the measured landmarks by IK (least-squares landmark
+   error with joint bounds); compare residuals (mm), the joint values required (especially thumb MCP/IP extension and CMC
+   coupling), collisions and pad-normal mismatch against measured pad orientations.
+4. **Check calibration on real data.** Compute every opposition quantity on the measured poses and set candidate thresholds
+   from their distribution (for example the 95th percentile) on a training split; report sensitivity and specificity on
+   held-out participants against deliberately implausible synthetic poses.
+5. **Decision rule (proposal, for approval).** A candidate becomes eligible for promotion only if its median IK residual on
+   held-out reference pinches is lower than the baseline's without extreme extension, and it meets the §9 promotion criteria.
+
 ## 5. Decisions needed before data collection (owner / ChatGPT)
 Participant number and diversity, modality choice for ground truth, consent and storage policy, which pinch types are
 in scope for the product, and acceptance criteria for "anatomically plausible".

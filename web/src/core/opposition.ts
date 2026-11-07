@@ -225,7 +225,7 @@ export function padGeometry(q: JointValues, chain: string, hand: Handedness = "r
 
 /** Check thresholds for a study condition (mirrors python tools/m2b_study.py:checks_for). */
 export function checksForCondition(cond: any): any {
-  const ck = JSON.parse(JSON.stringify(OPP_PARAMS.checks));
+  const ck = effectiveChecks(cond?.pinch_type ?? "pulp");
   if (cond?.curl_max_deg !== undefined) ck.curl.max_rad = cond.curl_max_deg * Math.PI / 180;
   if (cond?.tilt_max_deg !== undefined) ck.sideways_tilt.abs_max_rad = cond.tilt_max_deg * Math.PI / 180;
   return ck;

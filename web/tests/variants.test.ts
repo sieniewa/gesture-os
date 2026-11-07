@@ -32,7 +32,7 @@ describe("opposition metrics parity (revision 3)", () => {
     it(c.id, () => {
       const spec = specFor(c.variant);
       const b = solverBounds(spec, c.bounds[0], c.bounds[1] ?? undefined);
-      const m = evaluatePinch(c.q, c.finger, "right", spec, true, c.pinch_type, b, c.relax)!;
+      const m = evaluatePinch(c.q, c.finger, "right", spec, true, c.pinch_type, b, c.relax, undefined, c.pad_scale ?? 1)!;
       const e = c.expected;
       for (const k of ["tip_separation_m", "surface_separation_m", "max_penetration_m", "min_limit_margin_fraction", "curl_rad",
         "finger_total_flexion_rad", "dip_minus_pip_rad", "sideways_tilt_rad", "thumb_min_palmar_z_m"])

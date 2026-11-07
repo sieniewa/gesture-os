@@ -2,6 +2,26 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M3a] — 2026-11-07 — corrected CMC axes, constrained solver, v0.2 archive (model 0.5.0 unchanged; opposition revision 4)
+Implements "M2b Review / M3a Authorization". The canonical model file is unchanged.
+
+### Added
+- `legacy/v0.2/`: original v0.2 source archived verbatim with SHA-256 checksums; `gesture_os/legacy_v02.py` (versioned legacy
+  FK in the current frame via the explicit reflection diag(1,1,−1)); overlay `L02`; `tools/gen_legacy_fixtures.py` (runs the
+  archive in an isolated process); 123 regression tests. Findings: thumb q00/q01 meanings swapped relative to current;
+  legacy wrist deviation sign handedness-dependent.
+- Axis-corrected thumb construction (`gesture_os/thumb_variants.py`, `docs/cmc-axes-spec.md`) and variants `Bc`, `Ec`;
+  finite-difference CMC semantic tests and report.
+- Constrained solver `solve_pinch_constrained` (SciPy SLSQP, two-phase, explicit inequality constraints, violations reported
+  separately, exact evaluation counts); `tools/solver_comparison.py` with provably unreachable cases.
+- Per-pinch-type provisional contact thresholds (`checks_by_pinch_type`), `pad_scale`, separate thumb MCP/IP lower bounds.
+- `tools/m3a_study.py`, `tools/fd_sign_report.py`, `tools/build_m3a_variants.py`; `docs/candidate-model-Ec.md`; validation
+  proposal (`docs/validation-plan.md` §4b); spread-convention regression for all fingers, both hands, neutral and splayed.
+- Browser Opposition tab now shows the M3a study.
+
+### Dependencies
+- SciPy (Python) for the constrained solver.
+
 ## [0.5.0] — 2026-11-07 — M2b: legacy abduction convention, opposition revision 3, matched B/E study
 Implements "M2 Review / M2b Engineering Directives". Canonical DOF count and joint order unchanged.
 

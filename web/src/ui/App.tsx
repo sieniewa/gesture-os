@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import sampleText from "../../samples/synthetic_preset_tour.json?raw";
 import { SPEC, JOINT_NAMES, RingMount, VARIANTS, applyVariant } from "../core/spec";
 import { evaluatePinch, padGeometry, solverBounds, checksForCondition } from "../core/opposition";
-import study from "../../samples/opposition_study.json";
+import study from "../../samples/m3a_study.json";
 import { OppositionPanel, STUDY_CONDITIONS } from "./OppositionPanel";
 import { forward, Handedness, JointValues } from "../core/kinematics";
 import { evaluateSequences, frameMetrics } from "../core/metrics";
@@ -34,7 +34,7 @@ export function App() {
   const [trailKey, setTrailKey] = useState(0);
   const [viewKey, setViewKey] = useState(0);
   const [ringMount, setRingMount] = useState<RingMount | null>(null); // hypothetical; real placement UNDECIDED
-  const [variantId, setVariantId] = useState("A");                     // A = canonical approved model
+  const [variantId, setVariantId] = useState("A");                     // A = canonical; Opposition tab uses Bc / Ec                     // A = canonical approved model
   const [oppFinger, setOppFinger] = useState("index");
   const [oppCondition, setOppCondition] = useState("baseline");
   const [cmcOffset, setCmcOffset] = useState<number[] | null>(null);   // set only from the Opposition tab (study condition)
@@ -148,9 +148,8 @@ export function App() {
   const oppHand = handMode === "left" ? "left" : "right";
   const livePinch = useMemo(() => {
     if (tab !== "opposition" || dataset || wristEnabled || handMode === "both") return null;
-    const [bm, blo] = oppCond?.bounds ?? ["visualization", null];
     return evaluatePinch(manualQ, oppFinger, oppHand, activeSpec, true, oppCond?.pinch_type ?? "pulp",
-      solverBounds(activeSpec, bm, blo ?? undefined), oppCond?.relax ?? "R0", checksForCondition(oppCond));
+      solverBounds(activeSpec, "visualization", oppCond?.thumb_lower_deg ?? undefined), "R0", checksForCondition(oppCond), oppCond?.pad_scale ?? 1);
   }, [tab, dataset, wristEnabled, handMode, manualQ, oppFinger, oppHand, activeSpec, oppCond]);
   const annotations: Annotation[] = useMemo(() => {
     if (tab !== "opposition" || !showPads || dataset || handMode === "both" || wristEnabled) return [];
@@ -165,9 +164,9 @@ export function App() {
     setOppCondition(c);
     setCmcOffset(STUDY_CONDITIONS.find((x) => x.id === c)?.cmc_offset_m ?? null);
   }, []);
-  const loadSolution = useCallback((c: string, v: string, f: string, polished = false) => {
+  const loadSolution = useCallback((c: string, v: string, f: string) => {
     const st = study as any;
-    const sol = polished ? { best: st.polished?.results?.[c]?.[v]?.[f] } : st.results?.[c]?.[v]?.[f];
+    const sol = st.results?.constrained?.[c]?.[v]?.[f];
     if (!sol?.best) return;
     setDataset(null); setPlaying(false); setWristEnabled(false); if (handMode === "both") setHandMode("right");
     selectCondition(c); setVariantId(v); setOppFinger(f); setManualQ({ ...sol.best.q }); setTrailKey((k) => k + 1);
