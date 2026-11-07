@@ -84,7 +84,7 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
       <section className="section">
         <div className="section-head"><h3>Active verdict · contact-v1 · {cond?.pinch_type ?? "pulp"}</h3>
           {liveV1 && <span className={`verdict ${liveV1.passes_provisional_checks ? "ok" : "bad"}`}>{liveV1.passes_provisional_checks ? "passes provisional checks" : "fails provisional checks"}</span>}</div>
-        <p className="hint">Unified capsule + contact-patch geometry (opposition revision 6) — the same geometry the solver uses and the patches drawn in 3D. Rigid capsules, no soft tissue; inferred, not measured.</p>
+        <p className="hint">Unified capsule + contact-patch geometry (opposition revision 7: pass/fail purely geometric) — the same geometry the solver uses and the patches drawn in 3D. Rigid capsules, no soft tissue; inferred, not measured.</p>
         {!liveV1 ? <div className="notice">Needs a complete single-hand pose (wrist off){cond?.pinch_type === "lateral" ? "; lateral pinch is defined for the index finger" : ""}.</div> : (
           <>
             <div className="chips">
@@ -95,7 +95,9 @@ export function OppositionPanel({ variant, setVariant, finger, setFinger, condit
               <tr><td className="lbl">Permitted-bone gap (exact)</td><td>{fmtMm(liveV1.permitted_bone_gap_m, 2)} mm</td></tr>
               <tr><td className="lbl">Patch-to-patch gap</td><td>{liveV1.patch_gap_m === null ? "— (contact point off a patch)" : `${fmtMm(liveV1.patch_gap_m, 2)} mm (exact)`} · sampled ≈ {fmtMm(liveV1.patch_gap_sampled_m, 2)} mm (approx.)</td></tr>
               <tr><td className="lbl">Whole-capsule closest gap</td><td>{fmtMm(liveV1.whole_capsule_gap_m, 2)} mm</td></tr>
-              <tr><td className="lbl">Normal opposition (≤ {fmtDeg(OPP_PARAMS.checks_contact_v1.normal_opposition.max_rad_by_pinch_type[cond?.pinch_type ?? "pulp"], 0)}°, provisional · {liveV1.alignment_check_metric})</td><td>{fmtDeg(liveV1.normal_opposition_error_rad, 1)}° · {liveV1.normal_opposition_basis === "capsule_contact" ? "at the contact points" : `potential compatibility (nearest allowed-patch points ${fmtMm(liveV1.nearest_allowed_patch_distance_m, 1)} mm apart)`}</td></tr>
+              <tr><td className="lbl">Normal compatibility (diagnostic, not a check; placeholder ≤ {fmtDeg(liveV1.normal_compatibility.placeholder_max_rad, 0)}°)</td><td>{liveV1.normal_compatibility.applicable ? `${fmtDeg(liveV1.normal_compatibility.error_rad, 1)}° · near-contact, nearest allowed-patch points ${fmtMm(liveV1.nearest_allowed_patch_distance_m, 1)} mm apart (potential compatibility)` : "not informative at exact on-patch contact (0° by construction)"}</td></tr>
+              <tr><td className="lbl">Excessive penetration · invalid collision</td><td>{liveV1.geometric_feasibility.excessive_penetration ? "yes" : "no"} · {liveV1.geometric_feasibility.invalid_collision ? "yes" : "no"}</td></tr>
+              <tr><td className="lbl">Joints near solver bounds (UI bounds, not ROM)</td><td>{liveV1.geometric_feasibility.joint_boundary_dependence.joints_within_margin.join(", ") || "none"}</td></tr>
               <tr><td className="lbl">Patch-centre offset (diagnostic, rev-5 metric)</td><td>{fmtDeg(liveV1.patch_alignment_rad, 0)}° (thumb {fmtDeg(liveV1.thumb_alignment_rad, 0)}° · target {fmtDeg(liveV1.target_alignment_rad, 0)}°)</td></tr>
               <tr><td className="lbl">Other collisions (max)</td><td>{fmtMm(liveV1.max_penetration_m, 1)} mm{liveV1.max_penetration_pair ? ` (${liveV1.max_penetration_pair})` : ""}</td></tr>
             </tbody></table>

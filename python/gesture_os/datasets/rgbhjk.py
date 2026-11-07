@@ -24,8 +24,8 @@ from __future__ import annotations
 import math
 import numpy as np
 
-ADAPTER_VERSION = "rgbhjk-adapter@2"
-MAPPING_VERSION = "rgbhjk-mapping@2"
+ADAPTER_VERSION = "rgbhjk-adapter@3"
+MAPPING_VERSION = "rgbhjk-mapping@3"   # M6: neutral ID names + paper-literal alternative (values/grouping unchanged from @2)
 SOURCE = {"name": "RGB-HJK", "doi_publication": "10.3390/data11060142", "doi_dataset": "10.34740/kaggle/dsv/16123762",
           "kaggle_ref": "shubham2770/hand-joint-data-for-daily-activities", "licence": "CC BY 4.0",
           "estimator": "MediaPipe Hands (21 3D landmarks) on monocular RGB video", "evidence_level": "R1"}
@@ -46,6 +46,14 @@ INTERPRETATION = {
                "status": "CONFLICT_RESOLVED_BY_DATA", "evidence": "docs/reports/m5-rgbhjk-semantics.md"},
     "I2_block_names": {"statement": "grasp names per block NOT assigned (posture signatures do not confirm the description order)",
                        "status": "UNRESOLVED"},
+    "I1_status_owner": {"statement": "M6 owner decision: the data-driven mapping is the PROVISIONAL internal mapping; the paper-literal "
+                                      "interpretation is kept as an explicit alternative; author clarification still requested",
+                         "status": "PROVISIONAL_INTERNAL_MAPPING"},
+    "participants_handedness": {"statement": "publication: 10 right-handed participants; hand side per recording not stated in the files. "
+                                             "RGB-HJK does not independently validate left-hand performance", "status": "FROM_PUBLICATION"},
+    "release": {"statement": "Kaggle archive (version DOI 10.34740/kaggle/dsv/16123762): Processed/*.xlsx rows are exactly the active "
+                             "(non-NaN) rows of Raw/*.xlsx — 28,111 of 28,111 identical in values, Time_sec, Trial_ID and Grasp_ID",
+                "status": "VERIFIED_FROM_FILES"},
     "I3_angle_definition": {"statement": "3D included angle at the joint between vectors to proximal and distal landmarks (180 deg = collinear)",
                             "status": "CONFIRMED_BY_PUBLICATION"}}
 # What each observed included angle can and cannot tell about GOS-Hand-1 joints
@@ -100,6 +108,8 @@ def rows_from_table(header: list[str], rows: list[tuple]) -> list[dict]:
                 raw[c] = float(v)
         g, tr = int(r[idx["Grasp_ID"]]), int(r[idx["Trial_ID"]])
         out.append({"t_ns": int(round(float(t) * 1e9)), "source_trial_id": tr, "source_grasp_id": g,
+                    "observed_block_id": tr, "observed_repetition_id": (g - 1) % 5 + 1,
+                    "paper_literal_alternative": {"trial_index": tr, "grasp_category": g},
                     "block": tr, "repetition": (g - 1) % 5 + 1, QUANTITY: raw, "valid": mask,
                     "angles_rad": {c: math.radians(v) for c, v in raw.items()}})
     return out
@@ -118,8 +128,10 @@ def to_reference_session(subject_id: str, frames: list[dict], kind: str, sigma_r
             continue
         last_t[key] = f["t_ns"]
         tr = trials.setdefault(key, {"trial_id": f"B{f['block']}R{f['repetition']}", "task": "custom",
-                                     "task_label": f"grasp block {f['block']} (name unresolved)", "task_label_status": "UNRESOLVED",
+                                     "task_label": f"observed block {f['block']} (grasp name unresolved)", "task_label_status": "UNRESOLVED",
                                      "source_ids": {"Trial_ID": f["source_trial_id"], "Grasp_ID": f["source_grasp_id"]},
+                                     "observed_block_id": f["observed_block_id"], "observed_repetition_id": f["observed_repetition_id"],
+                                     "paper_literal_alternative": f["paper_literal_alternative"],
                                      "hand": "unknown", "effort": "comfortable", "repetition": f["repetition"], "frames": []})
         tr["frames"].append({"t_ns": f["t_ns"], QUANTITY: dict(f[QUANTITY]), "derived_angles": dict(f["angles_rad"]),
                              "derived_angle_valid": dict(f["valid"])})

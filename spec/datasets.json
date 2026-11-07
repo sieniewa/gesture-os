@@ -21,7 +21,7 @@
    "contents_inspected": "20 workbooks (Raw/ and Processed/ Subject01-10.xlsx; sheets Data, Metadata) + cleaning_summary.json. participants_demographics.csv and Grip_Legend.csv listed in the Kaggle description are NOT in the archive.",
    "evidence_level": "R1",
    "reference_method": "MediaPipe Hands 21 landmarks from monocular RGB (about 27 Hz effective) -> 3D included angles at 11 joints (publication \u00a72.5)",
-   "adapter": "python/gesture_os/datasets/rgbhjk.py (rgbhjk-adapter@2, mapping rgbhjk-mapping@2; M5). Historical: rgbhjk_v1.py (rgbhjk-adapter@1, PRE_SEMANTIC_AUDIT)",
+   "adapter": "python/gesture_os/datasets/rgbhjk.py (rgbhjk-adapter@3, mapping rgbhjk-mapping@3; M6: neutral IDs observed_block_id / observed_repetition_id + paper-literal alternative). Historical: rgbhjk_v1.py (PRE_SEMANTIC_AUDIT)",
    "lineage": "Kaggle archive -> python/tools/import_rgbhjk.py (M5; openpyxl, SHA256 per workbook in web/samples/rgbhjk_summary.json) -> observation-space comparison, MCP investigation, held-out templates",
    "committed_derivatives": [
     "python/tests/data/rgbhjk_subset.json (unmodified rows, attributed)",
@@ -29,16 +29,21 @@
     "docs/examples/reference_session_rgbhjk_S01_R1_M4_PRE_SEMANTIC_AUDIT.json (historical)"
    ],
    "dependent_outputs": [
-    "web/samples/rgbhjk_summary.json",
-    "web/samples/rgbhjk_handlab.json",
-    "docs/reports/m5-rgbhjk.md",
+    "docs/reports/m4-rgbhjk_PRE_SEMANTIC_AUDIT.md",
     "docs/reports/m5-rgbhjk-semantics.md",
-    "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json",
+    "docs/reports/m5-rgbhjk.md",
+    "docs/reports/m6-splay-calibration.md",
+    "web/samples/m6_splay_calibration.json",
+    "web/samples/rgbhjk_handlab.json",
     "web/samples/rgbhjk_handlab_M4_PRE_SEMANTIC_AUDIT.json",
-    "docs/reports/m4-rgbhjk_PRE_SEMANTIC_AUDIT.md"
+    "web/samples/rgbhjk_summary.json",
+    "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json"
    ],
    "product_use": "Permitted by the licence with attribution; still R1 estimator data \u2014 not suitable as quantitative anatomical ground truth.",
-   "semantics": "Trial_ID/Grasp_ID: publication Table 5 wording conflicts with the files; resolved by data (Trial_ID = grasp block, Grasp_ID = instance counter), author confirmation requested. Grasp names unresolved. See docs/reports/m5-rgbhjk-semantics.md"
+   "semantics": "Trial_ID/Grasp_ID: publication Table 5 wording conflicts with the files; resolved by data (Trial_ID = grasp block, Grasp_ID = instance counter), author confirmation requested. Grasp names unresolved. See docs/reports/m5-rgbhjk-semantics.md",
+   "release_check": "Processed/*.xlsx = exactly the active rows of Raw/*.xlsx (28,111/28,111 identical in values, Time_sec, Trial_ID, Grasp_ID); verified M6",
+   "participants": "10 right-handed participants (publication); hand side per recording not stated in the files; no independent left-hand validation",
+   "id_mapping_status": "PROVISIONAL INTERNAL MAPPING (owner M6): data-driven (Trial_ID -> observed_block_id, Grasp_ID -> instance -> observed_repetition_id); paper-literal alternative preserved; author clarification still requested; no categorical grasp comparison under unconfirmed labels"
   },
   "BHaM": {
    "title": "BHaM: Biomechanics Hand Modeling Dataset (biomechanics dataset n=30; population dataset n=726)",
@@ -63,12 +68,15 @@
    ],
    "dependent_outputs": [
     "docs/bham-audit.md",
+    "docs/reports/m5-bham-thumb.md",
+    "docs/reports/m6-bham-bootstrap.md",
+    "docs/reports/m6-splay-calibration.md",
     "web/samples/bham_thumb_B002.json",
-    "docs/reports/m5-bham-thumb.md"
+    "web/samples/m6_bham_bootstrap_B002.json"
    ],
    "product_use": "Permitted by the licence with attribution; suitability for CMC/MCP axis validation see docs/bham-audit.md.",
    "participants_analysed": [
-    "B002 (M5); further participants blocked: fetching more data needs an approved credential path"
+    "B002 (M5, M6 trial bootstrap); B003-B030 blocked: credential storage (docs/reports/m6-bham-access.md)"
    ]
   },
   "FreiHAND": {

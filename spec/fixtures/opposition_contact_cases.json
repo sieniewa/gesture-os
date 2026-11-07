@@ -39,7 +39,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -113,7 +113,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.001279577552822071,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.024159979202679135,
 0.07815868982347592,
@@ -217,7 +217,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": false,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -225,7 +224,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.001279577552822071,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.8256801857353073,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -265,7 +312,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -339,7 +386,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.07328317982557828,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.005416315321630778,
 0.11460789084099134,
@@ -448,7 +495,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -456,7 +502,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.0682857430636983,
+"nearest_allowed_patch_distance_m": 0.07328317982557828,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.05343686182617939,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.015296682507281695,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.152654169167941,
+"angle_from_axis_rad": 0.574515895252385
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.01118117438545087,
+"phi_rad": 0.4387324555541363,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.0400494658746513,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -496,7 +590,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -570,7 +664,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.09541742522035178,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.06258206396189474,
 0.11992403518767467,
@@ -674,7 +768,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -682,7 +775,59 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.08826073671814635,
+"nearest_allowed_patch_distance_m": 0.09541742522035178,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.029028303118409725,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.3821272070745321,
+"phi_rad": -0.02897256084526278,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.526402805321893,
+"angle_from_axis_rad": 2.43037928151433
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.0,
+"joints_within_margin": [
+"thumb_mcp_flex",
+"thumb_ip_flex",
+"index_mcp_flex",
+"index_pip_flex",
+"index_dip_flex"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.0572931494746645,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -722,7 +867,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -796,7 +941,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.13123810824883467,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.034608326406585004,
 0.1201989105543973,
@@ -900,7 +1045,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -908,7 +1052,59 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.12315109658940801,
+"nearest_allowed_patch_distance_m": 0.13123810824883467,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.053769410986909,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": -0.02207419081717691,
+"angle_from_axis_rad": 1.7548365739342364
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.5391280916635126,
+"angle_from_axis_rad": 2.386532304595997
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.0,
+"joints_within_margin": [
+"thumb_mcp_flex",
+"thumb_ip_flex",
+"ring_mcp_flex",
+"ring_pip_flex",
+"ring_dip_flex"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.1505124955576302,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -948,7 +1144,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -1022,7 +1218,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.014007551239672268,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.026323676109917878,
 0.07097900418909212,
@@ -1159,7 +1355,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -1167,7 +1362,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.0010147533508313364,
+"nearest_allowed_patch_distance_m": 0.014007551239672268,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.012265224784191144,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.012265224784191144,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.7582384562842454,
+"angle_from_axis_rad": 2.0698900801242823
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 0.36759959099188344,
+"angle_from_axis_rad": 2.0357797072688864
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.10871661691986372,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.722395469130553,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -1207,7 +1448,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -1281,7 +1522,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.02796234184993331,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.0067526009489978,
 0.07477400423673167,
@@ -1422,7 +1663,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -1430,7 +1670,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.02529857089822045,
+"nearest_allowed_patch_distance_m": 0.02796234184993331,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.014548459838441948,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.012265224784191144,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.3635596846663592,
+"phi_rad": 0.3247295689821965,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.1968249485883575,
+"angle_from_axis_rad": 1.8835609360863292
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.10871661691986372,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.6051421071855867,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -1470,7 +1756,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -1544,7 +1830,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.10913003682797577,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.06037173684172601,
 0.11190691538330881,
@@ -1648,7 +1934,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -1656,7 +1941,59 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.10113501403240494,
+"nearest_allowed_patch_distance_m": 0.10913003682797577,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.032980059592745865,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": -0.14585190705882217,
+"angle_from_axis_rad": 1.671967141104291
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.2802666511267207,
+"angle_from_axis_rad": 2.5243247583323045
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.0,
+"joints_within_margin": [
+"thumb_mcp_flex",
+"thumb_ip_flex",
+"index_mcp_flex",
+"index_pip_flex",
+"index_dip_flex"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.1108865165526824,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -1696,7 +2033,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -1770,7 +2107,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.14348035524347225,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.03640820517330568,
 0.11500656058416561,
@@ -1874,7 +2211,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -1882,7 +2218,59 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.13428051979234454,
+"nearest_allowed_patch_distance_m": 0.14348035524347225,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.053769410986909,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": -0.04556268719953481,
+"angle_from_axis_rad": 1.9171234684989817
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.3759517005970303,
+"angle_from_axis_rad": 2.410745282264113
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.0,
+"joints_within_margin": [
+"thumb_mcp_flex",
+"thumb_ip_flex",
+"ring_mcp_flex",
+"ring_pip_flex",
+"ring_dip_flex"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.2579398026621795,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -1922,7 +2310,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -1996,7 +2384,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0018869374260448222,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.024159979202679135,
 0.07815868982347592,
@@ -2100,7 +2488,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": false,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -2108,7 +2495,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.0018869374260448222,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 3.0328448521745455,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -2148,7 +2583,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -2222,7 +2657,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.01053287282103972,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.02604531741377373,
 0.08843587825531139,
@@ -2331,7 +2766,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": false,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -2339,7 +2773,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.003999841029689075,
+"nearest_allowed_patch_distance_m": 0.01053287282103972,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.015296682507281695,
+"contact_location": {
+"thumb_segment": "thumb_key_pad",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.04804731945429,
+"angle_from_axis_rad": 0.9382865196906398
+},
+"target_segment": "index_radial_middle",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.00017306603317509888,
+"angle_from_axis_rad": 1.2815154628962422
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.5259670935305694,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.6981317007977318,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -2379,7 +2861,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -2453,7 +2935,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.07328317982557828,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.005416315321630778,
 0.11460789084099134,
@@ -2643,7 +3125,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -2651,7 +3132,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.0682857430636983,
+"nearest_allowed_patch_distance_m": 0.07328317982557828,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.05343686182617939,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.014632302123379676,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.152654169167941,
+"angle_from_axis_rad": 0.574515895252385
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.01118117438545087,
+"phi_rad": 0.4387324555541363,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.0400494658746513,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -2691,7 +3220,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -2765,7 +3294,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 2.6706835193666175e-13,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.03327383598828344,
 0.11131124484834011,
@@ -2878,7 +3407,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": false,
@@ -2886,7 +3414,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.0009160952199172689,
+"nearest_allowed_patch_distance_m": 2.6706835193666175e-13,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.0010291908667009828,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.001215850521616279,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.18238195114948946,
+"angle_from_axis_rad": 1.4771576693338426
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.3834928569351823,
+"phi_rad": -0.8346088405547597,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.050001,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.31527858372188566,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": true,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -2926,7 +3500,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -3000,7 +3574,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0025497071864416334,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.011687121148252239,
 0.1034163200319911,
@@ -3109,7 +3683,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": false,
@@ -3117,7 +3690,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.00024566874465589,
+"nearest_allowed_patch_distance_m": 0.0025497071864416334,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.0015427804815148338,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.0015427804815148338,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.8840414138627366,
+"phi_rad": -1.47880053872724,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": 1.0314763750692977,
+"angle_from_axis_rad": 1.6445492178540158
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.050001,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.5366727287020883,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -3157,7 +3776,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -3231,7 +3850,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.011478730060799257,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.016087066669825702,
 0.06357436008156453,
@@ -3335,7 +3954,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": false,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -3343,7 +3961,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.006617552347592136,
+"nearest_allowed_patch_distance_m": 0.011478730060799257,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.006617552347592136,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.29747843254664147,
+"phi_rad": -1.771482808506196,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.5741532356160034,
+"phi_rad": 1.373344673354892,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "ring_mcp_flex",
+"min_margin_fraction": 0.05000099999999991,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.8279639916106627,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -3383,7 +4047,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -3457,7 +4121,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.014779327440569602,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.0038757016993820415,
 0.03281299353791279,
@@ -3561,7 +4225,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -3569,7 +4232,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.006008280292620153,
+"nearest_allowed_patch_distance_m": 0.014779327440569602,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.006008280292620153,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.48115908384162864,
+"phi_rad": -1.5575776522916132,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.8211719513857894,
+"angle_from_axis_rad": 0.16736975556830672
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.05000100147250156,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.3585945724917172,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -3610,7 +4319,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -3684,7 +4393,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 1.0046095631154442e-14,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.02007381922225505,
 0.083736870051444,
@@ -3797,7 +4506,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -3805,7 +4513,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.003954500398871356,
+"nearest_allowed_patch_distance_m": 1.0046095631154442e-14,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.003954500398871356,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.3376155256996932,
+"angle_from_axis_rad": 1.2262781261548215
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.5906474906619085,
+"angle_from_axis_rad": 1.507061091947146
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_flex",
+"min_margin_fraction": 0.05000099999999999,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.0567664409501036,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -3846,7 +4600,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -3920,7 +4674,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 6.1327350064657995e-15,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.02642196669291262,
 0.04774595735484428,
@@ -4033,7 +4787,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -4041,7 +4794,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.003818516161273827,
+"nearest_allowed_patch_distance_m": 6.1327350064657995e-15,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.003818516161273827,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.8024956108344327,
+"phi_rad": -0.9824767124177913,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.020227084998091352,
+"angle_from_axis_rad": 0.5199578230142209
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "middle_mcp_flex",
+"min_margin_fraction": 0.05000099999999991,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.091454116531651,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -4082,7 +4881,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -4156,7 +4955,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 3.290674871864012e-16,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.010405188428083297,
 0.051199019929704395,
@@ -4269,7 +5068,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -4277,7 +5075,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.004248680726055151,
+"nearest_allowed_patch_distance_m": 3.290674871864012e-16,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.004248680726055151,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.8740716106564208,
+"phi_rad": -1.0592613680061245,
+"angle_from_axis_rad": 1.570796326794897
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.5153619262468788,
+"angle_from_axis_rad": 0.4761893911720294
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "ring_mcp_flex",
+"min_margin_fraction": 0.050001000004365324,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.2880459274493623,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -4318,7 +5162,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -4392,7 +5236,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 7.152448122690996e-18,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.011425233756475004,
 0.053282711439994204,
@@ -4505,7 +5349,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -4513,7 +5356,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.006051593221405284,
+"nearest_allowed_patch_distance_m": 7.152448122690996e-18,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.006051593221405284,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.9416065358288579,
+"angle_from_axis_rad": 1.5661425753419824
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.9126409241088351,
+"angle_from_axis_rad": 0.37318568049064055
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000100053254912,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.574684119545475,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -4556,7 +5445,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -4630,7 +5519,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0018951110154820476,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.033877885973164525,
 0.11377389441975824,
@@ -4737,7 +5626,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -4745,7 +5633,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": 0.0018951110154820476,
+"permitted_bone_gap_m": 0.0018951110154820476,
+"nearest_allowed_patch_distance_m": 0.0018951110154820476,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.000312488201926666,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.000312488201926666,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.7256385113255548,
+"phi_rad": -0.014481126983058895,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.4648755716688991,
+"phi_rad": -0.23253000190639758,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.05000099999981298,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.4901161193847656e-08,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -4788,7 +5722,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -4862,7 +5796,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0019463869286788192,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.007722829692309829,
 0.10013488883183311,
@@ -4969,7 +5903,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -4977,7 +5910,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": 0.0019463869286788192,
+"permitted_bone_gap_m": 0.0019463869286788192,
+"nearest_allowed_patch_distance_m": 0.0019463869286788192,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.0019463869286788192,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.6624289131290292,
+"phi_rad": -0.02432762422570902,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.5633106296983464,
+"phi_rad": -0.1701652074196073,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000100469394862,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.1073424255447017e-08,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -5020,7 +5999,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -5094,7 +6073,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.001725002405707836,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.0014086721116255163,
 0.08482101428220207,
@@ -5206,7 +6185,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -5214,7 +6192,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.0006845644505008366,
+"nearest_allowed_patch_distance_m": 0.001725002405707836,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.002026133123862243,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.002026133123862243,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.1851806529665343,
+"angle_from_axis_rad": 1.206760410364885
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.14601706891500493,
+"phi_rad": 0.8874417651133097,
+"angle_from_axis_rad": 1.5707963267948972
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "ring_mcp_abd",
+"min_margin_fraction": 0.050001000000000045,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.468517408918572,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": true,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -5257,7 +6281,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -5331,7 +6355,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.014750793852464979,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.004110626993928565,
 0.03269391641354508,
@@ -5435,7 +6459,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -5443,7 +6466,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.006001932199749949,
+"nearest_allowed_patch_distance_m": 0.014750793852464979,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.006001932199749949,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.47834546854855287,
+"phi_rad": -1.5574427553662402,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.8561473530168997,
+"angle_from_axis_rad": 0.16668223811835142
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.05000100000044072,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.359589384793446,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -5487,7 +6556,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -5561,7 +6630,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.00012140219988836937,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.005638658876362035,
 0.05748474940753282,
@@ -5677,7 +6746,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -5685,7 +6753,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": -0.00012140219988836937,
+"permitted_bone_gap_m": -0.00012140219988836937,
+"nearest_allowed_patch_distance_m": -0.00012140219988836937,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.00012140219988836937,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.6285748417392177,
+"phi_rad": 0.028961371070659027,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.6454450849869192,
+"phi_rad": -0.09359071943167105,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000099999982045,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -5729,7 +6843,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -5803,7 +6917,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0016971832591895011,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.0019386296845320388,
 0.05660443253045057,
@@ -5919,7 +7033,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -5927,7 +7040,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": 0.0016971832591895011,
+"permitted_bone_gap_m": 0.0016971832591895011,
+"nearest_allowed_patch_distance_m": 0.0016971832591895011,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.0016971832591895011,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.7430646587075058,
+"phi_rad": -0.11873664356080992,
+"angle_from_axis_rad": 1.5707963267948968
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.7266552252776436,
+"phi_rad": -0.3093570978338165,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000099999982045,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -5971,7 +7130,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -6045,7 +7204,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.002415191803843919,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.00198848934539836,
 0.05364676068652792,
@@ -6161,7 +7320,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -6169,7 +7327,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": -0.002415191803843919,
+"permitted_bone_gap_m": -0.002415191803843919,
+"nearest_allowed_patch_distance_m": -0.002415191803843919,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.002415191803843919,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "side",
+"s": 0.7271452419574769,
+"phi_rad": 0.003627305428979123,
+"angle_from_axis_rad": 1.5707963267948963
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.6299816188218581,
+"phi_rad": -0.505263103749632,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000099999982045,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -6213,7 +7417,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -6287,7 +7491,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0009801291588289634,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.016439345793422582,
 0.06311745951221756,
@@ -6403,7 +7607,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": false,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -6411,7 +7614,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.0065499018619485545,
+"nearest_allowed_patch_distance_m": 0.0009801291588289634,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.0065499018619485545,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0005681151796129782,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.46410679345661604,
+"angle_from_axis_rad": 0.733440695693256
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.6757976905894286,
+"phi_rad": 0.1699743016374628,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.05000099999981298,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.6430564551152873,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -6451,7 +7700,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -6525,7 +7774,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.0051995716315511985,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.03222739453632902,
 0.1206368084496008,
@@ -6634,7 +7883,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": false,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -6642,7 +7890,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": -0.0051995716315511985,
+"permitted_bone_gap_m": -0.0051995716315511985,
+"nearest_allowed_patch_distance_m": -0.0051995716315511985,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.0051995716315511985,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.0011522959864490867,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.6241582785592525,
+"angle_from_axis_rad": 0.8416859394909576
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.117780541317261,
+"angle_from_axis_rad": 0.8416863827455607
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_ip_flex",
+"min_margin_fraction": 0.05000100024305469,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -6682,7 +7976,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -6756,7 +8050,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.0010995695616670166,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.012023444280058092,
 0.11577939713987281,
@@ -6865,7 +8159,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -6873,7 +8166,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": -0.0010995695616670166,
+"permitted_bone_gap_m": -0.0010995695616670166,
+"nearest_allowed_patch_distance_m": -0.0010995695616670166,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.0010995695616670166,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.0010023206917981024,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.7499634682661767,
+"angle_from_axis_rad": 0.7856412451637513
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.2900723099604599,
+"angle_from_axis_rad": 0.7856449022755655
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_flex",
+"min_margin_fraction": 0.05000099999999999,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -6913,7 +8252,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -6987,7 +8326,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.002686028201538861,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.002933660560985222,
 0.03092272514799143,
@@ -7091,7 +8430,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -7099,7 +8437,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.0009406832007951612,
+"nearest_allowed_patch_distance_m": 0.002686028201538861,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.0009406832007951612,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.3765852941339047,
+"angle_from_axis_rad": 1.5155754895191784
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.897644361196365,
+"angle_from_axis_rad": 0.3889659753759292
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "ring_mcp_flex",
+"min_margin_fraction": 0.05000099999999991,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.8943726669371809,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -7139,7 +8523,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -7213,7 +8597,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.007805670965343363,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.009980440734678856,
 0.030601500854459774,
@@ -7317,7 +8701,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -7325,7 +8708,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"contact_state": "no_contact"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.006217459833597059,
+"nearest_allowed_patch_distance_m": 0.007805670965343363,
+"excessive_penetration": false,
+"whole_capsule_gap_m": 0.006217459833597059,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.4604283942287783,
+"angle_from_axis_rad": 1.5365228276605583
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 2.391532125100633,
+"angle_from_axis_rad": 0.09838378909164028
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.05000099999999995,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.782917486927386,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": true,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -7366,7 +8795,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -7440,7 +8869,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.005059999826954554,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.034153645579109326,
 0.11057980724426361,
@@ -7553,7 +8982,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": false,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -7561,7 +8989,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": -0.005059999826954554,
+"permitted_bone_gap_m": -0.005059999826954554,
+"nearest_allowed_patch_distance_m": -0.005059999826954554,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.005059999826954554,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0009996339871879527,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.5893724714103559,
+"angle_from_axis_rad": 0.2845276107906493
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -0.48528909184103525,
+"angle_from_axis_rad": 0.2845258513023232
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_flex",
+"min_margin_fraction": 0.050001000095492985,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -7602,7 +9076,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "middle",
@@ -7676,7 +9150,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.0011000266973348483,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.015900549966062976,
 0.12006886486805901,
@@ -7789,7 +9263,6 @@ null
 "checks": {
 "contact_on_permitted_patches": true,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -7797,7 +9270,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": true
+"passes_provisional_checks": true,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "allowed_contact"
+},
+"patch_to_patch_gap_m": -0.0011000266973348483,
+"permitted_bone_gap_m": -0.0011000266973348483,
+"nearest_allowed_patch_distance_m": -0.0011000266973348483,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.0011000266973348483,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0009999860676185683,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.518184821868249,
+"angle_from_axis_rad": 0.4600316401551685
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.143827344212893,
+"angle_from_axis_rad": 0.4600301968802983
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_flex",
+"min_margin_fraction": 0.050001000310829574,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -7838,7 +9357,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "ring",
@@ -7912,7 +9431,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.005019830649144063,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.018124339895857898,
 0.04324225613403836,
@@ -8025,7 +9544,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -8033,7 +9551,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": -0.005019830649144063,
+"permitted_bone_gap_m": -0.005019830649144063,
+"nearest_allowed_patch_distance_m": -0.005019830649144063,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.005019830649144063,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.5603153310521864,
+"angle_from_axis_rad": 0.4006867891688973
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.3199220897296902,
+"angle_from_axis_rad": 0.400686779205754
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "ring_mcp_abd",
+"min_margin_fraction": 0.050001000000000045,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -8074,7 +9638,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "pinky",
@@ -8148,7 +9712,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": -0.004899275771210802,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 -0.0023429212757794453,
 0.04338008117082795,
@@ -8261,7 +9825,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -8269,7 +9832,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": true,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": -0.004899275771210802,
+"permitted_bone_gap_m": -0.004899275771210802,
+"nearest_allowed_patch_distance_m": -0.004899275771210802,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.004899275771210802,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -1.5196979505684767,
+"angle_from_axis_rad": 0.33471814706422137
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 1.644585304185606,
+"angle_from_axis_rad": 0.3347181476963033
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "pinky_mcp_abd",
+"min_margin_fraction": 0.05000100169404453,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.0,
+"basis": "capsule_contact",
+"applicable": false,
+"meaning": "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": null,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -8309,7 +9918,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -8383,7 +9992,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.001337658869267147,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.0370981342396715,
 0.08272679902460484,
@@ -8492,7 +10101,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": true,
-"normal_opposition": true,
 "no_hook": true,
 "curl_within_limit": false,
 "sideways_tilt_within_limit": true,
@@ -8500,7 +10108,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": true,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.0002868480665679726,
+"nearest_allowed_patch_distance_m": 0.001337658869267147,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.0013288910897012902,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.0013288910897012902,
+"contact_location": {
+"thumb_segment": "thumb_key_pad",
+"thumb_local": {
+"region": "proximal_cap",
+"s": 0.0,
+"phi_rad": -1.2523026792505865,
+"angle_from_axis_rad": 1.8008760285064571
+},
+"target_segment": "index_radial_proximal",
+"target_local": {
+"region": "side",
+"s": 0.8863883811419775,
+"phi_rad": 1.3476721861234713,
+"angle_from_axis_rad": 1.5707963267948968
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "index_mcp_flex",
+"min_margin_fraction": 0.05000099999999991,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 0.3319576716555165,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.6981317007977318,
+"within_placeholder": true,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -8541,7 +10195,7 @@ null
 "checks": null,
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -8615,7 +10269,7 @@ null
 ]
 ],
 "nearest_allowed_patch_distance_m": 0.0033044951308631603,
-"alignment_check_metric": "contact-v1/normal-opposition@1",
+"alignment_check_metric": "none",
 "contact_point_m": [
 0.03536519460453742,
 0.06317956320506553,
@@ -8737,7 +10391,6 @@ null
 "checks": {
 "contact_on_permitted_patches": false,
 "surface_contact": false,
-"normal_opposition": false,
 "no_hook": true,
 "curl_within_limit": true,
 "sideways_tilt_within_limit": true,
@@ -8745,7 +10398,53 @@ null
 "within_limit_margin": true,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "wrong_surface"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.002572415667716923,
+"nearest_allowed_patch_distance_m": 0.0033044951308631603,
+"excessive_penetration": false,
+"whole_capsule_gap_m": -0.002572415667716923,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.0018260562676036159,
+"contact_location": {
+"thumb_segment": "thumb_key_pad",
+"thumb_local": {
+"region": "side",
+"s": 0.2834586124649977,
+"phi_rad": 2.329229734578985,
+"angle_from_axis_rad": 1.5707963267948966
+},
+"target_segment": "index_radial_middle",
+"target_local": {
+"region": "side",
+"s": 0.9583214087170652,
+"phi_rad": -0.04457177236870229,
+"angle_from_axis_rad": 1.5707963267948966
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_mcp_abd",
+"min_margin_fraction": 0.05000100000039897,
+"joints_within_margin": [],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.075959842607275,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.6981317007977318,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -8789,7 +10488,7 @@ null
 ],
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -8975,7 +10674,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.001279577552822071,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.8256801857353073,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -9019,7 +10766,7 @@ null
 ],
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -9205,7 +10952,55 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.0018869374260448222,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 3.0328448521745455,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 },
 {
@@ -9249,7 +11044,7 @@ null
 ],
 "expected": {
 "geometry": "contact-v1",
-"opposition_revision": 6,
+"opposition_revision": 7,
 "provenance": "inferred_from_geometry_model",
 "model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
 "finger": "index",
@@ -9440,7 +11235,894 @@ null
 "within_limit_margin": false,
 "thumb_palmar": true
 },
-"passes_provisional_checks": false
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.003999841029689075,
+"nearest_allowed_patch_distance_m": 0.01053287282103972,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.015296682507281695,
+"contact_location": {
+"thumb_segment": "thumb_key_pad",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.04804731945429,
+"angle_from_axis_rad": 0.9382865196906398
+},
+"target_segment": "index_radial_middle",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.00017306603317509888,
+"angle_from_axis_rad": 1.2815154628962422
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.5259670935305694,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.6981317007977318,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "pulp",
+"id": "preset:pinch:index:rev6",
+"checks": {
+"alignment_check": {
+"metric": "contact-v1/normal-opposition@1"
+}
+},
+"relax": "R0",
+"bounds": [
+"visualization",
+null
+],
+"expected": {
+"geometry": "contact-v1",
+"opposition_revision": 7,
+"provenance": "inferred_from_geometry_model",
+"model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
+"finger": "index",
+"pinch_type": "pulp",
+"relaxation": "R0",
+"contact_state": "excessive_penetration",
+"selected_pair": {
+"thumb_patch": "thumb_pulp",
+"target_patch": "finger_pulp",
+"index": 0,
+"thumb_bone_link": 2,
+"target_bone_link": 2
+},
+"whole_capsule_gap_m": -0.015296682507281695,
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": true
+},
+"permitted_bone_gap_m": -0.015296682507281695,
+"surface_separation_m": -0.015296682507281695,
+"patch_gap_m": null,
+"patch_gap_exact": false,
+"patch_gap_sampled_m": 0.0013824483878125734,
+"patch_gap_sampled_note": "APPROXIMATE (grid-sampled, unsigned; upper bound on the true unsigned patch-to-patch distance)",
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+},
+"patch_alignment_rad": 1.574059001556807,
+"thumb_alignment_rad": 1.1328402903923027,
+"target_alignment_rad": 1.574059001556807,
+"patch_alignment_metric_id": "contact-v1/patch-centre-offset@1",
+"normal_opposition_error_rad": 2.8256801857353073,
+"normal_opposition_metric_id": "contact-v1/normal-opposition@1",
+"normal_opposition_basis": "nearest_allowed_patch_points",
+"normal_opposition_note": "nearest allowed-patch points (local minimum by alternating projection): POTENTIAL contact compatibility, not proof of contact",
+"normal_opposition_points_m": [
+[
+0.02591429681743123,
+0.08164654591614989,
+0.056629315250959225
+],
+[
+0.025811551522678944,
+0.08149345133065664,
+0.05789553962522511
+]
+],
+"normal_opposition_normals": [
+[
+0.10670040643381062,
+0.4203802071182091,
+-0.9010524428301114
+],
+[
+0.08029626225130791,
+0.11964463205501463,
+-0.9895643851154352
+]
+],
+"nearest_allowed_patch_distance_m": 0.001279577552822071,
+"alignment_check_metric": "contact-v1/normal-opposition@1",
+"contact_point_m": [
+0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+],
+"contact_direction": [
+-0.9949573860272001,
+0.10024633480931426,
+-0.003236100619604056
+],
+"target_flexion_rad": {
+"mcp": 1.112449,
+"pip": 0.875332,
+"dip": 1.281516
+},
+"curl_rad": 3.269297,
+"dip_minus_pip_rad": 0.4061840000000001,
+"sideways_tilt_rad": 7.604956201385203e-18,
+"thumb_min_palmar_z_m": 0.058724698693757585,
+"max_penetration_m": 0.0,
+"max_penetration_pair": null,
+"penetrating_pairs": [],
+"joint_limits": [
+{
+"joint": "thumb_cmc_abd",
+"value_rad": 1.106542,
+"lower_rad": -1.134464,
+"upper_rad": 1.134464,
+"margin_rad": 0.027922000000000002,
+"margin_fraction": 0.012306252115536502,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_cmc_flex",
+"value_rad": 0.348931,
+"lower_rad": -0.785398,
+"upper_rad": 1.308997,
+"margin_rad": 0.960066,
+"margin_fraction": 0.45839777119406794,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_mcp_flex",
+"value_rad": 0.224737,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.224737,
+"margin_fraction": 0.14307204754786743,
+"nearer_bound": "lower"
+},
+{
+"joint": "thumb_ip_flex",
+"value_rad": 1.104401,
+"lower_rad": 0.0,
+"upper_rad": 1.658063,
+"margin_rad": 0.5536620000000001,
+"margin_fraction": 0.33392096681489186,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_flex",
+"value_rad": 1.112449,
+"lower_rad": 0.0,
+"upper_rad": 1.832596,
+"margin_rad": 0.7201469999999999,
+"margin_fraction": 0.39296549812397275,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_abd",
+"value_rad": 0.0,
+"lower_rad": -0.523599,
+"upper_rad": 0.523599,
+"margin_rad": 0.523599,
+"margin_fraction": 0.5,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_pip_flex",
+"value_rad": 0.875332,
+"lower_rad": 0.0,
+"upper_rad": 2.007129,
+"margin_rad": 0.875332,
+"margin_fraction": 0.436111480627304,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_dip_flex",
+"value_rad": 1.281516,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.28928,
+"margin_fraction": 0.18416140606418654,
+"nearer_bound": "upper"
+}
+],
+"min_limit_margin_fraction": 0.012306252115536502,
+"limiting_joint": "thumb_cmc_abd",
+"thumb_hyperextension": {},
+"excessive_interpenetration": true,
+"checks": {
+"contact_on_permitted_patches": false,
+"surface_contact": false,
+"normal_opposition": false,
+"no_hook": false,
+"curl_within_limit": false,
+"sideways_tilt_within_limit": true,
+"no_self_intersection": true,
+"within_limit_margin": false,
+"thumb_palmar": true
+},
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.001279577552822071,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_pulp",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_pulp",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 2.8256801857353073,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.5235987755982988,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "tip",
+"id": "preset:pinch:tip:rev6",
+"checks": {
+"alignment_check": {
+"metric": "contact-v1/normal-opposition@1"
+}
+},
+"relax": "R0",
+"bounds": [
+"visualization",
+null
+],
+"expected": {
+"geometry": "contact-v1",
+"opposition_revision": 7,
+"provenance": "inferred_from_geometry_model",
+"model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
+"finger": "index",
+"pinch_type": "tip",
+"relaxation": "R0",
+"contact_state": "excessive_penetration",
+"selected_pair": {
+"thumb_patch": "thumb_tip",
+"target_patch": "finger_tip",
+"index": 0,
+"thumb_bone_link": 2,
+"target_bone_link": 2
+},
+"whole_capsule_gap_m": -0.015296682507281695,
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": true
+},
+"permitted_bone_gap_m": -0.015296682507281695,
+"surface_separation_m": -0.015296682507281695,
+"patch_gap_m": null,
+"patch_gap_exact": false,
+"patch_gap_sampled_m": 0.0020856086863624314,
+"patch_gap_sampled_note": "APPROXIMATE (grid-sampled, unsigned; upper bound on the true unsigned patch-to-patch distance)",
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_contact_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+},
+"patch_alignment_rad": 1.5707963267967304,
+"thumb_alignment_rad": 0.6534898202770715,
+"target_alignment_rad": 1.5707963267967304,
+"patch_alignment_metric_id": "contact-v1/patch-centre-offset@1",
+"normal_opposition_error_rad": 3.0328448521745455,
+"normal_opposition_metric_id": "contact-v1/normal-opposition@1",
+"normal_opposition_basis": "nearest_allowed_patch_points",
+"normal_opposition_note": "nearest allowed-patch points (local minimum by alternating projection): POTENTIAL contact compatibility, not proof of contact",
+"normal_opposition_points_m": [
+[
+0.017027774617273332,
+0.07528640196444278,
+0.06518804047401501
+],
+[
+0.018883433521017852,
+0.07516776733465817,
+0.06486712193703371
+]
+],
+"normal_opposition_normals": [
+[
+-0.9387727935847654,
+-0.32787202249439235,
+0.10585640694115803
+],
+[
+-0.9000872513653367,
+-0.42731209233188355,
+0.08513116748019599
+]
+],
+"nearest_allowed_patch_distance_m": 0.0018869374260448222,
+"alignment_check_metric": "contact-v1/normal-opposition@1",
+"contact_point_m": [
+0.024159979202679135,
+0.07815868982347592,
+0.06428550496161839
+],
+"contact_direction": [
+-0.9949573860272001,
+0.10024633480931426,
+-0.003236100619604056
+],
+"target_flexion_rad": {
+"mcp": 1.112449,
+"pip": 0.875332,
+"dip": 1.281516
+},
+"curl_rad": 3.269297,
+"dip_minus_pip_rad": 0.4061840000000001,
+"sideways_tilt_rad": 7.604956201385203e-18,
+"thumb_min_palmar_z_m": 0.058724698693757585,
+"max_penetration_m": 0.0,
+"max_penetration_pair": null,
+"penetrating_pairs": [],
+"joint_limits": [
+{
+"joint": "thumb_cmc_abd",
+"value_rad": 1.106542,
+"lower_rad": -1.134464,
+"upper_rad": 1.134464,
+"margin_rad": 0.027922000000000002,
+"margin_fraction": 0.012306252115536502,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_cmc_flex",
+"value_rad": 0.348931,
+"lower_rad": -0.785398,
+"upper_rad": 1.308997,
+"margin_rad": 0.960066,
+"margin_fraction": 0.45839777119406794,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_mcp_flex",
+"value_rad": 0.224737,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.224737,
+"margin_fraction": 0.14307204754786743,
+"nearer_bound": "lower"
+},
+{
+"joint": "thumb_ip_flex",
+"value_rad": 1.104401,
+"lower_rad": 0.0,
+"upper_rad": 1.658063,
+"margin_rad": 0.5536620000000001,
+"margin_fraction": 0.33392096681489186,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_flex",
+"value_rad": 1.112449,
+"lower_rad": 0.0,
+"upper_rad": 1.832596,
+"margin_rad": 0.7201469999999999,
+"margin_fraction": 0.39296549812397275,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_abd",
+"value_rad": 0.0,
+"lower_rad": -0.523599,
+"upper_rad": 0.523599,
+"margin_rad": 0.523599,
+"margin_fraction": 0.5,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_pip_flex",
+"value_rad": 0.875332,
+"lower_rad": 0.0,
+"upper_rad": 2.007129,
+"margin_rad": 0.875332,
+"margin_fraction": 0.436111480627304,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_dip_flex",
+"value_rad": 1.281516,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.28928,
+"margin_fraction": 0.18416140606418654,
+"nearer_bound": "upper"
+}
+],
+"min_limit_margin_fraction": 0.012306252115536502,
+"limiting_joint": "thumb_cmc_abd",
+"thumb_hyperextension": {},
+"excessive_interpenetration": true,
+"checks": {
+"contact_on_permitted_patches": false,
+"surface_contact": false,
+"normal_opposition": false,
+"no_hook": false,
+"curl_within_limit": false,
+"sideways_tilt_within_limit": true,
+"no_self_intersection": true,
+"within_limit_margin": false,
+"thumb_palmar": true
+},
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": true,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": -0.015296682507281695,
+"nearest_allowed_patch_distance_m": 0.0018869374260448222,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": false,
+"max_collision_penetration_m": 0.0,
+"contact_location": {
+"thumb_segment": "thumb_tip",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.7988096141946532,
+"angle_from_axis_rad": 0.6534898202770717
+},
+"target_segment": "finger_tip",
+"target_local": {
+"region": "side",
+"s": 0.9999920377271473,
+"phi_rad": 1.574059001556807,
+"angle_from_axis_rad": 1.5707963267967304
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 3.0328448521745455,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.7853981633974483,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
+}
+},
+{
+"variant": null,
+"q": {
+"thumb_cmc_flex": 0.348931,
+"thumb_cmc_abd": 1.106542,
+"thumb_mcp_flex": 0.224737,
+"thumb_ip_flex": 1.104401,
+"index_mcp_flex": 1.112449,
+"index_mcp_abd": 0.0,
+"index_pip_flex": 0.875332,
+"index_dip_flex": 1.281516,
+"middle_mcp_flex": 0.349066,
+"middle_mcp_abd": 0.0,
+"middle_pip_flex": 0.523599,
+"middle_dip_flex": 0.261799,
+"ring_mcp_flex": 0.436332,
+"ring_mcp_abd": 0.0,
+"ring_pip_flex": 0.610865,
+"ring_dip_flex": 0.261799,
+"pinky_mcp_flex": 0.523599,
+"pinky_mcp_abd": 0.0,
+"pinky_pip_flex": 0.698132,
+"pinky_dip_flex": 0.349066,
+"wrist_flex": 0.0,
+"wrist_dev": 0.0
+},
+"finger": "index",
+"pinch_type": "lateral",
+"id": "preset:pinch:lateral:rev6",
+"checks": {
+"alignment_check": {
+"metric": "contact-v1/normal-opposition@1"
+}
+},
+"relax": "R0",
+"bounds": [
+"visualization",
+null
+],
+"expected": {
+"geometry": "contact-v1",
+"opposition_revision": 7,
+"provenance": "inferred_from_geometry_model",
+"model_note": "rigid capsules + illustrative patches; no soft-tissue deformation; not a measured contact",
+"finger": "index",
+"pinch_type": "lateral",
+"relaxation": "R0",
+"contact_state": "excessive_penetration",
+"selected_pair": {
+"thumb_patch": "thumb_key_pad",
+"target_patch": "index_radial_middle",
+"index": 1,
+"thumb_bone_link": 2,
+"target_bone_link": 1
+},
+"whole_capsule_gap_m": -0.015296682507281695,
+"nearest_bone_pair": {
+"thumb_link": 2,
+"target_link": 2,
+"gap_m": -0.015296682507281695,
+"permitted": false
+},
+"permitted_bone_gap_m": 0.003999841029689075,
+"surface_separation_m": 0.003999841029689075,
+"patch_gap_m": null,
+"patch_gap_exact": false,
+"patch_gap_sampled_m": 0.010568690205159548,
+"patch_gap_sampled_note": "APPROXIMATE (grid-sampled, unsigned; upper bound on the true unsigned patch-to-patch distance)",
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"thumb_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.04804731945429,
+"angle_from_axis_rad": 0.9382865196906398
+},
+"target_contact_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.00017306603317509888,
+"angle_from_axis_rad": 1.2815154628962422
+},
+"patch_alignment_rad": 1.950320178792455,
+"thumb_alignment_rad": 1.950320178792455,
+"target_alignment_rad": 1.570630451782449,
+"patch_alignment_metric_id": "contact-v1/patch-centre-offset@1",
+"normal_opposition_error_rad": 1.5259670935305694,
+"normal_opposition_metric_id": "contact-v1/normal-opposition@1",
+"normal_opposition_basis": "nearest_allowed_patch_points",
+"normal_opposition_note": "nearest allowed-patch points (local minimum by alternating projection): POTENTIAL contact compatibility, not proof of contact",
+"normal_opposition_points_m": [
+[
+0.028644668082286204,
+0.08388051661445077,
+0.059258721425047955
+],
+[
+0.03183298498002961,
+0.09301378705363011,
+0.06342518471044647
+]
+],
+"normal_opposition_normals": [
+[
+0.4279205552402782,
+0.6832002892712536,
+-0.5917105399961431
+],
+[
+0.6390301062636589,
+-0.7138808442507966,
+-0.2863820237033512
+]
+],
+"nearest_allowed_patch_distance_m": 0.01053287282103972,
+"alignment_check_metric": "contact-v1/normal-opposition@1",
+"contact_point_m": [
+0.02604531741377373,
+0.08843587825531139,
+0.06562549920163316
+],
+"contact_direction": [
+0.09885541986364825,
+0.986918337621312,
+0.12735698186737915
+],
+"target_flexion_rad": {
+"mcp": 1.112449,
+"pip": 0.875332,
+"dip": 1.281516
+},
+"curl_rad": 3.269297,
+"dip_minus_pip_rad": 0.4061840000000001,
+"sideways_tilt_rad": 7.604956201385203e-18,
+"thumb_min_palmar_z_m": 0.058724698693757585,
+"max_penetration_m": 0.015296682507281695,
+"max_penetration_pair": "thumb3-index3",
+"penetrating_pairs": [
+{
+"pair": "thumb3-index3",
+"depth_m": 0.015296682507281695
+}
+],
+"joint_limits": [
+{
+"joint": "thumb_cmc_abd",
+"value_rad": 1.106542,
+"lower_rad": -1.134464,
+"upper_rad": 1.134464,
+"margin_rad": 0.027922000000000002,
+"margin_fraction": 0.012306252115536502,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_cmc_flex",
+"value_rad": 0.348931,
+"lower_rad": -0.785398,
+"upper_rad": 1.308997,
+"margin_rad": 0.960066,
+"margin_fraction": 0.45839777119406794,
+"nearer_bound": "upper"
+},
+{
+"joint": "thumb_mcp_flex",
+"value_rad": 0.224737,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.224737,
+"margin_fraction": 0.14307204754786743,
+"nearer_bound": "lower"
+},
+{
+"joint": "thumb_ip_flex",
+"value_rad": 1.104401,
+"lower_rad": 0.0,
+"upper_rad": 1.658063,
+"margin_rad": 0.5536620000000001,
+"margin_fraction": 0.33392096681489186,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_flex",
+"value_rad": 1.112449,
+"lower_rad": 0.0,
+"upper_rad": 1.832596,
+"margin_rad": 0.7201469999999999,
+"margin_fraction": 0.39296549812397275,
+"nearer_bound": "upper"
+},
+{
+"joint": "index_mcp_abd",
+"value_rad": 0.0,
+"lower_rad": -0.523599,
+"upper_rad": 0.523599,
+"margin_rad": 0.523599,
+"margin_fraction": 0.5,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_pip_flex",
+"value_rad": 0.875332,
+"lower_rad": 0.0,
+"upper_rad": 2.007129,
+"margin_rad": 0.875332,
+"margin_fraction": 0.436111480627304,
+"nearer_bound": "lower"
+},
+{
+"joint": "index_dip_flex",
+"value_rad": 1.281516,
+"lower_rad": 0.0,
+"upper_rad": 1.570796,
+"margin_rad": 0.28928,
+"margin_fraction": 0.18416140606418654,
+"nearer_bound": "upper"
+}
+],
+"min_limit_margin_fraction": 0.012306252115536502,
+"limiting_joint": "thumb_cmc_abd",
+"thumb_hyperextension": {},
+"excessive_interpenetration": true,
+"checks": {
+"contact_on_permitted_patches": false,
+"surface_contact": false,
+"normal_opposition": false,
+"no_hook": false,
+"curl_within_limit": false,
+"sideways_tilt_within_limit": true,
+"no_self_intersection": false,
+"within_limit_margin": false,
+"thumb_palmar": true
+},
+"passes_provisional_checks": false,
+"geometric_feasibility": {
+"patch_membership": {
+"thumb_point_in_patch": false,
+"target_point_in_patch": false,
+"contact_state": "excessive_penetration"
+},
+"patch_to_patch_gap_m": null,
+"permitted_bone_gap_m": 0.003999841029689075,
+"nearest_allowed_patch_distance_m": 0.01053287282103972,
+"excessive_penetration": true,
+"whole_capsule_gap_m": -0.015296682507281695,
+"invalid_collision": true,
+"max_collision_penetration_m": 0.015296682507281695,
+"contact_location": {
+"thumb_segment": "thumb_key_pad",
+"thumb_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": -2.04804731945429,
+"angle_from_axis_rad": 0.9382865196906398
+},
+"target_segment": "index_radial_middle",
+"target_local": {
+"region": "distal_cap",
+"s": 1.0,
+"phi_rad": 0.00017306603317509888,
+"angle_from_axis_rad": 1.2815154628962422
+}
+},
+"joint_boundary_dependence": {
+"limiting_joint": "thumb_cmc_abd",
+"min_margin_fraction": 0.012306252115536502,
+"joints_within_margin": [
+"thumb_cmc_abd"
+],
+"bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"
+}
+},
+"normal_compatibility": {
+"metric_id": "contact-v1/normal-opposition@1",
+"error_rad": 1.5259670935305694,
+"basis": "nearest_allowed_patch_points",
+"applicable": true,
+"meaning": "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)",
+"placeholder_max_rad": 0.6981317007977318,
+"within_placeholder": false,
+"independent_evidence_of_natural_contact": false
+}
 }
 }
 ]

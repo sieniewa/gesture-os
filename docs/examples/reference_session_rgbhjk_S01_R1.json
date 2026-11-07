@@ -9,8 +9,8 @@
 "session_id": "RGBHJK-01-processed",
 "participant_code": "RGBHJK-S01",
 "protocol_version": "RGB-HJK (dataset authors' protocol)",
-"adapter": "rgbhjk-adapter@2",
-"mapping": "rgbhjk-mapping@2"
+"adapter": "rgbhjk-adapter@3",
+"mapping": "rgbhjk-mapping@3"
 },
 "consent": {
 "status": "granted",
@@ -188,6 +188,18 @@
 "statement": "grasp names per block NOT assigned (posture signatures do not confirm the description order)",
 "status": "UNRESOLVED"
 },
+"I1_status_owner": {
+"statement": "M6 owner decision: the data-driven mapping is the PROVISIONAL internal mapping; the paper-literal interpretation is kept as an explicit alternative; author clarification still requested",
+"status": "PROVISIONAL_INTERNAL_MAPPING"
+},
+"participants_handedness": {
+"statement": "publication: 10 right-handed participants; hand side per recording not stated in the files. RGB-HJK does not independently validate left-hand performance",
+"status": "FROM_PUBLICATION"
+},
+"release": {
+"statement": "Kaggle archive (version DOI 10.34740/kaggle/dsv/16123762): Processed/*.xlsx rows are exactly the active (non-NaN) rows of Raw/*.xlsx \u2014 28,111 of 28,111 identical in values, Time_sec, Trial_ID and Grasp_ID",
+"status": "VERIFIED_FROM_FILES"
+},
 "I3_angle_definition": {
 "statement": "3D included angle at the joint between vectors to proximal and distal landmarks (180 deg = collinear)",
 "status": "CONFIRMED_BY_PUBLICATION"
@@ -197,11 +209,17 @@
 {
 "trial_id": "B1R1",
 "task": "custom",
-"task_label": "grasp block 1 (name unresolved)",
+"task_label": "observed block 1 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 1,
 "Grasp_ID": 1
+},
+"observed_block_id": 1,
+"observed_repetition_id": 1,
+"paper_literal_alternative": {
+"trial_index": 1,
+"grasp_category": 1
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -380,11 +398,17 @@
 {
 "trial_id": "B1R2",
 "task": "custom",
-"task_label": "grasp block 1 (name unresolved)",
+"task_label": "observed block 1 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 1,
 "Grasp_ID": 2
+},
+"observed_block_id": 1,
+"observed_repetition_id": 2,
+"paper_literal_alternative": {
+"trial_index": 1,
+"grasp_category": 2
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -689,11 +713,17 @@
 {
 "trial_id": "B1R3",
 "task": "custom",
-"task_label": "grasp block 1 (name unresolved)",
+"task_label": "observed block 1 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 1,
 "Grasp_ID": 3
+},
+"observed_block_id": 1,
+"observed_repetition_id": 3,
+"paper_literal_alternative": {
+"trial_index": 1,
+"grasp_category": 3
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -998,11 +1028,17 @@
 {
 "trial_id": "B1R4",
 "task": "custom",
-"task_label": "grasp block 1 (name unresolved)",
+"task_label": "observed block 1 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 1,
 "Grasp_ID": 4
+},
+"observed_block_id": 1,
+"observed_repetition_id": 4,
+"paper_literal_alternative": {
+"trial_index": 1,
+"grasp_category": 4
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -1223,11 +1259,17 @@
 {
 "trial_id": "B1R5",
 "task": "custom",
-"task_label": "grasp block 1 (name unresolved)",
+"task_label": "observed block 1 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 1,
 "Grasp_ID": 5
+},
+"observed_block_id": 1,
+"observed_repetition_id": 5,
+"paper_literal_alternative": {
+"trial_index": 1,
+"grasp_category": 5
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -1490,11 +1532,17 @@
 {
 "trial_id": "B2R1",
 "task": "custom",
-"task_label": "grasp block 2 (name unresolved)",
+"task_label": "observed block 2 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 2,
 "Grasp_ID": 6
+},
+"observed_block_id": 2,
+"observed_repetition_id": 1,
+"paper_literal_alternative": {
+"trial_index": 2,
+"grasp_category": 6
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -1799,11 +1847,17 @@
 {
 "trial_id": "B2R2",
 "task": "custom",
-"task_label": "grasp block 2 (name unresolved)",
+"task_label": "observed block 2 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 2,
 "Grasp_ID": 7
+},
+"observed_block_id": 2,
+"observed_repetition_id": 2,
+"paper_literal_alternative": {
+"trial_index": 2,
+"grasp_category": 7
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -2066,11 +2120,17 @@
 {
 "trial_id": "B2R3",
 "task": "custom",
-"task_label": "grasp block 2 (name unresolved)",
+"task_label": "observed block 2 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 2,
 "Grasp_ID": 8
+},
+"observed_block_id": 2,
+"observed_repetition_id": 3,
+"paper_literal_alternative": {
+"trial_index": 2,
+"grasp_category": 8
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -2333,11 +2393,17 @@
 {
 "trial_id": "B2R4",
 "task": "custom",
-"task_label": "grasp block 2 (name unresolved)",
+"task_label": "observed block 2 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 2,
 "Grasp_ID": 9
+},
+"observed_block_id": 2,
+"observed_repetition_id": 4,
+"paper_literal_alternative": {
+"trial_index": 2,
+"grasp_category": 9
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -2558,11 +2624,17 @@
 {
 "trial_id": "B2R5",
 "task": "custom",
-"task_label": "grasp block 2 (name unresolved)",
+"task_label": "observed block 2 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 2,
 "Grasp_ID": 10
+},
+"observed_block_id": 2,
+"observed_repetition_id": 5,
+"paper_literal_alternative": {
+"trial_index": 2,
+"grasp_category": 10
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -2825,11 +2897,17 @@
 {
 "trial_id": "B3R1",
 "task": "custom",
-"task_label": "grasp block 3 (name unresolved)",
+"task_label": "observed block 3 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 3,
 "Grasp_ID": 11
+},
+"observed_block_id": 3,
+"observed_repetition_id": 1,
+"paper_literal_alternative": {
+"trial_index": 3,
+"grasp_category": 11
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -3134,11 +3212,17 @@
 {
 "trial_id": "B3R2",
 "task": "custom",
-"task_label": "grasp block 3 (name unresolved)",
+"task_label": "observed block 3 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 3,
 "Grasp_ID": 12
+},
+"observed_block_id": 3,
+"observed_repetition_id": 2,
+"paper_literal_alternative": {
+"trial_index": 3,
+"grasp_category": 12
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -3443,11 +3527,17 @@
 {
 "trial_id": "B3R3",
 "task": "custom",
-"task_label": "grasp block 3 (name unresolved)",
+"task_label": "observed block 3 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 3,
 "Grasp_ID": 13
+},
+"observed_block_id": 3,
+"observed_repetition_id": 3,
+"paper_literal_alternative": {
+"trial_index": 3,
+"grasp_category": 13
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -3710,11 +3800,17 @@
 {
 "trial_id": "B3R4",
 "task": "custom",
-"task_label": "grasp block 3 (name unresolved)",
+"task_label": "observed block 3 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 3,
 "Grasp_ID": 14
+},
+"observed_block_id": 3,
+"observed_repetition_id": 4,
+"paper_literal_alternative": {
+"trial_index": 3,
+"grasp_category": 14
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -3935,11 +4031,17 @@
 {
 "trial_id": "B3R5",
 "task": "custom",
-"task_label": "grasp block 3 (name unresolved)",
+"task_label": "observed block 3 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 3,
 "Grasp_ID": 15
+},
+"observed_block_id": 3,
+"observed_repetition_id": 5,
+"paper_literal_alternative": {
+"trial_index": 3,
+"grasp_category": 15
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -4202,11 +4304,17 @@
 {
 "trial_id": "B4R1",
 "task": "custom",
-"task_label": "grasp block 4 (name unresolved)",
+"task_label": "observed block 4 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 4,
 "Grasp_ID": 16
+},
+"observed_block_id": 4,
+"observed_repetition_id": 1,
+"paper_literal_alternative": {
+"trial_index": 4,
+"grasp_category": 16
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -4469,11 +4577,17 @@
 {
 "trial_id": "B4R2",
 "task": "custom",
-"task_label": "grasp block 4 (name unresolved)",
+"task_label": "observed block 4 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 4,
 "Grasp_ID": 17
+},
+"observed_block_id": 4,
+"observed_repetition_id": 2,
+"paper_literal_alternative": {
+"trial_index": 4,
+"grasp_category": 17
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -4694,11 +4808,17 @@
 {
 "trial_id": "B4R3",
 "task": "custom",
-"task_label": "grasp block 4 (name unresolved)",
+"task_label": "observed block 4 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 4,
 "Grasp_ID": 18
+},
+"observed_block_id": 4,
+"observed_repetition_id": 3,
+"paper_literal_alternative": {
+"trial_index": 4,
+"grasp_category": 18
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -4961,11 +5081,17 @@
 {
 "trial_id": "B4R4",
 "task": "custom",
-"task_label": "grasp block 4 (name unresolved)",
+"task_label": "observed block 4 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 4,
 "Grasp_ID": 19
+},
+"observed_block_id": 4,
+"observed_repetition_id": 4,
+"paper_literal_alternative": {
+"trial_index": 4,
+"grasp_category": 19
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -5228,11 +5354,17 @@
 {
 "trial_id": "B4R5",
 "task": "custom",
-"task_label": "grasp block 4 (name unresolved)",
+"task_label": "observed block 4 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 4,
 "Grasp_ID": 20
+},
+"observed_block_id": 4,
+"observed_repetition_id": 5,
+"paper_literal_alternative": {
+"trial_index": 4,
+"grasp_category": 20
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -5537,11 +5669,17 @@
 {
 "trial_id": "B5R1",
 "task": "custom",
-"task_label": "grasp block 5 (name unresolved)",
+"task_label": "observed block 5 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 5,
 "Grasp_ID": 21
+},
+"observed_block_id": 5,
+"observed_repetition_id": 1,
+"paper_literal_alternative": {
+"trial_index": 5,
+"grasp_category": 21
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -5762,11 +5900,17 @@
 {
 "trial_id": "B5R2",
 "task": "custom",
-"task_label": "grasp block 5 (name unresolved)",
+"task_label": "observed block 5 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 5,
 "Grasp_ID": 22
+},
+"observed_block_id": 5,
+"observed_repetition_id": 2,
+"paper_literal_alternative": {
+"trial_index": 5,
+"grasp_category": 22
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -5987,11 +6131,17 @@
 {
 "trial_id": "B5R3",
 "task": "custom",
-"task_label": "grasp block 5 (name unresolved)",
+"task_label": "observed block 5 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 5,
 "Grasp_ID": 23
+},
+"observed_block_id": 5,
+"observed_repetition_id": 3,
+"paper_literal_alternative": {
+"trial_index": 5,
+"grasp_category": 23
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -6338,11 +6488,17 @@
 {
 "trial_id": "B5R4",
 "task": "custom",
-"task_label": "grasp block 5 (name unresolved)",
+"task_label": "observed block 5 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 5,
 "Grasp_ID": 24
+},
+"observed_block_id": 5,
+"observed_repetition_id": 4,
+"paper_literal_alternative": {
+"trial_index": 5,
+"grasp_category": 24
 },
 "hand": "unknown",
 "effort": "comfortable",
@@ -6605,11 +6761,17 @@
 {
 "trial_id": "B5R5",
 "task": "custom",
-"task_label": "grasp block 5 (name unresolved)",
+"task_label": "observed block 5 (grasp name unresolved)",
 "task_label_status": "UNRESOLVED",
 "source_ids": {
 "Trial_ID": 5,
 "Grasp_ID": 25
+},
+"observed_block_id": 5,
+"observed_repetition_id": 5,
+"paper_literal_alternative": {
+"trial_index": 5,
+"grasp_category": 25
 },
 "hand": "unknown",
 "effort": "comfortable",
