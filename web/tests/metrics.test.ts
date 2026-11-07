@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import fx from "../../spec/fixtures/metrics_cases.json";
 import sample from "../samples/synthetic_preset_tour.json";
-import { evaluateSequences, frameMetrics } from "../src/core/metrics";
+import { evaluateSequences, frameMetrics, percentile, pckAuc, procrustesAlign } from "../src/core/metrics";
+import { rot, matvec, Vec3 } from "../src/core/math";
 import { parseDataset, SchemaError } from "../src/core/schema";
 import { SPEC } from "../src/core/spec";
 
@@ -29,6 +30,25 @@ describe("metrics parity with Python", () => {
       if (!pf.excluded) for (const k of ["joint_mae_rad", "mpjpe_m", "fingertip_error_m"]) close(g[k], pf[k], 1e-12);
     });
   });
+  it("proposed v1 session metrics match (every numeric field)", () => {
+    const ev = evaluateSequences(ds.reference, ds.prediction!);
+    expect(ev.metric_versions).toEqual((fx as any).metric_versions);
+    const cmp = (got: any, exp: any, path: string) => {
+      if (exp === null || typeof exp !== "object") {
+        if (typeof exp === "number" && typeof got === "number") expect(Math.abs(got - exp), path).toBeLessThan(1e-9);
+        else expect(got, path).toEqual(exp);
+        return;
+      }
+      if (Array.isArray(exp)) { expect(got).toEqual(exp); return; }
+      for (const k of Object.keys(exp)) cmp(got[k], exp[k], `${path}.${k}`);
+    };
+    cmp(ev.v1, (fx as any).v1, "v1");
+    (fx as any).per_frame.forEach((pf: any, i: number) => {
+      const g: any = ev.per_frame[i];
+      expect(g.v1_excluded).toBe(pf.v1_excluded);
+      if (!pf.v1_excluded) { close(g.v1_mpjpe_m, pf.v1_mpjpe_m, 1e-12); expect(g.v1_n_pairs).toBe(pf.v1_n_pairs); }
+    });
+  });
   it("identical poses give zero error; missing joints are excluded and counted", () => {
     const q = SPEC.presets.fist;
     const m = frameMetrics(q, q);
@@ -50,5 +70,25 @@ describe("schema validation", () => {
     expect(() => parseDataset(seq({ provenance: { kind: "great" } }))).toThrow(SchemaError);
     expect(() => parseDataset(seq({ frames: [{ t_ns: 0, joints: {}, status: { a: "guessed" } }] }))).toThrow(SchemaError);
     expect(() => parseDataset("{")).toThrow(SchemaError);
+  });
+});
+
+describe("metric helpers", () => {
+  it("percentile is numpy-linear", () => {
+    expect(percentile([1, 2, 3, 4], 50)).toBeCloseTo(2.5, 15);
+    expect(percentile([3, 1, 2], 95)).toBeCloseTo(2.9, 15);
+    expect(percentile([], 50)).toBeNull();
+  });
+  it("PCK-AUC trapezoid", () => {
+    expect(pckAuc([0, 0], 2)).toBeCloseTo(1, 15);
+    expect(pckAuc([0.025], 1)).toBeCloseTo(25.5 / 50, 15);
+  });
+  it("Procrustes recovers a similarity transform", () => {
+    const X: Vec3[] = Array.from({ length: 21 }, (_, i) => [Math.sin(i) * 0.05, Math.cos(1.7 * i) * 0.04, Math.sin(0.3 * i * i) * 0.03]);
+    const R = (v: Vec3) => matvec(rot("z", 0.7), matvec(rot("x", -0.3), v));
+    const Y = X.map((p) => { const r = R(p); return [1.3 * r[0] + 0.1, 1.3 * r[1] - 0.2, 1.3 * r[2] + 0.05] as Vec3; });
+    const A = procrustesAlign(Y, X)!;
+    A.forEach((p, i) => p.forEach((v, k) => expect(Math.abs(v - X[i][k])).toBeLessThan(1e-12)));
+    expect(procrustesAlign(X.slice(0, 2), X.slice(0, 2))).toBeNull();
   });
 });

@@ -25,7 +25,7 @@ def r(x):
 
 def cases(model: HandModel):
     names = model.joint_names
-    lim = model.spec.limits
+    lim = model.spec.visualization_bounds
     rng = np.random.default_rng(1234)
     out = []
     for p in model.spec.presets:
@@ -42,17 +42,21 @@ def cases(model: HandModel):
         cal = {"scale": float(rng.uniform(0.85, 1.15))}
         root = {"position": rng.uniform(-0.2, 0.2, 3).tolist(),
                 "quaternion_wxyz": rng.normal(size=4).tolist()} if i % 3 == 0 else None
+        ring = {"chain": ["thumb", "index", "middle", "ring", "pinky"][i % 5], "link": i % 3,
+                "offset_fraction": float(rng.uniform(0.2, 0.8))} if i % 4 != 3 else None
         out.append({"id": f"random:{i}", "q": q, "handedness": hand, "wrist_enabled": i % 2 == 0,
-                    "calibration": cal, "root": root})
+                    "calibration": cal, "root": root, "ring_mount": ring})
     q = model.preset("fist"); q["index_pip_flex"] = None; q["thumb_cmc_abd"] = None
     out.append({"id": "missing:index_pip+thumb_cmc_abd", "q": q, "handedness": "right", "wrist_enabled": False})
     q = model.preset("open"); q["wrist_flex"] = None
     out.append({"id": "missing:wrist_flex", "q": q, "handedness": "right", "wrist_enabled": True})
     cal = {"scale": 1.0, "segment_lengths": {"middle": [0.05, 0.03, 0.025]}}
+    out.append({"id": "ring:hypothetical:ring_finger", "q": model.preset("fist"), "handedness": "left", "wrist_enabled": False,
+                "ring_mount": {"chain": "ring", "link": 0, "offset_fraction": 0.4}})
     out.append({"id": "calibration:segment_override", "q": model.preset("point"), "handedness": "right",
                 "wrist_enabled": False, "calibration": cal})
     for c in out:
-        res = model.forward(c["q"], c["handedness"], c["wrist_enabled"], c.get("calibration"), c.get("root"))
+        res = model.forward(c["q"], c["handedness"], c["wrist_enabled"], c.get("calibration"), c.get("root"), c.get("ring_mount"))
         c["q"] = {k: r(v) for k, v in c["q"].items()}
         c["expected"] = {
             "landmarks": [[r(v) for v in row] if ok else None for row, ok in zip(res.landmarks, res.valid)],
@@ -76,7 +80,8 @@ def build(model: HandModel) -> dict[Path, str]:
     ev = metrics.evaluate_sequences(model, ref, pred)
     files[ROOT / "spec/fixtures/metrics_cases.json"] = json.dumps(
         {"schema": "gesture-os/metrics-fixtures@1", "input": "web/samples/synthetic_preset_tour.json",
-         "tolerance": 1e-9, "aggregate": ev["aggregate"], "per_frame": ev["per_frame"]}, indent=0)
+         "tolerance": 1e-9, "metric_versions": ev["metric_versions"], "aggregate": ev["aggregate"], "v1": ev["v1"],
+         "per_frame": ev["per_frame"]}, indent=0)
     return files
 
 

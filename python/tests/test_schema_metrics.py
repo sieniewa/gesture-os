@@ -38,7 +38,7 @@ def test_metrics_known_offset(model):
     b = dict(a, index_dip_flex=0.1)
     m = metrics.frame_metrics(model, a, b)
     assert m["joint_mae_rad"] == pytest.approx(0.1 / 20)
-    expected_tip = 2 * 0.021 * math.sin(0.05)   # chord of DIP rotation
+    expected_tip = 2 * 0.020 * math.sin(0.05)   # chord of DIP rotation (legacy index distal 0.020 m)
     assert m["per_landmark_err_m"][8] == pytest.approx(expected_tip, abs=1e-12)
     assert m["mpjpe_m"] == pytest.approx(expected_tip / 21, abs=1e-12)
     assert m["fingertip_error_m"] == pytest.approx(expected_tip / 5, abs=1e-12)
@@ -75,3 +75,116 @@ def test_mediapipe_adapter_marks_unavailable(tmp_path, model):
 def test_fixtures_are_fresh():
     r = subprocess.run([sys.executable, str(ROOT / "python/tools/gen_fixtures.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ------------------------------------------------------------------ proposed GOS-Bench-1 v1
+from gesture_os.metrics import percentile, pck_auc, procrustes_align, evaluate_benchmark
+from gesture_os.rotations import rot
+
+
+def _seq(model, qs, kind="synthetic", tracking=None, pid=None, sid=None):
+    frames = [PoseFrame(t_ns=i * 1000, joints=dict(q), tracking_valid=(tracking[i] if tracking else True)) for i, q in enumerate(qs)]
+    return PoseSequence(handedness="right", frames=frames, provenance=Provenance(kind=kind), participant_id=pid, session_id=sid)
+
+
+def test_v1_excludes_wrist_from_mean(model):
+    a = model.preset("neutral")
+    b = dict(a, index_dip_flex=0.1)
+    m = metrics.frame_metrics(model, a, b)
+    tip = 2 * 0.020 * math.sin(0.05)
+    assert m["v1"]["n_pairs"] == 20
+    assert m["v1"]["mpjpe_m"] == pytest.approx(tip / 20, abs=1e-12)
+    assert m["mpjpe_m"] == pytest.approx(tip / 21, abs=1e-12)          # legacy unchanged: 21 incl. wrist
+    assert m["v1"]["per_finger_tip_err_m"]["index"] == pytest.approx(tip, abs=1e-12)
+
+
+def test_v1_identical_sequence_is_perfect(model):
+    qs = [model.preset(p) for p in ("open", "fist", "pinch")]
+    ev = metrics.evaluate_sequences(model, _seq(model, qs), _seq(model, qs))
+    v1 = ev["v1"]
+    assert v1["mpjpe_m"] == pytest.approx(0, abs=1e-15)
+    assert all(v == 1.0 for v in v1["pck_conditional"].values())
+    assert v1["pck_auc_conditional"] == pytest.approx(1.0)
+    assert v1["coverage_landmarks"] == 1.0 and v1["coverage_joints"] == 1.0
+    assert v1["pa_mpjpe_m_diagnostic"] == pytest.approx(0, abs=1e-12)
+    assert all(v == pytest.approx(0, abs=1e-15) for v in v1["thumb_opposition_err_m"].values())
+    assert v1["counts"]["landmark_pairs"] == 60 and v1["status"].startswith("PROPOSED")
+    assert ev["metric_versions"] == {"legacy": "gos-handlab-legacy-v0", "v1": "gos-bench-1-proposed-v1"}
+
+
+def test_v1_missing_predictions_reduce_coverage_not_error(model):
+    q = model.preset("point")
+    p = dict(q, pinky_dip_flex=None)
+    ev = metrics.evaluate_sequences(model, _seq(model, [q]), _seq(model, [p]))
+    v1 = ev["v1"]
+    assert v1["counts"]["landmark_pairs"] == 19 and v1["counts"]["reference_landmarks"] == 20
+    assert v1["coverage_landmarks"] == pytest.approx(19 / 20)
+    assert v1["pck_conditional"]["5"] == 1.0
+    assert v1["pck_end_to_end"]["5"] == pytest.approx(19 / 20)       # missing counts as failure end-to-end
+    assert v1["fingertip_error_per_finger_m"]["pinky"] is None
+    assert v1["coverage_joints"] == pytest.approx(19 / 20)
+
+
+def test_v1_prediction_tracking_invalid_counts_as_missing(model):
+    qs = [model.preset("open"), model.preset("fist")]
+    ev = metrics.evaluate_sequences(model, _seq(model, qs), _seq(model, qs, tracking=[True, False]))
+    assert ev["aggregate"]["frames_excluded"] == 1                    # legacy: frame excluded
+    assert ev["v1"]["coverage_landmarks"] == pytest.approx(0.5)       # v1: frame counted, predictions missing
+    assert ev["v1"]["counts"]["frames_ref_valid"] == 2 and ev["v1"]["counts"]["frames_scored"] == 1
+    ev2 = metrics.evaluate_sequences(model, _seq(model, qs, tracking=[True, False]), _seq(model, qs))
+    assert ev2["v1"]["counts"]["frames_ref_valid"] == 1 and ev2["v1"]["coverage_landmarks"] == 1.0
+
+
+def test_session_mean_is_mean_of_frame_means(model):
+    a, b = model.preset("open"), model.preset("open")
+    ref = _seq(model, [a, a, dict(a, index_pip_flex=None)])
+    pred = _seq(model, [dict(b, index_dip_flex=0.2), b, b])
+    ev = metrics.evaluate_sequences(model, ref, pred)
+    fm = [r["v1_mpjpe_m"] for r in ev["per_frame"]]
+    assert ev["v1"]["mpjpe_m"] == pytest.approx(sum(fm) / 3)
+    assert ev["v1"]["mpjpe_pooled_m"] == pytest.approx(fm[0] * 20 / (20 + 20 + 18))
+
+
+def test_percentile_matches_numpy():
+    rng = np.random.default_rng(0)
+    xs = list(rng.random(37))
+    for q in (0, 5, 50, 95, 100):
+        assert percentile(xs, q) == pytest.approx(float(np.percentile(xs, q)), abs=1e-15)
+    assert percentile([], 50) is None
+
+
+def test_pck_auc_bounds():
+    assert pck_auc([0.0] * 5, 5) == pytest.approx(1.0)
+    assert pck_auc([0.060] * 5, 5) == 0.0
+    assert pck_auc([0.025], 1) == pytest.approx(25.5 / 50)   # step at 25 mm, trapezoid
+    assert pck_auc([0.0], 2) == pytest.approx(0.5)
+
+
+def test_procrustes_recovers_similarity_transform():
+    rng = np.random.default_rng(2)
+    X = rng.normal(size=(21, 3)) * 0.05
+    R = rot("z", 0.7) @ rot("x", -0.3)
+    Y = 1.3 * (R @ X.T).T + [0.1, -0.2, 0.05]
+    assert np.allclose(procrustes_align(Y, X), X, atol=1e-12)
+    assert procrustes_align(X[:2], X[:2]) is None
+
+
+def test_benchmark_participant_macro_vs_pooled_micro(model):
+    q = model.preset("open")
+    bad = dict(q, index_dip_flex=0.5, middle_dip_flex=0.5)
+    items = [
+        {"participant_id": "P1", "session_id": "S1", "reference": _seq(model, [q] * 2), "prediction": _seq(model, [bad] * 2)},
+        {"participant_id": "P2", "session_id": "S1", "reference": _seq(model, [q] * 18), "prediction": _seq(model, [q] * 18)},
+    ]
+    b = evaluate_benchmark(model, items)
+    e1 = metrics.evaluate_sequences(model, items[0]["reference"], items[0]["prediction"])["v1"]["mpjpe_m"]
+    assert b["primary_participant_macro"]["mpjpe_m"] == pytest.approx(e1 / 2)
+    assert b["secondary_pooled_micro"]["mpjpe_m"] == pytest.approx(e1 * 2 / 20)
+    assert b["counts"] == {"participants": 2, "sessions": 2, "landmark_pairs": 400}
+
+
+def test_participant_session_ids_roundtrip(tmp_path, model):
+    s = _seq(model, [model.preset("open")], pid="P7", sid="S3")
+    save_json(s, tmp_path / "x.json")
+    back = load_json(tmp_path / "x.json")
+    assert back.participant_id == "P7" and back.session_id == "S3"

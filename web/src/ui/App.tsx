@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import sampleText from "../../samples/synthetic_preset_tour.json?raw";
-import { SPEC, JOINT_NAMES } from "../core/spec";
+import { SPEC, JOINT_NAMES, RingMount } from "../core/spec";
 import { forward, Handedness, JointValues } from "../core/kinematics";
 import { evaluateSequences, frameMetrics } from "../core/metrics";
 import { parseDataset, Loaded, SchemaError } from "../core/schema";
@@ -30,6 +30,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("dataset");
   const [trailKey, setTrailKey] = useState(0);
   const [viewKey, setViewKey] = useState(0);
+  const [ringMount, setRingMount] = useState<RingMount | null>(null); // hypothetical; real placement UNDECIDED
 
   const [dataset, setDataset] = useState<Loaded | null>(null);
   const [datasetName, setDatasetName] = useState("");
@@ -98,8 +99,9 @@ export function App() {
 
   const shownQ: JointValues = refFrame ? refFrame.joints : manualQ;
   const primaryFk = useMemo(() => dataset
-    ? forward(refFrame!.joints, dsHand, dsWrist, dataset.reference.calibration)
-    : forward(manualQ, handMode === "left" ? "left" : "right", wristEnabled), [dataset, refFrame, dsHand, dsWrist, manualQ, handMode, wristEnabled]);
+    ? forward(refFrame!.joints, dsHand, dsWrist, dataset.reference.calibration, null, ringMount)
+    : forward(manualQ, handMode === "left" ? "left" : "right", wristEnabled, null, null, ringMount),
+  [dataset, refFrame, dsHand, dsWrist, manualQ, handMode, wristEnabled, ringMount]);
 
   const hands: HandDraw[] = useMemo(() => {
     const zero: Vec3 = [0, 0, 0];
@@ -112,17 +114,17 @@ export function App() {
     }
     if (handMode === "both") {
       return [
-        { id: "right", fk: forward(manualQ, "right", wristEnabled), offset: [0.095, 0, 0], style: "reference" },
-        { id: "left", fk: forward(manualQ, "left", wristEnabled), offset: [-0.095, 0, 0], style: "reference" },
+        { id: "right", fk: forward(manualQ, "right", wristEnabled, null, null, ringMount), offset: [0.095, 0, 0], style: "reference" },
+        { id: "left", fk: forward(manualQ, "left", wristEnabled, null, null, ringMount), offset: [-0.095, 0, 0], style: "reference" },
       ];
     }
     return [{ id: "manual", fk: primaryFk, offset: zero, style: "reference" }];
-  }, [dataset, showRef, showPred, predFrame, primaryFk, dsHand, dsWrist, handMode, manualQ, wristEnabled]);
+  }, [dataset, showRef, showPred, predFrame, primaryFk, dsHand, dsWrist, handMode, manualQ, wristEnabled, ringMount]);
 
   const setJoint = useCallback((name: string, v: number) => setManualQ((q) => ({ ...q, [name]: v })), []);
   const applyPreset = useCallback((p: string) => setManualQ({ ...SPEC.presets[p] }), []);
   const reset = useCallback(() => {
-    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW);
+    setManualQ(initialPose()); setWristEnabled(false); setHandMode("right"); setView(DEFAULT_VIEW); setRingMount(null);
     setTrailKey((k) => k + 1); setViewKey((k) => k + 1);
   }, []);
   const copyFrameToManual = useCallback(() => {
@@ -203,7 +205,7 @@ export function App() {
           />
         )}
         {tab === "inspect" && (
-          <InspectPanel view={view} setView={setView} fk={primaryFk} onClearTrails={() => setTrailKey((k) => k + 1)}
+          <InspectPanel view={view} setView={setView} fk={primaryFk} ringMount={ringMount} setRingMount={setRingMount} onClearTrails={() => setTrailKey((k) => k + 1)}
             frame={refFrame} provenance={dataset?.reference.provenance} predProvenance={dataset?.prediction?.provenance} />
         )}
         {tab === "export" && (

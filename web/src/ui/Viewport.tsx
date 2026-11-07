@@ -152,7 +152,7 @@ class HandRig {
     };
     if (this.style === "reference") {
       if (o.showPalmFrame) show("palm", 0.03);
-      if (o.showRingFrame) show("ring", 0.018);
+      if (o.showRingFrame) show("R", 0.018);
       if (o.showJointFrames) for (const k of Object.keys(fk.frames)) if (/\.(\d|base)$/.test(k)) show(k, 0.010, 0.8);
     }
     // trajectories

@@ -71,9 +71,12 @@ class PoseSequence:
     calibration: dict = field(default_factory=lambda: {"scale": 1.0})
     model: dict = field(default_factory=lambda: {"id": "gos-handlab-kinematic", "version": "0.3.0"})
     label: str = ""
+    participant_id: str | None = None   # for GOS-Bench-1 (proposed v1) participant-macro aggregation
+    session_id: str | None = None
 
     def to_json(self) -> dict:
-        return {"schema": SEQ_SCHEMA, "units": UNITS, "label": self.label, "handedness": self.handedness,
+        extra = {k: v for k, v in (("participant_id", self.participant_id), ("session_id", self.session_id)) if v}
+        return {"schema": SEQ_SCHEMA, "units": UNITS, "label": self.label, **extra, "handedness": self.handedness,
                 "wrist_enabled": self.wrist_enabled, "model": self.model, "calibration": self.calibration,
                 "provenance": asdict(self.provenance), "frames": [f.to_json() for f in self.frames]}
 
@@ -89,7 +92,8 @@ class PoseSequence:
                             frames=[PoseFrame.from_json(f) for f in d["frames"]],
                             wrist_enabled=bool(d.get("wrist_enabled", False)),
                             calibration=d.get("calibration", {"scale": 1.0}), model=d.get("model", {}),
-                            label=d.get("label", ""))
+                            label=d.get("label", ""), participant_id=d.get("participant_id"),
+                            session_id=d.get("session_id"))
 
 
 def comparison_to_json(reference: PoseSequence, prediction: PoseSequence, label: str = "") -> dict:

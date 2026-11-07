@@ -1,8 +1,8 @@
 {
  "schema": "gesture-os/hand-model@1",
  "model_id": "gos-handlab-kinematic",
- "model_version": "0.3.0",
- "status": "reconstructed \u2014 geometry is a plausible adult-hand placeholder, NOT validated against GOS-Hand-1 text or anatomical data",
+ "model_version": "0.4.0",
+ "status": "GOS-Hand-1 simplified 20+2 DOF baseline. Segment lengths and base positions are LEGACY v0.2 SDK defaults (coordinate-converted, uncalibrated, NOT anatomically approved). Anatomical ROM and calibrated thumb CMC axes are UNDECIDED. Finger rest splay directions are v0.3 reconstructions.",
  "units": {
   "length": "m",
   "angle": "rad",
@@ -10,202 +10,292 @@
  },
  "canonical_handedness": "right",
  "frames": {
-  "palm": "origin at WRIST landmark; +X radial (right hand), +Y distal toward middle MCP, +Z palmar; right-handed",
-  "forearm": "palm frame with wrist DOFs at zero; palm = forearm * R_wrist",
-  "world": "world = T_root * M_handedness * forearm",
-  "ring": "attached to proximal phalanx of ring_mount.chain at ring_mount.offset_fraction"
+  "forearm": "origin at WRIST landmark; wrist DOFs zero",
+  "palm": "anatomical hand frame: +X radial, +Y distal, +Z palmar; palm = forearm * R_wrist",
+  "world": "p_world = R_root * M_hand * p_canonical + t_root (M_hand = I or reflection)",
+  "R": "ring frame; physical origin, wearing finger and attachment transform UNDECIDED. Only produced when a hypothetical ring_mount is supplied explicitly.",
+  "sensor": "wristband/ring sensor frames are separate from anatomical frames and are not defined yet"
  },
- "rotation_convention": "intrinsic, post-multiplied in listed order: R_child = R_parent * R_axis(sign*q) ...; positive flexion rotates +Y toward +Z (palmar)",
+ "rotation_convention": "column vectors; each chain post-multiplies rotations in listed order: R_child = R_parent * R_axis(sign*q) ...; positive flexion rotates +Y toward +Z (palmar)",
  "wrist": {
   "rotations": [
-   {
-    "axis": "x",
-    "joint": "wrist_flex",
-    "sign": 1
-   },
    {
     "axis": "z",
     "joint": "wrist_dev",
     "sign": -1
+   },
+   {
+    "axis": "x",
+    "joint": "wrist_flex",
+    "sign": 1
    }
-  ]
+  ],
+  "status": "PROPOSED convention, not yet approved: R_wrist = Rz(-radial_deviation) @ Rx(flexion) (column vectors; flexion first, then deviation about the fixed palm normal). Pronation/supination is forearm rotation and is NOT part of this vector."
  },
  "joints": [
   {
-   "name": "thumb_cmc_flex",
+   "name": "thumb_cmc_abd",
+   "legacy_id": "q00",
    "index": 0,
-   "lower": -0.349066,
-   "upper": 0.959931,
    "group": "thumb",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -1.134464,
+    1.134464
+   ],
+   "anatomical_bounds": null
   },
   {
-   "name": "thumb_cmc_abd",
+   "name": "thumb_cmc_flex",
+   "legacy_id": "q01",
    "index": 1,
-   "lower": -0.174533,
-   "upper": 1.047198,
    "group": "thumb",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -0.785398,
+    1.308997
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "thumb_mcp_flex",
+   "legacy_id": "q02",
    "index": 2,
-   "lower": -0.174533,
-   "upper": 1.047198,
    "group": "thumb",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.570796
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "thumb_ip_flex",
+   "legacy_id": "q03",
    "index": 3,
-   "lower": -0.261799,
-   "upper": 1.396263,
    "group": "thumb",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.658063
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "index_mcp_flex",
+   "legacy_id": "q04",
    "index": 4,
-   "lower": -0.523599,
-   "upper": 1.570796,
    "group": "index",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.832596
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "index_mcp_abd",
+   "legacy_id": "q05",
    "index": 5,
-   "lower": -0.349066,
-   "upper": 0.436332,
    "group": "index",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -0.523599,
+    0.523599
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "index_pip_flex",
+   "legacy_id": "q06",
    "index": 6,
-   "lower": 0.0,
-   "upper": 1.919862,
    "group": "index",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    2.007129
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "index_dip_flex",
+   "legacy_id": "q07",
    "index": 7,
-   "lower": -0.174533,
-   "upper": 1.570796,
    "group": "index",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.570796
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "middle_mcp_flex",
+   "legacy_id": "q08",
    "index": 8,
-   "lower": -0.523599,
-   "upper": 1.570796,
    "group": "middle",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.832596
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "middle_mcp_abd",
+   "legacy_id": "q09",
    "index": 9,
-   "lower": -0.349066,
-   "upper": 0.436332,
    "group": "middle",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -0.523599,
+    0.523599
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "middle_pip_flex",
+   "legacy_id": "q10",
    "index": 10,
-   "lower": 0.0,
-   "upper": 1.919862,
    "group": "middle",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    2.007129
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "middle_dip_flex",
+   "legacy_id": "q11",
    "index": 11,
-   "lower": -0.174533,
-   "upper": 1.570796,
    "group": "middle",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.570796
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "ring_mcp_flex",
+   "legacy_id": "q12",
    "index": 12,
-   "lower": -0.523599,
-   "upper": 1.570796,
    "group": "ring",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.832596
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "ring_mcp_abd",
+   "legacy_id": "q13",
    "index": 13,
-   "lower": -0.349066,
-   "upper": 0.436332,
    "group": "ring",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -0.523599,
+    0.523599
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "ring_pip_flex",
+   "legacy_id": "q14",
    "index": 14,
-   "lower": 0.0,
-   "upper": 1.919862,
    "group": "ring",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    2.007129
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "ring_dip_flex",
+   "legacy_id": "q15",
    "index": 15,
-   "lower": -0.174533,
-   "upper": 1.570796,
    "group": "ring",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.570796
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "pinky_mcp_flex",
+   "legacy_id": "q16",
    "index": 16,
-   "lower": -0.523599,
-   "upper": 1.570796,
    "group": "pinky",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.832596
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "pinky_mcp_abd",
+   "legacy_id": "q17",
    "index": 17,
-   "lower": -0.349066,
-   "upper": 0.436332,
    "group": "pinky",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    -0.523599,
+    0.523599
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "pinky_pip_flex",
+   "legacy_id": "q18",
    "index": 18,
-   "lower": 0.0,
-   "upper": 1.919862,
    "group": "pinky",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    2.007129
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "pinky_dip_flex",
+   "legacy_id": "q19",
    "index": 19,
-   "lower": -0.174533,
-   "upper": 1.570796,
    "group": "pinky",
-   "optional": false
+   "optional": false,
+   "visualization_bounds": [
+    0.0,
+    1.570796
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "wrist_flex",
+   "legacy_id": "w00",
    "index": 20,
-   "lower": -1.22173,
-   "upper": 1.396263,
    "group": "wrist",
-   "optional": true
+   "optional": true,
+   "visualization_bounds": [
+    -1.22173,
+    1.22173
+   ],
+   "anatomical_bounds": null
   },
   {
    "name": "wrist_dev",
+   "legacy_id": "w01",
    "index": 21,
-   "lower": -0.610865,
-   "upper": 0.436332,
    "group": "wrist",
-   "optional": true
+   "optional": true,
+   "visualization_bounds": [
+    -0.523599,
+    0.523599
+   ],
+   "anatomical_bounds": null
   }
  ],
  "landmarks": [
@@ -299,52 +389,52 @@
    "name": "thumb",
    "base_landmark": 1,
    "base_position": [
-    0.02,
-    0.022,
-    0.008
+    0.033,
+    0.035,
+    0.003
    ],
    "rest_y": [
-    0.55,
-    0.78,
-    0.3
+    0.03,
+    0.021,
+    0.0
    ],
    "rest_z_hint": [
-    -0.85,
-    0.25,
-    0.45
+    0,
+    0,
+    1
    ],
    "links": [
     {
      "rotations": [
       {
        "axis": "z",
-       "joint": "thumb_cmc_abd",
-       "sign": -1
+       "joint": "thumb_cmc_flex",
+       "sign": 1
       },
       {
        "axis": "x",
-       "joint": "thumb_cmc_flex",
+       "joint": "thumb_cmc_abd",
        "sign": 1
       }
      ],
-     "length": 0.045,
+     "length": 0.036,
      "landmark": 2
     },
     {
      "rotations": [
       {
-       "axis": "x",
+       "axis": "z",
        "joint": "thumb_mcp_flex",
        "sign": 1
       }
      ],
-     "length": 0.032,
+     "length": 0.027,
      "landmark": 3
     },
     {
      "rotations": [
       {
-       "axis": "x",
+       "axis": "z",
        "joint": "thumb_ip_flex",
        "sign": 1
       }
@@ -352,14 +442,15 @@
      "length": 0.026,
      "landmark": 4
     }
-   ]
+   ],
+   "axis_note": "PROPOSED computational approximation (not validated biomechanics). Local y = neutral metacarpal direction d (legacy, palm plane); local z = palm normal +Z; local x = normalize(d x Z). CMC: R = R_base * Rz(cmc_flex) * Rx(cmc_abd) (= extrinsic Rz_palm(cmc_flex) @ R_(d x Z)(cmc_abd) @ R_base). MCP and IP flexion rotate about the carried local z axis, parallel to the CMC flexion axis, so all thumb flexion occurs in one plane. Positive thumb flexion = toward the ulnar side (across the palm); positive CMC abduction = palmar. Chosen because MCP/IP about local x could not reach the ring/little fingertips (16-18 mm short); see docs/reports/m1-thumb-opposition.md. No CMC axial rotation (not authorised)."
   },
   {
    "name": "index",
    "base_landmark": 5,
    "base_position": [
-    0.024,
-    0.084,
+    0.026,
+    0.088,
     0.0
    ],
    "rest_y": [
@@ -386,7 +477,7 @@
        "sign": 1
       }
      ],
-     "length": 0.04,
+     "length": 0.047,
      "landmark": 6
     },
     {
@@ -397,7 +488,7 @@
        "sign": 1
       }
      ],
-     "length": 0.024,
+     "length": 0.027,
      "landmark": 7
     },
     {
@@ -408,7 +499,7 @@
        "sign": 1
       }
      ],
-     "length": 0.021,
+     "length": 0.02,
      "landmark": 8
     }
    ]
@@ -417,8 +508,8 @@
    "name": "middle",
    "base_landmark": 9,
    "base_position": [
-    0.002,
-    0.088,
+    0.008,
+    0.097,
     0.0
    ],
    "rest_y": [
@@ -445,7 +536,7 @@
        "sign": 1
       }
      ],
-     "length": 0.045,
+     "length": 0.052,
      "landmark": 10
     },
     {
@@ -456,7 +547,7 @@
        "sign": 1
       }
      ],
-     "length": 0.028,
+     "length": 0.03,
      "landmark": 11
     },
     {
@@ -467,7 +558,7 @@
        "sign": 1
       }
      ],
-     "length": 0.023,
+     "length": 0.021,
      "landmark": 12
     }
    ]
@@ -476,8 +567,8 @@
    "name": "ring",
    "base_landmark": 13,
    "base_position": [
-    -0.017,
-    0.083,
+    -0.011,
+    0.092,
     0.0
    ],
    "rest_y": [
@@ -504,7 +595,7 @@
        "sign": 1
       }
      ],
-     "length": 0.042,
+     "length": 0.048,
      "landmark": 14
     },
     {
@@ -515,7 +606,7 @@
        "sign": 1
       }
      ],
-     "length": 0.027,
+     "length": 0.028,
      "landmark": 15
     },
     {
@@ -526,7 +617,7 @@
        "sign": 1
       }
      ],
-     "length": 0.022,
+     "length": 0.02,
      "landmark": 16
     }
    ]
@@ -535,8 +626,8 @@
    "name": "pinky",
    "base_landmark": 17,
    "base_position": [
-    -0.033,
-    0.073,
+    -0.029,
+    0.081,
     0.0
    ],
    "rest_y": [
@@ -563,7 +654,7 @@
        "sign": 1
       }
      ],
-     "length": 0.033,
+     "length": 0.038,
      "landmark": 18
     },
     {
@@ -574,7 +665,7 @@
        "sign": 1
       }
      ],
-     "length": 0.019,
+     "length": 0.021,
      "landmark": 19
     },
     {
@@ -585,7 +676,7 @@
        "sign": 1
       }
      ],
-     "length": 0.019,
+     "length": 0.018,
      "landmark": 20
     }
    ]
@@ -684,11 +775,6 @@
   16,
   20
  ],
- "ring_mount": {
-  "chain": "index",
-  "link": 0,
-  "offset_fraction": 0.5
- },
  "presets": {
   "neutral": {
    "thumb_cmc_flex": 0.0,
@@ -715,8 +801,8 @@
    "wrist_dev": 0.0
   },
   "open": {
-   "thumb_cmc_flex": -0.261799,
-   "thumb_cmc_abd": 0.174533,
+   "thumb_cmc_flex": -0.174533,
+   "thumb_cmc_abd": 0.261799,
    "thumb_mcp_flex": 0.0,
    "thumb_ip_flex": 0.0,
    "index_mcp_flex": 0.0,
@@ -739,10 +825,10 @@
    "wrist_dev": 0.0
   },
   "fist": {
-   "thumb_cmc_flex": 0.193224,
-   "thumb_cmc_abd": 0.030065,
-   "thumb_mcp_flex": 0.450395,
-   "thumb_ip_flex": 1.228013,
+   "thumb_cmc_flex": 0.753075,
+   "thumb_cmc_abd": 0.807181,
+   "thumb_mcp_flex": 0.46782,
+   "thumb_ip_flex": 0.180259,
    "index_mcp_flex": 1.48353,
    "index_mcp_abd": 0.0,
    "index_pip_flex": 1.745329,
@@ -763,10 +849,10 @@
    "wrist_dev": 0.0
   },
   "point": {
-   "thumb_cmc_flex": 0.098009,
-   "thumb_cmc_abd": 0.091056,
-   "thumb_mcp_flex": 1.036456,
-   "thumb_ip_flex": 0.944052,
+   "thumb_cmc_flex": 0.915118,
+   "thumb_cmc_abd": 0.872024,
+   "thumb_mcp_flex": 0.14458,
+   "thumb_ip_flex": 0.964955,
    "index_mcp_flex": 0.0,
    "index_mcp_abd": 0.0,
    "index_pip_flex": 0.0,
@@ -787,8 +873,8 @@
    "wrist_dev": 0.0
   },
   "spread": {
-   "thumb_cmc_flex": -0.349066,
-   "thumb_cmc_abd": 0.261799,
+   "thumb_cmc_flex": -0.436332,
+   "thumb_cmc_abd": 0.174533,
    "thumb_mcp_flex": 0.0,
    "thumb_ip_flex": 0.0,
    "index_mcp_flex": 0.0,
@@ -811,14 +897,14 @@
    "wrist_dev": 0.0
   },
   "pinch": {
-   "thumb_cmc_flex": 0.545474,
-   "thumb_cmc_abd": 0.023425,
-   "thumb_mcp_flex": 0.005847,
-   "thumb_ip_flex": -0.002252,
-   "index_mcp_flex": 0.610865,
+   "thumb_cmc_flex": 0.348931,
+   "thumb_cmc_abd": 1.106542,
+   "thumb_mcp_flex": 0.224737,
+   "thumb_ip_flex": 1.104401,
+   "index_mcp_flex": 1.112449,
    "index_mcp_abd": 0.0,
-   "index_pip_flex": 0.785398,
-   "index_dip_flex": 0.436332,
+   "index_pip_flex": 0.875332,
+   "index_dip_flex": 1.281516,
    "middle_mcp_flex": 0.349066,
    "middle_mcp_abd": 0.0,
    "middle_pip_flex": 0.523599,
@@ -834,5 +920,57 @@
    "wrist_flex": 0.0,
    "wrist_dev": 0.0
   }
+ },
+ "bounds_policy": {
+  "visualization_bounds": "Legacy v0.2 desktop-viewer slider limits. Used ONLY by UI sliders and preset checks. Not anatomical ROM.",
+  "anatomical_bounds": "UNDECIDED (null). Never substituted by visualization bounds; never applied during benchmark evaluation.",
+  "participant_bounds": "Future: per-participant calibrated limits."
+ },
+ "landmark_aliases": {
+  "PINKY": "LITTLE"
+ },
+ "geometry_source": {
+  "segment_lengths": "legacy v0.2 SDK defaults (uncalibrated)",
+  "base_positions": "legacy v0.2 defaults converted to wrist-origin/+Z-palmar (origin shift 0.060 m, dorsal->palmar sign flip) by ChatGPT; not re-measured",
+  "finger_rest_directions": "v0.3 reconstruction (legacy values not supplied)",
+  "thumb_rest_direction": "legacy (0.030, 0.021, 0.000) m, assumed X unchanged by conversion"
+ },
+ "handedness": {
+  "canonical": "right",
+  "left_transform": {
+   "type": "reflection",
+   "matrix": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "note": "Left hand = explicit reflection of the canonical right hand (an improper transform, det -1), not a rotation. Joint angles are handedness-independent. Anatomical frame axes are reported as columns (radial, distal, palmar); for a left hand they form a left-handed basis (det -1). +X radial always points toward that hand's thumb."
+ },
+ "ring": {
+  "frame_id": "R",
+  "status": "UNDECIDED",
+  "wearing_finger": null,
+  "physical_origin": null,
+  "attachment_transform": null,
+  "note": "Not worn / undefined -> no ring frame. Tools may pass a hypothetical mount {chain, link, offset_fraction} for visualisation only."
+ },
+ "preset_notes": {
+  "general": "Illustrative poses within visualization bounds. Not measured, not anatomical ground truth.",
+  "pinch": "Thumb+index angles solved numerically for geometric tip coincidence (<0.001 mm). NOT anatomically proven contact: the index tip hooks proximal of its DIP and thumb CMC abduction is 63 deg (near the 65 deg visualization bound). No natural tip-to-tip pinch exists in the 4-DOF thumb with legacy geometry; see docs/reports/m1-thumb-opposition.md.",
+  "fist": "Thumb angles solved to rest the thumb tip ~12 mm palmar of the index/middle middle phalanges.",
+  "point": "Thumb angles solved to rest the thumb tip ~10 mm palmar of the middle finger middle/distal phalanx."
  }
 }

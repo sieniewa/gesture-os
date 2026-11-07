@@ -1,64 +1,71 @@
-# Gesture OS Hand Lab — kinematic specification (model 0.3.0)
+# Gesture OS Hand Lab — kinematic specification (model 0.4.0)
 
 Normative data: `spec/hand_model.json`. Reference code: `python/gesture_os/kinematics.py`.
 Port: `web/src/core/kinematics.ts` (parity-tested to 1e-9 m against Python fixtures).
+Decision status of every item: `docs/DECISIONS.md`.
 
-> **Validation status:** geometry (segment lengths, base positions, thumb axes, joint limits) is a
-> plausible adult-hand placeholder. It is **not** derived from GOS-Hand-1 or measured anatomy.
-> Tests check internal consistency and conventions, not anatomical accuracy.
+> **Validation status.** Segment lengths and base positions are LEGACY v0.2 defaults (uncalibrated, converted to
+> the wrist-origin frame by ChatGPT). Anatomical ROM and calibrated thumb CMC axes are UNDECIDED. Tests check internal
+> consistency and conventions, not anatomical accuracy.
 
 ## Units
-Length m · angle rad · time ns (integers). UI may show mm/deg.
+Length m · angle rad · time ns (integers). The UI may display mm and degrees.
 
 ## Frames
 | Frame | Definition |
 |---|---|
-| forearm | Origin at WRIST (landmark 0). Equal to the palm frame when wrist DOFs are off or zero. |
-| palm | `R_palm = Rx(wrist_flex) · Rz(-wrist_dev)` relative to forearm. Right hand: +X radial, +Y distal (towards middle MCP), +Z palmar. Right-handed. |
-| finger link k | Accumulated rotation of chain links 0..k, origin at the proximal landmark of that segment. Local +Y runs along the segment; local +X is the flexion axis. |
-| ring | Index-finger proximal-phalanx frame (`ring_mount`), origin 50 % along the segment. |
-| world | `p_world = R_root · M_h · p_forearm + t_root`. `M_right = I`, `M_left = diag(-1,1,1)`. Frame rotations transform as `R_root · M R M` (proper rotations for both hands). |
+| forearm | Origin at WRIST (landmark 0). Equal to palm when wrist DOFs are off or zero. |
+| palm | Anatomical hand frame. +X radial (toward that hand's thumb), +Y distal (toward middle MCP), +Z palmar. `R_palm = Rz(−wrist_dev) · Rx(wrist_flex)` (PROPOSED). |
+| chain link k | Accumulated rotation of links 0..k; origin at the segment's proximal landmark; local +Y along the segment. |
+| R (ring) | UNDECIDED. Produced only when a hypothetical `ring_mount {chain, link, offset_fraction}` is passed. |
+| world | `p_world = R_root · M_h · p_canonical + t_root`, `M_right = I`, `M_left = diag(−1, 1, 1)`. |
+| sensor | Wristband and ring sensor frames are separate and not yet defined. |
 
-## Joints (canonical order, index 0–21)
-0–3 thumb: `cmc_flex, cmc_abd, mcp_flex, ip_flex`
-4–19 index, middle, ring, pinky: `mcp_flex, mcp_abd, pip_flex, dip_flex` each
-20–21 optional wrist: `wrist_flex, wrist_dev`
+**Handedness.** The left hand is an explicit reflection of the canonical right hand. That is an improper transform, not
+a rotation. FK reports frame axes as columns (radial, distal, palmar) in world coordinates: `R_root · M_h · R`.
+For a left hand this basis is left-handed (det −1) by design. Joint angles are handedness-independent.
 
-Sign conventions:
-- flexion > 0 rotates the distal segment towards +Z (palmar); `R·Rx(+θ)` maps +Y towards +Z.
-- finger abduction > 0 moves away from the middle finger (index radial, ring/pinky ulnar, middle radial). Implemented as `Rz(sign·q)` with sign −1 (index, middle) or +1 (ring, pinky).
-- thumb CMC abduction > 0 moves the thumb away from the palm plane (palmar/radial); CMC flexion > 0 sweeps it across the palm towards the ulnar side.
-- wrist_flex > 0 palmar flexion; wrist_dev > 0 radial deviation.
+## Joints (canonical order = approved legacy IDs)
+| idx | id | name | | idx | id | name |
+|---|---|---|---|---|---|---|
+| 0 | q00 | thumb_cmc_abd | | 4+4k | q04… | {finger}_mcp_flex |
+| 1 | q01 | thumb_cmc_flex | | 5+4k | q05… | {finger}_mcp_abd |
+| 2 | q02 | thumb_mcp_flex | | 6+4k | q06… | {finger}_pip_flex |
+| 3 | q03 | thumb_ip_flex | | 7+4k | q07… | {finger}_dip_flex |
+| 20 | w00 | wrist_flex | | 21 | w01 | wrist_dev |
+
+finger k = 0 index, 1 middle, 2 ring, 3 little ("pinky" in identifiers, MediaPipe naming).
+
+## Sign conventions
+- Finger flexion > 0: the distal segment rotates toward +Z (palmar).
+- Finger abduction > 0: away from the middle finger (index radial, ring/little ulnar, middle radial).
+- **Thumb (PROPOSED):** local y = neutral metacarpal direction d (legacy, palm plane), local z = palm normal,
+  local x = normalize(d × Z). CMC: `R = R_base · Rz(cmc_flex) · Rx(cmc_abd)`, equivalent to the extrinsic
+  `Rz_palm(cmc_flex) · R_(d×Z)(cmc_abd) · R_base`. CMC flexion > 0 moves the metacarpal within the palm plane toward
+  the ulnar side; CMC abduction > 0 moves it out of the plane, palmar. MCP and IP flexion > 0 rotate about the carried
+  local z (parallel to CMC flexion) toward the ulnar side.
+- Wrist flexion > 0 = palmar; radial deviation > 0 = toward the thumb (verified for both hands in tests).
 
 ## Forward kinematics, per chain
 ```
-R = R_palm · basis(rest_y, rest_z_hint)     # columns x,y,z; z = Gram–Schmidt(hint), x = y × z
+R = R_palm · basis(rest_y, rest_z_hint)     # columns x, y, z; z = Gram–Schmidt(hint); x = y × z
 p = R_palm · (s · base_position)            # base landmark (thumb CMC or finger MCP)
 for each link k:
-    for each rotation (axis, joint, sign) in order: R = R · R_axis(sign · q[joint])
-    p = p + R · [0, s·length_k, 0]           # → link landmark
+    for (axis, joint, sign) in rotations:  R = R · R_axis(sign · q[joint])
+    p = p + R · [0, s · length_k, 0]
 ```
-MCP / CMC links apply abduction (about local Z) **then** flexion (about the abducted local X).
-`s` = calibration scale; `calibration.segment_lengths[chain]` overrides the link lengths.
+`s` = calibration scale; `calibration.segment_lengths[chain]` overrides link lengths.
 
-## Landmarks
-MediaPipe order: 0 WRIST; 1–4 thumb CMC, MCP, IP, TIP; 5–8 index MCP, PIP, DIP, TIP; 9–12 middle; 13–16 ring; 17–20 pinky.
-The palm (0, 1, 5, 9, 13, 17) is rigid. Phalanx lengths are constant by construction.
+## Bounds
+- `visualization_bounds`: legacy v0.2 slider limits. Used by UI sliders and preset checks only.
+- `anatomical_bounds`: UNDECIDED (null). Never substituted; FK and metrics never clamp.
+- Participant-specific bounds: future.
 
-## Validity and uncertainty
-- A joint value `null`/NaN/absent = unavailable. FK stops that chain: the link containing the joint and every distal landmark are invalid (`null`). With wrist DOFs enabled, a missing wrist joint invalidates every landmark except WRIST.
-- Per-joint `status` ∈ measured | estimated | unavailable | ambiguous; `uncertainty` = 1σ in rad. Frame-level `tracking_valid`.
-- Uncertainty is not yet propagated to landmarks.
+## Validity
+A null, NaN or absent joint value is unavailable. That chain stops: the link containing the joint and every distal
+landmark become `null`. With wrist DOFs enabled, a missing wrist joint invalidates everything except WRIST.
+Per-joint `status` is measured | estimated | unavailable | ambiguous; `uncertainty` is 1σ in rad; frame-level `tracking_valid`.
 
-## Metrics (also `python/gesture_os/metrics.py`)
-- Joint-angle MAE: mean |Δq| over joints valid in both streams (wrist joints only if both streams model them).
-- MPJPE: mean landmark distance after translating both poses so WRIST is at the origin. No rotation or scale alignment.
-- Fingertip error: MPJPE over landmarks 4, 8, 12, 16, 20.
-- Sequence aggregates pool every valid (frame, entry) pair. Frames with `tracking_valid=false` in either stream are excluded and counted.
-
-## Validated properties (automated tests)
-Segment-length invariance (random poses, both hands, wrist on) · straight collinear fingers at zero pose ·
-flexion direction per finger/joint · PIP/DIP planarity · abduction direction per finger · left = exact X-mirror,
-proper rotation frames · chirality · wrist transform = rigid rotation about WRIST with expected matrix ·
-missing-data propagation · ring frame placement · root transform · thumb tip can reach each fingertip
-within 10 mm (reachability only) · Pinch preset contact < 10 mm.
+## Metrics
+Defined in `python/gesture_os/metrics.py` (module docstring). Two versioned sets are reported together:
+`gos-handlab-legacy-v0` (unchanged) and `gos-bench-1-proposed-v1` (approval pending).
