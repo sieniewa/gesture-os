@@ -7,8 +7,9 @@ hand-pose reconstruction. This repository contains:
 - **`python/`**: the Python research SDK, the computational reference implementation.
 - **`web/`**: the browser-based 3D Hand Lab (React + Three.js), numerically checked against the Python reference.
 
-> Status: model v0.3.0 is **reconstructed** from a written specification (the v0.2 source was not available).
-> Geometry is a plausible placeholder and has **not** been validated against GOS-Hand-1 or anatomical data.
+> Status: model 0.4.0 implements the simplified GOS-Hand-1 baseline (20 + 2 DOFs) with **legacy, uncalibrated**
+> geometry. Anatomical ROM and calibrated thumb axes are undecided; several conventions are proposed and pending
+> approval (`docs/DECISIONS.md`). Nothing here is anatomical ground truth.
 
 ## Quick start
 ```bash

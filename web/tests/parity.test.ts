@@ -13,7 +13,7 @@ describe("FK parity with Python reference", () => {
   });
   for (const c of cases) {
     it(c.id, () => {
-      const r = forward(c.q, c.handedness as Handedness, c.wrist_enabled, c.calibration, c.root);
+      const r = forward(c.q, c.handedness as Handedness, c.wrist_enabled, c.calibration, c.root, c.ring_mount);
       let maxErr = 0;
       c.expected.landmarks.forEach((exp: number[] | null, i: number) => {
         const got = r.landmarks[i];

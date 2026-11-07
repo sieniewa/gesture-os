@@ -36,8 +36,21 @@ class HandSpec:
         return [j["name"] for j in self.raw["joints"] if j["optional"]]
 
     @property
-    def limits(self) -> dict[str, tuple[float, float]]:
-        return {j["name"]: (j["lower"], j["upper"]) for j in self.raw["joints"]}
+    def visualization_bounds(self) -> dict[str, tuple[float, float]]:
+        """Legacy UI slider limits. NOT anatomical range of motion."""
+        return {j["name"]: tuple(j["visualization_bounds"]) for j in self.raw["joints"]}
+
+    # Backwards-compatible alias; deliberately points at *visualization* bounds only.
+    limits = visualization_bounds
+
+    @property
+    def anatomical_bounds(self) -> dict[str, tuple[float, float] | None]:
+        """Calibrated anatomical ROM. Currently UNDECIDED -> every entry is None."""
+        return {j["name"]: (tuple(j["anatomical_bounds"]) if j["anatomical_bounds"] else None) for j in self.raw["joints"]}
+
+    @property
+    def legacy_ids(self) -> dict[str, str]:
+        return {j["name"]: j["legacy_id"] for j in self.raw["joints"]}
 
     @property
     def landmark_names(self) -> list[str]:

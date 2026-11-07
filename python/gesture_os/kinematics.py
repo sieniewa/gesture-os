@@ -23,6 +23,10 @@ class FKResult:
     frames: dict[str, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)  # name -> (R, p) in world
     handedness: str = "right"
 
+    @property
+    def frame_chirality(self) -> str:
+        return "right-handed (proper rotations)" if self.handedness == "right" else "left-handed (reflected, det -1)"
+
     def wrist_relative(self) -> np.ndarray:
         return self.landmarks - self.landmarks[0]
 
@@ -55,13 +59,17 @@ class HandModel:
     def preset(self, name: str) -> dict[str, float]:
         return dict(self.spec.presets[name])
 
-    def clamp(self, q) -> dict[str, float | None]:
-        lim = self.spec.limits
+    def clamp_to_visualization_bounds(self, q) -> dict[str, float | None]:
+        """UI helper only. Never use for benchmark evaluation (bounds are not anatomical)."""
+        lim = self.spec.visualization_bounds
         return {n: (None if v is None else min(max(v, lim[n][0]), lim[n][1])) for n, v in self.to_dict(q).items()}
 
     # ---- forward kinematics ---------------------------------------------------
     def forward(self, q, handedness: str = "right", wrist_enabled: bool = False,
-                calibration: Mapping | None = None, root: Mapping | None = None) -> FKResult:
+                calibration: Mapping | None = None, root: Mapping | None = None,
+                ring_mount: Mapping | None = None) -> FKResult:
+        """ring_mount: optional HYPOTHETICAL {chain, link, offset_fraction}; the real ring placement is UNDECIDED,
+        so no ring frame 'R' is produced unless a mount is passed explicitly."""
         if handedness not in ("right", "left"):
             raise ValueError("handedness must be 'right' or 'left'")
         qd = self.to_dict(q)
@@ -114,13 +122,14 @@ class HandModel:
                 L[lk["landmark"]] = p
                 V[lk["landmark"]] = True
 
-        rm = self.spec.raw["ring_mount"]
-        key = f"{rm['chain']}.{rm['link']}"
-        if key in frames:
-            ch = next(c for c in self.spec.chains if c["name"] == rm["chain"])
-            lengths = seg_override.get(ch["name"]) or [lk["length"] for lk in ch["links"]]
-            Rr, pr = frames[key]
-            frames["ring"] = (Rr.copy(), pr + Rr @ np.array([0.0, scale * lengths[rm["link"]] * rm["offset_fraction"], 0.0]))
+        if ring_mount:
+            key = f"{ring_mount['chain']}.{int(ring_mount['link'])}"
+            if key in frames:
+                ch = next(c for c in self.spec.chains if c["name"] == ring_mount["chain"])
+                lengths = seg_override.get(ch["name"]) or [lk["length"] for lk in ch["links"]]
+                Rr, pr = frames[key]
+                off = scale * lengths[int(ring_mount["link"])] * float(ring_mount["offset_fraction"])
+                frames["R"] = (Rr.copy(), pr + Rr @ np.array([0.0, off, 0.0]))
 
         # handedness mirror then root transform
         R_root = np.eye(3)
@@ -132,9 +141,11 @@ class HandModel:
         M = MIRROR_X if handedness == "left" else np.eye(3)
         Lw = (R_root @ (M @ L.T)).T + t_root
         Lw[~V] = np.nan
+        # Frame axes are reported as anatomical columns (radial, distal, palmar) in world coordinates.
+        # For a left hand this is R_root @ M @ R: an explicitly reflected, left-handed basis (det = -1).
         fw = {}
         for k, (Rf, pf) in frames.items():
-            fw[k] = (R_root @ (M @ Rf @ M), R_root @ (M @ pf) + t_root)
+            fw[k] = (R_root @ M @ Rf, R_root @ (M @ pf) + t_root)
         return FKResult(landmarks=Lw, valid=V, frames=fw, handedness=handedness)
 
     def segment_lengths(self, res: FKResult) -> dict[tuple[int, int], float]:

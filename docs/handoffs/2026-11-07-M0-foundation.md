@@ -13,7 +13,7 @@
 - `npx vitest run` → 80 passed (71 FK parity cases vs Python at <1e-9 m, metric parity at 1e-12, schema, conventions).
 - `tsc --noEmit` clean; `vite build` and single-file build succeed.
 - Headless Chromium smoke test: app loads, presets/overlays/both-hands/dataset playback work, no console errors, no horizontal scroll at 400 px.
-- CI workflow written but **not yet observed running** on GitHub.
+- CI workflow: runs #1 (dd52520) and #2 (a081733) passed on GitHub (confirmed by owner screenshot).
 
 **Demonstration**
 - Hosted preview (private Claude Artifact): https://claude.ai/artifact/SSWWV1ym5ppd73qbr5uKRa

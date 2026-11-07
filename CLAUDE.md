@@ -40,9 +40,17 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 
 ## Non-negotiable conventions
 - Units: metres, radians, nanoseconds everywhere (display may convert to mm/deg only at the UI edge).
-- Palm frame (right hand): origin at WRIST (landmark 0), +X radial, +Y distal, +Z palmar. Left hand = reflection
-  `diag(-1,1,1)` of the right hand; joint angles are handedness-independent.
-- Positive flexion rotates toward +Z (palmar). Abduction > 0 = away from middle finger (middle: radial).
+- Palm frame: origin at WRIST (landmark 0), +X radial (toward that hand's thumb), +Y distal, +Z palmar.
+  Left hand = explicit reflection `diag(-1,1,1)` of the canonical right hand (never presented as a rotation;
+  left-hand frames have det −1). Joint angles are handedness-independent.
+- Joint order = approved legacy IDs q00–q19, w00–w01 (thumb CMC abduction is q00).
+- Finger flexion > 0 rotates toward +Z (palmar). Finger abduction > 0 = away from middle finger (middle: radial).
+- Thumb (PROPOSED): CMC flexion about palm normal (in-plane, toward ulnar), CMC abduction about d×Z (palmar);
+  MCP/IP flexion parallel to CMC flexion. Wrist (PROPOSED): R = Rz(−dev)·Rx(flex).
+- `visualization_bounds` are UI-only; `anatomical_bounds` are UNDECIDED (null). Never clamp in FK or evaluation.
+- No ring frame unless a hypothetical mount is passed explicitly (ring placement is UNDECIDED).
+- Metrics are versioned: never change `gos-handlab-legacy-v0`; `gos-bench-1-proposed-v1` is pending approval.
+- Check `docs/DECISIONS.md` before changing anything marked PROPOSED, LEGACY or UNDECIDED.
 - Landmarks use MediaPipe 21-point indexing.
 - Missing data (`null`) is never substituted: FK marks all distal landmarks invalid; metrics exclude and count them.
 - The renderer is sensor-agnostic: it only draws canonical FK output. No EMG/acoustic/etc. assumptions in `web/src/ui`.
@@ -59,4 +67,5 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Commit with clear messages; push to `main` only when authorised (default: feature branch + PR).
 
 ## Current priorities
-See `ROADMAP.md`. Next: validate the placeholder geometry against GOS-Hand-1 once its parameters are supplied.
+See `ROADMAP.md` and the latest handoff in `docs/handoffs/`. Blockers: v0.2 source not in repo (legacy parity),
+approval of PROPOSED conventions, anatomical ROM and calibrated thumb axes.

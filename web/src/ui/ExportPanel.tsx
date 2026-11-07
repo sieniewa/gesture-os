@@ -19,10 +19,9 @@ export function ExportPanel({ q, handedness, wristEnabled, fk, dataset, evaluati
     if (what === "evaluation") return evaluation ? {
       schema: "gesture-os/evaluation@1", model: { id: SPEC.model_id, version: SPEC.model_version },
       metric_definitions: {
-        joint_mae_rad: "mean |q_ref - q_pred| over joints valid in both",
-        mpjpe_m: "mean wrist-relative landmark distance, no rotation alignment",
-        fingertip_error_m: "MPJPE over landmarks 4, 8, 12, 16, 20",
-        pooling: "aggregates pool all valid (frame, entry) pairs; tracking-invalid frames excluded",
+        legacy: "gos-handlab-legacy-v0: pooled over all valid (frame, entry) pairs, 21 landmarks incl. wrist, wrist-relative, tracking-invalid frames excluded",
+        v1: "gos-bench-1-proposed-v1 (PROPOSED, approval pending): landmarks 1-20 wrist-relative, no rotation/scale fit; frame mean -> session mean; missing predictions reduce coverage and end-to-end PCK, never scored as zero error; PA-MPJPE is diagnostic only",
+        definitions_source: "python/gesture_os/metrics.py",
       },
       ...evaluation,
     } : null;

@@ -1,4 +1,4 @@
-import { SPEC, LIMITS } from "../core/spec";
+import { SPEC, VIS_BOUNDS, LEGACY_IDS } from "../core/spec";
 import type { JointValues } from "../core/kinematics";
 import type { JointStatus } from "../core/schema";
 import { RAD2DEG, jointLabel } from "../core/format";
@@ -20,14 +20,14 @@ interface Props {
 function JointRow({ name, value, units, disabled, onChange, status }: {
   name: string; value: number | null | undefined; units: Units; disabled: boolean; onChange: (v: number) => void; status?: JointStatus;
 }) {
-  const [lo, hi] = LIMITS[name];
+  const [lo, hi] = VIS_BOUNDS[name];
   const f = units === "deg" ? RAD2DEG : 1;
   const missing = value === null || value === undefined || Number.isNaN(value);
   const st: JointStatus = missing ? "unavailable" : status ?? "measured";
   const step = units === "deg" ? 0.5 : 0.005;
   return (
     <div className={`joint-row ${missing ? "is-missing" : ""}`}>
-      <label htmlFor={`j-${name}`} className="joint-name" title={name}>{jointLabel(name)}</label>
+      <label htmlFor={`j-${name}`} className="joint-name" title={`${LEGACY_IDS[name]} · ${name}`}><span className="qid mono">{LEGACY_IDS[name]}</span>{jointLabel(name)}</label>
       <input
         id={`j-${name}`} type="range" min={lo * f} max={hi * f} step={step} disabled={disabled || missing}
         value={missing ? (lo * f + hi * f) / 2 : (value as number) * f}
@@ -82,6 +82,7 @@ export function PosePanel(p: Props) {
         )}
       </section>
 
+      <p className="hint bounds-note">Slider ranges are legacy visualization bounds, not anatomical range of motion (undecided).</p>
       {GROUPS.map((g) => (
         <section className="section" key={g.id}>
           <div className="section-head"><h3>{g.title}</h3></div>

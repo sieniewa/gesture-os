@@ -30,10 +30,10 @@ def preset_tour(model: HandModel, order=("neutral", "open", "spread", "point", "
 
 def noisy_prediction(model: HandModel, ref: PoseSequence, sigma_rad=0.06, bias_rad=0.03, seed=7,
                      dropout_joints=("pinky_dip_flex",), dropout_every=10, ambiguous_joint="thumb_cmc_abd") -> PoseSequence:
-    """Artificial 'estimate': AR(1)-correlated noise + bias, clamped to limits; periodic unavailable joints."""
+    """Artificial 'estimate': AR(1)-correlated noise + bias, clamped to VISUALIZATION bounds (not anatomical ROM); periodic unavailable joints."""
     rng = np.random.default_rng(seed)
     names = model.spec.finger_joint_names
-    lim = model.spec.limits
+    lim = model.spec.visualization_bounds
     state = np.zeros(len(names))
     out = []
     for i, f in enumerate(ref.frames):

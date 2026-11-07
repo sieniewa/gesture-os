@@ -1,6 +1,6 @@
 // TypeScript port of python/gesture_os/kinematics.py. Must stay numerically identical
 // (see tests/parity.test.ts). Units: m, rad. Missing joints are never substituted.
-import { SPEC, JOINT_NAMES } from "./spec";
+import { SPEC, JOINT_NAMES, RingMount } from "./spec";
 import { I3, Mat3, Vec3, add, matmul, matvec, rot, basisFrom, quatToMatrix, MIRROR_X } from "./math";
 
 export type Handedness = "right" | "left";
@@ -18,8 +18,9 @@ const missing = (v: number | null | undefined) => v === null || v === undefined 
 
 export function forward(
   q: JointValues, handedness: Handedness = "right", wristEnabled = false,
-  calibration?: Calibration | null, root?: RootPose | null,
+  calibration?: Calibration | null, root?: RootPose | null, ringMount?: RingMount | null,
 ): FKResult {
+  // ringMount is HYPOTHETICAL (ring placement is UNDECIDED); no ring frame "R" without it.
   const s = calibration?.scale ?? 1.0;
   const segOverride = calibration?.segment_lengths ?? {};
   const L: (Vec3 | null)[] = new Array(21).fill(null);
@@ -60,13 +61,14 @@ export function forward(
       }
     }
   }
-  const rm = SPEC.ring_mount;
-  const rk = `${rm.chain}.${rm.link}`;
-  if (frames[rk]) {
-    const ch = SPEC.chains.find((c) => c.name === rm.chain)!;
-    const lengths = segOverride[ch.name] ?? ch.links.map((l) => l.length);
-    const { R, p } = frames[rk];
-    frames["ring"] = { R, p: add(p, matvec(R, [0, s * lengths[rm.link] * rm.offset_fraction, 0])) };
+  if (ringMount) {
+    const rk = `${ringMount.chain}.${ringMount.link}`;
+    if (frames[rk]) {
+      const ch = SPEC.chains.find((c) => c.name === ringMount.chain)!;
+      const lengths = segOverride[ch.name] ?? ch.links.map((l) => l.length);
+      const { R, p } = frames[rk];
+      frames["R"] = { R, p: add(p, matvec(R, [0, s * lengths[ringMount.link] * ringMount.offset_fraction, 0])) };
+    }
   }
 
   const Rroot = root?.quaternion_wxyz ? quatToMatrix(root.quaternion_wxyz) : I3();
@@ -75,12 +77,14 @@ export function forward(
   const toWorld = (v: Vec3): Vec3 => add(matvec(Rroot, matvec(M, v)), troot);
   const out: FKResult = { landmarks: L.map((v) => (v ? toWorld(v) : null)), frames: {}, handedness };
   for (const [k, f] of Object.entries(frames)) {
-    out.frames[k] = { R: matmul(Rroot, matmul(M, matmul(f.R, M))), p: toWorld(f.p) };
+    // Columns = anatomical (radial, distal, palmar) axes in world. Left hand: explicit reflection, det = -1.
+    out.frames[k] = { R: matmul(Rroot, matmul(M, f.R)), p: toWorld(f.p) };
   }
   return out;
 }
 
-export function clamp(q: JointValues, limits: Record<string, [number, number]>): JointValues {
+/** UI helper only: clamp to visualization bounds. Never use in evaluation. */
+export function clampToVisualizationBounds(q: JointValues, limits: Record<string, [number, number]>): JointValues {
   const o: JointValues = {};
   for (const n of JOINT_NAMES) {
     const v = q[n];

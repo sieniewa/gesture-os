@@ -18,6 +18,7 @@ export interface PoseFrame {
 }
 export interface PoseSequence {
   schema: typeof SEQ_SCHEMA; units: typeof UNITS; label?: string; handedness: "left" | "right";
+  participant_id?: string; session_id?: string;
   wrist_enabled?: boolean; model?: Record<string, unknown>; calibration?: { scale?: number; segment_lengths?: Record<string, number[]> };
   provenance: Provenance; frames: PoseFrame[];
 }

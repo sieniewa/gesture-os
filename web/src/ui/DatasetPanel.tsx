@@ -23,7 +23,7 @@ function Sparkline({ evaluation, frame, onSeek }: { evaluation: SequenceEvaluati
     const g = c.getContext("2d")!;
     g.scale(dpr, dpr);
     g.clearRect(0, 0, w, h);
-    const vals = evaluation.per_frame.map((f) => (f.excluded ? null : f.mpjpe_m));
+    const vals = evaluation.per_frame.map((f) => (f.v1_excluded ? null : f.v1_mpjpe_m ?? null));
     const max = Math.max(1e-6, ...vals.filter((v): v is number => v !== null));
     const n = vals.length;
     const x = (i: number) => (n <= 1 ? 0 : (i / (n - 1)) * (w - 2) + 1);
@@ -134,28 +134,56 @@ export function DatasetPanel(p: Props) {
             </div>
           </section>
 
-          {d.prediction && p.evaluation && (
+          {d.prediction && p.evaluation && (() => {
+            const v1 = p.evaluation.v1, lg = p.evaluation.aggregate, c = v1.counts;
+            const pct = (x: number | null) => (x === null ? "—" : `${(x * 100).toFixed(1)}%`);
+            return (
             <section className="section">
-              <div className="section-head"><h3>Evaluation</h3><span className="muted small">wrist-relative, no rotation alignment</span></div>
+              <div className="section-head"><h3>Evaluation</h3><span className="muted small">wrist-relative, no rotation fit</span></div>
               <div className="metric-caption">Current frame</div>
               {p.current === "excluded" ? <div className="notice">Frame excluded: tracking marked invalid.</div> : p.current && (
                 <div className="metrics">
-                  <Metric label="Joint MAE" value={ang(p.current.joint_mae_rad)} unit={angU} n={`n=${p.current.n_joints}`} />
-                  <Metric label="MPJPE" value={fmtMm(p.current.mpjpe_m, 2)} unit="mm" n={`n=${p.current.n_landmarks}`} />
+                  <Metric label="MPJPE 1–20" value={fmtMm(p.current.v1.mpjpe_m, 2)} unit="mm" n={`n=${p.current.v1.n_pairs}`} />
                   <Metric label="Fingertip" value={fmtMm(p.current.fingertip_error_m, 2)} unit="mm" n={`n=${p.current.n_fingertips}`} />
+                  <Metric label="Joint MAE" value={ang(p.current.joint_mae_rad)} unit={angU} n={`n=${p.current.n_joints}`} />
                 </div>
               )}
-              <div className="metric-caption">Whole sequence (pooled)</div>
+
+              <div className="metric-group-title"><span className="metric-caption">Session · GOS-Bench-1 v1</span><span className="badge-proposed" title={v1.status}>proposed</span></div>
               <div className="metrics">
-                <Metric label="Joint MAE" value={ang(p.evaluation.aggregate.joint_mae_rad)} unit={angU} n={`n=${p.evaluation.aggregate.n_joint_samples}`} />
-                <Metric label="MPJPE" value={fmtMm(p.evaluation.aggregate.mpjpe_m, 2)} unit="mm" n={`n=${p.evaluation.aggregate.n_landmark_samples}`} />
-                <Metric label="Fingertip" value={fmtMm(p.evaluation.aggregate.fingertip_error_m, 2)} unit="mm" n={`n=${p.evaluation.aggregate.n_fingertip_samples}`} />
+                <Metric label="MPJPE" value={fmtMm(v1.mpjpe_m, 2)} unit="mm" n={`${c.frames_scored} frames`} />
+                <Metric label="Fingertip" value={fmtMm(v1.fingertip_error_m, 2)} unit="mm" />
+                <Metric label="Joint MAE" value={ang(v1.joint_mae_rad)} unit={angU} n={`n=${c.joint_pairs}`} />
               </div>
-              <div className="small muted">{p.evaluation.aggregate.frames_excluded} of {p.evaluation.aggregate.frames} frames excluded (tracking invalid)</div>
-              <div className="metric-caption">MPJPE per frame</div>
+              <table className="metric-table mono">
+                <tbody>
+                  <tr><td className="lbl">MPJPE pooled · median · P95</td><td>{fmtMm(v1.mpjpe_pooled_m, 2)} · {fmtMm(v1.mpjpe_median_m, 2)} · {fmtMm(v1.mpjpe_p95_m, 2)} mm</td></tr>
+                  <tr><td className="lbl">Coverage landmarks · joints</td><td>{pct(v1.coverage_landmarks)} · {pct(v1.coverage_joints)}</td></tr>
+                  <tr><td className="lbl">PCK@5/10/20/25 mm (cond.)</td><td>{["5", "10", "20", "25"].map((t) => pct(v1.pck_conditional[t])).join(" ")}</td></tr>
+                  <tr><td className="lbl">PCK@5/10/20/25 mm (end-to-end)</td><td>{["5", "10", "20", "25"].map((t) => pct(v1.pck_end_to_end[t])).join(" ")}</td></tr>
+                  <tr><td className="lbl">PCK-AUC 0–50 mm cond. · e2e</td><td>{v1.pck_auc_conditional?.toFixed(3) ?? "—"} · {v1.pck_auc_end_to_end?.toFixed(3) ?? "—"}</td></tr>
+                  <tr><td className="lbl">Fingertip T · I · M · R · L</td><td>{["thumb", "index", "middle", "ring", "pinky"].map((n) => fmtMm(v1.fingertip_error_per_finger_m[n], 1)).join(" · ")} mm</td></tr>
+                  <tr><td className="lbl">Thumb opposition I · M · R · L</td><td>{["index", "middle", "ring", "pinky"].map((n) => fmtMm(v1.thumb_opposition_err_m[n], 1)).join(" · ")} mm</td></tr>
+                  <tr><td className="lbl">PA-MPJPE <span className="badge-diag">diagnostic</span></td><td>{fmtMm(v1.pa_mpjpe_m_diagnostic, 2)} mm</td></tr>
+                  <tr><td className="lbl">Bone-length std (max)</td><td>{fmtMm(v1.bone_length_std_max_m, 3)} mm</td></tr>
+                  <tr><td className="lbl">Frames ref-valid · scored</td><td>{c.frames_ref_valid} · {c.frames_scored} of {c.frames}</td></tr>
+                </tbody>
+              </table>
+
+              <div className="metric-group-title"><span className="metric-caption">Legacy pooled (21 landmarks)</span><span className="badge-legacy">{p.evaluation.metric_versions.legacy}</span></div>
+              <table className="metric-table mono">
+                <tbody>
+                  <tr><td className="lbl">MPJPE · fingertip</td><td>{fmtMm(lg.mpjpe_m, 2)} · {fmtMm(lg.fingertip_error_m, 2)} mm</td></tr>
+                  <tr><td className="lbl">Joint MAE</td><td>{ang(lg.joint_mae_rad)} {angU}</td></tr>
+                  <tr><td className="lbl">Frames excluded</td><td>{lg.frames_excluded} of {lg.frames}</td></tr>
+                </tbody>
+              </table>
+              <div className="metric-caption">MPJPE 1–20 per frame</div>
               <Sparkline evaluation={p.evaluation} frame={p.frame} onSeek={p.setFrame} />
+              <p className="hint">Not implemented: jitter, latency, finger identification, cross-session degradation, uncertainty calibration.</p>
             </section>
-          )}
+            );
+          })()}
 
           <section className="section">
             <div className="section-head"><h3>Joints at this frame</h3></div>

@@ -5,11 +5,17 @@ Software-only phase. No hardware selection, no sensor-model training.
 ## M0 — Persistent foundation ✅ (v0.3.0)
 Repository, shared model spec, Python reference, browser Hand Lab, parity tests, CI.
 
-## M1 — Model validation against GOS-Hand-1 (next)
-- Ingest the GOS-Hand-1 parameters (segment lengths, joint limits, base positions, thumb axes) into `spec/hand_model.json`.
-- Replace placeholder thumb CMC axes with literature-backed or measured axes; document sources.
-- Add an anatomical validation report (`docs/reports/`), e.g. ROM envelopes, opposition reach, against reference data.
-- Calibration: per-user segment lengths from measurements; scale-only fallback.
+## M1 — GOS-Hand-1 baseline migration ✅ (v0.4.0, branch `m1-gos-hand-1-migration`)
+Legacy geometry, approved joint order, bounds separation, proposed thumb/wrist conventions, explicit reflection,
+undecided ring, versioned metrics (legacy + proposed v1). Remaining: approvals (see `docs/DECISIONS.md`).
+
+## M1b — Legacy parity (blocked: needs v0.2 source in repo)
+- Archive the v0.2 SDK under `legacy/` (read-only); numerical parity tests old FK → new FK through the documented
+  frame conversion (origin shift, dorsal→palmar flip, thumb axis relabelling).
+
+## M1c — Calibration and thumb model research
+- Per-participant segment lengths and bounds; calibration file format.
+- 5-DOF thumb (MCP abduction) and coupled CMC pronation as optional model variants behind a flag (needs authorisation).
 
 ## M2 — GOS-Bench-1 evaluation pipeline
 - Implement benchmark protocol definitions (splits, alignment modes, metrics incl. PCK, per-finger and per-joint breakdowns).
