@@ -43,7 +43,11 @@ def load_rows():
                      "seg_mc_mm": d["segment_lengths_mm"]["metacarpal_cmc_to_mcp"], "seg_prox_mm": d["segment_lengths_mm"]["proximal_mcp_to_ip"],
                      "hinge_task": {v: d["models"][v]["test_heldout_task_Opp_Base"]["rms_deg"] for v in d["models"]},
                      "cmc_task": {v: d["cmc"]["models"][v]["test_task_Opp_Base"]["rms_deg"] for v in d["cmc"]["models"]},
-                     "k_study": d["cmc"]["models"]["K"]["k"], "k_freek": d["cmc"]["models"]["FreeK"]["k"]})
+                     "k_study": d["cmc"]["models"]["K"]["k"],
+                     # FreeK: the free flexion axis has a sign gauge (n -> -n flips f and k); canonical n has a palmar (+z) component
+                     "k_freek": d["cmc"]["models"]["FreeK"]["k"] * (1.0 if d["cmc"]["models"]["FreeK"]["flexion_axis_palm"][2] >= 0 else -1.0),
+                     "freek_axis_angle_to_palm_normal_deg": float(np.degrees(np.arccos(min(1.0, abs(d["cmc"]["models"]["FreeK"]["flexion_axis_palm"][2]))))),
+                     "k_solver_changed": bool(abs(d["cmc"].get("models_default_solver", {}).get("K", {}).get("k", d["cmc"]["models"]["K"]["k"]) - d["cmc"]["models"]["K"]["k"]) > 0.05)})
     return rows
 
 
@@ -115,7 +119,9 @@ def main():
                 "by_recorded_side": {s: {"n": int(sum(r["recorded_side"] == s for r in use)), "median": float(np.median([r["k"] for r in use if r["recorded_side"] == s])) if any(r["recorded_side"] == s for r in use) else None}
                                      for s in ("right", "left")},
                 "random_effects": dl(ks, [r["k_sd"] for r in use]),
-                "abs_k_median": float(np.median(np.abs(ks))), "structure_K_vs_FreeK_median_abs_diff": float(np.median([abs(r["k_study"] - r["k_freek"]) for r in use])),
+                "abs_k_median": float(np.median(np.abs(ks))), "freek_k_canonical_median": float(np.median([r["k_freek"] for r in use])),
+                "freek_k_n_negative": int(sum(r["k_freek"] < 0 for r in use)), "freek_axis_to_palm_normal_deg_median": float(np.median([r["freek_axis_angle_to_palm_normal_deg"] for r in use])),
+                "n_k_solver_changed": int(sum(r["k_solver_changed"] for r in use)), "structure_K_vs_FreeK_median_abs_diff": float(np.median([abs(r["k_study"] - r["k_freek"]) for r in use])),
                 "sign_meaning": "k < 0 in the CmcModels convention = the metacarpal's palmar face turns toward the ULNAR side as the CMC flexes toward the "
                                 "little finger (anatomical pronation with flexion), verified on independently specified synthetic hands (tests/test_bham_handside.py)"}
     decomp = {}
