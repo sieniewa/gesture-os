@@ -3,7 +3,16 @@
  "milestone": "M6",
  "participant": "B006",
  "evidence_level": "R1",
- "hand_reflected_to_canonical_right": true,
+ "hand_reflected_to_canonical_right": false,
+ "hand_decision": {
+  "opp_dz_m": -0.0027198900030573634,
+  "index_flex_dz_m": 0.016011505811775975,
+  "side": "right",
+  "decided_by": "index_flexion",
+  "agree": false,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
  "resampling_unit": "trial",
  "axes": {
   "n_participants": 1,
@@ -14,18 +23,18 @@
   },
   "reps": 40,
   "point": {
-   "mcp_incl": 30.55220764669624,
-   "ip_incl": 9.611041135255135,
+   "mcp_incl": 30.55220764669817,
+   "ip_incl": 9.61104113525704,
    "mcp_ip": 31.58860337595606
   },
   "ci95": {
    "mcp_incl": [
-    29.538998991619305,
-    31.514304162830282
+    29.538998991621238,
+    31.51430416283222
    ],
    "ip_incl": [
-    9.059571068230287,
-    10.044302052580088
+    9.059571068232193,
+    10.044302052582005
    ],
    "mcp_ip": [
     29.614247657430422,
@@ -47,15 +56,16 @@
   },
   "reps": 20,
   "frames_per_fit": 212,
-  "point": 0.2502715324342792,
+  "point": -0.2501773150646108,
   "ci95": [
-   0.1430865422735113,
-   0.3681271013252877
+   -0.36782288212232045,
+   -0.14305380306617207
   ],
-  "sd": 0.07062093249864138,
+  "sd": 0.07056407353815089,
   "m5_naive_gauss_newton_sd": 0.02,
   "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
+ "pseudo_trial_tasks": [],
  "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
  "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
 }

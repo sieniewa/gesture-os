@@ -1,20 +1,22 @@
 # Engineering handoff — M6: provenance, splay calibration, contact diagnostics r7, B002 uncertainty (2026-11-07)
 
 Branch `m6-multi-participant`. GOS-Hand-1 unchanged (model 0.5.0, 20 finger DOFs). Ec not promoted. No hardware, no
-sensing models. Opposition revision 7. **Partially complete:** the BHaM multi-participant study is blocked on credential
-storage and the Phase-A recording is pending the developer. Neither is replaced by mocked results.
+sensing models. Opposition revision 7. **Status:** the BHaM multi-participant study is DONE (28 usable participants), after the
+Kaggle token was stored as an environment secret through the secure form; the Phase-A recording is still pending the
+developer (no mocked results).
 
 ## Completion criteria (directive §7)
 | # | item | status |
 |---|---|---|
-| 1 | Multi-participant BHaM study | **BLOCKED**: evidence in `docs/reports/m6-bham-access.md` (token not stored as an environment secret; tokens shared in chat are not used) |
-| 2 | Trial-held-out effective-axis comparisons | B002 only (M5: C / Beff / Eeff on held-out trials and a held-out task) |
-| 3 | Parameter variability and uncertainty | B002 trial-level bootstrap (`docs/reports/m6-bham-bootstrap.md`); participant-level not possible with 1 participant |
+| 1 | Multi-participant BHaM study | **done**: 28 usable participants (B002–B030; B001 not recommended by the dataset notes, B018 has no usable static calibration), `docs/reports/m6-bham-multi.md`, per-participant reports in `docs/reports/bham/` |
+| 2 | Trial-held-out effective-axis comparisons | every participant: C / Beff / Eeff on held-out trials and a held-out task; CMC K0/K/Free/FreeK |
+| 3 | Parameter variability and uncertainty | per participant: trial-level bootstrap; across participants: participant-level bootstrap of the mean; n participants and trials reported |
 | 4 | Subject-specific MCP-splay calibration | done (`docs/reports/m6-splay-calibration.md`) |
 | 5 | RGB-HJK metadata | provisional internal mapping recorded, paper-literal alternative kept, release relation verified; author clarification still open |
 | 6 | Contact-normal diagnostic semantics | done (revision 7) |
 | 7 | Phase-A recording and import | **PENDING** (developer capture; tooling ready since M5) |
 | 8 | Python/browser parity | Python 402 passed; browser 276 passed (contact parity includes revision 7/6/5 cases) |
+| 9b | Hand side | recorded hand varies by participant (12 left, 16 right); two independent cues; disagreements flagged |
 | 9 | Regression vs historical models | fixtures fresh; legacy v0.2 fixtures fresh; M4 migration reproduced (0 sphere mismatches, 0 revision-5 differences); RGB-HJK M5 result blocks identical after adapter@3 |
 | 10 | Verified CI | GitHub Actions + clean clone (see the chat reply) |
 | 11 | Recommendation on effective-axis models | below |
@@ -53,6 +55,37 @@ storage and the Phase-A recording is pending the developer. Neither is replaced 
 - **Placeholders.** 30/45/40° remain versioned placeholders for the applicable cases.
 - **Reproducibility.** Revisions 6 and 5 remain reproducible.
 
+## BHaM across participants (`docs/reports/m6-bham-multi.md`; R1; n = 28)
+| statistic | median (IQR) | mean (95 % participant-bootstrap CI) |
+|---|---|---|
+| MCP axis inclination to proximal bone | 17.3° (13.5–23.9) | 18.1° (15.1–21.3) |
+| IP axis inclination | 12.7° (8.9–17.4) | 12.9° (10.6–15.3) |
+| MCP–IP axis angle | 11.1° (8.7–15.0) | 12.3° (9.9–14.9) |
+| CMC coupled axial \|k\| | 1.05 (0.85–1.14) | 1.35 (0.91–1.97) |
+| functional metacarpal / proximal phalanx length | 52.2 / 34.9 mm | legacy model 36 / 27 mm |
+
+**Held-out model comparison** (identical observations per participant; held-out task RoM_Th_Opp_Base):
+- Beff beats the legacy structure C in **27/28**, by 2.93°
+  (95 % CI 2.21–3.72).
+- Eeff beats Beff in 28/28, by 1.16°. Eeff has 2 extra axis
+  parameters plus an extra DOF per frame, and it never improves the IP (0/28), so part of its gain is flexibility.
+- CMC coupling (K) beats K0 in **25/28**, by 1.37°.
+
+**Generalisation of B002.** B002's MCP 18° / IP 11° / MCP–IP 12.7° lie inside the population range: inclined, non-parallel
+hinges generalise. Individual values vary widely (MCP inclination 4–36°), so they must stay participant-specific.
+
+**Open chirality issue.** The SIGN of k is fully confounded with the detected recorded side: left-detected and reflected
+hands 12/12 positive, right-detected hands 14/16 negative, with similar |k|. A synthetic end-to-end mirror test passes, so
+the pipeline is chirality-consistent and the conflict lies in determining the recorded side from the data: static
+thumb-cluster position and motion cues disagree for the left-detected group. Signed k is therefore not compared across
+participants. All reflection-invariant results above are unaffected.
+
+**Data issues.**
+- Recorded hand varies (12 left, 16 right). Cue disagreements: B006, B015, B016, B019, B029 (decided by the stronger cue).
+- B004, B011 and others have no TrialBounds: split into 6 contiguous pseudo-trials.
+- B022: task-specific marker lists, mapped by name. B023: original/filtered frame-count mismatch, comparison skipped.
+- B018: no usable static calibration, excluded.
+
 ## B002 uncertainty (trial bootstrap, 1 participant, 19 / 24 trials)
 | statistic | point | 95 % CI |
 |---|---:|---|
@@ -68,16 +101,23 @@ storage and the Phase-A recording is pending the developer. Neither is replaced 
   of flexion about the palm normal, canonical right-hand frame, left hands reflected.
 
 ## Recommendation on effective-axis models
-For **experimental** use, adopt effective axes, now the preferred representation. On B002 they cut held-out rotation error
-from 8.2–8.8° (legacy structure) to 4.5–6.5°, with stable axes (≤ 1.9° trial p95). Coupled CMC axial rotation is strongly
-supported for B002.
+**Adopt broadly for experimental thumb models** (multi-participant evidence, R1):
+- inclined, non-parallel MCP/IP hinges beat the legacy structure on held-out data in 27/28 participants;
+- CMC coupled axial rotation helps in 25/28.
 
-**Do not** adopt them broadly as anatomy or as a default parameter set until several participants confirm (a) inclined,
-non-parallel hinges and (b) the sign and size of k. That needs the blocked multi-participant study. Keep canonical
-GOS-Hand-1 and the historical Bc/Ec unchanged.
+Use **participant-specific calibration**: individual values vary widely. Population medians (MCP ≈ 17°, IP ≈ 13°,
+MCP–IP ≈ 11°, |k| ≈ 1.05) may serve as priors, not as fixed anatomy.
+
+**Do not** promote to canonical:
+- the sign of k is unresolved (chirality issue);
+- the data are skin-marker R1 without an uncertainty model;
+- Ec's extra DOF gains partly through flexibility.
+
+Canonical GOS-Hand-1 and the historical Bc/Ec stay unchanged.
 
 ## Questions for architectural decisions
-1. Credentials: will the owner store a Kaggle token as an environment secret, so the B003–B030 study can run?
+1. BHaM chirality: accept "signed k not comparable until the recorded-side question is resolved" (|k| only), or require an
+   independent hand-side source (e.g. a dataset-author statement or video) before any k prior is set?
 2. Phase A: record sessions A and B (developer), or defer?
 3. Splay: is an abduction-resolving reference source (multi-view capture or BHaM long-finger markers) acceptable as the
    next requirement before any splay change?
@@ -85,5 +125,5 @@ GOS-Hand-1 and the historical Bc/Ec unchanged.
    population estimates?
 
 ## Next milestone (proposed)
-M7: BHaM B003–B030 (after the secret is stored); Phase A; abduction-resolving splay evidence; population effective-axis
-estimates.
+M7: resolve the BHaM recorded-side/chirality question; marker-uncertainty model (static repeatability, cluster RMS); effective-
+axis priors from the 28-participant medians in experimental variants; Phase A; abduction-resolving splay evidence.

@@ -1,0 +1,71 @@
+{
+ "schema": "gesture-os/bham-bootstrap@1",
+ "milestone": "M6",
+ "participant": "B016",
+ "evidence_level": "R1",
+ "hand_reflected_to_canonical_right": false,
+ "hand_decision": {
+  "opp_dz_m": -0.007016519677085871,
+  "index_flex_dz_m": 0.024443817647666562,
+  "side": "right",
+  "decided_by": "index_flexion",
+  "agree": false,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "resampling_unit": "trial",
+ "axes": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 5,
+   "RoM_Th_Opp_Tip": 4,
+   "RoM_Th_Opp_Base": 5
+  },
+  "reps": 40,
+  "point": {
+   "mcp_incl": 28.750639148995553,
+   "ip_incl": 25.34674327221201,
+   "mcp_ip": 20.27089556187339
+  },
+  "ci95": {
+   "mcp_incl": [
+    27.985075631447657,
+    29.337794571799588
+   ],
+   "ip_incl": [
+    23.685415122300174,
+    28.411790927492525
+   ],
+   "mcp_ip": [
+    18.16820989393986,
+    24.991808299348044
+   ]
+  },
+  "axis_direction_deviation_p95_deg": {
+   "mcp": 2.684885049665786,
+   "ip": 3.360624563645708
+  }
+ },
+ "cmc_k": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 5,
+   "RoM_Th_ABAD_Palmar": 6,
+   "RoM_Th_ABAD_Radial": 6,
+   "RoM_Th_Opp_Tip": 4
+  },
+  "reps": 20,
+  "frames_per_fit": 211,
+  "point": -1.1405767546483498,
+  "ci95": [
+   -1.1804971915133788,
+   -1.1015298274416514
+  ],
+  "sd": 0.023343298428965226,
+  "m5_naive_gauss_newton_sd": 0.02,
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+ },
+ "pseudo_trial_tasks": [],
+ "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
+ "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+}

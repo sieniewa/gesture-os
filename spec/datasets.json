@@ -68,16 +68,23 @@
    ],
    "dependent_outputs": [
     "docs/bham-audit.md",
+    "docs/reports/bham/",
     "docs/reports/m5-bham-thumb.md",
     "docs/reports/m6-bham-bootstrap.md",
+    "docs/reports/m6-bham-multi.md",
     "docs/reports/m6-splay-calibration.md",
+    "web/samples/bham_thumb_B*.json",
     "web/samples/bham_thumb_B002.json",
-    "web/samples/m6_bham_bootstrap_B002.json"
+    "web/samples/m6_bham_bootstrap_B*.json",
+    "web/samples/m6_bham_bootstrap_B002.json",
+    "web/samples/m6_bham_handside.json",
+    "web/samples/m6_bham_multi.json"
    ],
    "product_use": "Permitted by the licence with attribution; suitability for CMC/MCP axis validation see docs/bham-audit.md.",
    "participants_analysed": [
-    "B002 (M5, M6 trial bootstrap); B003-B030 blocked: credential storage (docs/reports/m6-bham-access.md)"
-   ]
+    "B002\u2013B030 except B018 (no usable static calibration); B001 skipped (dataset notes: not recommended); 28 usable"
+   ],
+   "access": "Kaggle API token stored as an environment network secret (proxy-injected); never in code, logs or messages"
   },
   "FreiHAND": {
    "licence": "research only, no commercial use (M3b review)",

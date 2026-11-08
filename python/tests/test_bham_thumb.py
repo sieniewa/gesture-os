@@ -127,3 +127,50 @@ def test_cmc_models_recover_coupling_and_canonical_has_none():
     assert fitK0["rms_deg"] > fitK["rms_deg"] + 1.0
     fit0 = T.CmcModels("K", P, a0).fit(mk(0.0))
     assert abs(fit0["k"]) < 0.05
+
+
+def test_left_right_mirror_pipeline_recovers_same_coupling():
+    """End-to-end chirality check: a right hand with known CMC coupling and its exact mirror image (a left hand) must give
+    the same k after the pipeline's hand decision + explicit reflection + palm frame + K fit."""
+    rng = np.random.default_rng(7)
+    n = 40
+    stat = {"Radius": [0.02, 0.0, 0.0], "Ulna": [-0.02, 0.0, 0.0], "2DistMC": [0.025, 0.09, 0.0], "3DistMC": [0.005, 0.095, 0.0],
+            "4DistMC": [-0.012, 0.09, 0.0], "5DistMC": [-0.028, 0.08, 0.0], "2ProxMC": [0.02, 0.03, 0.0], "3ProxMC": [0.0, 0.03, 0.0],
+            "4ProxMC": [-0.015, 0.03, 0.0]}
+    stat = {k: np.array(v) for k, v in stat.items()}
+    c_cmc = np.array([0.03, 0.02, 0.01]); a0 = np.array([0.5, 0.8, 0.1]); a0 /= np.linalg.norm(a0)
+    mc_local = rng.normal(0, 0.006, (6, 3)) + c_cmc + 0.02 * a0 + [0, 0, 0.006]
+    dist_local = rng.normal(0, 0.004, (3, 3)) + c_cmc + 0.07 * a0 + [0, 0, 0.004]
+    f, b = np.linspace(-0.2, 0.7, n), 0.3 * np.sin(np.linspace(0, 6, n)) + 0.2        # abduction > 0 moves the thumb palmar
+    k_true = 0.8
+    def frames(mirror):
+        out = []
+        for fi, bi in zip(f, b):
+            R = (Rot.from_rotvec(fi * np.array([0, 0, 1.0])) * Rot.from_rotvec(bi * np.array([1.0, 0, 0])) * Rot.from_rotvec(k_true * fi * a0)).as_matrix()
+            mc = (mc_local - c_cmc) @ R.T + c_cmc
+            ds = (dist_local - c_cmc) @ R.T + c_cmc
+            pts = {**stat, **{f"1MC{i+1}": mc[i] for i in range(6)}, **{f"1Dist{i+1}": ds[i] for i in range(3)}}
+            out.append({k: (v * [-1, 1, 1] if mirror else v) for k, v in pts.items()})
+        static = {k: (v * [-1, 1, 1] if mirror else v) for k, v in {**stat, **{f"1MC{i+1}": mc_local[i] for i in range(6)},
+                                                                       **{f"1Dist{i+1}": dist_local[i] for i in range(3)}}.items()}
+        return static, out
+    ks = {}
+    for mirror in (False, True):
+        static, seq = frames(mirror)
+        P = T.palm_frame(static)
+        dz = np.mean([(np.mean([fr[f"1Dist{i+1}"] for i in range(3)], axis=0) - np.mean([static[f"1Dist{i+1}"] for i in range(3)], axis=0)) @ P[:, 2] for fr in seq])
+        refl = dz < 0
+        assert refl == mirror                                    # hand decision: the mirrored hand is detected as left
+        S = np.array([-1.0, 1, 1]) if refl else np.ones(3)
+        static = {k: v * S for k, v in static.items()}; seq = [{k: v * S for k, v in fr.items()} for fr in seq]
+        P = T.palm_frame(static)
+        names = [f"1MC{i+1}" for i in range(6)]
+        tpl = np.array([static[k] for k in names]); palm_names = T.GROUPS["palm"]
+        ptpl = np.array([static[k] for k in palm_names])
+        Xp = np.array([[fr[k] for k in palm_names] for fr in seq]); Xm = np.array([[fr[k] for k in names] for fr in seq])
+        pp = T.segment_poses(Xp, list(range(len(palm_names))), ptpl); pm = T.segment_poses(Xm, list(range(6)), tpl)
+        Rr, _ = T.relative(pp, pm)
+        ax = a0                                                  # data are back in canonical (right-hand) coordinates
+        ks[mirror] = T.CmcModels("K", P, ax).fit(Rr, starts=1)["k"]
+    assert ks[False] == pytest.approx(k_true, abs=0.08)
+    assert ks[True] == pytest.approx(ks[False], abs=0.08)        # same anatomy -> same k after reflection

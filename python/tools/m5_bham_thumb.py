@@ -42,7 +42,17 @@ def main():
     pid = meta["participant"]
     markers = meta["tasks"]["Static_Calibration"]["FilteredTrajectories"]["attrs"]["Markers"]
     mi = {m: i for i, m in enumerate(markers)}
-    X = {t: z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(markers), 3) / 1000.0 for t in meta["tasks"] if meta["tasks"][t] != "missing"}
+    def by_name(t, kind):
+        """Task array mapped onto the static marker order BY NAME (tasks may carry their own marker lists); absent = NaN."""
+        tm_ = meta["tasks"][t][kind]["attrs"]["Markers"]
+        A = z[f"{t}/{kind}"][:, 2:].reshape(-1, len(tm_), 3) / 1000.0
+        O = np.full((len(A), len(markers), 3), np.nan)
+        for j, nm in enumerate(tm_):
+            if nm in markers:
+                O[:, markers.index(nm)] = A[:, j]
+        return O
+    X = {t: by_name(t, "FilteredTrajectories") for t in meta["tasks"]
+         if meta["tasks"][t] != "missing" and f"{t}/FilteredTrajectories" in z.files}
     XO, reconstructed = {}, {}
     for t in X:                                    # original exports carry their own marker list: map by name, absent = NaN
         if f"{t}/OriginalTrajectories" not in z.files:
@@ -95,7 +105,9 @@ def main():
                     "rigid_fit_rms_mm_p95": float(np.nanpercentile(pz[g]["rms"], 95) * 1e3)}
         hand = [i for i, m in enumerate(markers) if m[0].isdigit()]
         q["missing_marker_fraction_filtered"] = {m: float(np.isnan(X[t][:, i, 0]).mean()) for i, m in enumerate(markers) if np.isnan(X[t][:, i, 0]).any()}
-        if t in XO:
+        if t in XO and len(XO[t]) != len(X[t]):
+            q["filtered_vs_original_note"] = f"frame counts differ (original {len(XO[t])}, filtered {len(X[t])}); comparison skipped"
+        elif t in XO:
             O, F = XO[t], X[t]
             both = np.isfinite(O).all(axis=2) & np.isfinite(F).all(axis=2)
             bh = both[:, hand]

@@ -9,7 +9,7 @@
 - **functional_axes_centres**: fitted (this study)
 - **ik_angles**: derived by OpenSim ARMS model (screened only)
 
-Hand side check: LEFT hand (opposition moved the distal thumb dorsally in the right-hand construction); converted to the canonical right hand by the explicit reflection diag(-1,1,1) — all directions below are canonical right-hand palm-frame directions. x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
+Hand side check: right hand (opposition moves the distal thumb toward +z = palmar). x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
 
 ## 2. Measurement quality
 
@@ -31,9 +31,9 @@ Rigid-fit RMS = non-rigidity of a skin-marker cluster (soft-tissue artefact + no
 
 | joint | residual (mm) | condition | centre in palm frame (mm) | note |
 |---|---:|---:|---|---|
-| CMC | 2.14 | 20 | 17, 27, -13 | determined |
-| MCP | 2.18 | 13 | 54, 59, -41 | determined |
-| IP | 1.19 | 20 | 62, 95, -45 | determined |
+| CMC | 2.14 | 20 | 17, 27, 13 | determined |
+| MCP | 2.18 | 13 | 54, 59, 41 | determined |
+| IP | 1.19 | 20 | 62, 95, 45 | determined |
 
 Functional segment lengths: metacarpal (CMC→MCP) 55.8 mm, proximal phalanx (MCP→IP) 36.8 mm (GOS-Hand-1 legacy: 36 / 27 mm, uncalibrated).
 
@@ -53,15 +53,15 @@ Per task (angle of the task's axis to the pooled axis, single-axis fraction, ran
 
 ## 5. CMC
 
-Rotation variance by principal component (pooled thumb tasks): 86.6 %, 9.5 %, 3.9 %. Axial rotation about the metacarpal axis vs flexion about the palm normal: slope **0.59** rad/rad, R² 0.43 (twist range 35°, flexion range 31°). Ec's exploratory default is k_flex = 1.0.
+Rotation variance by principal component (pooled thumb tasks): 86.6 %, 9.5 %, 3.9 %. Axial rotation about the metacarpal axis vs flexion about the palm normal: slope **-0.59** rad/rad, R² 0.43 (twist range 35°, flexion range 31°). Ec's exploratory default is k_flex = 1.0.
 
 | task | PC1 / PC2 / PC3 | coupling slope | R² |
 |---|---|---:|---:|
-| RoM_Th_FE | 85 / 12 / 3 % | 0.49 | 0.36 |
-| RoM_Th_ABAD_Palmar | 97 / 3 / 1 % | -0.81 | 0.20 |
-| RoM_Th_ABAD_Radial | 84 / 11 / 5 % | -0.20 | 0.18 |
-| RoM_Th_Opp_Tip | 96 / 3 / 1 % | 1.16 | 0.73 |
-| RoM_Th_Opp_Base | 93 / 6 / 1 % | 0.85 | 0.62 |
+| RoM_Th_FE | 85 / 12 / 3 % | -0.49 | 0.36 |
+| RoM_Th_ABAD_Palmar | 97 / 3 / 1 % | 0.81 | 0.20 |
+| RoM_Th_ABAD_Radial | 84 / 11 / 5 % | 0.20 | 0.18 |
+| RoM_Th_Opp_Tip | 96 / 3 / 1 % | -1.16 | 0.73 |
+| RoM_Th_Opp_Base | 93 / 6 / 1 % | -0.85 | 0.62 |
 
 Note: descriptive only: the two-axis CMC gimbal alone produces apparent axial twist (the same metric gives 0.95 for Bc with k = 0 and 2.19 for Ec with k = 1 on model-sampled motion); k is estimated by the model fits below.
 
@@ -69,10 +69,10 @@ CMC structure fitted in rotation space (train 239 / test 169 / held-out task 146
 
 | CMC model | params | coupled axial k (naive std) | train RMS (°) | held-out trials RMS (°) | held-out task RMS (°) | Jacobian rank / condition | flexion axis (palm frame) |
 |---|---:|---|---:|---:|---:|---|---|
-| K0 | 4 | 0 (fixed) | 3.27 | 3.42 | 4.88 | 4 / 1708 | -0.00, 0.00, 1.00 |
-| K | 5 | 0.17 (0.05) | 3.23 | 3.29 | 5.03 | 5 / 57686 | -0.00, 0.00, 1.00 |
-| Free | 6 | 0 (fixed) | 2.61 | 2.55 | 3.71 | 6 / 19081 | 0.43, -0.87, 0.24 |
-| FreeK | 7 | 0.88 (0.01) | 2.07 | 2.32 | 2.95 | 7 / 135 | -0.27, -0.68, 0.68 |
+| K0 | 4 | 0 (fixed) | 3.27 | 3.41 | 4.88 | 4 / 149 | 0.00, -0.00, 1.00 |
+| K | 5 | -0.17 (0.05) | 3.23 | 3.29 | 5.03 | 5 / 15457 | 0.00, -0.00, 1.00 |
+| Free | 6 | 0 (fixed) | 2.61 | 2.55 | 3.71 | 6 / 455870 | -0.43, 0.87, 0.24 |
+| FreeK | 7 | -0.88 (0.01) | 2.07 | 2.32 | 3.01 | 7 / 54 | 0.27, 0.68, 0.68 |
 
 K0 = canonical CMC (flexion about the palm normal, abduction in-plane, no coupling); K = + coupled axial rotation k·flexion (Ec structure); Free/FreeK = flexion axis direction fitted. Naive std = Gauss–Newton estimate from the residual scale (frames are autocorrelated: optimistic).
 
@@ -82,9 +82,9 @@ Train: first 60 % of trials of RoM_Th_FE and RoM_Th_Opp_Tip (25 Hz). Test: remai
 
 | model | axis params / total | DOF per frame (MCP, IP) | train RMS (°) | held-out trials RMS (°) MCP / IP | held-out task RMS (°) | Jacobian rank / condition | MCP–IP axis angle (°) | MCP / IP inclination (°) | IP-centre residual train / test (mm) |
 |---|---|---|---:|---|---:|---|---:|---|---|
-| C | 1 / 7 | (1, 1) | 11.38 | 14.87 / 6.69 | 10.01 | 5 / 7635049 | 0.0 | 0.0 / 0.0 | 8.05 / 8.66 |
-| Beff | 4 / 10 | (1, 1) | 4.14 | 6.55 / 3.13 | 5.82 | 9 / 1114660 | 34.2 | 27.8 / 9.1 | 1.74 / 1.95 |
-| Eeff | 6 / 12 | (2, 1) | 2.61 | 1.91 / 3.13 | 3.01 | 11 / 1028489 | 30.3 | 36.3 / 9.1 | 1.03 / 1.11 |
+| C | 1 / 7 | (1, 1) | 11.38 | 14.87 / 6.69 | 10.01 | 5 / 5963883 | 0.0 | 0.0 / 0.0 | 8.05 / 8.66 |
+| Beff | 4 / 10 | (1, 1) | 4.14 | 6.55 / 3.13 | 5.82 | 9 / 2738245 | 34.2 | 27.8 / 9.1 | 1.75 / 1.95 |
+| Eeff | 6 / 12 | (2, 1) | 2.61 | 1.91 / 3.13 | 3.01 | 12 / 828942 | 31.7 | 37.4 / 9.1 | 1.03 / 1.11 |
 
 Beff axis stability (leave-one-trial-out over RoM_Th_FE, 6 folds): MCP axis spread max 1.5°, IP 0.3°.
 

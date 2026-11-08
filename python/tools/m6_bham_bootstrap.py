@@ -47,7 +47,15 @@ def main():
     z = np.load(a.subset + ".npz"); meta = json.load(open(a.subset + ".json")); pid = meta["participant"]
     mk = meta["tasks"]["Static_Calibration"]["FilteredTrajectories"]["attrs"]["Markers"]
     mi = {m: i for i, m in enumerate(mk)}
-    X = {t: z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(mk), 3) / 1000.0 for t in set(AX_TASKS + CMC_TASKS + ("Static_Calibration",))}
+    def by_name(t):
+        tm_ = meta["tasks"][t]["FilteredTrajectories"]["attrs"]["Markers"]
+        A = z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(tm_), 3) / 1000.0
+        O = np.full((len(A), len(mk), 3), np.nan)
+        for j, nm in enumerate(tm_):
+            if nm in mk:
+                O[:, mk.index(nm)] = A[:, j]
+        return O
+    X = {t: by_name(t) for t in set(AX_TASKS + CMC_TASKS + ("Static_Calibration",))}
     idx = {g: [mi[m] for m in names] for g, names in T.GROUPS.items()}
 
     def setup():

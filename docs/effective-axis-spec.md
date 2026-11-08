@@ -100,4 +100,8 @@ non-parallel and parent-local hinge axes, participant-specific calibration and C
 
 B002's fitted values (MCP inclination 18°, IP 11°, MCP–IP 12.7°, k = 1.52; trial-bootstrap intervals in
 `docs/reports/m6-bham-bootstrap.md`) are participant-specific and are not a population default. Population estimates
-require multi-participant evidence (blocked, see `docs/reports/m6-bham-access.md`).
+require multi-participant evidence. M6 provides it for 28 BHaM participants (`docs/reports/m6-bham-multi.md`):
+- inclined, non-parallel hinges generalise (they beat the legacy structure on held-out data in 27/28);
+- typical values: MCP inclination 17.3° (IQR 13.5–23.9°), IP 12.7°, MCP–IP 11.1°, CMC |k| 1.05;
+- individual variation is large, so use these as priors with participant calibration;
+- the sign of k is open (chirality).

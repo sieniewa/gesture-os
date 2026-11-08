@@ -14,6 +14,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 USABLE_MIN_VALID = 0.9
+CHIRALITY_NOTE = ("OPEN: the SIGN of k is fully confounded with the detected recorded side (left-detected hands, explicitly reflected: k > 0; "
+                  "right-detected: k < 0), while |k| is similar in both groups. The pipeline passes a synthetic mirror test "
+                  "(tests/test_bham_thumb.py::test_left_right_mirror_pipeline_recovers_same_coupling), so the conflict lies in determining the "
+                  "recorded side / chirality from the data (static thumb-cluster position and motion cues disagree for the left-detected group). "
+                  "Signed k is therefore NOT compared across participants; |k| and all reflection-invariant quantities (inclinations, MCP–IP angle, "
+                  "single-axis fractions, segment lengths, held-out model comparisons including K vs K0) are unaffected.")
 
 
 def load():
@@ -85,7 +91,14 @@ def main():
     stat = lambda key: {"n_participants": n, "median": float(np.median([r[key] for r in use])), "iqr": [float(np.percentile([r[key] for r in use], 25)), float(np.percentile([r[key] for r in use], 75))],
                         "mean": float(np.mean([r[key] for r in use])), "mean_ci95_participant_bootstrap": pboot([r[key] for r in use]),
                         "min": float(min(r[key] for r in use)), "max": float(max(r[key] for r in use))}
-    summary = {k: stat(k) for k in ("mcp_incl", "ip_incl", "mcp_ip_angle", "k", "mcp_explained", "ip_explained", "seg_mc_mm", "seg_prox_mm", "rigid_rms_prox_p50_mm")}
+    for r in use:
+        r["abs_k"] = abs(r["k"])
+    summary = {k: stat(k) for k in ("mcp_incl", "ip_incl", "mcp_ip_angle", "abs_k", "mcp_explained", "ip_explained", "seg_mc_mm", "seg_prox_mm", "rigid_rms_prox_p50_mm")}
+    k_by_side = {}
+    for side in ("left", "right"):
+        ks = [r["k"] for r in use if (r["handside_check"] or {}).get("side") == side]
+        k_by_side[side] = {"n_participants": len(ks), "median_k": float(np.median(ks)) if ks else None, "n_positive": int(sum(k > 0 for k in ks)),
+                           "k_values": [round(k, 3) for k in ks]}
     wins = {"Beff_better_than_C_heldout_task": sum(r["hinge_heldout_task"]["Beff"] < r["hinge_heldout_task"]["C"] for r in use),
             "Eeff_better_than_Beff_heldout_task": sum(r["hinge_heldout_task"]["Eeff"] < r["hinge_heldout_task"]["Beff"] for r in use),
             "Eeff_better_than_Beff_heldout_trials_IP": sum(r["hinge_heldout_trials_ip"]["Eeff"] < r["hinge_heldout_trials_ip"]["Beff"] - 0.1 for r in use),
@@ -98,7 +111,8 @@ def main():
               "K0_minus_K_cmc_heldout_task_deg": {"mean": float(np.mean(diff("K0", "K", "cmc_heldout_task"))), "ci95": pboot(diff("K0", "K", "cmc_heldout_task"))}}
     out = {"schema": "gesture-os/bham-multi@1", "milestone": "M6", "evidence_level": "R1", "participants_total": len(rows),
            "participants_usable": n, "usable_rule": f"min thumb-cluster valid fraction over RoM_Th tasks >= {USABLE_MIN_VALID}",
-           "rows": rows, "summary": summary, "wins": wins, "paired_differences": deltas,
+           "rows": rows, "summary": summary, "wins": wins, "paired_differences": deltas, "k_by_detected_side": k_by_side,
+           "chirality_issue": CHIRALITY_NOTE,
            "disclaimer": "Skin-marker optical mocap + OpenSim-independent functional fits; R1 until marker/IK uncertainty is documented. "
                          "Participant sample from BHaM (healthy adults); not a population estimate for product use; no model promotion."}
     (ROOT / "web/samples/m6_bham_multi.json").write_text(json.dumps(out, indent=1))
@@ -119,7 +133,7 @@ def main():
     L += ["", f"## Across participants (n = {n}; one value per participant; mean CI = participant bootstrap)", "",
           "| statistic | median (IQR) | mean (95 % CI) | range |", "|---|---|---|---|"]
     lab = {"mcp_incl": "MCP axis inclination to proximal bone (°)", "ip_incl": "IP axis inclination (°)", "mcp_ip_angle": "MCP–IP axis angle (°)",
-           "k": "CMC coupled axial k (rad/rad)", "mcp_explained": "MCP single-axis fraction", "ip_explained": "IP single-axis fraction",
+           "abs_k": "CMC coupled axial |k| (rad/rad; sign not comparable, see chirality note)", "mcp_explained": "MCP single-axis fraction", "ip_explained": "IP single-axis fraction",
            "seg_mc_mm": "functional metacarpal length (mm)", "seg_prox_mm": "functional proximal phalanx length (mm)", "rigid_rms_prox_p50_mm": "Prox cluster rigid-fit RMS (mm)"}
     for k, s in summary.items():
         L.append(f"| {lab[k]} | {s['median']:.2f} ({s['iqr'][0]:.2f}–{s['iqr'][1]:.2f}) | {s['mean']:.2f} ({s['mean_ci95_participant_bootstrap'][0]:.2f}–{s['mean_ci95_participant_bootstrap'][1]:.2f}) | {s['min']:.2f}–{s['max']:.2f} |")
@@ -131,7 +145,10 @@ def main():
           f"({dd['Beff_minus_Eeff_heldout_task_deg']['ci95'][0]:.2f}…{dd['Beff_minus_Eeff_heldout_task_deg']['ci95'][1]:.2f}); Eeff has 2 more axis parameters AND an extra DOF per frame, "
           f"so part of its gain is flexibility. IP improvement by Eeff (> 0.1°) on held-out trials: {w['Eeff_better_than_Beff_heldout_trials_IP']}/{n}.",
           f"- CMC with coupled axial rotation (K) better than without (K0) on the held-out task: **{w['K_better_than_K0_heldout_task']}/{n}**; paired K0 − K = "
-          f"{dd['K0_minus_K_cmc_heldout_task_deg']['mean']:.2f}° ({dd['K0_minus_K_cmc_heldout_task_deg']['ci95'][0]:.2f}…{dd['K0_minus_K_cmc_heldout_task_deg']['ci95'][1]:.2f}); k > 0 in {w['k_positive']}/{n}.",
+          f"{dd['K0_minus_K_cmc_heldout_task_deg']['mean']:.2f}° ({dd['K0_minus_K_cmc_heldout_task_deg']['ci95'][0]:.2f}…{dd['K0_minus_K_cmc_heldout_task_deg']['ci95'][1]:.2f}).",
+          f"- Signed k by detected side: left n={k_by_side['left']['n_participants']} median {k_by_side['left']['median_k']:.2f}, positive {k_by_side['left']['n_positive']}; "
+          f"right n={k_by_side['right']['n_participants']} median {k_by_side['right']['median_k']:.2f}, positive {k_by_side['right']['n_positive']}.",
+          "", "**Chirality issue (open).** " + CHIRALITY_NOTE,
           "", "k convention: axial rotation about the functional CMC→MCP axis per radian of CMC flexion about the palm normal, canonical right-hand palm frame "
           "(left hands explicitly reflected); identical for every participant."]
     L += ["", "## Data issues and decisions", "",

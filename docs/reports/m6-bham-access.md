@@ -1,6 +1,8 @@
 # M6: BHaM multi-participant study — access blocker (evidence)
 
-**Status: BLOCKED on credential storage, not on the data.** One participant (B002) was analysed in M5/M6. Extending to
+**Status: RESOLVED (M6).** The owner stored a Kaggle token as an environment secret through the secure form; the proxy injects it, and the token was never seen, logged or committed. All 30 participants were then range-read. History of the blocker below.
+
+**Former status: BLOCKED on credential storage, not on the data.** One participant (B002) was analysed in M5/M6. Extending to
 B003–B030 needs authenticated Kaggle API access to produce signed URLs for HTTP range reads of
 `BiomechanicsDataset.hdf5` (97.6 GB, never downloaded whole).
 

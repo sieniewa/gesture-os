@@ -2,8 +2,8 @@
  "schema": "gesture-os/bham-multi@1",
  "milestone": "M6",
  "evidence_level": "R1",
- "participants_total": 4,
- "participants_usable": 4,
+ "participants_total": 28,
+ "participants_usable": 28,
  "usable_rule": "min thumb-cluster valid fraction over RoM_Th tasks >= 0.9",
  "rows": [
   {
@@ -18,12 +18,12 @@
    "rigid_rms_prox_p50_mm": 1.2475755607076304,
    "mcp_explained": 0.9629590913816224,
    "ip_explained": 0.9518688732581314,
-   "mcp_incl": 18.2049867243544,
-   "ip_incl": 11.392762538299124,
-   "mcp_ip_angle": 12.698779761468783,
+   "mcp_incl": 18.27906793113928,
+   "ip_incl": 10.91858710571745,
+   "mcp_ip_angle": 12.752225254668724,
    "seg_mc_mm": 44.20608299029673,
    "seg_prox_mm": 34.44285347386714,
-   "k": 1.5227054283273556,
+   "k": 1.5244983771824083,
    "cmc_heldout_task": {
     "K0": 3.831100957226069,
     "K": 0.9263875826830972,
@@ -52,6 +52,12 @@
     "Eeff": 6.499020926311414
    },
    "bootstrap": {
+    "point": {
+     "mcp_incl": 18.27906793113928,
+     "ip_incl": 10.91858710571745,
+     "mcp_ip": 12.752225254668724,
+     "k": 1.5244983771824083
+    },
     "mcp_incl_ci": [
      17.220853801948454,
      19.297145191418622
@@ -80,11 +86,23 @@
      "RoM_Th_Opp_Tip": 7
     }
    },
+   "pseudo_trial_tasks": [],
    "ik_flags": [
     "RoM_Ind_ABAD:cmc_abduction",
     "RoM_Ind_ABAD:cmc_flexion",
     "RoM_Th_FE:ip_flexion"
-   ]
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.07383611079525242,
+    "index_flex_dz_m": -0.0893712346225415,
+    "side": "left",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.5244983771824083
   },
   {
    "participant": "B003",
@@ -98,12 +116,12 @@
    "rigid_rms_prox_p50_mm": 1.028985702142203,
    "mcp_explained": 0.9572476857925045,
    "ip_explained": 0.9460123659359839,
-   "mcp_incl": 22.958952190842652,
-   "ip_incl": 18.162471842708328,
-   "mcp_ip_angle": 8.252898754770044,
+   "mcp_incl": 23.81447936973278,
+   "ip_incl": 17.31888047035727,
+   "mcp_ip_angle": 8.673938129618707,
    "seg_mc_mm": 56.741899546511206,
    "seg_prox_mm": 38.02036425859225,
-   "k": 0.5821314315245838,
+   "k": 0.556794552244485,
    "cmc_heldout_task": {
     "K0": 2.784863210093579,
     "K": 3.3335775302300243,
@@ -132,6 +150,12 @@
     "Eeff": 8.132345739344988
    },
    "bootstrap": {
+    "point": {
+     "mcp_incl": 23.81447936973278,
+     "ip_incl": 17.31888047035727,
+     "mcp_ip": 8.673938129618707,
+     "k": 0.556794552244485
+    },
     "mcp_incl_ci": [
      23.234387028710955,
      24.364405759331863
@@ -160,7 +184,121 @@
      "RoM_Th_Opp_Tip": 5
     }
    },
-   "ik_flags": []
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.01918843810016039,
+    "index_flex_dz_m": -0.01575395272028851,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.556794552244485
+  },
+  {
+   "participant": "B004",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 17,
+    "IP": 17
+   },
+   "rigid_rms_prox_p50_mm": 0.9533899510374539,
+   "mcp_explained": 0.9389244334636657,
+   "ip_explained": 0.9309706191686853,
+   "mcp_incl": 17.139876986664717,
+   "ip_incl": 9.836887785965885,
+   "mcp_ip_angle": 7.352630748253363,
+   "seg_mc_mm": 53.26504474757985,
+   "seg_prox_mm": 33.87027288763362,
+   "k": -0.9661173738459856,
+   "cmc_heldout_task": {
+    "K0": 4.331397645578839,
+    "K": 2.0576645868259744,
+    "Free": 1.9100298597225667,
+    "FreeK": 2.2440701900197406
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.688729278073947,
+    "K": 2.8995876473977127,
+    "Free": 2.4730918727086872,
+    "FreeK": 2.4147636759294744
+   },
+   "hinge_heldout_task": {
+    "C": 8.08907810936376,
+    "Beff": 6.626413086912,
+    "Eeff": 5.043582222973292
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 8.844448195869814,
+    "Beff": 6.7198685673598115,
+    "Eeff": 2.07034793060178
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 7.418736778588469,
+    "Beff": 6.838958523528399,
+    "Eeff": 6.838917658662039
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 17.139876986664717,
+     "ip_incl": 9.836887785965885,
+     "mcp_ip": 7.352630748253363,
+     "k": -0.9661173738459856
+    },
+    "mcp_incl_ci": [
+     16.025631778514153,
+     17.73064580173786
+    ],
+    "ip_incl_ci": [
+     8.641858722175547,
+     11.388316748627885
+    ],
+    "mcp_ip_ci": [
+     5.271068283639141,
+     8.99699882043474
+    ],
+    "k_ci": [
+     -1.0010924264208891,
+     -0.922986318589108
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [
+    "Thumb flexion-extension",
+    "Thumb opposition tip-to-pinky-base",
+    "Thumb opposition tip-to-pinky-tip",
+    "Thumb palmar abduction-adduction",
+    "Thumb radial abduction-adduction"
+   ],
+   "ik_flags": [
+    "RoM_Th_FE:mp_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.03353759194064758,
+    "index_flex_dz_m": 0.059825777727207305,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.9661173738459856
   },
   {
    "participant": "B005",
@@ -174,12 +312,12 @@
    "rigid_rms_prox_p50_mm": 0.9271963206405034,
    "mcp_explained": 0.9279058374744061,
    "ip_explained": 0.9462293447855274,
-   "mcp_incl": 18.08907161183423,
-   "ip_incl": 6.490685618557379,
-   "mcp_ip_angle": 13.559171079121956,
+   "mcp_incl": 18.203701616995147,
+   "ip_incl": 5.677195111448995,
+   "mcp_ip_angle": 14.463265107572948,
    "seg_mc_mm": 44.7092264897933,
    "seg_prox_mm": 31.083624913137477,
-   "k": -0.9681035537292416,
+   "k": -0.9766274791341595,
    "cmc_heldout_task": {
     "K0": 5.373230939913724,
     "K": 2.6560403017048158,
@@ -207,14 +345,60 @@
     "Beff": 8.255554893797274,
     "Eeff": 8.255320377634487
    },
-   "bootstrap": null,
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 18.203701616995147,
+     "ip_incl": 5.677195111448995,
+     "mcp_ip": 14.463265107572948,
+     "k": -0.9766274791341595
+    },
+    "mcp_incl_ci": [
+     17.573184515909706,
+     18.71690824217197
+    ],
+    "ip_incl_ci": [
+     4.919386631249031,
+     6.664400229593295
+    ],
+    "mcp_ip_ci": [
+     12.179053189947705,
+     16.255095793041196
+    ],
+    "k_ci": [
+     -0.9922886170901227,
+     -0.9425609564800927
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_Opp_Tip": 8,
+     "RoM_Th_Opp_Base": 8
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 9,
+     "RoM_Th_Opp_Tip": 8
+    }
+   },
+   "pseudo_trial_tasks": [],
    "ik_flags": [
     "RoM_Th_Opp_Base:ip_flexion"
-   ]
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.048689421369258384,
+    "index_flex_dz_m": 0.02550732354847166,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.9766274791341595
   },
   {
    "participant": "B006",
-   "reflected": true,
+   "reflected": false,
    "min_thumb_cluster_valid": 1.0,
    "usable": true,
    "trials": {
@@ -224,55 +408,61 @@
    "rigid_rms_prox_p50_mm": 0.7362425949049786,
    "mcp_explained": 0.9327425158302843,
    "ip_explained": 0.986774222629842,
-   "mcp_incl": 31.654803598011355,
-   "ip_incl": 9.076819423118351,
-   "mcp_ip_angle": 31.564037114059058,
+   "mcp_incl": 30.55220764669817,
+   "ip_incl": 9.61104113525704,
+   "mcp_ip_angle": 31.58860337595606,
    "seg_mc_mm": 55.842275564632175,
    "seg_prox_mm": 36.829918679807356,
-   "k": 0.16663180009519757,
+   "k": -0.2501773150646108,
    "cmc_heldout_task": {
-    "K0": 4.883628086996953,
-    "K": 5.029289301120924,
-    "Free": 3.710849754170711,
-    "FreeK": 2.953798178718332
+    "K0": 4.884195119313836,
+    "K": 5.029217379097058,
+    "Free": 3.7108754197560505,
+    "FreeK": 3.0135389498023066
    },
    "cmc_heldout_trials": {
-    "K0": 3.4150489113524967,
-    "K": 3.2861018550861987,
-    "Free": 2.548699841897759,
-    "FreeK": 2.3215107050928765
+    "K0": 3.4149331758909276,
+    "K": 3.28611894124446,
+    "Free": 2.548784082532983,
+    "FreeK": 2.3210306085446963
    },
    "hinge_heldout_task": {
-    "C": 10.014168400730766,
-    "Beff": 5.821214968736145,
-    "Eeff": 3.0138771803067868
+    "C": 10.014179429639496,
+    "Beff": 5.821240932216575,
+    "Eeff": 3.0123146851579814
    },
    "hinge_heldout_trials_mcp": {
-    "C": 14.867003525887288,
-    "Beff": 6.54979111724539,
-    "Eeff": 1.91359166561969
+    "C": 14.867042846916526,
+    "Beff": 6.549822742513311,
+    "Eeff": 1.9126309769581629
    },
    "hinge_heldout_trials_ip": {
-    "C": 6.685282285470225,
-    "Beff": 3.128488103126055,
-    "Eeff": 3.128445959326225
+    "C": 6.685256257955872,
+    "Beff": 3.1284923059383,
+    "Eeff": 3.128487533297814
    },
    "bootstrap": {
+    "point": {
+     "mcp_incl": 30.55220764669817,
+     "ip_incl": 9.61104113525704,
+     "mcp_ip": 31.58860337595606,
+     "k": -0.2501773150646108
+    },
     "mcp_incl_ci": [
-     29.538998991619305,
-     31.514304162830282
+     29.538998991621238,
+     31.51430416283222
     ],
     "ip_incl_ci": [
-     9.059571068230287,
-     10.044302052580088
+     9.059571068232193,
+     10.044302052582005
     ],
     "mcp_ip_ci": [
      29.614247657430422,
      33.383514784439825
     ],
     "k_ci": [
-     0.1430865422735113,
-     0.3681271013252877
+     -0.36782288212232045,
+     -0.14305380306617207
     ],
     "n_trials_axes": {
      "RoM_Th_FE": 6,
@@ -286,177 +476,2432 @@
      "RoM_Th_Opp_Tip": 4
     }
    },
-   "ik_flags": []
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.0027198900030573634,
+    "index_flex_dz_m": 0.016011505811775975,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": false,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.2501773150646108
+  },
+  {
+   "participant": "B007",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 17,
+    "IP": 17
+   },
+   "rigid_rms_prox_p50_mm": 0.966549540054603,
+   "mcp_explained": 0.9162623605148752,
+   "ip_explained": 0.95269949934497,
+   "mcp_incl": 13.503774436516139,
+   "ip_incl": 13.373312662780023,
+   "mcp_ip_angle": 11.388481772363177,
+   "seg_mc_mm": 53.38930798728296,
+   "seg_prox_mm": 33.5484642131892,
+   "k": -1.1095820233903961,
+   "cmc_heldout_task": {
+    "K0": 6.304522526120893,
+    "K": 2.825197932525062,
+    "Free": 2.253265010817128,
+    "FreeK": 2.2732524904403415
+   },
+   "cmc_heldout_trials": {
+    "K0": 4.399124680297072,
+    "K": 2.310423693073721,
+    "Free": 1.84161365538962,
+    "FreeK": 1.8430813486855409
+   },
+   "hinge_heldout_task": {
+    "C": 8.644447280728565,
+    "Beff": 5.251492236164264,
+    "Eeff": 4.868582725704649
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 9.907328444254908,
+    "Beff": 8.09911826013479,
+    "Eeff": 2.4030932317709657
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.370917900278718,
+    "Beff": 6.824429936616147,
+    "Eeff": 6.824013671351102
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 13.503774436516139,
+     "ip_incl": 13.373312662780023,
+     "mcp_ip": 11.388481772363177,
+     "k": -1.1095820233903961
+    },
+    "mcp_incl_ci": [
+     12.179009459506915,
+     14.451168871492447
+    ],
+    "ip_incl_ci": [
+     11.497853459878444,
+     15.134556510047695
+    ],
+    "mcp_ip_ci": [
+     9.41187082338944,
+     13.295969878442566
+    ],
+    "k_ci": [
+     -1.179544640327714,
+     -1.0389711135382427
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.12892482900524269,
+    "index_flex_dz_m": 0.05589236444873186,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1095820233903961
+  },
+  {
+   "participant": "B008",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 16,
+    "IP": 16
+   },
+   "rigid_rms_prox_p50_mm": 1.1221059486956908,
+   "mcp_explained": 0.9045921644271513,
+   "ip_explained": 0.941491410768461,
+   "mcp_incl": 30.09603892691991,
+   "ip_incl": 9.317883188047063,
+   "mcp_ip_angle": 29.71839572935806,
+   "seg_mc_mm": 58.786748294653954,
+   "seg_prox_mm": 40.46164652609661,
+   "k": 1.005244675781628,
+   "cmc_heldout_task": {
+    "K0": 3.1605689576812046,
+    "K": 2.6249465770849314,
+    "Free": 2.5045413203332316,
+    "FreeK": 2.5260064793008197
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.8010292585046233,
+    "K": 2.697910165727559,
+    "Free": 1.9608262789832183,
+    "FreeK": 1.968710545054089
+   },
+   "hinge_heldout_task": {
+    "C": 12.508320355760786,
+    "Beff": 8.123160683532094,
+    "Eeff": 5.643887022914996
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 15.862893275741714,
+    "Beff": 6.798486490013914,
+    "Eeff": 1.3966337432937936
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 6.741252057204496,
+    "Beff": 4.237682728515041,
+    "Eeff": 4.237628617494992
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 30.09603892691991,
+     "ip_incl": 9.317883188047063,
+     "mcp_ip": 29.71839572935806,
+     "k": 1.005244675781628
+    },
+    "mcp_incl_ci": [
+     29.482735348554918,
+     30.627288004474227
+    ],
+    "ip_incl_ci": [
+     8.965234766781233,
+     9.901396046003594
+    ],
+    "mcp_ip_ci": [
+     28.406741942069203,
+     30.914941416237433
+    ],
+    "k_ci": [
+     0.9654615467793028,
+     1.0516154565606808
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 5,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.019452128479639706,
+    "index_flex_dz_m": -0.028267160795218002,
+    "side": "left",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.005244675781628
+  },
+  {
+   "participant": "B009",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 22,
+    "IP": 22
+   },
+   "rigid_rms_prox_p50_mm": 1.312639631930769,
+   "mcp_explained": 0.9860377567167846,
+   "ip_explained": 0.9669239533544015,
+   "mcp_incl": 17.248705330100094,
+   "ip_incl": 5.991325624476104,
+   "mcp_ip_angle": 14.75233350332977,
+   "seg_mc_mm": 52.85229347668181,
+   "seg_prox_mm": 34.06931358766645,
+   "k": -1.1888016556047758,
+   "cmc_heldout_task": {
+    "K0": 2.9616350358716628,
+    "K": 1.2938034519917125,
+    "Free": 1.3314259538464728,
+    "FreeK": 1.3387775254790288
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.215382791888604,
+    "K": 1.2646434966138167,
+    "Free": 1.2392805374807423,
+    "FreeK": 1.2420964524848523
+   },
+   "hinge_heldout_task": {
+    "C": 5.437239305604693,
+    "Beff": 3.281017930439086,
+    "Eeff": 2.5700807574449036
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 8.472724199222977,
+    "Beff": 2.8186995172588634,
+    "Eeff": 1.0823797702030427
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 5.259029849499632,
+    "Beff": 4.163867517206787,
+    "Eeff": 4.163871173912316
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 17.248705330100094,
+     "ip_incl": 5.991325624476104,
+     "mcp_ip": 14.75233350332977,
+     "k": -1.1888016556047758
+    },
+    "mcp_incl_ci": [
+     16.982008984863953,
+     17.5205819258006
+    ],
+    "ip_incl_ci": [
+     5.519417703023888,
+     6.397040580617575
+    ],
+    "mcp_ip_ci": [
+     13.863762956415288,
+     15.485553407634859
+    ],
+    "k_ci": [
+     -1.200488082375015,
+     -1.1692883782141297
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 8,
+     "RoM_Th_Opp_Tip": 7,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 8,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 7
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.027531771531105417,
+    "index_flex_dz_m": 0.02331656639519271,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1888016556047758
+  },
+  {
+   "participant": "B010",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 15,
+    "IP": 15
+   },
+   "rigid_rms_prox_p50_mm": 0.523824468922298,
+   "mcp_explained": 0.9182024223266214,
+   "ip_explained": 0.964826469350768,
+   "mcp_incl": 13.29936803482795,
+   "ip_incl": 3.3770005642669503,
+   "mcp_ip_angle": 15.876510996038416,
+   "seg_mc_mm": 48.58783162080561,
+   "seg_prox_mm": 33.28867937948546,
+   "k": -1.141772127145698,
+   "cmc_heldout_task": {
+    "K0": 4.9381397018061755,
+    "K": 3.1722708754997146,
+    "Free": 2.4833001829074064,
+    "FreeK": 2.4557563163568648
+   },
+   "cmc_heldout_trials": {
+    "K0": 5.382327690500633,
+    "K": 2.6400628051101918,
+    "Free": 1.7673761090159263,
+    "FreeK": 9.97758027892748
+   },
+   "hinge_heldout_task": {
+    "C": 7.692981447200797,
+    "Beff": 6.305028384840875,
+    "Eeff": 5.328852990661096
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 7.533060179509317,
+    "Beff": 5.986039664724767,
+    "Eeff": 2.1036754725142446
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.325863046427338,
+    "Beff": 8.077918826814876,
+    "Eeff": 8.07795415050437
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 13.29936803482795,
+     "ip_incl": 3.3770005642669503,
+     "mcp_ip": 15.876510996038416,
+     "k": -1.141772127145698
+    },
+    "mcp_incl_ci": [
+     12.952471745992069,
+     13.63485662507275
+    ],
+    "ip_incl_ci": [
+     3.1228456776512727,
+     3.793113693319981
+    ],
+    "mcp_ip_ci": [
+     15.42443007554917,
+     16.45533267068088
+    ],
+    "k_ci": [
+     -1.1903757169525384,
+     -1.0946950219904372
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 5,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.06977254153612887,
+    "index_flex_dz_m": 0.0464306543258091,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.141772127145698
+  },
+  {
+   "participant": "B011",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 17,
+    "IP": 16
+   },
+   "rigid_rms_prox_p50_mm": 0.7833233763023992,
+   "mcp_explained": 0.969103979760615,
+   "ip_explained": 0.9467478990053497,
+   "mcp_incl": 17.422532356257875,
+   "ip_incl": 11.023495217468323,
+   "mcp_ip_angle": 9.005989045189704,
+   "seg_mc_mm": 49.481685349472336,
+   "seg_prox_mm": 31.380573623232337,
+   "k": 1.1615425971330897,
+   "cmc_heldout_task": {
+    "K0": 2.705521626850127,
+    "K": 2.395296720879191,
+    "Free": 1.8349202364810315,
+    "FreeK": 1.2861897485999891
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.1844447492371235,
+    "K": 2.1648241177765835,
+    "Free": 1.6242062502607442,
+    "FreeK": 1.1724126258615988
+   },
+   "hinge_heldout_task": {
+    "C": 7.092094398561153,
+    "Beff": 3.3095866387644137,
+    "Eeff": 2.920394802274719
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 7.5311201586046,
+    "Beff": 3.7001668380320174,
+    "Eeff": 1.637930827078086
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 6.49580459273369,
+    "Beff": 5.282574061570929,
+    "Eeff": 5.283835391119609
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 17.422532356257875,
+     "ip_incl": 11.023495217468323,
+     "mcp_ip": 9.005989045189704,
+     "k": 1.1615425971330897
+    },
+    "mcp_incl_ci": [
+     16.346565361587196,
+     18.47881172562078
+    ],
+    "ip_incl_ci": [
+     8.813357197235826,
+     12.510645351999951
+    ],
+    "mcp_ip_ci": [
+     7.429623692129637,
+     11.758485003760615
+    ],
+    "k_ci": [
+     0.3246416456864467,
+     1.3127916075258832
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [
+    "Thumb flexion-extension",
+    "Thumb opposition tip-to-pinky-base",
+    "Thumb opposition tip-to-pinky-tip",
+    "Thumb palmar abduction-adduction",
+    "Thumb radial abduction-adduction"
+   ],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.04663669387606361,
+    "index_flex_dz_m": -0.03599802366043992,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1615425971330897
+  },
+  {
+   "participant": "B012",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 19,
+    "IP": 19
+   },
+   "rigid_rms_prox_p50_mm": 1.3976701053827418,
+   "mcp_explained": 0.9598133738499013,
+   "ip_explained": 0.9846587180783659,
+   "mcp_incl": 35.73977725124796,
+   "ip_incl": 17.71968905335254,
+   "mcp_ip_angle": 18.30353059749452,
+   "seg_mc_mm": 46.9071911844531,
+   "seg_prox_mm": 37.7076207295123,
+   "k": -1.1099455680466501,
+   "cmc_heldout_task": {
+    "K0": 3.8220197435598435,
+    "K": 1.0602511194354627,
+    "Free": 1.1121302982840209,
+    "FreeK": 0.9197554902555911
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.2126148399160965,
+    "K": 1.187841172742779,
+    "Free": 1.1452116983059928,
+    "FreeK": 1.1082172773367671
+   },
+   "hinge_heldout_task": {
+    "C": 12.996919203981612,
+    "Beff": 4.087555952679344,
+    "Eeff": 3.2502720339170805
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 10.262810669266415,
+    "Beff": 2.9843811442628856,
+    "Eeff": 1.5770401899575694
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 12.877838230704183,
+    "Beff": 5.641979647939277,
+    "Eeff": 5.641303365077728
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 35.73977725124796,
+     "ip_incl": 17.71968905335254,
+     "mcp_ip": 18.30353059749452,
+     "k": -1.1099455680466501
+    },
+    "mcp_incl_ci": [
+     34.607565416966516,
+     36.79352857099065
+    ],
+    "ip_incl_ci": [
+     16.93566231068786,
+     18.629562550335837
+    ],
+    "mcp_ip_ci": [
+     17.486598731616855,
+     19.303883415268757
+    ],
+    "k_ci": [
+     -1.1125650693511262,
+     -0.04741596974315265
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:ip_flexion",
+    "RoM_Th_Opp_Base:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.04796911072935879,
+    "index_flex_dz_m": 0.09376919089242268,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1099455680466501
+  },
+  {
+   "participant": "B013",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 18,
+    "IP": 18
+   },
+   "rigid_rms_prox_p50_mm": 0.9533206698988215,
+   "mcp_explained": 0.9271081866423946,
+   "ip_explained": 0.9270242874534257,
+   "mcp_incl": 27.110497012414122,
+   "ip_incl": 22.125936209861734,
+   "mcp_ip_angle": 10.47655380650194,
+   "seg_mc_mm": 51.20837420681191,
+   "seg_prox_mm": 32.42579329948034,
+   "k": -0.8446234085207757,
+   "cmc_heldout_task": {
+    "K0": 6.441059004641287,
+    "K": 3.2308554260870657,
+    "Free": 2.460490006904953,
+    "FreeK": 2.563967479826295
+   },
+   "cmc_heldout_trials": {
+    "K0": 5.291655558892189,
+    "K": 2.2568487551699743,
+    "Free": 1.5944935114384615,
+    "FreeK": 1.5990801174375422
+   },
+   "hinge_heldout_task": {
+    "C": 8.693513649628452,
+    "Beff": 3.4194135208982828,
+    "Eeff": 2.279904319887509
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 11.140195917692528,
+    "Beff": 6.571932369196342,
+    "Eeff": 1.4517159660637715
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 4.81228275239007,
+    "Beff": 3.053820928021054,
+    "Eeff": 3.053822015128681
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 27.110497012414122,
+     "ip_incl": 22.125936209861734,
+     "mcp_ip": 10.47655380650194,
+     "k": -0.8446234085207757
+    },
+    "mcp_incl_ci": [
+     26.52062397056317,
+     27.775690587482845
+    ],
+    "ip_incl_ci": [
+     20.808150903928553,
+     22.97424399378785
+    ],
+    "mcp_ip_ci": [
+     9.273582530537148,
+     12.340935257621087
+    ],
+    "k_ci": [
+     -0.8661868791767299,
+     -0.8292708179381533
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 8,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.02094892985748583,
+    "index_flex_dz_m": 0.025073013341438403,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.8446234085207757
+  },
+  {
+   "participant": "B014",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 23,
+    "IP": 23
+   },
+   "rigid_rms_prox_p50_mm": 0.7137126360349572,
+   "mcp_explained": 0.9492781714542682,
+   "ip_explained": 0.9420857375995493,
+   "mcp_incl": 13.595776497442017,
+   "ip_incl": 12.602847718808718,
+   "mcp_ip_angle": 3.410650398145641,
+   "seg_mc_mm": 54.83381541091193,
+   "seg_prox_mm": 32.85304146433951,
+   "k": 1.0580884457513735,
+   "cmc_heldout_task": {
+    "K0": 1.6698791910295852,
+    "K": 1.0843755836751385,
+    "Free": 1.1940749713152052,
+    "FreeK": 1.068121866982223
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.637335433063971,
+    "K": 1.5318670369349578,
+    "Free": 1.6165306755884374,
+    "FreeK": 1.6250807622135839
+   },
+   "hinge_heldout_task": {
+    "C": 5.612152669749007,
+    "Beff": 3.769605348423012,
+    "Eeff": 2.997475286004158
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 6.862564309230979,
+    "Beff": 4.958178154263175,
+    "Eeff": 1.546410756718045
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 5.816461741784325,
+    "Beff": 4.725632917986731,
+    "Eeff": 4.725633165336505
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 13.595776497442017,
+     "ip_incl": 12.602847718808718,
+     "mcp_ip": 3.410650398145641,
+     "k": 1.0580884457513735
+    },
+    "mcp_incl_ci": [
+     13.2871202760953,
+     14.057684931373064
+    ],
+    "ip_incl_ci": [
+     11.903918053965327,
+     13.135510131522317
+    ],
+    "mcp_ip_ci": [
+     2.850410774814739,
+     4.4340751512067085
+    ],
+    "k_ci": [
+     1.038658196347533,
+     1.0660095786729566
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 8,
+     "RoM_Th_Opp_Tip": 7,
+     "RoM_Th_Opp_Base": 8
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 8,
+     "RoM_Th_ABAD_Palmar": 9,
+     "RoM_Th_ABAD_Radial": 8,
+     "RoM_Th_Opp_Tip": 7
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:mp_flexion",
+    "RoM_Th_Opp_Base:mp_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.08541836505976466,
+    "index_flex_dz_m": -0.21984312355823604,
+    "side": "left",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.0580884457513735
+  },
+  {
+   "participant": "B015",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 16,
+    "IP": 16
+   },
+   "rigid_rms_prox_p50_mm": 1.7435116410682525,
+   "mcp_explained": 0.8908112777277857,
+   "ip_explained": 0.9140354299193507,
+   "mcp_incl": 24.16588324704898,
+   "ip_incl": 14.346706177965402,
+   "mcp_ip_angle": 10.721969184787763,
+   "seg_mc_mm": 59.07969481280485,
+   "seg_prox_mm": 35.91870238710473,
+   "k": -0.498085322830155,
+   "cmc_heldout_task": {
+    "K0": 6.584507337241198,
+    "K": 5.492468770753714,
+    "Free": 2.5987432781290187,
+    "FreeK": 2.5428482787108733
+   },
+   "cmc_heldout_trials": {
+    "K0": 4.552714809993371,
+    "K": 3.07042447649538,
+    "Free": 2.152422343220296,
+    "FreeK": 1.9864818945571907
+   },
+   "hinge_heldout_task": {
+    "C": 14.571488396242337,
+    "Beff": 12.59111846529246,
+    "Eeff": 10.833953554696347
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 12.895685035400739,
+    "Beff": 10.298513313709215,
+    "Eeff": 2.59059900892712
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 13.706433610205208,
+    "Beff": 11.570795863089014,
+    "Eeff": 11.574002489872267
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 24.16588324704898,
+     "ip_incl": 14.346706177965402,
+     "mcp_ip": 10.721969184787763,
+     "k": -0.498085322830155
+    },
+    "mcp_incl_ci": [
+     22.679369164658635,
+     25.139986780918655
+    ],
+    "ip_incl_ci": [
+     12.824090789992105,
+     17.16648562459917
+    ],
+    "mcp_ip_ci": [
+     5.572025527218028,
+     13.767836732105831
+    ],
+    "k_ci": [
+     -0.5363526163867635,
+     -0.44687457952699816
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.002315680417488954,
+    "index_flex_dz_m": 0.08061463493320646,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": false,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.498085322830155
+  },
+  {
+   "participant": "B016",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 14,
+    "IP": 14
+   },
+   "rigid_rms_prox_p50_mm": 1.2808025590818772,
+   "mcp_explained": 0.9275393451868902,
+   "ip_explained": 0.9392360244246831,
+   "mcp_incl": 28.750639148995553,
+   "ip_incl": 25.34674327221201,
+   "mcp_ip_angle": 20.27089556187339,
+   "seg_mc_mm": 41.50211345771871,
+   "seg_prox_mm": 38.57291771581308,
+   "k": -1.1405767546483498,
+   "cmc_heldout_task": {
+    "K0": 3.290023526506857,
+    "K": 2.315537574648717,
+    "Free": 1.3817805666611194,
+    "FreeK": 1.3050329909371114
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.699444486308633,
+    "K": 3.2345870877529306,
+    "Free": 1.9048058683820388,
+    "FreeK": 1.8079042256311195
+   },
+   "hinge_heldout_task": {
+    "C": 10.698874724521037,
+    "Beff": 5.123865759542324,
+    "Eeff": 4.522325896086408
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 9.10384419594223,
+    "Beff": 3.9427731250457354,
+    "Eeff": 1.7997663794812786
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 11.560275883335713,
+    "Beff": 6.594377120055253,
+    "Eeff": 6.5942607831033815
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 28.750639148995553,
+     "ip_incl": 25.34674327221201,
+     "mcp_ip": 20.27089556187339,
+     "k": -1.1405767546483498
+    },
+    "mcp_incl_ci": [
+     27.985075631447657,
+     29.337794571799588
+    ],
+    "ip_incl_ci": [
+     23.685415122300174,
+     28.411790927492525
+    ],
+    "mcp_ip_ci": [
+     18.16820989393986,
+     24.991808299348044
+    ],
+    "k_ci": [
+     -1.1804971915133788,
+     -1.1015298274416514
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_Opp_Tip": 4,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 4
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.007016519677085871,
+    "index_flex_dz_m": 0.024443817647666562,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": false,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1405767546483498
+  },
+  {
+   "participant": "B017",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 17,
+    "IP": 18
+   },
+   "rigid_rms_prox_p50_mm": 1.4441977056234754,
+   "mcp_explained": 0.846509524079641,
+   "ip_explained": 0.9370625322594428,
+   "mcp_incl": 4.402567399977471,
+   "ip_incl": 12.727521486936368,
+   "mcp_ip_angle": 12.977117623875767,
+   "seg_mc_mm": 53.37146665728915,
+   "seg_prox_mm": 35.282392826185976,
+   "k": -0.6878366921385168,
+   "cmc_heldout_task": {
+    "K0": 1.9767191738099874,
+    "K": 1.8044929108316492,
+    "Free": 1.683529872462291,
+    "FreeK": 1.600353159378203
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.605460764697852,
+    "K": 2.0290770482394653,
+    "Free": 1.7902612711946178,
+    "FreeK": 1.8676717009382853
+   },
+   "hinge_heldout_task": {
+    "C": 8.340536474717492,
+    "Beff": 6.501969878321272,
+    "Eeff": 6.0682750278041695
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 6.668625125937863,
+    "Beff": 6.6148158658683025,
+    "Eeff": 1.5708243743835393
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.467346193806467,
+    "Beff": 6.873076599955837,
+    "Eeff": 6.872775464002862
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 4.402567399977471,
+     "ip_incl": 12.727521486936368,
+     "mcp_ip": 12.977117623875767,
+     "k": -0.6878366921385168
+    },
+    "mcp_incl_ci": [
+     3.151972146073182,
+     5.591218090611485
+    ],
+    "ip_incl_ci": [
+     11.656763822096744,
+     13.5456472837767
+    ],
+    "mcp_ip_ci": [
+     11.109976829607342,
+     15.298913924736206
+    ],
+    "k_ci": [
+     -0.765727676495142,
+     -0.6220814957922005
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [
+    "Thumb flexion-extension",
+    "Thumb opposition tip-to-pinky-base",
+    "Thumb opposition tip-to-pinky-tip",
+    "Thumb palmar abduction-adduction",
+    "Thumb radial abduction-adduction"
+   ],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.009235702387485547,
+    "index_flex_dz_m": 0.030167900343370517,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.6878366921385168
+  },
+  {
+   "participant": "B019",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 21,
+    "IP": 21
+   },
+   "rigid_rms_prox_p50_mm": 0.7547257755901866,
+   "mcp_explained": 0.9079194599861877,
+   "ip_explained": 0.9589314842009041,
+   "mcp_incl": 28.936131323316566,
+   "ip_incl": 18.028460318738013,
+   "mcp_ip_angle": 15.531780805453973,
+   "seg_mc_mm": 49.533316363727884,
+   "seg_prox_mm": 33.42007499027622,
+   "k": -0.8543984888596805,
+   "cmc_heldout_task": {
+    "K0": 2.2504326238599357,
+    "K": 1.8059180028658552,
+    "Free": 1.3507724587165066,
+    "FreeK": 1.378434441829459
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.7262946984838523,
+    "K": 1.57342932923964,
+    "Free": 1.371468799866499,
+    "FreeK": 1.363174162056926
+   },
+   "hinge_heldout_task": {
+    "C": 7.506299775429177,
+    "Beff": 3.863494371210907,
+    "Eeff": 3.147415790226124
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 10.211735130541514,
+    "Beff": 6.03387425034413,
+    "Eeff": 1.4508673995328065
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 7.8745094108927765,
+    "Beff": 4.124625549849343,
+    "Eeff": 4.124643055933535
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 28.936131323316566,
+     "ip_incl": 18.028460318738013,
+     "mcp_ip": 15.531780805453973,
+     "k": -0.8543984888596805
+    },
+    "mcp_incl_ci": [
+     28.378430529233437,
+     29.64182909142028
+    ],
+    "ip_incl_ci": [
+     17.656634416852146,
+     18.489068954883294
+    ],
+    "mcp_ip_ci": [
+     13.922498377913515,
+     17.746503863331203
+    ],
+    "k_ci": [
+     -0.8808147054078002,
+     -0.8239913983279387
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 8,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 8,
+     "RoM_Th_Opp_Tip": 8
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.06159193059331814,
+    "index_flex_dz_m": -0.016840475708331915,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": false,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.8543984888596805
+  },
+  {
+   "participant": "B020",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 16,
+    "IP": 16
+   },
+   "rigid_rms_prox_p50_mm": 0.7519226143125868,
+   "mcp_explained": 0.9404274852472285,
+   "ip_explained": 0.970039474210778,
+   "mcp_incl": 14.077333170542943,
+   "ip_incl": 11.885085619209306,
+   "mcp_ip_angle": 5.035306445329246,
+   "seg_mc_mm": 56.020611732553235,
+   "seg_prox_mm": 40.37680364798932,
+   "k": 1.20715209957934,
+   "cmc_heldout_task": {
+    "K0": 1.8351953962997731,
+    "K": 0.7982622856528118,
+    "Free": 1.073516142759415,
+    "FreeK": 1.433321815954579
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.2266264152541524,
+    "K": 1.5062257662268872,
+    "Free": 0.776173922295228,
+    "FreeK": 0.838157556409838
+   },
+   "hinge_heldout_task": {
+    "C": 6.993603445424548,
+    "Beff": 4.040574433745675,
+    "Eeff": 3.1399119239996933
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 9.987791254216605,
+    "Beff": 8.36988420647449,
+    "Eeff": 1.4610757635017013
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 5.960184886880387,
+    "Beff": 4.256646280272657,
+    "Eeff": 4.25666589791984
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 14.077333170542943,
+     "ip_incl": 11.885085619209306,
+     "mcp_ip": 5.035306445329246,
+     "k": 1.20715209957934
+    },
+    "mcp_incl_ci": [
+     13.749120789846359,
+     14.421047436757101
+    ],
+    "ip_incl_ci": [
+     11.30431365735064,
+     12.323101809958322
+    ],
+    "mcp_ip_ci": [
+     3.7378371783866027,
+     6.091380989451782
+    ],
+    "k_ci": [
+     1.199066720764374,
+     1.2185311675382031
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 5,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.035947492498171425,
+    "index_flex_dz_m": -0.017932333347189935,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.20715209957934
+  },
+  {
+   "participant": "B021",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 25,
+    "IP": 25
+   },
+   "rigid_rms_prox_p50_mm": 1.2379298942173953,
+   "mcp_explained": 0.9669888583846596,
+   "ip_explained": 0.8897922726456503,
+   "mcp_incl": 17.758506457353036,
+   "ip_incl": 29.4923739627908,
+   "mcp_ip_angle": 12.952056401183539,
+   "seg_mc_mm": 58.59489376142385,
+   "seg_prox_mm": 41.94169650172012,
+   "k": -0.8457788541081023,
+   "cmc_heldout_task": {
+    "K0": 6.105668506724513,
+    "K": 4.144815505312079,
+    "Free": 1.6818692323832127,
+    "FreeK": 1.512884671850666
+   },
+   "cmc_heldout_trials": {
+    "K0": 4.791387084133482,
+    "K": 2.987657766308006,
+    "Free": 1.8364836066610626,
+    "FreeK": 1.8479193674250256
+   },
+   "hinge_heldout_task": {
+    "C": 9.713497796630975,
+    "Beff": 4.968295863721121,
+    "Eeff": 3.6407337021621524
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 9.91501462882707,
+    "Beff": 5.359721173108173,
+    "Eeff": 1.3794065588044055
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 6.939844845040353,
+    "Beff": 5.61105488076428,
+    "Eeff": 5.610451476206932
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 17.758506457353036,
+     "ip_incl": 29.4923739627908,
+     "mcp_ip": 12.952056401183539,
+     "k": -0.8457788541081023
+    },
+    "mcp_incl_ci": [
+     16.88934492096745,
+     18.510455339907864
+    ],
+    "ip_incl_ci": [
+     27.498924815269586,
+     31.822915817933062
+    ],
+    "mcp_ip_ci": [
+     11.263187836801352,
+     15.171715618503267
+    ],
+    "k_ci": [
+     -0.8791325969091949,
+     -0.6489057342053665
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 13,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 13,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Ind_ABAD:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.04436453402203964,
+    "index_flex_dz_m": 0.07330869689917031,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.8457788541081023
+  },
+  {
+   "participant": "B022",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 18,
+    "IP": 18
+   },
+   "rigid_rms_prox_p50_mm": 1.528541708204085,
+   "mcp_explained": 0.9388817801445003,
+   "ip_explained": 0.9406274399856942,
+   "mcp_incl": 4.593510741309075,
+   "ip_incl": 6.550571432924329,
+   "mcp_ip_angle": 2.8010450328748315,
+   "seg_mc_mm": 42.46322365391753,
+   "seg_prox_mm": 32.791652624914846,
+   "k": 1.1009589945211764,
+   "cmc_heldout_task": {
+    "K0": 5.16458713286588,
+    "K": 1.2187061976219045,
+    "Free": 1.6143473060963225,
+    "FreeK": 1.5123723938529559
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.0959571279715328,
+    "K": 1.5384988865212024,
+    "Free": 1.4003245365490486,
+    "FreeK": 1.4144007607765186
+   },
+   "hinge_heldout_task": {
+    "C": 5.279173142657212,
+    "Beff": 4.829338991630865,
+    "Eeff": 3.9858450819308366
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 6.097685240330041,
+    "Beff": 5.641689239551381,
+    "Eeff": 2.2635468623222783
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 15.52115976447253,
+    "Beff": 14.783329976701806,
+    "Eeff": 14.782999083659806
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 4.593510741309075,
+     "ip_incl": 6.550571432924329,
+     "mcp_ip": 2.8010450328748315,
+     "k": 1.1009589945211764
+    },
+    "mcp_incl_ci": [
+     3.717827201846771,
+     5.358851092925771
+    ],
+    "ip_incl_ci": [
+     1.895433801945948,
+     10.672566688200043
+    ],
+    "mcp_ip_ci": [
+     2.076366679358672,
+     10.470397505325305
+    ],
+    "k_ci": [
+     1.0772677568879379,
+     1.1252154094572289
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [
+    "Thumb flexion-extension",
+    "Thumb opposition tip-to-pinky-base",
+    "Thumb opposition tip-to-pinky-tip",
+    "Thumb palmar abduction-adduction",
+    "Thumb radial abduction-adduction"
+   ],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.0973333394396008,
+    "index_flex_dz_m": -0.05040840917370321,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.1009589945211764
+  },
+  {
+   "participant": "B023",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 21,
+    "IP": 21
+   },
+   "rigid_rms_prox_p50_mm": 0.8487601461846831,
+   "mcp_explained": 0.8493872181983813,
+   "ip_explained": 0.935325112614534,
+   "mcp_incl": 13.109543312010103,
+   "ip_incl": 13.462468124959855,
+   "mcp_ip_angle": 2.4503911314847238,
+   "seg_mc_mm": 41.96925345357881,
+   "seg_prox_mm": 33.086372495450995,
+   "k": 6.806761659529549,
+   "cmc_heldout_task": {
+    "K0": 2.93809729227127,
+    "K": 1.7318483176465338,
+    "Free": 0.9438181267127127,
+    "FreeK": 1.184113574030333
+   },
+   "cmc_heldout_trials": {
+    "K0": 5.486683964095636,
+    "K": 1.838456312546592,
+    "Free": 1.7473133620304935,
+    "FreeK": 1.5555668777305625
+   },
+   "hinge_heldout_task": {
+    "C": 9.594022818804222,
+    "Beff": 7.361108263579744,
+    "Eeff": 6.3033822343656905
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 10.521341172727348,
+    "Beff": 9.622649282070922,
+    "Eeff": 1.978686854612933
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 9.298668527136504,
+    "Beff": 7.973580093404444,
+    "Eeff": 7.973435209806771
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 13.109543312010103,
+     "ip_incl": 13.462468124959855,
+     "mcp_ip": 2.4503911314847238,
+     "k": 6.806761659529549
+    },
+    "mcp_incl_ci": [
+     12.606369879173508,
+     13.513397546835387
+    ],
+    "ip_incl_ci": [
+     12.488478610604353,
+     14.553829300618936
+    ],
+    "mcp_ip_ci": [
+     1.0555753826171108,
+     4.507691352203758
+    ],
+    "k_ci": [
+     -1.1605418602326805,
+     7.215164781189597
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_Opp_Tip": 7,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 7
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.07075457719381718,
+    "index_flex_dz_m": 0.1518986210410855,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 6.806761659529549
+  },
+  {
+   "participant": "B024",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 15,
+    "IP": 15
+   },
+   "rigid_rms_prox_p50_mm": 0.7058742193462442,
+   "mcp_explained": 0.9258143324463695,
+   "ip_explained": 0.9881194304276586,
+   "mcp_incl": 16.325365903906544,
+   "ip_incl": 13.27201060978426,
+   "mcp_ip_angle": 3.0851504196301605,
+   "seg_mc_mm": 52.67622702460608,
+   "seg_prox_mm": 35.276142012103925,
+   "k": 1.0542030104791553,
+   "cmc_heldout_task": {
+    "K0": 2.825137876218668,
+    "K": 2.708373745546124,
+    "Free": 1.7210963528605072,
+    "FreeK": 1.7261845211900857
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.612768588097036,
+    "K": 2.470430938388469,
+    "Free": 1.34419676860791,
+    "FreeK": 1.3416791384138853
+   },
+   "hinge_heldout_task": {
+    "C": 9.029398353901914,
+    "Beff": 5.625786647080286,
+    "Eeff": 3.1402766822994117
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 9.903933589864899,
+    "Beff": 7.221485007504715,
+    "Eeff": 1.9931955806894168
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 7.540096119691842,
+    "Beff": 3.2312218266869905,
+    "Eeff": 3.231018927964054
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 16.325365903906544,
+     "ip_incl": 13.27201060978426,
+     "mcp_ip": 3.0851504196301605,
+     "k": 1.0542030104791553
+    },
+    "mcp_incl_ci": [
+     15.699556050650473,
+     16.97000732884614
+    ],
+    "ip_incl_ci": [
+     12.775907556489637,
+     14.174987375143044
+    ],
+    "mcp_ip_ci": [
+     2.3174183431574655,
+     4.348553993674496
+    ],
+    "k_ci": [
+     0.6903088158890469,
+     1.0722786659514691
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 5
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 5,
+     "RoM_Th_ABAD_Palmar": 5,
+     "RoM_Th_ABAD_Radial": 4,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.02362721075225577,
+    "index_flex_dz_m": -0.018734416863051283,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.0542030104791553
+  },
+  {
+   "participant": "B025",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 17,
+    "IP": 17
+   },
+   "rigid_rms_prox_p50_mm": 0.9599382315114106,
+   "mcp_explained": 0.959427080572001,
+   "ip_explained": 0.9429788582534661,
+   "mcp_incl": 9.230781378699746,
+   "ip_incl": 17.505538641057043,
+   "mcp_ip_angle": 9.40533980537479,
+   "seg_mc_mm": 51.676083380321785,
+   "seg_prox_mm": 33.09903216591432,
+   "k": 0.6777228424698217,
+   "cmc_heldout_task": {
+    "K0": 2.363031894395524,
+    "K": 2.7570291145806882,
+    "Free": 1.4678397876329983,
+    "FreeK": 1.2681191151981155
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.087472904088103,
+    "K": 2.1116462320429226,
+    "Free": 1.470425311058075,
+    "FreeK": 1.223974442199956
+   },
+   "hinge_heldout_task": {
+    "C": 7.626005576994698,
+    "Beff": 5.603837904984421,
+    "Eeff": 4.992460616262476
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 5.117676771696461,
+    "Beff": 3.9896392721708325,
+    "Eeff": 1.4392893988614357
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.956208336259422,
+    "Beff": 6.182791822628213,
+    "Eeff": 6.182823000118747
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 9.230781378699746,
+     "ip_incl": 17.505538641057043,
+     "mcp_ip": 9.40533980537479,
+     "k": 0.6777228424698217
+    },
+    "mcp_incl_ci": [
+     8.71328587705952,
+     9.930784661193275
+    ],
+    "ip_incl_ci": [
+     16.876775804958175,
+     18.289920331011448
+    ],
+    "mcp_ip_ci": [
+     8.900143864963335,
+     9.867805019592014
+    ],
+    "k_ci": [
+     0.6282101862766254,
+     0.7034727306965337
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 5,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 6,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 5
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.12330832739996413,
+    "index_flex_dz_m": -0.08368892539258278,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.6777228424698217
+  },
+  {
+   "participant": "B026",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 20,
+    "IP": 20
+   },
+   "rigid_rms_prox_p50_mm": 3.4638695981261254,
+   "mcp_explained": 0.7374877901187634,
+   "ip_explained": 0.9049551110298296,
+   "mcp_incl": 4.638902399316677,
+   "ip_incl": 4.38124102053979,
+   "mcp_ip_angle": 9.023645755589756,
+   "seg_mc_mm": 45.29327830846612,
+   "seg_prox_mm": 43.723834679855784,
+   "k": 6.320582590845701,
+   "cmc_heldout_task": {
+    "K0": 3.45834628383763,
+    "K": 1.2986899949658894,
+    "Free": 1.4333646748081756,
+    "FreeK": 1.505099812464963
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.8932771820370284,
+    "K": 1.646486037294807,
+    "Free": 1.3925101085956877,
+    "FreeK": 1.4055449000718203
+   },
+   "hinge_heldout_task": {
+    "C": 7.172802947277586,
+    "Beff": 8.49770619316474,
+    "Eeff": 6.740288147926012
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 8.61950723638446,
+    "Beff": 8.595158994097465,
+    "Eeff": 1.8135679160373794
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 6.595415991706686,
+    "Beff": 5.940836531275801,
+    "Eeff": 5.940836491338892
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 4.638902399316677,
+     "ip_incl": 4.38124102053979,
+     "mcp_ip": 9.023645755589756,
+     "k": 6.320582590845701
+    },
+    "mcp_incl_ci": [
+     3.1634434247519607,
+     5.543461656984274
+    ],
+    "ip_incl_ci": [
+     3.2345880272825958,
+     6.2909848470668015
+    ],
+    "mcp_ip_ci": [
+     8.28156628889519,
+     14.06771041344139
+    ],
+    "k_ci": [
+     -1.057419229482537,
+     7.008962191882144
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 7,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 4,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 7
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.06259819785983058,
+    "index_flex_dz_m": 0.04786745498129874,
+    "side": "right",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 6.320582590845701
+  },
+  {
+   "participant": "B027",
+   "reflected": false,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 22,
+    "IP": 22
+   },
+   "rigid_rms_prox_p50_mm": 0.9301478743696827,
+   "mcp_explained": 0.9401745969754683,
+   "ip_explained": 0.9728120286497433,
+   "mcp_incl": 22.96842554167587,
+   "ip_incl": 19.704268232282388,
+   "mcp_ip_angle": 14.884611028374575,
+   "seg_mc_mm": 55.21739911094021,
+   "seg_prox_mm": 38.39181358013737,
+   "k": -1.036370580472184,
+   "cmc_heldout_task": {
+    "K0": 2.590152024036253,
+    "K": 2.507181814256316,
+    "Free": 2.077752496190663,
+    "FreeK": 1.268822080230088
+   },
+   "cmc_heldout_trials": {
+    "K0": 4.185556885102476,
+    "K": 1.4856104188288353,
+    "Free": 1.2623556637673337,
+    "FreeK": 1.1010153018759894
+   },
+   "hinge_heldout_task": {
+    "C": 10.558721232304752,
+    "Beff": 4.844398022012197,
+    "Eeff": 2.961490731862976
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 11.44080008762716,
+    "Beff": 6.62124717857383,
+    "Eeff": 1.3678843449007558
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 8.527125518444802,
+    "Beff": 4.609345467266869,
+    "Eeff": 4.609495512991159
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 22.96842554167587,
+     "ip_incl": 19.704268232282388,
+     "mcp_ip": 14.884611028374575,
+     "k": -1.036370580472184
+    },
+    "mcp_incl_ci": [
+     22.67340469837349,
+     23.27942639383262
+    ],
+    "ip_incl_ci": [
+     18.972619918199236,
+     20.224923908283746
+    ],
+    "mcp_ip_ci": [
+     13.219221310856433,
+     15.7252189932539
+    ],
+    "k_ci": [
+     -1.0556922825225654,
+     -1.017004012599713
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 9,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 8,
+     "RoM_Th_ABAD_Radial": 8,
+     "RoM_Th_Opp_Tip": 9
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:ip_flexion",
+    "RoM_Th_Opp_Base:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": 0.008280362026036185,
+    "index_flex_dz_m": 0.06252119925742172,
+    "side": "right",
+    "decided_by": "index_flexion",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.036370580472184
+  },
+  {
+   "participant": "B028",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 22,
+    "IP": 22
+   },
+   "rigid_rms_prox_p50_mm": 0.8914369428384712,
+   "mcp_explained": 0.9554789145327134,
+   "ip_explained": 0.970648248607838,
+   "mcp_incl": 21.08430979500207,
+   "ip_incl": 3.389316776171384,
+   "mcp_ip_angle": 17.695721769546207,
+   "seg_mc_mm": 54.47584680570515,
+   "seg_prox_mm": 36.19234926292967,
+   "k": 0.8763063114441773,
+   "cmc_heldout_task": {
+    "K0": 4.724898879004122,
+    "K": 3.36739963482497,
+    "Free": 2.374485905982938,
+    "FreeK": 2.0437288702771093
+   },
+   "cmc_heldout_trials": {
+    "K0": 5.912360754913045,
+    "K": 4.050994937869724,
+    "Free": 2.1084954297214256,
+    "FreeK": 1.485126873974454
+   },
+   "hinge_heldout_task": {
+    "C": 7.513701899461491,
+    "Beff": 4.745917914027308,
+    "Eeff": 4.437066738098326
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 10.166717501862761,
+    "Beff": 5.881617201299462,
+    "Eeff": 1.604279231917896
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 5.179980436842873,
+    "Beff": 5.127996966944827,
+    "Eeff": 5.127984120663197
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 21.08430979500207,
+     "ip_incl": 3.389316776171384,
+     "mcp_ip": 17.695721769546207,
+     "k": 0.8763063114441773
+    },
+    "mcp_incl_ci": [
+     20.655392990954212,
+     21.5718229481073
+    ],
+    "ip_incl_ci": [
+     2.433409940605018,
+     4.792864048826326
+    ],
+    "mcp_ip_ci": [
+     16.341810388910034,
+     19.16323745385365
+    ],
+    "k_ci": [
+     0.8339437204583577,
+     0.8946132552318898
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 10,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 6
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 10,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 7,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [
+    "RoM_Th_FE:ip_flexion",
+    "RoM_Th_Opp_Base:ip_flexion"
+   ],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.045445417647921454,
+    "index_flex_dz_m": -0.019245626383040473,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.8763063114441773
+  },
+  {
+   "participant": "B029",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 23,
+    "IP": 23
+   },
+   "rigid_rms_prox_p50_mm": 0.7501345948359528,
+   "mcp_explained": 0.9479289985963475,
+   "ip_explained": 0.9691963983138662,
+   "mcp_incl": 5.546728905622459,
+   "ip_incl": 13.339381029274833,
+   "mcp_ip_angle": 8.607431223598454,
+   "seg_mc_mm": 44.143484389656685,
+   "seg_prox_mm": 31.753780974181694,
+   "k": 1.10523184739738,
+   "cmc_heldout_task": {
+    "K0": 1.75472410156029,
+    "K": 1.4159753398928212,
+    "Free": 1.4586386692715163,
+    "FreeK": 1.411307656861443
+   },
+   "cmc_heldout_trials": {
+    "K0": 2.8981790853026994,
+    "K": 1.1472720939902439,
+    "Free": 1.1368675212284893,
+    "FreeK": 1.1444750231632144
+   },
+   "hinge_heldout_task": {
+    "C": 3.6136549144437597,
+    "Beff": 2.7012814339749194,
+    "Eeff": 2.0355328691255816
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 4.8245106416935055,
+    "Beff": 4.732169909766761,
+    "Eeff": 1.4898851816566048
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 4.440712359321247,
+    "Beff": 2.55935655977154,
+    "Eeff": 2.5595054842768286
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 5.546728905622459,
+     "ip_incl": 13.339381029274833,
+     "mcp_ip": 8.607431223598454,
+     "k": 1.10523184739738
+    },
+    "mcp_incl_ci": [
+     4.733869519851298,
+     6.2937307820100905
+    ],
+    "ip_incl_ci": [
+     12.895237315334342,
+     13.704088929564135
+    ],
+    "mcp_ip_ci": [
+     7.838406993878124,
+     9.346961387457307
+    ],
+    "k_ci": [
+     1.0916061901668683,
+     1.1140904986029518
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 10
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 7,
+     "RoM_Th_ABAD_Palmar": 4,
+     "RoM_Th_ABAD_Radial": 5,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.03029990298739711,
+    "index_flex_dz_m": 0.010378040300168959,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": false,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 1.10523184739738
+  },
+  {
+   "participant": "B030",
+   "reflected": true,
+   "min_thumb_cluster_valid": 1.0,
+   "usable": true,
+   "trials": {
+    "MCP": 19,
+    "IP": 19
+   },
+   "rigid_rms_prox_p50_mm": 0.39740342042132115,
+   "mcp_explained": 0.8634393154726274,
+   "ip_explained": 0.8951842640018681,
+   "mcp_incl": 16.295624299585725,
+   "ip_incl": 7.70060748010458,
+   "mcp_ip_angle": 10.361186862231351,
+   "seg_mc_mm": 48.03497136358252,
+   "seg_prox_mm": 38.55778099878737,
+   "k": 0.7585445306032155,
+   "cmc_heldout_task": {
+    "K0": 6.503333467090756,
+    "K": 4.19625423831142,
+    "Free": 3.590531835224593,
+    "FreeK": 2.948622415782128
+   },
+   "cmc_heldout_trials": {
+    "K0": 3.9884463422001195,
+    "K": 1.9382674569235179,
+    "Free": 1.3115603836174743,
+    "FreeK": 1.1621712163750952
+   },
+   "hinge_heldout_task": {
+    "C": 5.402544699584517,
+    "Beff": 4.638778606056376,
+    "Eeff": 2.726289666904719
+   },
+   "hinge_heldout_trials_mcp": {
+    "C": 7.634563745348812,
+    "Beff": 6.422627316840067,
+    "Eeff": 1.4076450932032476
+   },
+   "hinge_heldout_trials_ip": {
+    "C": 4.202746185583654,
+    "Beff": 3.868244163790852,
+    "Eeff": 3.868347861564816
+   },
+   "bootstrap": {
+    "point": {
+     "mcp_incl": 16.295624299585725,
+     "ip_incl": 7.70060748010458,
+     "mcp_ip": 10.361186862231351,
+     "k": 0.7585445306032155
+    },
+    "mcp_incl_ci": [
+     15.777464321089553,
+     16.940674565622977
+    ],
+    "ip_incl_ci": [
+     7.1067395386400705,
+     8.364615728815783
+    ],
+    "mcp_ip_ci": [
+     9.633764048354962,
+     10.832824996865776
+    ],
+    "k_ci": [
+     0.7288178399422376,
+     0.7804799540322233
+    ],
+    "n_trials_axes": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_Opp_Tip": 6,
+     "RoM_Th_Opp_Base": 7
+    },
+    "n_trials_k": {
+     "RoM_Th_FE": 6,
+     "RoM_Th_ABAD_Palmar": 7,
+     "RoM_Th_ABAD_Radial": 6,
+     "RoM_Th_Opp_Tip": 6
+    }
+   },
+   "pseudo_trial_tasks": [],
+   "ik_flags": [],
+   "point_source": "m6_bham_bootstrap (same estimation as the CI)",
+   "handside_check": {
+    "opp_dz_m": -0.0443955041016407,
+    "index_flex_dz_m": -0.01564415853614158,
+    "side": "left",
+    "decided_by": "opposition",
+    "agree": true,
+    "ambiguous": false,
+    "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+   },
+   "abs_k": 0.7585445306032155
   }
  ],
  "summary": {
   "mcp_incl": {
-   "n_participants": 4,
-   "median": 20.581969457598525,
+   "n_participants": 28,
+   "median": 17.335618843178985,
    "iqr": [
-    18.176007946224356,
-    25.132915042634828
+    13.452672836094091,
+    23.90233033906183
    ],
-   "mean": 22.72695353126066,
+   "mean": 18.138930586475677,
    "mean_ci95_participant_bootstrap": [
-    18.147029168094313,
-    28.292349379597116
+    15.112972761796428,
+    21.262319356023824
    ],
-   "min": 18.08907161183423,
-   "max": 31.654803598011355
+   "min": 4.402567399977471,
+   "max": 35.73977725124796
   },
   "ip_incl": {
-   "n_participants": 4,
-   "median": 10.234790980708738,
+   "n_participants": 28,
+   "median": 12.665184602872543,
    "iqr": [
-    8.430285971978108,
-    13.085189864401425
+    8.913564261061442,
+    17.365545013032214
    ],
-   "mean": 11.280684855670795,
+   "mean": 12.858084858312802,
    "mean_ci95_participant_bootstrap": [
-    7.716204848492815,
-    15.891058737810834
+    10.596349209724245,
+    15.319856568590941
    ],
-   "min": 6.490685618557379,
-   "max": 18.162471842708328
+   "min": 3.3770005642669503,
+   "max": 29.4923739627908
   },
   "mcp_ip_angle": {
-   "n_participants": 4,
-   "median": 13.128975420295369,
+   "n_participants": 28,
+   "median": 11.055225478575469,
    "iqr": [
-    11.587309509794098,
-    18.060387587856233
+    8.657311403113644,
+    15.046403472644425
    ],
-   "mean": 16.51872167735496,
+   "mean": 12.270241339846411,
    "mean_ci95_participant_bootstrap": [
-    9.579466835858021,
-    26.84772277591149
+    9.901525409525796,
+    14.901195820945558
    ],
-   "min": 8.252898754770044,
-   "max": 31.564037114059058
+   "min": 2.4503911314847238,
+   "max": 31.58860337595606
   },
-  "k": {
-   "n_participants": 4,
-   "median": 0.3743816158098907,
+  "abs_k": {
+   "n_participants": 28,
+   "median": 1.0452867954756697,
    "iqr": [
-    -0.11705203836091221,
-    0.8172749307252767
+    0.8454899927112707,
+    1.1408755977726868
    ],
-   "mean": 0.32584127655447387,
+   "mean": 1.3522973635275908,
    "mean_ci95_participant_bootstrap": [
-    -0.5805448074157853,
-    1.183687021269316
+    0.9118920388695485,
+    1.9693941021134203
    ],
-   "min": -0.9681035537292416,
-   "max": 1.5227054283273556
+   "min": 0.2501773150646108,
+   "max": 6.806761659529549
   },
   "mcp_explained": {
-   "n_participants": 4,
-   "median": 0.9449951008113944,
+   "n_participants": 28,
+   "median": 0.9358121479873923,
    "iqr": [
-    0.9315333462413148,
-    0.9586755371897839
+    0.9141766353827033,
+    0.9559211073476612
    ],
-   "mean": 0.9452137826197043,
+   "mean": 0.9231569270465948,
    "mean_ci95_participant_bootstrap": [
-    0.9303241766523452,
-    0.9601033885870635
+    0.9037507564043968,
+    0.9387246176618773
    ],
-   "min": 0.9279058374744061,
-   "max": 0.9629590913816224
+   "min": 0.7374877901187634,
+   "max": 0.9860377567167846
   },
   "ip_explained": {
-   "n_participants": 4,
-   "median": 0.9490491090218294,
+   "n_participants": 28,
+   "median": 0.9461208553607556,
    "iqr": [
-    0.9461751000731415,
-    0.9605952106010591
+    0.9366281773482156,
+    0.9674920645942677
    ],
-   "mean": 0.9577212016523713,
+   "mean": 0.9470449110813844,
    "mean_ci95_participant_bootstrap": [
-    0.9461208553607556,
-    0.9766380031687634
+    0.9380909675148351,
+    0.956201863690726
    ],
-   "min": 0.9460123659359839,
-   "max": 0.986774222629842
+   "min": 0.8897922726456503,
+   "max": 0.9881194304276586
   },
   "seg_mc_mm": {
-   "n_participants": 4,
-   "median": 50.275751027212735,
+   "n_participants": 28,
+   "median": 52.17615520246393,
    "iqr": [
-    44.583440614919155,
-    56.06718156010193
+    46.50371296545635,
+    54.929711335919
    ],
-   "mean": 50.37487114780835,
+   "mean": 50.88798718379213,
    "mean_ci95_participant_bootstrap": [
-    44.457654740045015,
-    56.2920875555717
+    48.80641694681774,
+    52.881463914308235
    ],
-   "min": 44.20608299029673,
-   "max": 56.741899546511206
+   "min": 41.50211345771871,
+   "max": 59.07969481280485
   },
   "seg_prox_mm": {
-   "n_participants": 4,
-   "median": 35.63638607683725,
+   "n_participants": 28,
+   "median": 34.85949774298553,
    "iqr": [
-    33.60304633368472,
-    37.12753007450358
+    33.09586724829849,
+    38.113226588978534
    ],
-   "mean": 35.09419033135105,
+   "mean": 35.65598263926448,
    "mean_ci95_participant_bootstrap": [
-    32.52019835480495,
-    37.4251414691998
+    34.43328719294153,
+    36.891693088809845
    ],
    "min": 31.083624913137477,
-   "max": 38.02036425859225
+   "max": 43.723834679855784
   },
   "rigid_rms_prox_p50_mm": {
-   "n_participants": 4,
-   "median": 0.9780910113913532,
+   "n_participants": 28,
+   "median": 0.9533553104681377,
    "iqr": [
-    0.8794578892066222,
-    1.08363316678356
+    0.7540249852707867,
+    1.255882310301192
    ],
-   "mean": 0.9850000445988288,
+   "mean": 1.0841333368709571,
    "mean_ci95_participant_bootstrap": [
-    0.8094283717142846,
-    1.1674807506908487
+    0.9112754226997035,
+    1.3189699403122725
    ],
-   "min": 0.7362425949049786,
-   "max": 1.2475755607076304
+   "min": 0.39740342042132115,
+   "max": 3.4638695981261254
   }
  },
  "wins": {
-  "Beff_better_than_C_heldout_task": 4,
-  "Eeff_better_than_Beff_heldout_task": 4,
+  "Beff_better_than_C_heldout_task": 27,
+  "Eeff_better_than_Beff_heldout_task": 28,
   "Eeff_better_than_Beff_heldout_trials_IP": 0,
-  "K_better_than_K0_heldout_task": 2,
-  "k_positive": 3,
-  "mcp_incl_ci_excludes_0": 3,
-  "n_participants": 4
+  "K_better_than_K0_heldout_task": 25,
+  "k_positive": 14,
+  "mcp_incl_ci_excludes_0": 28,
+  "n_participants": 28
  },
  "paired_differences": {
   "C_minus_Beff_heldout_task_deg": {
-   "mean": 2.9472302541143867,
+   "mean": 2.930686863209371,
    "ci95": [
-    1.4603907684160866,
-    4.434069739812687
+    2.2061501066841527,
+    3.7170661698698364
    ]
   },
   "Beff_minus_Eeff_heldout_task_deg": {
-   "mean": 1.476397477121909,
+   "mean": 1.1585587168779115,
    "ci95": [
-    0.6584206699369619,
-    2.3110016911765565
+    0.9142170964433074,
+    1.4222536560812502
    ]
   },
   "K0_minus_K_cmc_heldout_task_deg": {
-   "mean": 1.2318821196228658,
+   "mean": 1.368576809284955,
    "ci95": [
-    -0.3471877671302084,
-    2.81095200637594
+    0.9152158012479504,
+    1.817007488741797
    ]
   }
  },
+ "k_by_detected_side": {
+  "left": {
+   "n_participants": 12,
+   "median_k": 1.0561457281152644,
+   "n_positive": 12,
+   "k_values": [
+    1.524,
+    0.557,
+    1.005,
+    1.162,
+    1.058,
+    1.207,
+    1.101,
+    1.054,
+    0.678,
+    0.876,
+    1.105,
+    0.759
+   ]
+  },
+  "right": {
+   "n_participants": 16,
+   "median_k": -0.9102579313528331,
+   "n_positive": 2,
+   "k_values": [
+    -0.966,
+    -0.977,
+    -0.25,
+    -1.11,
+    -1.189,
+    -1.142,
+    -1.11,
+    -0.845,
+    -0.498,
+    -1.141,
+    -0.688,
+    -0.854,
+    -0.846,
+    6.807,
+    6.321,
+    -1.036
+   ]
+  }
+ },
+ "chirality_issue": "OPEN: the SIGN of k is fully confounded with the detected recorded side (left-detected hands, explicitly reflected: k > 0; right-detected: k < 0), while |k| is similar in both groups. The pipeline passes a synthetic mirror test (tests/test_bham_thumb.py::test_left_right_mirror_pipeline_recovers_same_coupling), so the conflict lies in determining the recorded side / chirality from the data (static thumb-cluster position and motion cues disagree for the left-detected group). Signed k is therefore NOT compared across participants; |k| and all reflection-invariant quantities (inclinations, MCP\u2013IP angle, single-axis fractions, segment lengths, held-out model comparisons including K vs K0) are unaffected.",
  "disclaimer": "Skin-marker optical mocap + OpenSim-independent functional fits; R1 until marker/IK uncertainty is documented. Participant sample from BHaM (healthy adults); not a population estimate for product use; no model promotion."
 }

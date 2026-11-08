@@ -35,12 +35,12 @@ reassessed in observation space, contact-v1 normal-opposition metric (revision 6
 with C/Beff/Eeff and CMC model comparison, Phase-A capture tooling. Handoff: `docs/handoffs/2026-11-07-M5-real-data-semantics.md`.
 
 ## M6 — Provenance, splay calibration, contact diagnostics r7, B002 uncertainty ✅ partial (branch `m6-multi-participant`)
-Done: RGB-HJK provenance (adapter@3), neutral-splay calibration study (S0 stays canonical), contact-v1 revision 7, B002
-trial bootstrap. **Blocked:** BHaM multi-participant study (credential storage) and Phase-A recording (developer).
+Done: RGB-HJK provenance (adapter@3), neutral-splay calibration study (S0 stays canonical), contact-v1 revision 7, BHaM
+multi-participant thumb study (28 participants). **Pending:** Phase-A recording (developer). **Open:** BHaM k sign (chirality).
 Handoff: `docs/handoffs/2026-11-07-M6-multi-participant.md`.
 
 ## M7 — Next (proposed, needs authorisation)
-1. BHaM B003–B030 thumb study once a Kaggle token is stored as an environment secret (tools ready).
+1. Resolve the BHaM recorded-side / chirality question (signed k), then set effective-axis priors from the 28-participant study.
 2. Phase-A sessions A and B recorded by the developer and processed (`tools/process_capture.py`).
 3. Abduction-resolving reference data (multi-view or markers) before any splay change.
 4. Population effective-axis estimates only after multi-participant evidence.
