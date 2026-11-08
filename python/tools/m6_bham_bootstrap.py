@@ -43,7 +43,9 @@ def trials(tm, n):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--subset", required=True)
-    ap.add_argument("--reps", type=int, default=40); ap.add_argument("--reps-k", type=int, default=20); a = ap.parse_args()
+    ap.add_argument("--reps", type=int, default=40); ap.add_argument("--reps-k", type=int, default=20)
+    ap.add_argument("--k-only", action="store_true", help="M7: redo only the k bootstrap with the robust k solver; keep the axes block of the existing JSON")
+    a = ap.parse_args()
     z = np.load(a.subset + ".npz"); meta = json.load(open(a.subset + ".json")); pid = meta["participant"]
     mk = meta["tasks"]["Static_Calibration"]["FilteredTrajectories"]["attrs"]["Markers"]
     mi = {m: i for i, m in enumerate(mk)}
@@ -84,32 +86,37 @@ def main():
         Rm = np.concatenate([rel[t]["MCP"][s:e] for t, s, e in sample]); Ri = np.concatenate([rel[t]["IP"][s:e] for t, s, e in sample])
         um, ui = T.hinge_axis(Rm)["axis"], T.hinge_axis(Ri)["axis"]
         return um, ui, {"mcp_incl": 90 - ang(um, prox_axis), "ip_incl": 90 - ang(ui, prox_axis), "mcp_ip": ang(um, ui)}
-    full = [(t, s, e) for t in AX_TASKS for s, e in tr[t]]
-    um0, ui0, s0 = axes_stats(full)
     rng = np.random.default_rng(0)
-    boots = []
-    for _ in range(a.reps):
-        samp = [(t, *tr[t][i]) for t in AX_TASKS for i in rng.integers(0, len(tr[t]), len(tr[t]))]
-        um, ui, s = axes_stats(samp)
-        boots.append({"mcp_axis_dev": ang(um, um0), "ip_axis_dev": ang(ui, ui0), **s})
-    q = lambda k: [float(np.percentile([b[k] for b in boots], 2.5)), float(np.percentile([b[k] for b in boots], 97.5))]
-    axes = {"n_participants": 1, "n_trials": {t: len(tr[t]) for t in AX_TASKS}, "reps": a.reps,
-            "point": s0, "ci95": {k: q(k) for k in ("mcp_incl", "ip_incl", "mcp_ip")},
-            "axis_direction_deviation_p95_deg": {"mcp": float(np.percentile([b["mcp_axis_dev"] for b in boots], 95)),
-                                                 "ip": float(np.percentile([b["ip_axis_dev"] for b in boots], 95))}}
+    if a.k_only:
+        axes = json.loads((ROOT / f"web/samples/m6_bham_bootstrap_{pid}.json").read_text())["axes"]
+    else:
+        full = [(t, s, e) for t in AX_TASKS for s, e in tr[t]]
+        um0, ui0, s0 = axes_stats(full)
+        boots = []
+        for _ in range(a.reps):
+            samp = [(t, *tr[t][i]) for t in AX_TASKS for i in rng.integers(0, len(tr[t]), len(tr[t]))]
+            um, ui, s = axes_stats(samp)
+            boots.append({"mcp_axis_dev": ang(um, um0), "ip_axis_dev": ang(ui, ui0), **s})
+        q = lambda k: [float(np.percentile([b[k] for b in boots], 2.5)), float(np.percentile([b[k] for b in boots], 97.5))]
+        axes = {"n_participants": 1, "n_trials": {t: len(tr[t]) for t in AX_TASKS}, "reps": a.reps,
+                "point": s0, "ci95": {k: q(k) for k in ("mcp_incl", "ip_incl", "mcp_ip")},
+                "axis_direction_deviation_p95_deg": {"mcp": float(np.percentile([b["mcp_axis_dev"] for b in boots], 95)),
+                                                     "ip": float(np.percentile([b["ip_axis_dev"] for b in boots], 95))}}
+
     # k bootstrap (trial resampling across the four CMC tasks), 10 Hz -> 20 frames step to bound runtime
-    def k_fit(sample, step=20):
+    # M7 robust solver: point = multi-start in k (|k| <= 3); each resample starts from the point estimate (bounded)
+    def k_fit(sample, step=20, k_starts=(-1.5, -0.5, 0.5, 1.5), starts=2):
         Rc = np.concatenate([rel[t]["CMC"][s:e:step] for t, s, e in sample])
         Rc = Rc[np.isfinite(Rc).all(axis=(1, 2))]
-        return T.CmcModels("K", P, mc_axis).fit(Rc, starts=1)["k"], len(Rc)
+        return T.CmcModels("K", P, mc_axis).fit(Rc, starts=starts, k_starts=k_starts, k_bound=3.0)["k"], len(Rc)
     k0, n0 = k_fit([(t, s, e) for t in CMC_TASKS for s, e in tr[t]])
     ks = []
     for _ in range(a.reps_k):
         samp = [(t, *tr[t][i]) for t in CMC_TASKS for i in rng.integers(0, len(tr[t]), len(tr[t]))]
-        ks.append(k_fit(samp)[0])
+        ks.append(k_fit(samp, k_starts=(k0,), starts=1)[0])
     kres = {"n_participants": 1, "n_trials": {t: len(tr[t]) for t in CMC_TASKS}, "reps": a.reps_k, "frames_per_fit": n0,
             "point": k0, "ci95": [float(np.percentile(ks, 2.5)), float(np.percentile(ks, 97.5))], "sd": float(np.std(ks, ddof=1)),
-            "m5_naive_gauss_newton_sd": 0.02 if pid == "B002" else None, "convention": __doc__.split("k convention")[1].split('"""')[0].strip()}
+            "m5_naive_gauss_newton_sd": 0.02 if pid == "B002" else None, "solver": "M7 robust (multi-start k, |k| <= 3; resamples start at the point estimate)", "convention": __doc__.split("k convention")[1].split('"""')[0].strip()}
     out = {"schema": "gesture-os/bham-bootstrap@1", "milestone": "M7 (rerun after the chirality audit)", "participant": pid, "evidence_level": "R1",
            "hand_reflected_to_canonical_right": bool(reflected), "hand_decision": HAND_DECISION,
            "resampling_unit": "trial", "axes": axes, "cmc_k": kres, "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),

@@ -301,18 +301,27 @@ class CmcModels:
         Pm, _, _ = self.solve_angles(p, R)
         return HingeModels.angle_err(Pm, R)
 
-    def fit(self, R, seed: int = 0, starts: int = 3) -> dict:
+    def fit(self, R, seed: int = 0, starts: int = 3, k_starts=None, k_bound: float | None = None) -> dict:
+        """k_starts / k_bound (M7, opt-in): one run per (start, k0) with k bounded to |k| <= k_bound. The M5/M6 default (k0 = 0.5,
+        unbounded) can converge to an aliased large-|k| minimum (k ~ 3-7) that generalises worse; historical outputs used the default."""
         rng = np.random.default_rng(seed)
         best = None
+        kk = list(k_starts) if (self.cpl and k_starts is not None) else [0.5]
         for s in range(starts):
-            p0 = [rng.uniform(-math.pi, math.pi) if s else 0.0, 0, 0, 0]
-            if self.free:
-                p0 += [0.05, 0.0]
-            if self.cpl:
-                p0 += [0.5]
-            r = least_squares(self.residuals, np.array(p0, float), args=(R,), method="trf", max_nfev=60, diff_step=1e-3)
-            if best is None or r.cost < best.cost:
-                best = r
+            psi0 = rng.uniform(-math.pi, math.pi) if s else 0.0
+            for k0 in kk:
+                p0 = [psi0, 0, 0, 0]
+                if self.free:
+                    p0 += [0.05, 0.0]
+                if self.cpl:
+                    p0 += [k0]
+                kw = {}
+                if self.cpl and k_bound is not None:
+                    lo = np.full(len(p0), -np.inf); hi = np.full(len(p0), np.inf); lo[-1], hi[-1] = -k_bound, k_bound
+                    kw["bounds"] = (lo, hi)
+                r = least_squares(self.residuals, np.array(p0, float), args=(R,), method="trf", max_nfev=60, diff_step=1e-3, **kw)
+                if best is None or r.cost < best.cost:
+                    best = r
         J = best.jac
         sv = np.linalg.svd(J, compute_uv=False)
         cov = np.linalg.pinv(J.T @ J) * (np.mean(best.fun ** 2))

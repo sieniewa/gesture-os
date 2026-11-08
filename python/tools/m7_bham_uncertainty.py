@@ -127,7 +127,7 @@ class Study:
             Rc.append(R_[v][::20])
         Rc = np.concatenate(Rc)
         for sname in structures:
-            f = T.CmcModels(sname, P, mc).fit(Rc, starts=k_starts)
+            f = T.CmcModels(sname, P, mc).fit(Rc, starts=min(k_starts, 2), k_starts=(-1.5, -0.5, 0.5, 1.5) if k_starts > 1 else (-1.0,), k_bound=3.0)
             out[f"k_{sname}"] = f["k"]
         return out
 

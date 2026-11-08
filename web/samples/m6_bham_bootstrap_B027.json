@@ -1,17 +1,49 @@
 {
  "schema": "gesture-os/bham-bootstrap@1",
- "milestone": "M6",
+ "milestone": "M7 (rerun after the chirality audit)",
  "participant": "B027",
  "evidence_level": "R1",
  "hand_reflected_to_canonical_right": false,
  "hand_decision": {
-  "opp_dz_m": 0.008280362026036185,
-  "index_flex_dz_m": 0.06252119925742172,
-  "side": "right",
-  "decided_by": "index_flexion",
-  "agree": true,
-  "ambiguous": false,
-  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+  "participant": "B027",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Right",
+  "E2a_torso_label_side": "right",
+  "E2b_static_chirality_original": "right",
+  "E2b_detail": {
+   "thumb_palmar_m": 0.03319387534122667,
+   "fingers_palmar_m": 0.026045320928861727
+  },
+  "E2c_lab_frame_right_handed": true,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.2964080839677933,
+   "elbow_to_Left_m": 0.578727288904643,
+   "body_triple_product_m3": -0.018643143379852893
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": 0.07958910819620538,
+   "index_flexion_2Dist_m": 0.06414086617605227
+  },
+  "recorded_side": "right",
+  "conflicts": [],
+  "confidence": "high",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "rotation",
+   "swap_torso_labels": false,
+   "det": 1.0,
+   "rms_m": 0.0005296317242157047,
+   "source_mirrored": false
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+  "m6_detected_side": "right",
+  "m6_reflected": false,
+  "m6_error": false,
+  "m6_static_frame_cue_filtered_m": 0.008280362026036318,
+  "own_frame_cue_filtered_m": 0.07967029721519328
  },
  "resampling_unit": "trial",
  "axes": {
@@ -23,18 +55,18 @@
   },
   "reps": 40,
   "point": {
-   "mcp_incl": 22.96842554167587,
-   "ip_incl": 19.704268232282388,
+   "mcp_incl": 22.96842554167327,
+   "ip_incl": 19.70426823227959,
    "mcp_ip": 14.884611028374575
   },
   "ci95": {
    "mcp_incl": [
-    22.67340469837349,
-    23.27942639383262
+    22.673404698370902,
+    23.27942639383002
    ],
    "ip_incl": [
-    18.972619918199236,
-    20.224923908283746
+    18.972619918196436,
+    20.224923908280946
    ],
    "mcp_ip": [
     13.219221310856433,
@@ -56,16 +88,16 @@
   },
   "reps": 20,
   "frames_per_fit": 318,
-  "point": -1.036370580472184,
+  "point": -1.0363034920708039,
   "ci95": [
-   -1.0556922825225654,
-   -1.017004012599713
+   -1.0556891463775375,
+   -1.0169858654840318
   ],
-  "sd": 0.013003866829707323,
-  "m5_naive_gauss_newton_sd": 0.02,
-  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+  "sd": 0.013016519143715108,
+  "m5_naive_gauss_newton_sd": null,
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
  "pseudo_trial_tasks": [],
- "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
- "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+ "participant_level": "trial-level only here; participant-level analysis in tools/m7_bham_population.py",
+ "disclaimer": "Within-participant (trial-level) uncertainty only, geometry held fixed (see m7_bham_uncertainty.py for recomputed geometry); no population inference."
 }

@@ -121,7 +121,7 @@ def one(p):
                               "heldout_trials": ev(z["Rm_te"], z["Ri_te"]), "heldout_task": ev(z["Rm_ho"], z["Ri_ho"])}
     if not no_cmc:
         for name, M in (("K0", T.CmcModels("K0", z["P"], z["mc_axis"])), ("K-pop", CmcFixedK(z["P"], z["mc_axis"], k_pop)), ("K", T.CmcModels("K", z["P"], z["mc_axis"]))):
-            f = M.fit(z["Rc_tr"], starts=2)
+            f = M.fit(z["Rc_tr"], starts=2, **({"k_starts": (-1.5, -0.5, 0.5, 1.5), "k_bound": 3.0} if name == "K" else {}))
             res["cmc"][name] = {"n_params_fitted_on_participant": {"K0": 4, "K-pop": 4, "K": 5}[name],
                                 "heldout_trials": M.evaluate(f["params"], z["Rc_te"])["rms_deg"], "heldout_task": M.evaluate(f["params"], z["Rc_ho"])["rms_deg"],
                                 **({"k": float(f["params"][-1])} if name == "K" else {})}

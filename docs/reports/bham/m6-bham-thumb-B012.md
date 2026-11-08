@@ -82,9 +82,9 @@ Train: first 60 % of trials of RoM_Th_FE and RoM_Th_Opp_Tip (25 Hz). Test: remai
 
 | model | axis params / total | DOF per frame (MCP, IP) | train RMS (°) | held-out trials RMS (°) MCP / IP | held-out task RMS (°) | Jacobian rank / condition | MCP–IP axis angle (°) | MCP / IP inclination (°) | IP-centre residual train / test (mm) |
 |---|---|---|---:|---|---:|---|---:|---|---|
-| C | 1 / 7 | (1, 1) | 10.53 | 10.26 / 12.88 | 13.00 | 5 / 9553142 | 0.0 | 0.0 / 0.0 | 2.56 / 1.78 |
-| Beff | 4 / 10 | (1, 1) | 5.05 | 2.98 / 5.64 | 4.09 | 8 / 1280173 | 16.5 | 33.5 / 17.1 | 1.90 / 1.38 |
-| Eeff | 6 / 12 | (2, 1) | 4.42 | 1.58 / 5.64 | 3.25 | 11 / 2133455 | 71.8 | 28.1 / 17.1 | 0.85 / 0.70 |
+| C | 1 / 7 | [1, 1] | 10.53 | 10.26 / 12.88 | 13.00 | 5 / 9553142 | 0.0 | 0.0 / 0.0 | 2.56 / 1.78 |
+| Beff | 4 / 10 | [1, 1] | 5.05 | 2.98 / 5.64 | 4.09 | 8 / 1280173 | 16.5 | 33.5 / 17.1 | 1.90 / 1.38 |
+| Eeff | 6 / 12 | [2, 1] | 4.42 | 1.58 / 5.64 | 3.25 | 11 / 2133455 | 71.8 | 28.1 / 17.1 | 0.85 / 0.70 |
 
 Beff axis stability (leave-one-trial-out over RoM_Th_FE, 7 folds): MCP axis spread max 1.7°, IP 0.9°.
 
