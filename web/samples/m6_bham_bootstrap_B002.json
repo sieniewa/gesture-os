@@ -1,8 +1,50 @@
 {
  "schema": "gesture-os/bham-bootstrap@1",
- "milestone": "M6",
+ "milestone": "M7 (rerun after the chirality audit)",
  "participant": "B002",
  "evidence_level": "R1",
+ "hand_reflected_to_canonical_right": false,
+ "hand_decision": {
+  "participant": "B002",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Right",
+  "E2a_torso_label_side": "right",
+  "E2b_static_chirality_original": "right",
+  "E2b_detail": {
+   "thumb_palmar_m": 0.02122788486148011,
+   "fingers_palmar_m": 0.03171926943882987
+  },
+  "E2c_lab_frame_right_handed": true,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.31372706735148587,
+   "elbow_to_Left_m": 0.4635271361683642,
+   "body_triple_product_m3": -0.012118464553693259
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": 0.05723009868705997,
+   "index_flexion_2Dist_m": 0.04111296356084145
+  },
+  "recorded_side": "right",
+  "conflicts": [],
+  "confidence": "high",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "rotation",
+   "swap_torso_labels": false,
+   "det": 1.0,
+   "rms_m": 0.0005174190721466451,
+   "source_mirrored": false
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+  "m6_detected_side": "left",
+  "m6_reflected": true,
+  "m6_error": true,
+  "m6_static_frame_cue_filtered_m": -0.07383611079525243,
+  "own_frame_cue_filtered_m": 0.05708812561355052
+ },
  "resampling_unit": "trial",
  "axes": {
   "n_participants": 1,
@@ -13,18 +55,18 @@
   },
   "reps": 40,
   "point": {
-   "mcp_incl": 18.27906793113928,
-   "ip_incl": 10.91858710571745,
+   "mcp_incl": 18.279067931134662,
+   "ip_incl": 10.918587105713058,
    "mcp_ip": 12.752225254668724
   },
   "ci95": {
    "mcp_incl": [
-    17.220853801948454,
-    19.297145191418622
+    17.220853801943864,
+    19.297145191414003
    ],
    "ip_incl": [
-    10.18660748967492,
-    11.707061424601928
+    10.186607489670529,
+    11.707061424597523
    ],
    "mcp_ip": [
     10.708243604529303,
@@ -46,15 +88,16 @@
   },
   "reps": 20,
   "frames_per_fit": 245,
-  "point": 1.5244983771824083,
+  "point": 3.3410533178874773,
   "ci95": [
-   1.5115596449303386,
-   1.5324485736698232
+   2.152244459033037,
+   4.644124875904509
   ],
-  "sd": 0.0069021844830891394,
+  "sd": 0.7184328381813917,
   "m5_naive_gauss_newton_sd": 0.02,
-  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
+ "pseudo_trial_tasks": [],
  "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
  "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
 }

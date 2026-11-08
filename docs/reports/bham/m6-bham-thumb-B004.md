@@ -9,7 +9,7 @@
 - **functional_axes_centres**: fitted (this study)
 - **ik_angles**: derived by OpenSim ARMS model (screened only)
 
-Hand side check: right hand (opposition moves the distal thumb toward +z = palmar). x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
+Hand side check: recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection — all directions below are canonical right-hand palm-frame directions. x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
 
 ## 2. Measurement quality
 

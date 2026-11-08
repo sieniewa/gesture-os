@@ -6,7 +6,7 @@ Writes web/samples/m6_bham_bootstrap_<pid>.json and docs/reports/m6-bham-bootstr
 Resampling unit = TRIAL (TrialBounds), never frames: adjacent frames are not independent. Within each task, trials are drawn
 with replacement; all frames of a drawn trial are used. Reported for every statistic: number of participants and trials.
 k convention (for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)
-per radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted
+per radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted
 with the CmcModels "K" structure (abduction axis in the palm plane, moving with flexion).
 """
 from __future__ import annotations
@@ -62,15 +62,11 @@ def main():
         st_ = np.nanmean(X["Static_Calibration"], axis=0)
         return st_, {g: st_[idx[g]] for g in idx}, T.palm_frame({m: st_[mi[m]] for m in ("Radius", "Ulna", "3DistMC", "2DistMC", "5DistMC")})
     st, tpl, P = setup()
-    # hand side as in m5_bham_thumb: opposition must move the distal thumb cluster toward +z (palmar) of the right-hand frame
-    dz = float(np.nanmean((np.nanmean(X["RoM_Th_Opp_Tip"][:, idx["Dist"]], axis=1) - np.nanmean(tpl["Dist"], axis=0)) @ P[:, 2]))
-    reflected = dz < 0
-    _hs = ROOT / "web/samples/m6_bham_handside.json"                    # two-cue decision (opposition + index flexion), if available
-    HAND_DECISION = None
-    if _hs.exists():
-        HAND_DECISION = json.loads(_hs.read_text()).get(pid)
-        if HAND_DECISION and HAND_DECISION.get("side"):
-            reflected = HAND_DECISION["side"] == "left"
+    # hand side (M7): adjudicated reflection flag for the Filtered export (see m5_bham_thumb.py / m7_bham_handside.py)
+    HAND_DECISION = json.loads((ROOT / "web/samples/m7_bham_handside.json").read_text())["participants"].get(pid)
+    if not HAND_DECISION or HAND_DECISION.get("reflect_filtered_to_canonical_right") is None:
+        raise SystemExit(f"{pid}: no hand-side adjudication")
+    reflected = bool(HAND_DECISION["reflect_filtered_to_canonical_right"])
     if reflected:                                                  # left hand -> canonical right by explicit reflection
         X = {t: v * np.array([-1.0, 1, 1]) for t, v in X.items()}
         st, tpl, P = setup()
@@ -114,7 +110,7 @@ def main():
     kres = {"n_participants": 1, "n_trials": {t: len(tr[t]) for t in CMC_TASKS}, "reps": a.reps_k, "frames_per_fit": n0,
             "point": k0, "ci95": [float(np.percentile(ks, 2.5)), float(np.percentile(ks, 97.5))], "sd": float(np.std(ks, ddof=1)),
             "m5_naive_gauss_newton_sd": 0.02, "convention": __doc__.split("k convention")[1].split('"""')[0].strip()}
-    out = {"schema": "gesture-os/bham-bootstrap@1", "milestone": "M6", "participant": pid, "evidence_level": "R1",
+    out = {"schema": "gesture-os/bham-bootstrap@1", "milestone": "M7 (rerun after the chirality audit)", "participant": pid, "evidence_level": "R1",
            "hand_reflected_to_canonical_right": bool(reflected), "hand_decision": HAND_DECISION,
            "resampling_unit": "trial", "axes": axes, "cmc_k": kres, "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
            "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",

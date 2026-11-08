@@ -1,0 +1,1238 @@
+{
+ "schema": "gesture-os/bham-handside@1",
+ "milestone": "M7",
+ "module": "bham-handside@1",
+ "evidence_level": "R1",
+ "summary": {
+  "n_participants_with_data": 29,
+  "recorded_side_counts": {
+   "right": 25,
+   "left": 4
+  },
+  "unresolved": [],
+  "confidence_counts": {
+   "high": 28,
+   "medium": 1,
+   "low": 0,
+   "unresolved": 0
+  },
+  "matches_dominance": 29,
+  "source_mirrored": [
+   "B009",
+   "B011",
+   "B022"
+  ],
+  "filtered_chirality_counts": {
+   "right": 28,
+   "left": 0
+  },
+  "m6_wrong_canonicalisation": [
+   "B002",
+   "B003",
+   "B008",
+   "B011",
+   "B014",
+   "B020",
+   "B022",
+   "B024",
+   "B025",
+   "B028",
+   "B029",
+   "B030"
+  ],
+  "dominance_counts_demographics_B001_B030": {
+   "right": 26,
+   "left": 4
+  }
+ },
+ "participants": {
+  "B002": {
+   "participant": "B002",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02122788486148011,
+    "fingers_palmar_m": 0.03171926943882987
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.31372706735148587,
+    "elbow_to_Left_m": 0.4635271361683642,
+    "body_triple_product_m3": -0.012118464553693259
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.05723009868705997,
+    "index_flexion_2Dist_m": 0.04111296356084145
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005174190721466451,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.07383611079525243,
+   "own_frame_cue_filtered_m": 0.05708812561355052
+  },
+  "B003": {
+   "participant": "B003",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02804646629496331,
+    "fingers_palmar_m": 0.020957978191206407
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3497210021803523,
+    "elbow_to_Left_m": 0.5547670498646748,
+    "body_triple_product_m3": -0.020787040414969735
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.05001842103357413,
+    "index_flexion_2Dist_m": 0.0506862581513807
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005150217476960484,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.01918843810016037,
+   "own_frame_cue_filtered_m": 0.05021646796913012
+  },
+  "B004": {
+   "participant": "B004",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02340847444189464,
+    "fingers_palmar_m": 0.0021190012942651965
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3254408713624067,
+    "elbow_to_Left_m": 0.5073278529549184,
+    "body_triple_product_m3": -0.012581536987132162
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.05060549247163843,
+    "index_flexion_2Dist_m": 0.0271293617167636
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005180560803627184,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.03353759194064774,
+   "own_frame_cue_filtered_m": 0.05040310456057145
+  },
+  "B005": {
+   "participant": "B005",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.022213146147764685,
+    "fingers_palmar_m": 0.014803082171069388
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.30769305025028154,
+    "elbow_to_Left_m": 0.48999232644588625,
+    "body_triple_product_m3": -0.017166361575412337
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.07090482174242929,
+    "index_flexion_2Dist_m": 0.026287708172923915
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005209679543457684,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.048689421369258495,
+   "own_frame_cue_filtered_m": 0.07058876401135179
+  },
+  "B006": {
+   "participant": "B006",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.021950136725571272,
+    "fingers_palmar_m": 0.012008689823545242
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.29541565672836667,
+    "elbow_to_Left_m": 0.48717801910038083,
+    "body_triple_product_m3": -0.016826893425615493
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.0685334914509497,
+    "index_flexion_2Dist_m": 0.045272413747844756
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005466404548802645,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": -0.002719890003056266,
+   "own_frame_cue_filtered_m": 0.06870661779502646
+  },
+  "B007": {
+   "participant": "B007",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.01946751119166904,
+    "fingers_palmar_m": 0.024428852627661445
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.31886802623444516,
+    "elbow_to_Left_m": 0.5807849491362547,
+    "body_triple_product_m3": -0.01534474586250941
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08259878428986861,
+    "index_flexion_2Dist_m": 0.044974625418783575
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.000508397358496296,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.12892482900524307,
+   "own_frame_cue_filtered_m": 0.08238827027406023
+  },
+  "B008": {
+   "participant": "B008",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.028902516584398567,
+    "fingers_palmar_m": 0.026298714393038866
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.34746882932218515,
+    "elbow_to_Left_m": 0.5375313108133093,
+    "body_triple_product_m3": -0.017277992068553107
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08655910380627746,
+    "index_flexion_2Dist_m": 0.036213566446729864
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005083948566865776,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.01945212847963985,
+   "own_frame_cue_filtered_m": 0.08685685645059116
+  },
+  "B009": {
+   "participant": "B009",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Left",
+   "E2a_torso_label_side": "left",
+   "E2b_static_chirality_original": "left",
+   "E2b_detail": {
+    "thumb_palmar_m": -0.019363423025031343,
+    "fingers_palmar_m": -0.044149609637699136
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.4537075395313226,
+    "elbow_to_Left_m": 0.2804664718174882,
+    "body_triple_product_m3": -0.016150102445199557
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": -0.07512054494003759,
+    "index_flexion_2Dist_m": -0.05416825104501451
+   },
+   "recorded_side": "left",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "reflection",
+    "swap_torso_labels": true,
+    "det": -1.0,
+    "rms_m": 0.0005111598034909045,
+    "source_mirrored": true
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "left hand mirrored by the dataset authors in the Filtered export (det -1, torso labels swapped); analysed without a further reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.027531771531105007,
+   "own_frame_cue_filtered_m": 0.07517741424204759
+  },
+  "B010": {
+   "participant": "B010",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.022577562874040186,
+    "fingers_palmar_m": 0.01679779393197775
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2924414250346039,
+    "elbow_to_Left_m": 0.4747227347293282,
+    "body_triple_product_m3": -0.013216493831918169
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.043115091485487915,
+    "index_flexion_2Dist_m": 0.02243608054626837
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005298611225797516,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.06977254153612887,
+   "own_frame_cue_filtered_m": 0.04356361083848019
+  },
+  "B011": {
+   "participant": "B011",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Left",
+   "E2a_torso_label_side": "left",
+   "E2b_static_chirality_original": "left",
+   "E2b_detail": {
+    "thumb_palmar_m": -0.029216109886007473,
+    "fingers_palmar_m": -0.030947443433877748
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.5252109161750548,
+    "elbow_to_Left_m": 0.27415736680002933,
+    "body_triple_product_m3": -0.019389027804261806
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": -0.05255392081793875,
+    "index_flexion_2Dist_m": -0.041851991246869794
+   },
+   "recorded_side": "left",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "reflection",
+    "swap_torso_labels": true,
+    "det": -1.0,
+    "rms_m": 0.0005159124836084713,
+    "source_mirrored": true
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "left hand mirrored by the dataset authors in the Filtered export (det -1, torso labels swapped); analysed without a further reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.04663669387606524,
+   "own_frame_cue_filtered_m": 0.05256394856416062
+  },
+  "B012": {
+   "participant": "B012",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02366740678418224,
+    "fingers_palmar_m": 0.022557401519025126
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3232890741038665,
+    "elbow_to_Left_m": 0.5273794178884476,
+    "body_triple_product_m3": -0.01516963643313333
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.043515811336732095,
+    "index_flexion_2Dist_m": 0.024527592042122365
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005773371882000484,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.047969110729358284,
+   "own_frame_cue_filtered_m": 0.043990552859037406
+  },
+  "B013": {
+   "participant": "B013",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.019265107125532088,
+    "fingers_palmar_m": 0.0194543547562435
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.31250744826137683,
+    "elbow_to_Left_m": 0.5416419406105426,
+    "body_triple_product_m3": -0.013575222718531321
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.07748527697861157,
+    "index_flexion_2Dist_m": 0.0507881604033564
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005152640228228914,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.02094892985748664,
+   "own_frame_cue_filtered_m": 0.07745961025894682
+  },
+  "B014": {
+   "participant": "B014",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.038266386560135396,
+    "fingers_palmar_m": 0.03794081316580551
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2922269311471652,
+    "elbow_to_Left_m": 0.4080856790410769,
+    "body_triple_product_m3": -0.016310021127768356
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.07861441398876301,
+    "index_flexion_2Dist_m": 0.04652482770003574
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005043319223294758,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.085418365059764,
+   "own_frame_cue_filtered_m": 0.07869203750547377
+  },
+  "B015": {
+   "participant": "B015",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02178144873873672,
+    "fingers_palmar_m": 0.018946044063542174
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3679697863859039,
+    "elbow_to_Left_m": 0.5413574876648849,
+    "body_triple_product_m3": -0.0253502366791177
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08517111390634127,
+    "index_flexion_2Dist_m": 0.02914846210975744
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005093000224634963,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": -0.002315680417487212,
+   "own_frame_cue_filtered_m": 0.08494461391710231
+  },
+  "B016": {
+   "participant": "B016",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": null,
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.028353809423242417,
+    "fingers_palmar_m": 0.019739430415323927
+   },
+   "E2c_lab_frame_right_handed": null,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3025535870166441,
+    "elbow_to_Left_m": null,
+    "body_triple_product_m3": null
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.06703095754660862,
+    "index_flexion_2Dist_m": 0.013952678611722837
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "medium",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005202883087656038,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": -0.007016519677085686,
+   "own_frame_cue_filtered_m": 0.06713642579461471
+  },
+  "B017": {
+   "participant": "B017",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.03362663320776439,
+    "fingers_palmar_m": 0.0187120621476142
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2902524186733123,
+    "elbow_to_Left_m": 0.5094419448982844,
+    "body_triple_product_m3": -0.015478647172979669
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.0810455518205135,
+    "index_flexion_2Dist_m": 0.02390749663430581
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005077261917793682,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.0092357023874873,
+   "own_frame_cue_filtered_m": 0.08104075586097201
+  },
+  "B018": {
+   "participant": "B018",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Left",
+   "E2a_torso_label_side": "left",
+   "E2b_static_chirality_original": "left",
+   "E2b_detail": {
+    "thumb_palmar_m": -0.03686573016910918,
+    "fingers_palmar_m": -0.012222301054719725
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.510318441394006,
+    "elbow_to_Left_m": 0.3365095355137495,
+    "body_triple_product_m3": -0.02290533206205132
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": -0.06401921580714307
+   },
+   "recorded_side": "left",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": null,
+   "export_relation": {},
+   "reflect_filtered_to_canonical_right": null,
+   "canonicalisation_note": "see conflicts",
+   "m6_detected_side": null,
+   "m6_reflected": false,
+   "m6_error": null
+  },
+  "B019": {
+   "participant": "B019",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.031737486214434805,
+    "fingers_palmar_m": 0.023750759875261866
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3132813818550794,
+    "elbow_to_Left_m": 0.4445075977065142,
+    "body_triple_product_m3": -0.012182280821780517
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.06719295123645128,
+    "index_flexion_2Dist_m": 0.04696350416992143
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005007901437773959,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.06159193059331853,
+   "own_frame_cue_filtered_m": 0.06718177149465838
+  },
+  "B020": {
+   "participant": "B020",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.029488542414251195,
+    "fingers_palmar_m": 0.015404649040592782
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3199211113542187,
+    "elbow_to_Left_m": 0.5403341453405669,
+    "body_triple_product_m3": -0.023578221134330814
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.0736914383122145,
+    "index_flexion_2Dist_m": 0.02506106791260078
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005174176826240783,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.035947492498171287,
+   "own_frame_cue_filtered_m": 0.07370906569674116
+  },
+  "B021": {
+   "participant": "B021",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.023051881540638954,
+    "fingers_palmar_m": 0.0004325011090547232
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3179842979316001,
+    "elbow_to_Left_m": 0.5042995075127362,
+    "body_triple_product_m3": -0.01969062064883901
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08652586238136302,
+    "index_flexion_2Dist_m": 0.019128378704897635
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005170906156840043,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.04436453402204001,
+   "own_frame_cue_filtered_m": 0.08628149978409962
+  },
+  "B022": {
+   "participant": "B022",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Left",
+   "E2a_torso_label_side": "left",
+   "E2b_static_chirality_original": "left",
+   "E2b_detail": {
+    "thumb_palmar_m": -0.019008894872751245,
+    "fingers_palmar_m": -0.013655042726037604
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.4930227598624102,
+    "elbow_to_Left_m": 0.3279304333297009,
+    "body_triple_product_m3": -0.015295078029588684
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": -0.059692543996463295,
+    "index_flexion_2Dist_m": -0.04580648875137114
+   },
+   "recorded_side": "left",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "reflection",
+    "swap_torso_labels": true,
+    "det": -1.0,
+    "rms_m": 0.0005217480290838452,
+    "source_mirrored": true
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "left hand mirrored by the dataset authors in the Filtered export (det -1, torso labels swapped); analysed without a further reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.09733333943960074,
+   "own_frame_cue_filtered_m": 0.059241937781527476
+  },
+  "B023": {
+   "participant": "B023",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.024778211806902945,
+    "fingers_palmar_m": 0.01581535589931144
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.28252140208027643,
+    "elbow_to_Left_m": 0.42975769433418964,
+    "body_triple_product_m3": -0.012674448472994865
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.07238207212775341,
+    "index_flexion_2Dist_m": 0.005654301275752024
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.000512540107215762,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.07075457719381706,
+   "own_frame_cue_filtered_m": null
+  },
+  "B024": {
+   "participant": "B024",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.03095368069329732,
+    "fingers_palmar_m": 0.0052441334484403575
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.3334170557840986,
+    "elbow_to_Left_m": 0.4783258742328234,
+    "body_triple_product_m3": -0.016765997569943673
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.06295906161375026,
+    "index_flexion_2Dist_m": 0.032385205669160366
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005205393926748926,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.023627210752255413,
+   "own_frame_cue_filtered_m": 0.0636485310350399
+  },
+  "B025": {
+   "participant": "B025",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.02878034135427193,
+    "fingers_palmar_m": 0.04657011545506427
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2927882802880119,
+    "elbow_to_Left_m": 0.42728177478988355,
+    "body_triple_product_m3": -0.01770747469346777
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.065512609117689,
+    "index_flexion_2Dist_m": 0.056457794769947584
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005162339806375732,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.12330832739996496,
+   "own_frame_cue_filtered_m": 0.06565598302178768
+  },
+  "B026": {
+   "participant": "B026",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.022674497559022747,
+    "fingers_palmar_m": 0.03584013597150888
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.32620858874562325,
+    "elbow_to_Left_m": 0.5249411638085187,
+    "body_triple_product_m3": -0.018941030289860147
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08495598433453141,
+    "index_flexion_2Dist_m": 0.04137589371148738
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005175871340558077,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.06259819785983117,
+   "own_frame_cue_filtered_m": 0.08498584027371733
+  },
+  "B027": {
+   "participant": "B027",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.03319387534122667,
+    "fingers_palmar_m": 0.026045320928861727
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2964080839677933,
+    "elbow_to_Left_m": 0.578727288904643,
+    "body_triple_product_m3": -0.018643143379852893
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.07958910819620538,
+    "index_flexion_2Dist_m": 0.06414086617605227
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005296317242157047,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "right",
+   "m6_reflected": false,
+   "m6_error": false,
+   "m6_static_frame_cue_filtered_m": 0.008280362026036318,
+   "own_frame_cue_filtered_m": 0.07967029721519328
+  },
+  "B028": {
+   "participant": "B028",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.023503181845813834,
+    "fingers_palmar_m": 0.027636425076720785
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.32248517678765376,
+    "elbow_to_Left_m": 0.5121228242699547,
+    "body_triple_product_m3": -0.020401544638153517
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.06643888739382822,
+    "index_flexion_2Dist_m": 0.03345267402891927
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005066298863975351,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.04544541764792155,
+   "own_frame_cue_filtered_m": 0.06745813303568389
+  },
+  "B029": {
+   "participant": "B029",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.036815044680675924,
+    "fingers_palmar_m": 0.022778125315798037
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.30561875330437993,
+    "elbow_to_Left_m": 0.4237577386078132,
+    "body_triple_product_m3": -0.01630764793703928
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.0743974232880795,
+    "index_flexion_2Dist_m": 0.05290343376474506
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005050638635278609,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.030299902987397317,
+   "own_frame_cue_filtered_m": 0.07435115367547616
+  },
+  "B030": {
+   "participant": "B030",
+   "E1_explicit_record": null,
+   "E1_note": "no per-recording hand-side field in the files inspected",
+   "dominant_hand_demographics": "Right",
+   "E2a_torso_label_side": "right",
+   "E2b_static_chirality_original": "right",
+   "E2b_detail": {
+    "thumb_palmar_m": 0.03766760215132273,
+    "fingers_palmar_m": 0.04892496271400327
+   },
+   "E2c_lab_frame_right_handed": true,
+   "E2_detail": {
+    "elbow_to_Right_m": 0.2824887101757078,
+    "elbow_to_Left_m": 0.4288169880299414,
+    "body_triple_product_m3": -0.014692667923021627
+   },
+   "E3_motion_original": {
+    "opposition_distal_thumb_m": 0.08196205721889593,
+    "index_flexion_2Dist_m": 0.059421279383620615
+   },
+   "recorded_side": "right",
+   "conflicts": [],
+   "confidence": "high",
+   "matches_dominance": true,
+   "filtered_chirality": "right",
+   "export_relation": {
+    "relation": "rotation",
+    "swap_torso_labels": false,
+    "det": 1.0,
+    "rms_m": 0.0005145188499470654,
+    "source_mirrored": false
+   },
+   "reflect_filtered_to_canonical_right": false,
+   "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+   "m6_detected_side": "left",
+   "m6_reflected": true,
+   "m6_error": true,
+   "m6_static_frame_cue_filtered_m": -0.04439550410164062,
+   "own_frame_cue_filtered_m": 0.08195442532134853
+  }
+ },
+ "hierarchy": [
+  "E1 explicit per-recording field (none found)",
+  "E2a torso-label side (Original export)",
+  "E2b static hand chirality (Original, right-hand construction)",
+  "E2c body triple product: Original lab frame right-handed",
+  "E3 motion cues in the moving palm frame (can only lower confidence)"
+ ],
+ "decision_rule": "recorded side = E2a/E2b (must agree, E2c must hold); dominance compared, never used to decide; analysis input (Filtered) reflected only if it still has left-hand chirality"
+}

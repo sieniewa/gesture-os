@@ -1,6 +1,6 @@
 {
  "schema": "gesture-os/bham-thumb-study@1",
- "milestone": "M5",
+ "milestone": "M7 (rerun after the chirality audit; structure from M5/M6)",
  "participant": "B005",
  "evidence_level": "R1",
  "evidence_sources": {
@@ -9,7 +9,48 @@
   "functional_axes_centres": "fitted (this study)",
   "ik_angles": "derived by OpenSim ARMS model (screened only)"
  },
- "hand_side": "right hand (opposition moves the distal thumb toward +z = palmar)",
+ "hand_side": "recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection \u2014 all directions below are canonical right-hand palm-frame directions",
+ "hand_decision": {
+  "participant": "B005",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Right",
+  "E2a_torso_label_side": "right",
+  "E2b_static_chirality_original": "right",
+  "E2b_detail": {
+   "thumb_palmar_m": 0.022213146147764685,
+   "fingers_palmar_m": 0.014803082171069388
+  },
+  "E2c_lab_frame_right_handed": true,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.30769305025028154,
+   "elbow_to_Left_m": 0.48999232644588625,
+   "body_triple_product_m3": -0.017166361575412337
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": 0.07090482174242929,
+   "index_flexion_2Dist_m": 0.026287708172923915
+  },
+  "recorded_side": "right",
+  "conflicts": [],
+  "confidence": "high",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "rotation",
+   "swap_torso_labels": false,
+   "det": 1.0,
+   "rms_m": 0.0005209679543457684,
+   "source_mirrored": false
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+  "m6_detected_side": "right",
+  "m6_reflected": false,
+  "m6_error": false,
+  "m6_static_frame_cue_filtered_m": 0.048689421369258495,
+  "own_frame_cue_filtered_m": 0.07058876401135179
+ },
  "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x \u00d7 y; directions below in this frame",
  "quality": {
   "Static_Calibration": {
@@ -985,6 +1026,7 @@
   "marker_mcp_range_deg": 62.54661426452921,
   "ik_mp_range_deg": 84.22256363781696
  },
- "runtime_s": 628.4,
+ "runtime_s": 826.3,
+ "pseudo_trial_tasks": [],
  "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
 }

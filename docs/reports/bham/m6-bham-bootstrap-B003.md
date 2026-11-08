@@ -9,12 +9,12 @@ Resampling unit: trial (frames within a trial are never treated as independent).
 | MCP axis inclination to proximal bone (°) | 23.8 | 23.2 … 24.4 | RoM_Th_FE 5, RoM_Th_Opp_Tip 5, RoM_Th_Opp_Base 5 | 40 |
 | IP axis inclination to proximal bone (°) | 17.3 | 16.1 … 18.1 | RoM_Th_FE 5, RoM_Th_Opp_Tip 5, RoM_Th_Opp_Base 5 | 40 |
 | MCP–IP axis angle (°) | 8.7 | 8.0 … 9.4 | RoM_Th_FE 5, RoM_Th_Opp_Tip 5, RoM_Th_Opp_Base 5 | 40 |
-| CMC coupled axial k (rad/rad) | 0.56 | 0.46 … 0.64 (sd 0.05; M5 framewise GN sd 0.02) | RoM_Th_FE 5, RoM_Th_ABAD_Palmar 5, RoM_Th_ABAD_Radial 5, RoM_Th_Opp_Tip 5 | 20 |
+| CMC coupled axial k (rad/rad) | -0.56 | -0.64 … -0.46 (sd 0.05; M5 framewise GN sd 0.02) | RoM_Th_FE 5, RoM_Th_ABAD_Palmar 5, RoM_Th_ABAD_Radial 5, RoM_Th_Opp_Tip 5 | 20 |
 
 Axis-direction deviation (95th percentile of bootstrap axes from the point estimate): MCP 0.9°, IP 1.5°.
 
 k convention: (for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)
-per radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted
+per radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted
 with the CmcModels "K" structure (abduction axis in the palm plane, moving with flexion).
 
 **Scope of these intervals.** Trials are resampled; the functional metacarpal axis, the SCoRE centres and the palm frame are held at their point estimates, and each k refit uses one start from the point solution. The intervals therefore express trial-to-trial repeatability within one participant and one session. They are not between-person variability, and they are not measurement accuracy. The narrow k interval means only that B002's trials agree with each other under this model structure.

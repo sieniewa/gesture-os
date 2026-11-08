@@ -36,7 +36,9 @@ def trial_ranges(tm, n):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--subset", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--subset", required=True)
+    ap.add_argument("--dump", help="directory for a compact npz of the fitted rotation sets (M7 held-out-participant study; never committed)")
+    a = ap.parse_args()
     t0 = time.time()
     z = np.load(a.subset + ".npz"); meta = json.load(open(a.subset + ".json"))
     pid = meta["participant"]
@@ -75,24 +77,23 @@ def main():
         P_ = T.palm_frame({m: st_[mi[m]] for m in ("Radius", "Ulna", "3DistMC", "2DistMC", "5DistMC")})
         return st_, tpl_, P_
     st, tpl, P = setup()
-    # hand side: opposition must move the distal thumb cluster palmar (+z of the right-hand construction)
-    cen_dist = np.nanmean(X["RoM_Th_Opp_Tip"][:, idx["Dist"]], axis=1)           # distal cluster centroid per frame
-    dz = float(np.nanmean((cen_dist - np.nanmean(tpl["Dist"], axis=0)) @ P[:, 2]))
-    reflected = dz < 0
-    _hs = ROOT / "web/samples/m6_bham_handside.json"                    # two-cue decision (opposition + index flexion), if available
-    HAND_DECISION = None
-    if _hs.exists():
-        HAND_DECISION = json.loads(_hs.read_text()).get(pid)
-        if HAND_DECISION and HAND_DECISION.get("side"):
-            reflected = HAND_DECISION["side"] == "left"
+    # hand side (M7): adjudicated from the source exports (tools/m7_bham_handside.py, evidence hierarchy E1-E3). The FILTERED
+    # analysis input is reflected only if it still has left-hand chirality; the authors already mirrored left arms (det -1).
+    # The M6 cue (task positions vs the static palm frame) was defective and is no longer used.
+    HAND_DECISION = json.loads((ROOT / "web/samples/m7_bham_handside.json").read_text())["participants"].get(pid)
+    if not HAND_DECISION or HAND_DECISION.get("reflect_filtered_to_canonical_right") is None:
+        raise SystemExit(f"{pid}: no hand-side adjudication (run tools/m7_bham_handside.py)")
+    reflected = bool(HAND_DECISION["reflect_filtered_to_canonical_right"])
     if reflected:                     # LEFT hand -> canonical right by the explicit reflection diag(-1, 1, 1) (lab x); never a rotation
         S = np.array([-1.0, 1.0, 1.0])
         X = {t: v * S for t, v in X.items()}
         XO = {t: v * S for t, v in XO.items()}
         st, tpl, P = setup()
-    side = ("LEFT hand (opposition moved the distal thumb dorsally in the right-hand construction); converted to the canonical right hand "
-            "by the explicit reflection diag(-1,1,1) — all directions below are canonical right-hand palm-frame directions") if reflected else \
-           "right hand (opposition moves the distal thumb toward +z = palmar)"
+    side = (f"recorded side {HAND_DECISION['recorded_side']} ({HAND_DECISION['confidence']} confidence, m7_bham_handside.json); "
+            + ("Filtered export had LEFT-hand chirality: reflected by diag(-1,1,1)" if reflected else
+               ("LEFT hand mirrored to right-hand chirality by the dataset authors in the Filtered export (det -1); no further reflection"
+                if HAND_DECISION["recorded_side"] == "left" else "right hand, no reflection"))
+            + " — all directions below are canonical right-hand palm-frame directions")
 
     # ---- quality: masks, gap filling, cluster rigidity
     quality, poses = {}, {}
@@ -284,7 +285,7 @@ def main():
                         "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
     else:
         ik_vs_marker = {"task": "RoM_Th_FE", "note": "no InverseKinematics array in the source for this task (IK comparison skipped)"}
-    out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M5", "participant": pid, "evidence_level": "R1",
+    out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M7 (rerun after the chirality audit; structure from M5/M6)", "participant": pid, "evidence_level": "R1",
            "evidence_sources": {"marker_positions": "observed (optical mocap, Filtered = gap-filled/filtered by the dataset authors)",
                                 "segment_poses": "derived (rigid cluster fit)", "functional_axes_centres": "fitted (this study)",
                                 "ik_angles": "derived by OpenSim ARMS model (screened only)"},
@@ -298,6 +299,10 @@ def main():
            "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
            "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
                          "R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."}
+    if a.dump:
+        Path(a.dump).mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(Path(a.dump) / f"{pid}.npz", F=F, P=P, mc_axis=mc_axis, prox_axis=prox_axis, Rm_tr=Rm_tr, Ri_tr=Ri_tr, Rm_te=Rm_te, Ri_te=Ri_te,
+                            Rm_ho=Rm_ho, Ri_ho=Ri_ho, Rc_tr=Rc_tr, Rc_te=Rc_te, Rc_ho=Rc_ho)
     (ROOT / f"web/samples/bham_thumb_{pid}.json").write_text(json.dumps(out, indent=1, default=float))
     report(out)
     print(f"done in {out['runtime_s']} s")
