@@ -9,7 +9,7 @@ Resampling unit: trial (frames within a trial are never treated as independent).
 | MCP axis inclination to proximal bone (°) | 16.3 | 15.8 … 16.9 | RoM_Th_FE 6, RoM_Th_Opp_Tip 6, RoM_Th_Opp_Base 7 | 40 |
 | IP axis inclination to proximal bone (°) | 7.7 | 7.1 … 8.4 | RoM_Th_FE 6, RoM_Th_Opp_Tip 6, RoM_Th_Opp_Base 7 | 40 |
 | MCP–IP axis angle (°) | 10.4 | 9.6 … 10.8 | RoM_Th_FE 6, RoM_Th_Opp_Tip 6, RoM_Th_Opp_Base 7 | 40 |
-| CMC coupled axial k (rad/rad) | -0.76 | -0.78 … -0.73 (sd 0.02) | RoM_Th_FE 6, RoM_Th_ABAD_Palmar 7, RoM_Th_ABAD_Radial 6, RoM_Th_Opp_Tip 6 | 20 |
+| CMC coupled axial k (rad/rad) | -0.76 | -0.79 … -0.74 (sd 0.02) | RoM_Th_FE 6, RoM_Th_ABAD_Palmar 7, RoM_Th_ABAD_Radial 6, RoM_Th_Opp_Tip 6 | 20 |
 
 Axis-direction deviation (95th percentile of bootstrap axes from the point estimate): MCP 1.2°, IP 0.7°.
 

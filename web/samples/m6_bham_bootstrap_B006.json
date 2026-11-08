@@ -88,16 +88,17 @@
   },
   "reps": 20,
   "frames_per_fit": 212,
-  "point": -0.2502096612100337,
+  "point": -0.25026637557923787,
   "ci95": [
-   -0.36777963610862213,
-   -0.14290876703793756
+   -0.4246968580867286,
+   -0.13729800788276705
   ],
-  "sd": 0.0705752229432434,
-  "m5_naive_gauss_newton_sd": 0.02,
+  "sd": 0.08366852371131965,
+  "m5_naive_gauss_newton_sd": null,
+  "solver": "M7 robust (multi-start k, |k| <= 3; resamples start at the point estimate)",
   "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
  "pseudo_trial_tasks": [],
- "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
- "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+ "participant_level": "trial-level only here; participant-level analysis in tools/m7_bham_population.py",
+ "disclaimer": "Within-participant (trial-level) uncertainty only, geometry held fixed (see m7_bham_uncertainty.py for recomputed geometry); no population inference."
 }

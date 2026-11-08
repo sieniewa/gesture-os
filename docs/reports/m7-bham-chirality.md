@@ -5,18 +5,20 @@
 ## What changed
 
 - Canonicalisation changed for **12 / 28** participants (M6 reflected them; M7 does not).
-- Signed k flipped sign for 8 / 12 of them; largest change of |k| among them: 3.938. Largest k change where the canonicalisation was unchanged: 0.129 (refit noise).
+- Signed k flipped sign for 12 / 12 of them; largest change of |k| among them: 0.001. Largest k change where the canonicalisation was unchanged: 7.971 (refit noise).
 - Reflection-invariant quantities, largest absolute change over all participants: mcp_incl 0.000°, ip_incl 0.000°, mcp_ip 0.000°.
-- Held-out-task RMS, largest absolute change: hinge C 0.000°, Beff 0.000°, Eeff 0.061°; CMC K0 0.001°, K 8.073°, Free 0.182°, FreeK 0.269°.
+- Held-out-task RMS, largest absolute change: hinge C 0.000°, Beff 0.000°, Eeff 0.061°; CMC K0 0.001°, K 0.928°, Free 0.182°, FreeK 0.150°.
 - Why only the sign: every model family here is closed under reflection; a wrong reflection maps the data to a mirror-image hand that the same structures fit equally well, flipping only axial (pseudo-vector) quantities such as the sense of coupled axial rotation. Polar palm-frame coordinates change only in their palmar (z) component; angles between lines are unchanged.
 
 ## Signed k (participants with resolved side)
 
 - M6 (12 wrong reflections): 14 / 28 negative, median +0.15 — sign confounded with the detected side.
-- **M7: 22 / 28 negative, median -0.80 (participant-bootstrap 95 % CI -0.97 … -0.53), IQR -1.01 … -0.26**; trial-bootstrap CI excludes 0 in 23 participants.
-- By recorded side: right n=25 median -0.84; left n=3 median -0.27 — no longer separated by side.
-- Random effects: μ = -0.80 (se 0.05), between-participant τ = 0.21, I² = 99 %, median within-participant (trial) sd 0.044.
-- Structure dependence: median |k(K) − k(FreeK)| = 1.12 (k depends on the assumed CMC flexion axis).
+- **M7: 28 / 28 negative, median -1.05 (participant-bootstrap 95 % CI -1.11 … -0.88), IQR -1.12 … -0.85**; trial-bootstrap CI excludes 0 in 28 participants.
+- By recorded side: right n=25 median -1.01; left n=3 median -1.16 — no longer separated by side.
+- Random effects: μ = -0.97 (se 0.04), between-participant τ = 0.22, I² = 100 %, median within-participant (trial) sd 0.019.
+- Structure dependence: median |k(K) − k(FreeK)| = 0.34 (k depends on the assumed CMC flexion axis).
+- **Solver correction (M7):** the M5/M6 k solver (single start k0 = 0.5, unbounded) stopped in an aliased large-|k| minimum for 7 participants (e.g. k ≈ 3–11) with a HIGHER training cost; the robust multi-start bounded fit (tools/m7_bham_kfit.py, web/samples/m7_bham_kfit.json) is used for every k above. This, not chirality, explains the M6 participants whose |k| looked atypical.
+- FreeK (free CMC flexion axis; its sign gauge canonicalised to a palmar axis component): median k -0.73, 27/28 negative; fitted axis 52° from the palm normal (median).
 - Sign meaning: k < 0 in the CmcModels convention = the metacarpal's palmar face turns toward the ULNAR side as the CMC flexes toward the little finger (anatomical pronation with flexion), verified on independently specified synthetic hands (tests/test_bham_handside.py).
 
 Excluded: B001 (not recommended by the dataset authors); B018 (no Filtered static calibration).
@@ -25,7 +27,7 @@ Excluded: B001 (not recommended by the dataset authors); B018 (no Filtered stati
 
 | participant | recorded side | source mirrored | M6 reflected | M7 reflected | k M6 | k M7 |
 |---|---|---|---|---|---:|---:|
-| B002 | right | False | True | False | +1.52 | +3.34 |
+| B002 | right | False | True | False | +1.52 | -1.52 |
 | B003 | right | False | True | False | +0.56 | -0.56 |
 | B004 | right | False | False | False | -0.97 | -0.97 |
 | B005 | right | False | False | False | -0.98 | -0.98 |
@@ -34,22 +36,22 @@ Excluded: B001 (not recommended by the dataset authors); B018 (no Filtered stati
 | B008 | right | False | True | False | +1.01 | -1.01 |
 | B009 | left | True | False | False | -1.19 | -1.19 |
 | B010 | right | False | False | False | -1.14 | -1.14 |
-| B011 | left | True | True | False | +1.16 | -0.27 |
+| B011 | left | True | True | False | +1.16 | -1.16 |
 | B012 | right | False | False | False | -1.11 | -1.11 |
 | B013 | right | False | False | False | -0.84 | -0.84 |
-| B014 | right | False | True | False | +1.06 | +5.00 |
+| B014 | right | False | True | False | +1.06 | -1.06 |
 | B015 | right | False | False | False | -0.50 | -0.50 |
 | B016 | right | False | False | False | -1.14 | -1.14 |
 | B017 | right | False | False | False | -0.69 | -0.69 |
 | B019 | right | False | False | False | -0.85 | -0.85 |
-| B020 | right | False | True | False | +1.21 | +4.73 |
+| B020 | right | False | True | False | +1.21 | -1.21 |
 | B021 | right | False | False | False | -0.85 | -0.85 |
-| B022 | left | True | True | False | +1.10 | +4.82 |
-| B023 | right | False | False | False | +6.81 | +6.89 |
-| B024 | right | False | True | False | +1.05 | -0.69 |
+| B022 | left | True | True | False | +1.10 | -1.10 |
+| B023 | right | False | False | False | +6.81 | -1.16 |
+| B024 | right | False | True | False | +1.05 | -1.05 |
 | B025 | right | False | True | False | +0.68 | -0.68 |
-| B026 | right | False | False | False | +6.32 | +6.45 |
+| B026 | right | False | False | False | +6.32 | -1.09 |
 | B027 | right | False | False | False | -1.04 | -1.04 |
 | B028 | right | False | True | False | +0.88 | -0.88 |
-| B029 | right | False | True | False | +1.11 | -1.10 |
+| B029 | right | False | True | False | +1.11 | -1.11 |
 | B030 | right | False | True | False | +0.76 | -0.76 |

@@ -88,13 +88,14 @@
   },
   "reps": 20,
   "frames_per_fit": 223,
-  "point": -1.1418191209860369,
+  "point": -1.1418176334530967,
   "ci95": [
-   -1.1915652310108906,
-   -1.0947284666317192
+   -1.2078994508308745,
+   -1.0492639976193727
   ],
-  "sd": 0.026661764797681006,
+  "sd": 0.04294490968209225,
   "m5_naive_gauss_newton_sd": null,
+  "solver": "M7 robust (multi-start k, |k| <= 3; resamples start at the point estimate)",
   "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
  "pseudo_trial_tasks": [],

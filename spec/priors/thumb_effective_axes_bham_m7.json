@@ -71,25 +71,25 @@
  },
  "coupling": {
   "abs_k": {
-   "median": 0.9909616546121883,
+   "median": 1.0453093426546238,
    "iqr": [
-    0.7425287535593269,
-    1.1536776987868622
+    0.8453749236579411,
+    1.117850193040724
    ]
   },
   "signed_k": {
    "status": "PROPOSED (chirality resolved in M7; awaiting architect review before use as a prior)",
-   "median": -0.8015574487956459,
+   "median": -1.0453093426546238,
    "median_ci95": [
-    -0.9661160876581426,
-    -0.5272657138207116
+    -1.1073512617488563,
+    -0.8759935249694943
    ],
    "random_effects": {
-    "mu": -0.8046311722986602,
-    "se": 0.04684288194084161,
-    "tau": 0.20583696765824944,
-    "I2": 0.9866330524700906,
-    "median_within_sd": 0.04408980188684744,
+    "mu": -0.9650159741902689,
+    "se": 0.04276424580883861,
+    "tau": 0.2220779198716565,
+    "I2": 0.996871931796496,
+    "median_within_sd": 0.018645424021487736,
     "n": 28
    },
    "convention": "CmcModels K structure, palm-normal flexion axis, metacarpal (CMC->MCP) axial axis"
@@ -302,7 +302,7 @@
    27.93754233462404,
    9.054582831943879
   ],
-  "k": 3.3410533178874773
+  "k": -1.5244890359164263
  },
  "use": "experimental thumb variants (Bc_eff / Ec_eff) as prior centre and spread; per-participant fits remain participant-specific"
 }

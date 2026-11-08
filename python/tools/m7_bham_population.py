@@ -192,7 +192,7 @@ def report_chirality(o):
          "## What changed", "",
          f"- Canonicalisation changed for **{im['n_canonicalisation_changed']} / {im['n_compared']}** participants (M6 reflected them; M7 does not).",
          f"- Signed k flipped sign for {im['k_sign_flipped_where_changed']} / {im['n_canonicalisation_changed']} of them; largest change of |k| among them: "
-         f"{im['k_abs_change_max_where_changed']:.3f}. Largest k change where the canonicalisation was unchanged: {im['k_change_max_where_unchanged']:.3f} (refit noise).",
+         f"{im['k_abs_change_max_where_changed']:.3f}. Largest k change where the canonicalisation was unchanged: {im['k_change_max_where_unchanged']:.2f} (the k-solver correction below, not chirality).",
          "- Reflection-invariant quantities, largest absolute change over all participants: " + ", ".join(f"{k[2:]} {v:.3f}°" for k, v in im["max_abs_change_invariants_deg"].items()) + ".",
          "- Held-out-task RMS, largest absolute change: hinge " + ", ".join(f"{k} {v:.3f}°" for k, v in im["max_abs_change_hinge_task_rms_deg"].items()) +
          "; CMC " + ", ".join(f"{k} {v:.3f}°" for k, v in im["max_abs_change_cmc_task_rms_deg"].items()) + ".",
