@@ -175,3 +175,15 @@ def test_hinge_axis_axial_vector_canonical_after_reflection():
     w0 = rodrigues(np.array([0.3, 0.5, 0.8]), 0.4)[0]
     w0 = Rot.from_matrix(w0).as_rotvec()
     assert np.allclose(w, -np.diag([-1.0, 1, 1]) @ w0)
+
+
+def test_robust_k_solver_option_matches_or_beats_default():
+    """M7 opt-in multi-start/bounded k fit: never a higher training cost than the default solver, k within the bound."""
+    XR, MR, aR = cmc_motion("right", 0.8, n=60, seed=3)
+    ip, im = list(range(len(PALM))), list(range(len(PALM), len(PALM) + len(GROUP_MC)))
+    tp, tm = np.array([MR[m] for m in PALM]), np.array([MR[m] for m in GROUP_MC])
+    Rr, ok = T.relative(T.segment_poses(XR, ip, tp), T.segment_poses(XR, im, tm))
+    M = T.CmcModels("K", T.palm_frame(MR), aR)
+    d = M.fit(Rr[ok], starts=1)
+    r = M.fit(Rr[ok], starts=1, k_starts=(-1.5, -0.5, 0.5, 1.5), k_bound=3.0)
+    assert r["rms_deg"] <= d["rms_deg"] + 1e-6 and abs(r["k"]) <= 3.0 and abs(abs(r["k"]) - 0.8) < 0.08
