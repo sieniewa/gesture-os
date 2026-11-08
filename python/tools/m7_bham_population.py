@@ -208,6 +208,11 @@ def report_chirality(o):
          f"- Random effects: μ = {sk['random_effects']['mu']:+.2f} (se {sk['random_effects']['se']:.2f}), between-participant τ = {sk['random_effects']['tau']:.2f}, "
          f"I² = {100 * sk['random_effects']['I2']:.0f} %, median within-participant (trial) sd {sk['random_effects']['median_within_sd']:.3f}.",
          f"- Structure dependence: median |k(K) − k(FreeK)| = {sk['structure_K_vs_FreeK_median_abs_diff']:.2f} (k depends on the assumed CMC flexion axis).",
+         f"- **Solver correction (M7):** the M5/M6 k solver (single start k0 = 0.5, unbounded) stopped in an aliased large-|k| minimum for "
+         f"{sk['n_k_solver_changed']} participants (e.g. k ≈ 3–11) with a HIGHER training cost; the robust multi-start bounded fit (tools/m7_bham_kfit.py, "
+         "web/samples/m7_bham_kfit.json) is used for every k above. This, not chirality, explains the M6 participants whose |k| looked atypical.",
+         f"- FreeK (free CMC flexion axis; its sign gauge canonicalised to a palmar axis component): median k {sk['freek_k_canonical_median']:+.2f}, "
+         f"{sk['freek_k_n_negative']}/{sk['n_participants']} negative; fitted axis {sk['freek_axis_to_palm_normal_deg_median']:.0f}° from the palm normal (median).",
          f"- Sign meaning: {sk['sign_meaning']}.", "",
          "Excluded: " + "; ".join(f"{k} ({v})" for k, v in sk["excluded"].items()) + ".", "",
          "## Per participant", "", "| participant | recorded side | source mirrored | M6 reflected | M7 reflected | k M6 | k M7 |", "|---|---|---|---|---|---:|---:|"]
