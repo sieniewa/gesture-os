@@ -89,3 +89,19 @@ to apply to that joint's angles. Fitted axes are reported only after canonicalis
 | legacy Ec, x00 held at 0 | 3 / 4 | β/γ gauge returns |
 | effective Bc_eff (6 params), joints known | 6 / 6 | condition number 31; at σ = 1 mm: tilts 1.1–3.4°, inclinations 1.4–3.4° |
 | effective, joints unknown, 20 frames | — | tilts recovered within 0.2–1° noise-free; inclinations lose identifiability at 1–2 mm landmark noise |
+
+## 7. M6 status: preferred for new experimental variants
+Owner decision (M6): new experimental thumb variants use this effective-axis representation. It allows inclined,
+non-parallel and parent-local hinge axes, participant-specific calibration and CMC coupled rotation, while preserving:
+- the canonical 20-DOF GOS-Hand-1;
+- the historical Bc/Ec α/β/γ/k files and their exact conversions;
+- joint indices and handedness semantics;
+- Python/browser parity.
+
+B002's fitted values (MCP inclination 18°, IP 11°, MCP–IP 12.7°, k = 1.52; trial-bootstrap intervals in
+`docs/reports/m6-bham-bootstrap.md`) are participant-specific and are not a population default. Population estimates
+require multi-participant evidence. M6 provides it for 28 BHaM participants (`docs/reports/m6-bham-multi.md`):
+- inclined, non-parallel hinges generalise (they beat the legacy structure on held-out data in 27/28);
+- typical values: MCP inclination 17.3° (IQR 13.5–23.9°), IP 12.7°, MCP–IP 11.1°, CMC |k| 1.05;
+- individual variation is large, so use these as priors with participant calibration;
+- the sign of k is open (chirality).

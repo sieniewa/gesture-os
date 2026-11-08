@@ -1,0 +1,77 @@
+{
+ "schema": "gesture-os/bham-bootstrap@1",
+ "milestone": "M6",
+ "participant": "B017",
+ "evidence_level": "R1",
+ "hand_reflected_to_canonical_right": false,
+ "hand_decision": {
+  "opp_dz_m": 0.009235702387485547,
+  "index_flex_dz_m": 0.030167900343370517,
+  "side": "right",
+  "decided_by": "index_flexion",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "resampling_unit": "trial",
+ "axes": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 6,
+   "RoM_Th_Opp_Tip": 6,
+   "RoM_Th_Opp_Base": 6
+  },
+  "reps": 40,
+  "point": {
+   "mcp_incl": 4.402567399977471,
+   "ip_incl": 12.727521486936368,
+   "mcp_ip": 12.977117623875767
+  },
+  "ci95": {
+   "mcp_incl": [
+    3.151972146073182,
+    5.591218090611485
+   ],
+   "ip_incl": [
+    11.656763822096744,
+    13.5456472837767
+   ],
+   "mcp_ip": [
+    11.109976829607342,
+    15.298913924736206
+   ]
+  },
+  "axis_direction_deviation_p95_deg": {
+   "mcp": 2.1285201828204716,
+   "ip": 1.152473711674071
+  }
+ },
+ "cmc_k": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 6,
+   "RoM_Th_ABAD_Palmar": 6,
+   "RoM_Th_ABAD_Radial": 6,
+   "RoM_Th_Opp_Tip": 6
+  },
+  "reps": 20,
+  "frames_per_fit": 288,
+  "point": -0.6878366921385168,
+  "ci95": [
+   -0.765727676495142,
+   -0.6220814957922005
+  ],
+  "sd": 0.04666152496714305,
+  "m5_naive_gauss_newton_sd": 0.02,
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+ },
+ "pseudo_trial_tasks": [
+  "Thumb flexion-extension",
+  "Thumb opposition tip-to-pinky-base",
+  "Thumb opposition tip-to-pinky-tip",
+  "Thumb palmar abduction-adduction",
+  "Thumb radial abduction-adduction"
+ ],
+ "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
+ "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+}

@@ -15,9 +15,9 @@ const incl = (L: (Vec3 | null)[], [a, b, c]: number[]) => {
 const PLANAR = ["Thumb_MCP", "Thumb_IP", "Index_PIP", "Middle_PIP", "Ring_PIP", "Little_PIP"];
 const MCP: Record<string, string> = { Index_MCP: "index", Middle_MCP: "middle", Ring_MCP: "ring", Little_MCP: "pinky" };
 
-describe("RGB-HJK Hand Lab sample (adapter v2)", () => {
+describe("RGB-HJK Hand Lab sample (adapter v3)", () => {
   it("declares quantity, R1 and the unresolved/conflict statuses", () => {
-    expect(H.adapter).toBe("rgbhjk-adapter@2");
+    expect(H.adapter).toBe("rgbhjk-adapter@3");
     expect(H.quantity).toBe("included_angle_3d_deg");
     expect(H.evidence_level).toBe("R1");
     expect(H.interpretation.I1_ids.status).toBe("CONFLICT_RESOLVED_BY_DATA");

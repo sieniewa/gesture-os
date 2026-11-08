@@ -33,7 +33,9 @@ def test_originals_kept_verbatim_with_ids_and_masks(rg, frames):
             if v is not None:
                 assert f[R.QUANTITY][c] == v                       # exact original value, no rounding
                 assert f["angles_rad"][c] == pytest.approx(math.radians(v), abs=1e-15)
-    assert R.ADAPTER_VERSION == "rgbhjk-adapter@2" and R.QUANTITY == "included_angle_3d_deg"
+    assert R.ADAPTER_VERSION == "rgbhjk-adapter@3" and R.QUANTITY == "included_angle_3d_deg"
+    assert all(f["observed_block_id"] == f["source_trial_id"] and f["paper_literal_alternative"]["grasp_category"] == f["source_grasp_id"] for f in frames)
+    assert R.INTERPRETATION["I1_status_owner"]["status"] == "PROVISIONAL_INTERNAL_MAPPING"
 
 
 def test_interpretation_flags_conflict_and_unresolved_names():

@@ -1,0 +1,963 @@
+{
+ "schema": "gesture-os/splay-calibration@1",
+ "milestone": "M6",
+ "evidence_level": "R1",
+ "adapter": "rgbhjk-adapter@3",
+ "subjects": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10"
+ ],
+ "sigma_obs_deg": 1.0,
+ "prior_sd_deg_S2": 5.0,
+ "delta_convention": "delta = constant MCP abduction offset in the stored legacy sign (+ = toward the little finger for every finger); equivalent to rotating the finger's neutral rest direction in the palm plane",
+ "model_envelope_at_delta0_deg": {
+  "Index_MCP": 169.26956313926814,
+  "Middle_MCP": 176.7176399691221,
+  "Ring_MCP": 175.47361660887157,
+  "Little_MCP": 167.17687216698957
+ },
+ "results": {
+  "S0": {
+   "Index_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 1.8415113081997565,
+     "frac_beyond_3sigma_mean": 0.07393085992427215,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 2.009177048564012,
+     "frac_beyond_3sigma_mean": 0.0875324176383612,
+     "n_folds": 10
+    }
+   },
+   "Middle_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 0.20363694859747433,
+     "frac_beyond_3sigma_mean": 0.001243698063071381,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.18622821263751863,
+     "frac_beyond_3sigma_mean": 0.0010398799313893654,
+     "n_folds": 10
+    }
+   },
+   "Ring_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 0.5156113619259537,
+     "frac_beyond_3sigma_mean": 0.02271628175351955,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.43252934557542816,
+     "frac_beyond_3sigma_mean": 0.01566708554414466,
+     "n_folds": 10
+    }
+   },
+   "Little_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 1.0374186346645573,
+     "frac_beyond_3sigma_mean": 0.03667189522283543,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 1.1953785227064189,
+     "frac_beyond_3sigma_mean": 0.04777306667910293,
+     "n_folds": 10
+    }
+   }
+  },
+  "S1": {
+   "Index_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Middle_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Ring_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 8.325156894024096e-06,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 1.3238039827845048e-05,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Little_MCP": {
+    "loso": {
+     "rms_exceedance_deg_mean": 0.00018366862582042457,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    },
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0002942077565873207,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   }
+  },
+  "S2": {
+   "Index_MCP": {
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Middle_MCP": {
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Ring_MCP": {
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 1.3238039827845048e-05,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   },
+   "Little_MCP": {
+    "heldout_reps": {
+     "rms_exceedance_deg_mean": 0.0002942077565873207,
+     "frac_beyond_3sigma_mean": 0.0,
+     "n_folds": 10
+    }
+   }
+  },
+  "S3": {
+   "estimated": false,
+   "reason": "not identifiable: with per-frame flexion free and abduction unobserved, every MCP geometry parameter enters the likelihood only through the scalar envelope E = max_flex(included angle); one scalar per finger cannot identify a splay offset AND an axis adjustment (rank <= 1 per finger). Not estimated, per directive."
+  }
+ },
+ "parameters": {
+  "S1": {
+   "Index_MCP": {
+    "delta_all_subjects_deg": -10.75,
+    "identified_interval_deg": [
+     -10.75,
+     -10.75
+    ],
+    "loso_fold_deltas_deg": {
+     "01": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "02": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "03": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "04": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "05": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "06": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "07": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "08": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "09": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     },
+     "10": {
+      "delta_deg": -10.75,
+      "identified_interval_deg": [
+       -10.75,
+       -10.75
+      ]
+     }
+    }
+   },
+   "Middle_MCP": {
+    "delta_all_subjects_deg": -3.25,
+    "identified_interval_deg": [
+     -3.25,
+     -3.25
+    ],
+    "loso_fold_deltas_deg": {
+     "01": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "02": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "03": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "04": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "05": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "06": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "07": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "08": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "09": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     },
+     "10": {
+      "delta_deg": -3.25,
+      "identified_interval_deg": [
+       -3.25,
+       -3.25
+      ]
+     }
+    }
+   },
+   "Ring_MCP": {
+    "delta_all_subjects_deg": 4.5,
+    "identified_interval_deg": [
+     4.5,
+     4.5
+    ],
+    "loso_fold_deltas_deg": {
+     "01": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "02": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "03": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "04": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "05": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "06": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "07": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "08": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "09": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     },
+     "10": {
+      "delta_deg": 4.5,
+      "identified_interval_deg": [
+       4.5,
+       4.5
+      ]
+     }
+    }
+   },
+   "Little_MCP": {
+    "delta_all_subjects_deg": 12.75,
+    "identified_interval_deg": [
+     12.75,
+     12.75
+    ],
+    "loso_fold_deltas_deg": {
+     "01": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "02": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "03": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "04": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "05": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "06": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "07": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "08": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "09": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     },
+     "10": {
+      "delta_deg": 12.75,
+      "identified_interval_deg": [
+       12.75,
+       12.75
+      ]
+     }
+    }
+   }
+  },
+  "S2": {
+   "Index_MCP": {
+    "01": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -10.75,
+      -10.75
+     ],
+     "prior_deg": -10.75,
+     "n_train": 202,
+     "n_test": 129
+    },
+    "02": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.0,
+      -10.5
+     ],
+     "prior_deg": -10.75,
+     "n_train": 239,
+     "n_test": 181
+    },
+    "03": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.0,
+      -10.5
+     ],
+     "prior_deg": -10.75,
+     "n_train": 243,
+     "n_test": 176
+    },
+    "04": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.25,
+      -10.25
+     ],
+     "prior_deg": -10.75,
+     "n_train": 272,
+     "n_test": 192
+    },
+    "05": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -10.75,
+      -10.75
+     ],
+     "prior_deg": -10.75,
+     "n_train": 255,
+     "n_test": 176
+    },
+    "06": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.5,
+      -10.0
+     ],
+     "prior_deg": -10.75,
+     "n_train": 292,
+     "n_test": 204
+    },
+    "07": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.0,
+      -10.5
+     ],
+     "prior_deg": -10.75,
+     "n_train": 300,
+     "n_test": 212
+    },
+    "08": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.25,
+      -10.0
+     ],
+     "prior_deg": -10.75,
+     "n_train": 225,
+     "n_test": 152
+    },
+    "09": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -14.250000000000002,
+      -7.250000000000001
+     ],
+     "prior_deg": -10.75,
+     "n_train": 285,
+     "n_test": 203
+    },
+    "10": {
+     "delta_deg": -10.75,
+     "identified_interval_deg": [
+      -11.25,
+      -10.25
+     ],
+     "prior_deg": -10.75,
+     "n_train": 295,
+     "n_test": 193
+    }
+   },
+   "Middle_MCP": {
+    "01": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -4.25,
+      -2.5
+     ],
+     "prior_deg": -3.25,
+     "n_train": 202,
+     "n_test": 129
+    },
+    "02": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -5.75,
+      -0.7500000000000001
+     ],
+     "prior_deg": -3.25,
+     "n_train": 239,
+     "n_test": 181
+    },
+    "03": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -10.25,
+      3.7499999999999996
+     ],
+     "prior_deg": -3.25,
+     "n_train": 243,
+     "n_test": 176
+    },
+    "04": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -10.75,
+      4.25
+     ],
+     "prior_deg": -3.25,
+     "n_train": 272,
+     "n_test": 192
+    },
+    "05": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -3.5,
+      -3.0000000000000004
+     ],
+     "prior_deg": -3.25,
+     "n_train": 255,
+     "n_test": 176
+    },
+    "06": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -3.25,
+      -3.25
+     ],
+     "prior_deg": -3.25,
+     "n_train": 292,
+     "n_test": 204
+    },
+    "07": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -4.25,
+      -2.25
+     ],
+     "prior_deg": -3.25,
+     "n_train": 300,
+     "n_test": 212
+    },
+    "08": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -3.7499999999999996,
+      -2.75
+     ],
+     "prior_deg": -3.25,
+     "n_train": 225,
+     "n_test": 152
+    },
+    "09": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -3.25,
+      -3.25
+     ],
+     "prior_deg": -3.25,
+     "n_train": 285,
+     "n_test": 203
+    },
+    "10": {
+     "delta_deg": -3.25,
+     "identified_interval_deg": [
+      -4.25,
+      -2.25
+     ],
+     "prior_deg": -3.25,
+     "n_train": 295,
+     "n_test": 193
+    }
+   },
+   "Ring_MCP": {
+    "01": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      4.0,
+      5.0
+     ],
+     "prior_deg": 4.5,
+     "n_train": 202,
+     "n_test": 129
+    },
+    "02": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      1.5000000000000002,
+      7.499999999999999
+     ],
+     "prior_deg": 4.5,
+     "n_train": 239,
+     "n_test": 181
+    },
+    "03": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      -15.5,
+      24.5
+     ],
+     "prior_deg": 4.5,
+     "n_train": 243,
+     "n_test": 176
+    },
+    "04": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      3.5,
+      5.5
+     ],
+     "prior_deg": 4.5,
+     "n_train": 272,
+     "n_test": 192
+    },
+    "05": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      2.25,
+      6.75
+     ],
+     "prior_deg": 4.5,
+     "n_train": 255,
+     "n_test": 176
+    },
+    "06": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      4.0,
+      5.0
+     ],
+     "prior_deg": 4.5,
+     "n_train": 292,
+     "n_test": 204
+    },
+    "07": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      4.0,
+      5.0
+     ],
+     "prior_deg": 4.5,
+     "n_train": 300,
+     "n_test": 212
+    },
+    "08": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      4.25,
+      4.75
+     ],
+     "prior_deg": 4.5,
+     "n_train": 225,
+     "n_test": 152
+    },
+    "09": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      3.25,
+      5.75
+     ],
+     "prior_deg": 4.5,
+     "n_train": 285,
+     "n_test": 203
+    },
+    "10": {
+     "delta_deg": 4.5,
+     "identified_interval_deg": [
+      4.5,
+      4.5
+     ],
+     "prior_deg": 4.5,
+     "n_train": 295,
+     "n_test": 193
+    }
+   },
+   "Little_MCP": {
+    "01": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      12.75,
+      12.75
+     ],
+     "prior_deg": 12.75,
+     "n_train": 202,
+     "n_test": 129
+    },
+    "02": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      2.25,
+      23.25
+     ],
+     "prior_deg": 12.75,
+     "n_train": 239,
+     "n_test": 181
+    },
+    "03": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      6.000000000000001,
+      19.75
+     ],
+     "prior_deg": 12.75,
+     "n_train": 243,
+     "n_test": 176
+    },
+    "04": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      3.0000000000000004,
+      22.5
+     ],
+     "prior_deg": 12.75,
+     "n_train": 272,
+     "n_test": 192
+    },
+    "05": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      -2.75,
+      28.25
+     ],
+     "prior_deg": 12.75,
+     "n_train": 255,
+     "n_test": 176
+    },
+    "06": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      12.5,
+      13.25
+     ],
+     "prior_deg": 12.75,
+     "n_train": 292,
+     "n_test": 204
+    },
+    "07": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      6.25,
+      19.25
+     ],
+     "prior_deg": 12.75,
+     "n_train": 300,
+     "n_test": 212
+    },
+    "08": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      1.0,
+      24.75
+     ],
+     "prior_deg": 12.75,
+     "n_train": 225,
+     "n_test": 152
+    },
+    "09": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      5.25,
+      20.25
+     ],
+     "prior_deg": 12.75,
+     "n_train": 285,
+     "n_test": 203
+    },
+    "10": {
+     "delta_deg": 12.75,
+     "identified_interval_deg": [
+      2.0,
+      23.75
+     ],
+     "prior_deg": 12.75,
+     "n_train": 295,
+     "n_test": 193
+    }
+   }
+  }
+ },
+ "noise_sensitivity_S1_delta_deg": {
+  "Index_MCP": {
+   "sigma_0.5deg": -10.75,
+   "sigma_1.0deg": -10.75,
+   "sigma_2.0deg": -10.75,
+   "trimmed_top_1pct": -9.75,
+   "trimmed_top_5pct": -4.75,
+   "frac_obs_ge_179_5deg": 0.004066877541798464,
+   "frac_obs_eq_180deg": 0.0,
+   "subjects_with_obs_ge_179_5deg": 9
+  },
+  "Middle_MCP": {
+   "sigma_0.5deg": -3.25,
+   "sigma_1.0deg": -3.25,
+   "sigma_2.0deg": -3.25,
+   "trimmed_top_1pct": -1.5000000000000002,
+   "trimmed_top_5pct": 0.0,
+   "frac_obs_ge_179_5deg": 0.0022593764121102574,
+   "frac_obs_eq_180deg": 0.0,
+   "subjects_with_obs_ge_179_5deg": 6
+  },
+  "Ring_MCP": {
+   "sigma_0.5deg": 4.5,
+   "sigma_1.0deg": 4.5,
+   "sigma_2.0deg": 4.5,
+   "trimmed_top_1pct": 4.0,
+   "trimmed_top_5pct": 1.0,
+   "frac_obs_ge_179_5deg": 0.005648441030275644,
+   "frac_obs_eq_180deg": 0.0,
+   "subjects_with_obs_ge_179_5deg": 5
+  },
+  "Little_MCP": {
+   "sigma_0.5deg": 12.75,
+   "sigma_1.0deg": 12.75,
+   "sigma_2.0deg": 12.75,
+   "trimmed_top_1pct": 11.5,
+   "trimmed_top_5pct": 0.0,
+   "frac_obs_ge_179_5deg": 0.0038409399005874378,
+   "frac_obs_eq_180deg": 0.0,
+   "subjects_with_obs_ge_179_5deg": 2
+  }
+ },
+ "bham_static_splay": {
+  "participant": "B002",
+  "per_finger": {
+   "index": {
+    "bham_static_deg": 23.317886756569557,
+    "model_neutral_deg": 10.730436860731814,
+    "out_of_plane_deg": 18.695211802228854
+   },
+   "middle": {
+    "bham_static_deg": 1.7885382262225158,
+    "model_neutral_deg": 3.2823600308779066,
+    "out_of_plane_deg": 19.81516901021082
+   },
+   "ring": {
+    "bham_static_deg": -10.268306987865882,
+    "model_neutral_deg": -4.526383391128584,
+    "out_of_plane_deg": 22.221165666739786
+   },
+   "little": {
+    "bham_static_deg": -5.8721858959261235,
+    "model_neutral_deg": -12.823127833010421,
+    "out_of_plane_deg": 12.882022214887193
+   }
+  },
+  "note": "signed in-plane angle, + = counter-clockwise viewed from +z (palmar) in the canonical right-hand palm frame; dorsal skin markers, static calibration posture (not necessarily the model's neutral); one participant"
+ },
+ "canonical_geometry_changed": false,
+ "disclaimer": "Calibration study on MediaPipe-derived included angles (R1). Splay offsets are indistinguishable from a constant unobserved MCP abduction; they are not anatomical measurements and do not change ROM or the canonical geometry."
+}

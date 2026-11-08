@@ -32,6 +32,7 @@ from . import contact as con
 GEOMETRY = "contact-v1"
 NORMAL_OPPOSITION_METRIC = "contact-v1/normal-opposition@1"     # revision 6 (M5, approved): acos(clamp(-n_t . n_f))
 PATCH_CENTRE_METRIC = "contact-v1/patch-centre-offset@1"        # revision 5 (M4): angle to the patch centre normals
+NO_ANGULAR_CHECK = "none"                                        # revision 7 (M6): pass/fail purely geometric; angles = diagnostics
 SAFETY_MARGIN = 1e-8          # solver constraints are g >= 1e-8 (m or rad) so float noise cannot flip a boundary result
 
 
@@ -279,7 +280,8 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
         "surface_contact": abs(gap - ck["surface_contact"].get("target_m", 0.0)) <= ck["surface_contact"]["abs_max_m"],
         **({"normal_opposition": nop["error_rad"] <= ck["normal_opposition"]["max_rad"]}
            if ck["alignment_check"]["metric"] == NORMAL_OPPOSITION_METRIC else
-           {"patch_alignment": align <= ck["patch_alignment"]["max_rad"]}),
+           {"patch_alignment": align <= ck["patch_alignment"]["max_rad"]}
+           if ck["alignment_check"]["metric"] == PATCH_CENTRE_METRIC else {}),
         "no_hook": hook <= ck["no_hook"]["dip_minus_pip_max_rad"],
         "curl_within_limit": curl <= ck["curl"]["max_rad"],
         "sideways_tilt_within_limit": abs(tilt) <= ck["sideways_tilt"]["abs_max_rad"],
@@ -288,6 +290,26 @@ def evaluate_pinch_v1(model: HandModel, q: dict, finger: str, pinch_type: str = 
         "thumb_palmar": thumb_z >= ck["thumb_palmar"]["min_z_m"],
     }.items()}
     out["passes_provisional_checks"] = all(out["checks"].values())
+    # revision 7 (M6): geometric feasibility and normal compatibility reported SEPARATELY
+    near = [x for x in limits if x["margin_fraction"] < ck["limit_margin"]["min_fraction"]]
+    out["geometric_feasibility"] = {
+        "patch_membership": {"thumb_point_in_patch": bool(in1), "target_point_in_patch": bool(in2), "contact_state": st["contact_state"]},
+        "patch_to_patch_gap_m": float(gap) if (in1 and in2) else None, "permitted_bone_gap_m": float(gap),
+        "nearest_allowed_patch_distance_m": nop["patch_distance_m"],
+        "excessive_penetration": bool(G["whole_gap"] < -pen_max), "whole_capsule_gap_m": float(G["whole_gap"]),
+        "invalid_collision": bool(max_pen > ck["self_intersection"]["penetration_max_m"]), "max_collision_penetration_m": max_pen,
+        "contact_location": {"thumb_segment": sel["thumb_patch"], "thumb_local": sel["local"][0],
+                             "target_segment": sel["target_patch"], "target_local": sel["local"][1]},
+        "joint_boundary_dependence": {"limiting_joint": lim["joint"], "min_margin_fraction": lim["margin_fraction"],
+                                      "joints_within_margin": [x["joint"] for x in near], "bounds": "solver/visualization bounds (UI-only, not anatomical ROM)"}}
+    applicable = nop["basis"] == "nearest_allowed_patch_points"
+    out["normal_compatibility"] = {
+        "metric_id": NORMAL_OPPOSITION_METRIC, "error_rad": float(nop["error_rad"]), "basis": nop["basis"], "applicable": bool(applicable),
+        "meaning": ("near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)"
+                    if applicable else "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)"),
+        "placeholder_max_rad": ck["normal_opposition"]["max_rad"],
+        "within_placeholder": (bool(nop["error_rad"] <= ck["normal_opposition"]["max_rad"]) if applicable else None),
+        "independent_evidence_of_natural_contact": False}
     if _internal:
         out["_G"], out["_pen"], out["_L"], out["_ck"], out["_nop"] = G, pen, L, ck, nop
     return out

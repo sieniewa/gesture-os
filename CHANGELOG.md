@@ -2,6 +2,26 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M6] — 2026-11-07 — provenance, splay calibration study, contact diagnostics revision 7, B002 bootstrap (canonical model unchanged)
+Implements "M5 Review / M6 Authorization". Model 0.5.0 unchanged; opposition revision 7; Ec not promoted.
+### Changed
+- RGB-HJK adapter@3: neutral IDs (`observed_block_id`, `observed_repetition_id`), per-frame paper-literal alternative,
+  owner status PROVISIONAL_INTERNAL_MAPPING, verified release relation (Processed = active Raw rows, 28,111/28,111),
+  10-right-handed-participants caveat. All M5 result blocks regenerated and identical.
+- Contact-v1 revision 7: pass/fail purely geometric; `geometric_feasibility` and `normal_compatibility` (applicability-flagged,
+  never independent evidence) reported separately; revisions 6 and 5 reproducible; Python + TS parity.
+### Added
+- `tools/m6_splay_calibration.py`: S0–S3 neutral-splay calibration (LOSO, held-out repetitions, identifiability, noise
+  sensitivity, BHaM B002 static comparison); report `m6-splay-calibration.md`.
+- `tools/m6_bham_bootstrap.py`: trial-level bootstrap for B002 axes and CMC k; report `m6-bham-bootstrap.md`.
+- `docs/reports/m6-bham-access.md` (multi-participant blocker evidence).
+- Tests: revision-7 contact diagnostics (Python 2 new, TS parity extended), adapter@3 provenance; synthetic left/right mirror
+  chirality test for the BHaM pipeline.
+- **BHaM multi-participant study** (28 usable participants; token via environment secret, proxy-injected): two-cue hand-side
+  decision (`m6_bham_handside.json`), pseudo-trials for tasks without TrialBounds, by-name marker mapping, optional IK, per-
+  participant reports (`docs/reports/bham/`), aggregation with participant bootstrap (`tools/m6_bham_multi.py`,
+  `docs/reports/m6-bham-multi.md`). Open: sign of k confounded with the detected side.
+
 ## [M5] — 2026-11-07 — real-data semantics, contact-v1 normal opposition, BHaM thumb axes, Phase-A tooling (canonical model unchanged)
 Implements "M4 Review / M5 Authorization". Model 0.5.0 unchanged; opposition revision 6; Ec not promoted.
 ### Fixed (semantics)

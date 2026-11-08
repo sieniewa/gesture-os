@@ -294,12 +294,40 @@ def test_projection_is_exact_against_dense_samples():
 def test_metric_ids_and_revision_5_reproduction():
     m = HandModel(load_spec(variant="Bc"))
     q = m.preset("pinch")
-    new = evaluate_pinch_v1(m, q, "index")
-    old = evaluate_pinch_v1(m, q, "index", checks={"alignment_check": {"metric": PATCH_CENTRE_METRIC}})
-    assert opp.PARAMS["revision"] == 6
+    new = evaluate_pinch_v1(m, q, "index", checks={"alignment_check": {"metric": NORMAL_OPPOSITION_METRIC}})   # revision 6
+    old = evaluate_pinch_v1(m, q, "index", checks={"alignment_check": {"metric": PATCH_CENTRE_METRIC}})        # revision 5
+    assert opp.PARAMS["revision"] == 7
     assert new["alignment_check_metric"] == NORMAL_OPPOSITION_METRIC and "normal_opposition" in new["checks"]
     assert old["alignment_check_metric"] == PATCH_CENTRE_METRIC and "patch_alignment" in old["checks"]
     assert "normal_opposition" not in old["checks"] and "patch_alignment" not in new["checks"]
     assert new["patch_alignment_rad"] == old["patch_alignment_rad"]      # diagnostic kept identical
     for k in ("normal_opposition_error_rad", "normal_opposition_basis", "nearest_allowed_patch_distance_m"):
         assert k in new
+
+
+
+# ------------------------------------------------- M6: revision 7 — geometric feasibility vs normal compatibility
+def test_revision7_pass_fail_is_geometric_and_normals_are_flagged_diagnostics():
+    m = HandModel(load_spec(variant="Bc"))
+    q = m.preset("pinch")
+    e = evaluate_pinch_v1(m, q, "index")
+    assert e["alignment_check_metric"] == "none"
+    assert "normal_opposition" not in e["checks"] and "patch_alignment" not in e["checks"]
+    gf, nc = e["geometric_feasibility"], e["normal_compatibility"]
+    for k in ("patch_membership", "patch_to_patch_gap_m", "excessive_penetration", "invalid_collision", "contact_location", "joint_boundary_dependence"):
+        assert k in gf
+    assert nc["independent_evidence_of_natural_contact"] is False
+    assert nc["applicable"] == (nc["basis"] == "nearest_allowed_patch_points")
+    assert (nc["within_placeholder"] is None) == (not nc["applicable"])
+
+
+def test_normal_compatibility_not_informative_at_exact_on_patch_contact():
+    """Exact on-patch capsule contact: normals opposed by construction -> flagged not applicable (tautological)."""
+    sel = contact_geometry(pulp_frames(0.0005, cross=0.6), "index", "pulp")["sel"]
+    r = normal_opposition(sel)
+    assert r["basis"] == "capsule_contact" and r["error_rad"] == 0.0
+    m = HandModel(load_spec(variant="Bc"))
+    for f in ("index", "middle", "ring", "pinky"):
+        e = evaluate_pinch_v1(m, m.preset("pinch"), f)
+        if e["normal_compatibility"]["basis"] == "capsule_contact":
+            assert not e["normal_compatibility"]["applicable"] and "NOT INFORMATIVE" in e["normal_compatibility"]["meaning"]

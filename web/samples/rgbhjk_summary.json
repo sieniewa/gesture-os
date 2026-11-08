@@ -1,8 +1,8 @@
 {
  "schema": "gesture-os/rgbhjk-evaluation@2",
  "milestone": "M5",
- "adapter": "rgbhjk-adapter@2",
- "mapping": "rgbhjk-mapping@2",
+ "adapter": "rgbhjk-adapter@3",
+ "mapping": "rgbhjk-mapping@3",
  "source": {
   "name": "RGB-HJK",
   "doi_publication": "10.3390/data11060142",
@@ -82,6 +82,18 @@
   "I2_block_names": {
    "statement": "grasp names per block NOT assigned (posture signatures do not confirm the description order)",
    "status": "UNRESOLVED"
+  },
+  "I1_status_owner": {
+   "statement": "M6 owner decision: the data-driven mapping is the PROVISIONAL internal mapping; the paper-literal interpretation is kept as an explicit alternative; author clarification still requested",
+   "status": "PROVISIONAL_INTERNAL_MAPPING"
+  },
+  "participants_handedness": {
+   "statement": "publication: 10 right-handed participants; hand side per recording not stated in the files. RGB-HJK does not independently validate left-hand performance",
+   "status": "FROM_PUBLICATION"
+  },
+  "release": {
+   "statement": "Kaggle archive (version DOI 10.34740/kaggle/dsv/16123762): Processed/*.xlsx rows are exactly the active (non-NaN) rows of Raw/*.xlsx \u2014 28,111 of 28,111 identical in values, Time_sec, Trial_ID and Grasp_ID",
+   "status": "VERIFIED_FROM_FILES"
   },
   "I3_angle_definition": {
    "statement": "3D included angle at the joint between vectors to proximal and distal landmarks (180 deg = collinear)",
@@ -1145,6 +1157,6 @@
    }
   }
  },
- "runtime_s": 15.0,
+ "runtime_s": 15.4,
  "disclaimer": "R1 estimator-derived included angles. Results describe measurement semantics, model representability and posture repeatability \u2014 not anatomical accuracy and not wearable sensing accuracy."
 }

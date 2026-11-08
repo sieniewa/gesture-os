@@ -2,7 +2,7 @@
 
 > R1 estimator-derived included angles. Results describe measurement semantics, model representability and posture repeatability — not anatomical accuracy and not wearable sensing accuracy.
 
-Adapter `rgbhjk-adapter@2` (M4 used `rgbhjk-adapter@1`, outputs kept as `*_M4_PRE_SEMANTIC_AUDIT`). Subjects 10; within-hold noise σ (median over angles) 1.06°.
+Adapter `rgbhjk-adapter@3` (M4 used `rgbhjk-adapter@1`, outputs kept as `*_M4_PRE_SEMANTIC_AUDIT`). Subjects 10; within-hold noise σ (median over angles) 1.06°.
 
 ## 1. What changed and why
 

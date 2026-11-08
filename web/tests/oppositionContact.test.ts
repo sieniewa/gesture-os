@@ -35,6 +35,12 @@ describe("contact-v1 opposition parity", () => {
       expect(r.penetrating_pairs.map((x) => x.pair)).toEqual(e.penetrating_pairs.map((x: any) => x.pair));
       r.contact_point_m.forEach((v, k) => close(v, e.contact_point_m[k], 1e-9, "contact point"));
       expect(r.checks).toEqual(e.checks);
+      expect(r.normal_compatibility.applicable).toBe(e.normal_compatibility.applicable);
+      expect(r.normal_compatibility.within_placeholder).toBe(e.normal_compatibility.within_placeholder);
+      expect(r.normal_compatibility.meaning).toBe(e.normal_compatibility.meaning);
+      expect(r.geometric_feasibility.excessive_penetration).toBe(e.geometric_feasibility.excessive_penetration);
+      expect(r.geometric_feasibility.invalid_collision).toBe(e.geometric_feasibility.invalid_collision);
+      expect(r.geometric_feasibility.joint_boundary_dependence.joints_within_margin).toEqual(e.geometric_feasibility.joint_boundary_dependence.joints_within_margin);
       expect(r.passes_provisional_checks).toBe(e.passes_provisional_checks);
       close(r.min_limit_margin_fraction, e.min_limit_margin_fraction, 1e-9, "limit margin");
     });

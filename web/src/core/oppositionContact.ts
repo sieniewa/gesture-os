@@ -11,6 +11,7 @@ import { CONTACT_CFG, BoneFrame, boneFrame, ContactSurface, capsuleContact, Loca
 export const ACTIVE_GEOMETRY: string = OPP_PARAMS.geometry.active;
 export const NORMAL_OPPOSITION_METRIC = "contact-v1/normal-opposition@1";
 export const PATCH_CENTRE_METRIC = "contact-v1/patch-centre-offset@1";
+export const NO_ANGULAR_CHECK = "none";   // revision 7: pass/fail purely geometric; angles are diagnostics
 const wrapA = (a: number) => ((((a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
 
 /** Exact closest point of a patch to x and the outward normal there (mirrors python project_to_patch). */
@@ -84,6 +85,15 @@ export interface PinchMetricsV1 {
   patch_alignment_rad: number; thumb_alignment_rad: number; target_alignment_rad: number;
   normal_opposition_error_rad: number; normal_opposition_basis: "capsule_contact" | "nearest_allowed_patch_points";
   nearest_allowed_patch_distance_m: number; alignment_check_metric: string; normal_opposition_points_m: [Vec3, Vec3];
+  geometric_feasibility: {
+    patch_membership: { thumb_point_in_patch: boolean; target_point_in_patch: boolean; contact_state: string };
+    patch_to_patch_gap_m: number | null; permitted_bone_gap_m: number; nearest_allowed_patch_distance_m: number;
+    excessive_penetration: boolean; whole_capsule_gap_m: number; invalid_collision: boolean; max_collision_penetration_m: number;
+    contact_location: { thumb_segment: string; thumb_local: LocalPoint; target_segment: string; target_local: LocalPoint };
+    joint_boundary_dependence: { limiting_joint: string; min_margin_fraction: number; joints_within_margin: string[] };
+  };
+  normal_compatibility: { metric_id: string; error_rad: number; basis: string; applicable: boolean; meaning: string;
+    placeholder_max_rad: number; within_placeholder: boolean | null; independent_evidence_of_natural_contact: false };
   contact_point_m: Vec3; contact_direction: Vec3;
   target_flexion_rad: { mcp: number; pip: number; dip: number }; curl_rad: number; dip_minus_pip_rad: number; sideways_tilt_rad: number;
   thumb_min_palmar_z_m: number; max_penetration_m: number; max_penetration_pair: string | null; penetrating_pairs: { pair: string; depth_m: number }[];
@@ -191,7 +201,8 @@ export function evaluatePinchV1(q: JointValues, finger: string, spec: HandSpec =
   const checksOut = {
     contact_on_permitted_patches: state === "allowed_contact",
     surface_contact: Math.abs(gap - (ck.surface_contact.target_m ?? 0)) <= ck.surface_contact.abs_max_m,
-    ...(useNO ? { normal_opposition: nop.err <= ck.normal_opposition.max_rad } : { patch_alignment: align <= ck.patch_alignment.max_rad }),
+    ...(useNO ? { normal_opposition: nop.err <= ck.normal_opposition.max_rad }
+      : ck.alignment_check.metric === PATCH_CENTRE_METRIC ? { patch_alignment: align <= ck.patch_alignment.max_rad } : {}),
     no_hook: hook <= ck.no_hook.dip_minus_pip_max_rad,
     curl_within_limit: curl <= ck.curl.max_rad,
     sideways_tilt_within_limit: Math.abs(tilt) <= ck.sideways_tilt.abs_max_rad,
@@ -208,6 +219,23 @@ export function evaluatePinchV1(q: JointValues, finger: string, spec: HandSpec =
     thumb_point_in_patch: sel.in1, target_point_in_patch: sel.in2, thumb_contact_local: sel.l1, target_contact_local: sel.l2,
     patch_alignment_rad: align, thumb_alignment_rad: sel.a1, target_alignment_rad: sel.a2,
     normal_opposition_error_rad: nop.err, normal_opposition_basis: nop.basis, nearest_allowed_patch_distance_m: nop.dist,
+    geometric_feasibility: {
+      patch_membership: { thumb_point_in_patch: sel.in1, target_point_in_patch: sel.in2, contact_state: state },
+      patch_to_patch_gap_m: sel.in1 && sel.in2 ? gap : null, permitted_bone_gap_m: gap, nearest_allowed_patch_distance_m: nop.dist,
+      excessive_penetration: wholeGap < -penMax, whole_capsule_gap_m: wholeGap,
+      invalid_collision: mp > ck.self_intersection.penetration_max_m, max_collision_penetration_m: mp,
+      contact_location: { thumb_segment: sel.pa, thumb_local: sel.l1, target_segment: sel.pb, target_local: sel.l2 },
+      joint_boundary_dependence: { limiting_joint: lim.joint, min_margin_fraction: lim.margin_fraction,
+        joints_within_margin: limits.filter((x) => x.margin_fraction < ck.limit_margin.min_fraction).map((x) => x.joint) },
+    },
+    normal_compatibility: (() => {
+      const applicable = nop.basis === "nearest_allowed_patch_points";
+      return { metric_id: NORMAL_OPPOSITION_METRIC, error_rad: nop.err, basis: nop.basis, applicable,
+        meaning: applicable ? "near-contact geometry: angle between outward normals at the nearest allowed-patch points (potential compatibility, not proof of contact)"
+          : "NOT INFORMATIVE: at exact on-patch capsule contact the nearest-surface construction makes the normals opposed (0 by construction)",
+        placeholder_max_rad: ck.normal_opposition.max_rad, within_placeholder: applicable ? nop.err <= ck.normal_opposition.max_rad : null,
+        independent_evidence_of_natural_contact: false as const };
+    })(),
     alignment_check_metric: ck.alignment_check.metric, normal_opposition_points_m: nop.pts,
     contact_point_m: scale(add(sel.c.point1, sel.c.point2), 0.5), contact_direction: sel.c.dir,
     target_flexion_rad: flex, curl_rad: curl, dip_minus_pip_rad: hook, sideways_tilt_rad: tilt, thumb_min_palmar_z_m: thumbZ,

@@ -222,3 +222,37 @@ and the stored M4 values reproduce exactly (34/34 rows).
 - metric IDs and revision-5 reproduction.
 
 Browser parity: 41 cases, 29 of them off-patch (`spec/fixtures/opposition_contact_cases.json`).
+
+## 11. Revision 7 (M6): geometric feasibility separated from normal compatibility
+
+**Owner decision (M6).** For exactly contacting idealised capsules, the nearest-surface construction guarantees opposing
+outward normals. The normal-opposition angle is therefore tautological at exact on-patch contact and must not count as
+independent proof of natural contact.
+
+- **Pass/fail is purely geometric** (`checks_contact_v1.alignment_check_metric = "none"`):
+  - contact on permitted patches (`contact_on_permitted_patches`), which includes excessive penetration through
+    `contact_state`;
+  - surface gap;
+  - no invalid collision;
+  - no hook;
+  - curl and tilt;
+  - joint-limit margin (UI bounds);
+  - thumb palmar.
+- **`geometric_feasibility`** (reported separately):
+  - patch membership per segment and the contact state;
+  - patch-to-patch gap (exact when on-patch) and permitted-bone gap;
+  - nearest allowed-patch distance;
+  - excessive penetration;
+  - invalid collision (maximum depth);
+  - contact location (patch plus local s/φ/region) on each participating segment;
+  - joint/boundary dependence: limiting joint, margin, and the joints within the margin of the UI bounds (not ROM).
+- **`normal_compatibility`** (diagnostic):
+  - metric `contact-v1/normal-opposition@1`, with its error, basis and applicability;
+  - `applicable = true` only for near-contact geometry (basis `nearest_allowed_patch_points`), where it is reported as
+    potential compatibility;
+  - at exact on-patch contact it is flagged "NOT INFORMATIVE";
+  - `independent_evidence_of_natural_contact` is always `false`;
+  - `within_placeholder` compares with 30/45/40°, the versioned research placeholders, only when applicable.
+- **Reproducibility.** Revision 6 (normal opposition as a check) and revision 5 (patch-centre offset as a check) are
+  selected with `checks={"alignment_check": {"metric": ...}}`. Parity fixtures contain cases for revisions 7, 6 and 5.
+- **Tests:** `python/tests/test_opposition_contact.py` (19) and `web/tests/oppositionContact.test.ts`.

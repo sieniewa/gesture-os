@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "python"))
 from gesture_os.datasets import bham_thumb as T  # noqa: E402
 
 D = math.degrees
+PSEUDO_TRIAL_TASKS: set = set()
 THUMB_TASKS = ["RoM_Th_FE", "RoM_Th_ABAD_Palmar", "RoM_Th_ABAD_Radial", "RoM_Th_Opp_Tip", "RoM_Th_Opp_Base"]
 STEP = 4                                                     # 100 Hz -> 25 Hz for model fitting
 
@@ -23,9 +24,13 @@ def ang(a, b):
 
 
 def trial_ranges(tm, n):
+    """Trials from the source TrialBounds; if the source has none, six contiguous time-disjoint blocks are used and the task is
+    recorded in PSEUDO_TRIAL_TASKS (labelled 'pseudo-trials, no TrialBounds in source')."""
     tb = tm.get("TrialBounds")
     if not isinstance(tb, list) or len(tb) < 7:
-        return [(0, n)]
+        PSEUDO_TRIAL_TASKS.add(tm.get("TaskName", "?"))
+        e = np.linspace(0, n, 7).astype(int)
+        return [(int(e[i]), int(e[i + 1])) for i in range(6)]
     rows = np.array([float(x) for x in tb]).reshape(-1, 7)
     return [(max(0, int(r[1]) - 1), min(n, int(r[4]))) for r in rows]
 
@@ -37,7 +42,17 @@ def main():
     pid = meta["participant"]
     markers = meta["tasks"]["Static_Calibration"]["FilteredTrajectories"]["attrs"]["Markers"]
     mi = {m: i for i, m in enumerate(markers)}
-    X = {t: z[f"{t}/FilteredTrajectories"][:, 2:].reshape(-1, len(markers), 3) / 1000.0 for t in meta["tasks"] if meta["tasks"][t] != "missing"}
+    def by_name(t, kind):
+        """Task array mapped onto the static marker order BY NAME (tasks may carry their own marker lists); absent = NaN."""
+        tm_ = meta["tasks"][t][kind]["attrs"]["Markers"]
+        A = z[f"{t}/{kind}"][:, 2:].reshape(-1, len(tm_), 3) / 1000.0
+        O = np.full((len(A), len(markers), 3), np.nan)
+        for j, nm in enumerate(tm_):
+            if nm in markers:
+                O[:, markers.index(nm)] = A[:, j]
+        return O
+    X = {t: by_name(t, "FilteredTrajectories") for t in meta["tasks"]
+         if meta["tasks"][t] != "missing" and f"{t}/FilteredTrajectories" in z.files}
     XO, reconstructed = {}, {}
     for t in X:                                    # original exports carry their own marker list: map by name, absent = NaN
         if f"{t}/OriginalTrajectories" not in z.files:
@@ -64,6 +79,12 @@ def main():
     cen_dist = np.nanmean(X["RoM_Th_Opp_Tip"][:, idx["Dist"]], axis=1)           # distal cluster centroid per frame
     dz = float(np.nanmean((cen_dist - np.nanmean(tpl["Dist"], axis=0)) @ P[:, 2]))
     reflected = dz < 0
+    _hs = ROOT / "web/samples/m6_bham_handside.json"                    # two-cue decision (opposition + index flexion), if available
+    HAND_DECISION = None
+    if _hs.exists():
+        HAND_DECISION = json.loads(_hs.read_text()).get(pid)
+        if HAND_DECISION and HAND_DECISION.get("side"):
+            reflected = HAND_DECISION["side"] == "left"
     if reflected:                     # LEFT hand -> canonical right by the explicit reflection diag(-1, 1, 1) (lab x); never a rotation
         S = np.array([-1.0, 1.0, 1.0])
         X = {t: v * S for t, v in X.items()}
@@ -84,7 +105,9 @@ def main():
                     "rigid_fit_rms_mm_p95": float(np.nanpercentile(pz[g]["rms"], 95) * 1e3)}
         hand = [i for i, m in enumerate(markers) if m[0].isdigit()]
         q["missing_marker_fraction_filtered"] = {m: float(np.isnan(X[t][:, i, 0]).mean()) for i, m in enumerate(markers) if np.isnan(X[t][:, i, 0]).any()}
-        if t in XO:
+        if t in XO and len(XO[t]) != len(X[t]):
+            q["filtered_vs_original_note"] = f"frame counts differ (original {len(XO[t])}, filtered {len(X[t])}); comparison skipped"
+        elif t in XO:
             O, F = XO[t], X[t]
             both = np.isfinite(O).all(axis=2) & np.isfinite(F).all(axis=2)
             bh = both[:, hand]
@@ -245,31 +268,34 @@ def main():
         if tm != "missing" and f"{t}/InverseKinematics" in z.files:
             cols = tm["InverseKinematics"]["attrs"]["Columns"]
             ik_screen[t] = T.ik_artefacts(z[f"{t}/InverseKinematics"], cols)
-    ikfe = z["RoM_Th_FE/InverseKinematics"]; cols = meta["tasks"]["RoM_Th_FE"]["InverseKinematics"]["attrs"]["Columns"]
-    tt = z["RoM_Th_FE/FilteredTrajectories"][:, 1]
-    hfe = T.hinge_axis(rel["RoM_Th_FE"]["MCP"][0])
-    Rr = rel["RoM_Th_FE"]["MCP"][0]
-    from scipy.spatial.transform import Rotation as Rot
-    v = np.isfinite(Rr).all(axis=(1, 2))
-    th = np.full(len(Rr), np.nan)
-    th[v] = Rot.from_matrix(Rr[v]).as_rotvec() @ hfe["axis"]
-    ik_mp = np.interp(tt, ikfe[:, 0], ikfe[:, cols.index("mp_flexion")])
-    okk = np.isfinite(th)
-    corr = float(np.corrcoef(th[okk], ik_mp[okk])[0, 1])
-    ik_vs_marker = {"task": "RoM_Th_FE", "pearson_r_marker_mcp_angle_vs_ik_mp_flexion": corr,
-                    "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
-
+    if "RoM_Th_FE/InverseKinematics" in z.files:
+        ikfe = z["RoM_Th_FE/InverseKinematics"]; cols = meta["tasks"]["RoM_Th_FE"]["InverseKinematics"]["attrs"]["Columns"]
+        tt = z["RoM_Th_FE/FilteredTrajectories"][:, 1]
+        hfe = T.hinge_axis(rel["RoM_Th_FE"]["MCP"][0])
+        Rr = rel["RoM_Th_FE"]["MCP"][0]
+        from scipy.spatial.transform import Rotation as Rot
+        v = np.isfinite(Rr).all(axis=(1, 2))
+        th = np.full(len(Rr), np.nan)
+        th[v] = Rot.from_matrix(Rr[v]).as_rotvec() @ hfe["axis"]
+        ik_mp = np.interp(tt, ikfe[:, 0], ikfe[:, cols.index("mp_flexion")])
+        okk = np.isfinite(th)
+        corr = float(np.corrcoef(th[okk], ik_mp[okk])[0, 1])
+        ik_vs_marker = {"task": "RoM_Th_FE", "pearson_r_marker_mcp_angle_vs_ik_mp_flexion": corr,
+                        "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
+    else:
+        ik_vs_marker = {"task": "RoM_Th_FE", "note": "no InverseKinematics array in the source for this task (IK comparison skipped)"}
     out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M5", "participant": pid, "evidence_level": "R1",
            "evidence_sources": {"marker_positions": "observed (optical mocap, Filtered = gap-filled/filtered by the dataset authors)",
                                 "segment_poses": "derived (rigid cluster fit)", "functional_axes_centres": "fitted (this study)",
                                 "ik_angles": "derived by OpenSim ARMS model (screened only)"},
-           "hand_side": side, "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame",
+           "hand_side": side, "hand_decision": HAND_DECISION, "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame",
            "quality": quality, "centres": {k: {**{kk: vv for kk, vv in v.items() if kk not in ("c_parent", "c_child")},
                                                "c_parent_palm_mm": (P.T @ (v["c_parent"] - 0.5 * (st[mi["Radius"]] + st[mi["Ulna"]])) * 1e3).tolist()} for k, v in cen.items()},
            "segment_lengths_mm": {"metacarpal_cmc_to_mcp": float(np.linalg.norm(c_mcp - c_cmc) * 1e3), "proximal_mcp_to_ip": float(np.linalg.norm(c_ip - c_mcp) * 1e3)},
            "functional_axes": axes, "mcp_ip_axis_angle_deg": inter_axis, "cmc": cmc, "models": models,
            "beff_leave_one_trial_out": stability, "ip_centre_landmark_residual_mm": lm_res, "missing_marker_sensitivity": dropout,
            "ik_artefact_screen": ik_screen, "ik_vs_marker": ik_vs_marker, "runtime_s": round(time.time() - t0, 1),
+           "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
            "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
                          "R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."}
     (ROOT / f"web/samples/bham_thumb_{pid}.json").write_text(json.dumps(out, indent=1, default=float))
@@ -359,9 +385,12 @@ def report(o):
         if fl:
             L.append(f"- **{t}: flagged** — " + "; ".join(fl))
     iv = o["ik_vs_marker"]
-    L += [f"- RoM_Th_FE: marker-derived MCP hinge angle vs IK `mp_flexion`: r = {iv['pearson_r_marker_mcp_angle_vs_ik_mp_flexion']:.3f}; ranges {iv['marker_mcp_range_deg']:.0f}° (markers) vs {iv['ik_mp_range_deg']:.0f}° (IK).",
+    L += [(f"- RoM_Th_FE: marker-derived MCP hinge angle vs IK `mp_flexion`: r = {iv['pearson_r_marker_mcp_angle_vs_ik_mp_flexion']:.3f}; ranges {iv['marker_mcp_range_deg']:.0f}° (markers) vs {iv['ik_mp_range_deg']:.0f}° (IK)."
+           if "pearson_r_marker_mcp_angle_vs_ik_mp_flexion" in iv else f"- RoM_Th_FE: {iv['note']}."),
           "", "IK angles are a model fit (ARMS hand model); they are screened, not used as ground truth."]
-    (ROOT / "docs/reports/m5-bham-thumb.md").write_text("\n".join(L) + "\n")
+    name = "m5-bham-thumb.md" if o["participant"] == "B002" else f"bham/m6-bham-thumb-{o['participant']}.md"
+    (ROOT / "docs/reports" / name).parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/reports" / name).write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,998 @@
+{
+ "schema": "gesture-os/bham-thumb-study@1",
+ "milestone": "M5",
+ "participant": "B020",
+ "evidence_level": "R1",
+ "evidence_sources": {
+  "marker_positions": "observed (optical mocap, Filtered = gap-filled/filtered by the dataset authors)",
+  "segment_poses": "derived (rigid cluster fit)",
+  "functional_axes_centres": "fitted (this study)",
+  "ik_angles": "derived by OpenSim ARMS model (screened only)"
+ },
+ "hand_side": "LEFT hand (opposition moved the distal thumb dorsally in the right-hand construction); converted to the canonical right hand by the explicit reflection diag(-1,1,1) \u2014 all directions below are canonical right-hand palm-frame directions",
+ "hand_decision": {
+  "opp_dz_m": -0.035947492498171425,
+  "index_flex_dz_m": -0.017932333347189935,
+  "side": "left",
+  "decided_by": "opposition",
+  "agree": true,
+  "ambiguous": false,
+  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+ },
+ "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x \u00d7 y; directions below in this frame",
+ "quality": {
+  "Static_Calibration": {
+   "n_frames": 309,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.5008012947675953,
+    "rigid_fit_rms_mm_p95": 0.692084277664331
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.3948595193136839,
+    "rigid_fit_rms_mm_p95": 0.5332488847518984
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.21767210905009812,
+    "rigid_fit_rms_mm_p95": 0.48266686221883565
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.25441953998070527,
+    "rigid_fit_rms_mm_p95": 0.3888069347771556
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5233124925450466,
+   "filtered_frame_rotation_deg": 179.99620820254952,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48"
+    ]
+   }
+  },
+  "RoM_Th_FE": {
+   "n_frames": 1576,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.7029240442512716,
+    "rigid_fit_rms_mm_p95": 1.0786587315032907
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.0227336677045964,
+    "rigid_fit_rms_mm_p95": 2.7696959050539096
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.6360019505364674,
+    "rigid_fit_rms_mm_p95": 2.080325286817309
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.5670397233112507,
+    "rigid_fit_rms_mm_p95": 1.2836422824712654
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5865717008251532,
+   "filtered_frame_rotation_deg": 179.9988938318723,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48"
+    ]
+   }
+  },
+  "RoM_Th_ABAD_Palmar": {
+   "n_frames": 1632,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.5452531046510394,
+    "rigid_fit_rms_mm_p95": 1.8463079435687662
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 2.0365720067736675,
+    "rigid_fit_rms_mm_p95": 2.8978039879135005
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.8943134745726863,
+    "rigid_fit_rms_mm_p95": 1.4433942873618741
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.4740423981766422,
+    "rigid_fit_rms_mm_p95": 0.8155193516750441
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5707802275317848,
+   "filtered_frame_rotation_deg": 179.9988786470495,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48",
+     "*49"
+    ]
+   }
+  },
+  "RoM_Th_ABAD_Radial": {
+   "n_frames": 1654,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.100138917286737,
+    "rigid_fit_rms_mm_p95": 1.3499862351212855
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.7098957852953511,
+    "rigid_fit_rms_mm_p95": 2.068707821699681
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.7519226143125868,
+    "rigid_fit_rms_mm_p95": 1.1822364003065826
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.44842548447929653,
+    "rigid_fit_rms_mm_p95": 0.740410587737261
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5341432324124863,
+   "filtered_frame_rotation_deg": 179.9992723323726,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": []
+   }
+  },
+  "RoM_Th_Opp_Tip": {
+   "n_frames": 1539,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.9239381552566934,
+    "rigid_fit_rms_mm_p95": 2.532494231864459
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.1952537524856761,
+    "rigid_fit_rms_mm_p95": 2.9693106706465975
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.7713738160944528,
+    "rigid_fit_rms_mm_p95": 1.8887164378283743
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.42823288468348586,
+    "rigid_fit_rms_mm_p95": 0.9003370496469568
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5853953085202571,
+   "filtered_frame_rotation_deg": 179.99516583447001,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48"
+    ]
+   }
+  },
+  "RoM_Th_Opp_Base": {
+   "n_frames": 1563,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.9204870011385664,
+    "rigid_fit_rms_mm_p95": 2.567445607123211
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.2565377673904254,
+    "rigid_fit_rms_mm_p95": 3.1673264730820825
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.5485054434898624,
+    "rigid_fit_rms_mm_p95": 1.8811357474298935
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.46884086583855233,
+    "rigid_fit_rms_mm_p95": 1.1259470477429814
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5924128535136213,
+   "filtered_frame_rotation_deg": 179.99665160555713,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48",
+     "*49"
+    ]
+   }
+  },
+  "RoM_Ind_ABAD": {
+   "n_frames": 1696,
+   "palm": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.071803120487226,
+    "rigid_fit_rms_mm_p95": 1.489767023658857
+   },
+   "MC": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 1.2616354960983232,
+    "rigid_fit_rms_mm_p95": 1.630661990266988
+   },
+   "Prox": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.415096079436646,
+    "rigid_fit_rms_mm_p95": 0.7639150516327504
+   },
+   "Dist": {
+    "valid_frac": 1.0,
+    "rigid_fit_rms_mm_p50": 0.3723651677426501,
+    "rigid_fit_rms_mm_p95": 0.599078292724401
+   },
+   "missing_marker_fraction_filtered": {},
+   "filtered_vs_original_after_rigid_alignment_rms_mm": 0.5296886070024355,
+   "filtered_frame_rotation_deg": 179.99804403308536,
+   "gap_filled_samples_hand": 0,
+   "markers_absent_in_both": [],
+   "missing_in_original_hand_frac": 0.0,
+   "marker_list_differences": {
+    "absent_in_original_present_in_filtered": [],
+    "unlabelled_points_in_original": [
+     "*48"
+    ]
+   }
+  }
+ },
+ "centres": {
+  "CMC": {
+   "rms_m": 0.0016258051367041835,
+   "singular_values": [
+    126.15357358298257,
+    125.75095332488367,
+    125.70512423032022,
+    11.234845002925448,
+    10.709702978278163,
+    3.643607037400833
+   ],
+   "condition": 34.623265431217916,
+   "n": 7964,
+   "c_parent_palm_mm": [
+    16.020946133616132,
+    27.811668636209298,
+    -20.610839021202125
+   ]
+  },
+  "MCP": {
+   "rms_m": 0.0014713388269726106,
+   "singular_values": [
+    125.97652424705221,
+    123.84558731195186,
+    123.64363449749203,
+    25.30319442779096,
+    24.295483188397494,
+    7.610212784926727
+   ],
+   "condition": 16.553613914261287,
+   "n": 7964,
+   "c_parent_palm_mm": [
+    44.87585919319052,
+    68.11954564600092,
+    -46.70639385679427
+   ]
+  },
+  "IP": {
+   "rms_m": 0.0009824202055323881,
+   "singular_values": [
+    126.13294689884547,
+    124.91024266224541,
+    124.85359699980054,
+    18.42767799293755,
+    18.03971391289152,
+    4.298802927911477
+   ],
+   "condition": 29.34141178696128,
+   "n": 7964,
+   "c_parent_palm_mm": [
+    67.27657007556563,
+    101.49290253862048,
+    -50.54220856952049
+   ]
+  }
+ },
+ "segment_lengths_mm": {
+  "metacarpal_cmc_to_mcp": 56.020611732553235,
+  "proximal_mcp_to_ip": 40.37680364798932
+ },
+ "functional_axes": {
+  "MCP": {
+   "pooled_axis_palm": [
+    -0.0729747782049706,
+    0.455374736123058,
+    0.887304080598523
+   ],
+   "explained": 0.9404274852472285,
+   "off_axis_rms_deg": 6.261233238471708,
+   "range_deg": 79.84222931772122,
+   "inclination_to_prox_bone_deg": 14.572738281056473,
+   "inclination_to_bone_deg": 14.572738281056473,
+   "per_task": {
+    "RoM_Th_FE": {
+     "axis_palm": [
+      0.001467764335022273,
+      0.31169710404446493,
+      0.9501803833999893
+     ],
+     "angle_to_pooled_deg": 9.959315611614644,
+     "explained": 0.9890355720682898,
+     "range_deg": 72.36830062370163,
+     "off_axis_rms_deg": 2.8078878935324254
+    },
+    "RoM_Th_ABAD_Palmar": {
+     "axis_palm": [
+      -0.25966348332231354,
+      0.4532645423675268,
+      0.8527169108568677
+     ],
+     "angle_to_pooled_deg": 10.895578845798722,
+     "explained": 0.8936665669879406,
+     "range_deg": 48.380153203182196,
+     "off_axis_rms_deg": 3.999361359876962
+    },
+    "RoM_Th_ABAD_Radial": {
+     "axis_palm": [
+      0.07533559725166844,
+      0.2411207503329868,
+      0.9675667065094746
+     ],
+     "angle_to_pooled_deg": 15.670999959253061,
+     "explained": 0.9896737952980013,
+     "range_deg": 46.3849359867725,
+     "off_axis_rms_deg": 1.8099175211184746
+    },
+    "RoM_Th_Opp_Tip": {
+     "axis_palm": [
+      -0.24990886023868664,
+      0.6589987354767314,
+      0.7094125937804245
+     ],
+     "angle_to_pooled_deg": 18.595562865118172,
+     "explained": 0.9776310980610844,
+     "range_deg": 51.25438326180622,
+     "off_axis_rms_deg": 2.777227085989714
+    },
+    "RoM_Th_Opp_Base": {
+     "axis_palm": [
+      -0.09807788150417691,
+      0.48495953211714116,
+      0.8690195517756639
+     ],
+     "angle_to_pooled_deg": 2.457736552531673,
+     "explained": 0.9914145526859772,
+     "range_deg": 76.61642929111171,
+     "off_axis_rms_deg": 2.661603988743032
+    }
+   },
+   "per_trial_angle_to_pooled_deg": {
+    "n": 16,
+    "median": 11.187172923130827,
+    "max": 19.994618661209387
+   }
+  },
+  "IP": {
+   "pooled_axis_palm": [
+    -0.13230336945262075,
+    0.4579731380028953,
+    0.8790656535772882
+   ],
+   "explained": 0.970039474210778,
+   "off_axis_rms_deg": 3.5252765141938935,
+   "range_deg": 67.6834921464138,
+   "inclination_to_prox_bone_deg": null,
+   "inclination_to_bone_deg": 12.804450444805724,
+   "per_task": {
+    "RoM_Th_FE": {
+     "axis_palm": [
+      -0.19170572042177975,
+      0.46694988521825215,
+      0.863253567297713
+     ],
+     "angle_to_pooled_deg": 3.5599473539068027,
+     "explained": 0.9947748538927,
+     "range_deg": 67.73370356947673,
+     "off_axis_rms_deg": 1.8895453623080216
+    },
+    "RoM_Th_ABAD_Palmar": {
+     "axis_palm": [
+      -0.0263032223533251,
+      0.5903532552071838,
+      0.8067162912450161
+     ],
+     "angle_to_pooled_deg": 10.57905718620604,
+     "explained": 0.9482011217483514,
+     "range_deg": 41.942762702986265,
+     "off_axis_rms_deg": 2.1353646302009466
+    },
+    "RoM_Th_ABAD_Radial": {
+     "axis_palm": [
+      -0.28755851943792765,
+      0.46518999698279473,
+      0.8372027022208028
+     ],
+     "angle_to_pooled_deg": 9.232425797703977,
+     "explained": 0.9159854731769966,
+     "range_deg": 25.950791603103674,
+     "off_axis_rms_deg": 2.3083789299636375
+    },
+    "RoM_Th_Opp_Tip": {
+     "axis_palm": [
+      0.15697419233346707,
+      0.5614056448909178,
+      0.812516341266973
+     ],
+     "angle_to_pooled_deg": 18.085246409951637,
+     "explained": 0.9560922434148202,
+     "range_deg": 33.21094076392395,
+     "off_axis_rms_deg": 2.1084715069148685
+    },
+    "RoM_Th_Opp_Base": {
+     "axis_palm": [
+      -0.0157206727082664,
+      0.48907252571949805,
+      0.8721014419412172
+     ],
+     "angle_to_pooled_deg": 6.929003191530603,
+     "explained": 0.9884398651926106,
+     "range_deg": 51.594983031291534,
+     "off_axis_rms_deg": 1.8747474361633611
+    }
+   },
+   "per_trial_angle_to_pooled_deg": {
+    "n": 16,
+    "median": 6.78722308621359,
+    "max": 22.66967659917206
+   }
+  }
+ },
+ "mcp_ip_axis_angle_deg": 3.435636842894902,
+ "cmc": {
+  "pooled": {
+   "variance_fraction_by_component": [
+    0.8958408944841975,
+    0.09728977557879337,
+    0.0068693299370092544
+   ],
+   "twist_range_deg": 21.702042697340413,
+   "flex_range_deg": 20.92915867909009,
+   "coupling_slope": 0.7405871357471927,
+   "coupling_r2": 0.7341864246059604,
+   "n": 7964
+  },
+  "per_task": {
+   "RoM_Th_FE": {
+    "variance_fraction_by_component": [
+     0.9276356465214146,
+     0.06229984210594942,
+     0.01006451137263599
+    ],
+    "twist_range_deg": 13.890469249783715,
+    "flex_range_deg": 14.52853215053086,
+    "coupling_slope": 0.9334270153354943,
+    "coupling_r2": 0.8563418348444306,
+    "n": 1576
+   },
+   "RoM_Th_ABAD_Palmar": {
+    "variance_fraction_by_component": [
+     0.8941730111739254,
+     0.07697000276257601,
+     0.028856986063498482
+    ],
+    "twist_range_deg": 7.662019335963009,
+    "flex_range_deg": 10.217876529273248,
+    "coupling_slope": 0.07790054405343402,
+    "coupling_r2": 0.02359074115552573,
+    "n": 1632
+   },
+   "RoM_Th_ABAD_Radial": {
+    "variance_fraction_by_component": [
+     0.9654367941673743,
+     0.0241583755876388,
+     0.010404830244986908
+    ],
+    "twist_range_deg": 12.883978438482838,
+    "flex_range_deg": 9.887276250973418,
+    "coupling_slope": 1.1309971296453176,
+    "coupling_r2": 0.9312041703561502,
+    "n": 1654
+   },
+   "RoM_Th_Opp_Tip": {
+    "variance_fraction_by_component": [
+     0.9712429901069535,
+     0.025498296263745987,
+     0.0032587136293004493
+    ],
+    "twist_range_deg": 14.739230035502732,
+    "flex_range_deg": 15.760061615833594,
+    "coupling_slope": 0.6554498339470737,
+    "coupling_r2": 0.8970155286423614,
+    "n": 1539
+   },
+   "RoM_Th_Opp_Base": {
+    "variance_fraction_by_component": [
+     0.9799408164608231,
+     0.01693023258547192,
+     0.0031289509537050396
+    ],
+    "twist_range_deg": 16.479434380390035,
+    "flex_range_deg": 17.967627900458382,
+    "coupling_slope": 0.7362421023901453,
+    "coupling_r2": 0.9342405259461904,
+    "n": 1563
+   }
+  },
+  "swing_twist_note": "descriptive only: the two-axis CMC gimbal alone produces apparent axial twist (the same metric gives 0.95 for Bc with k = 0 and 2.19 for Ec with k = 1 on model-sampled motion); k is estimated by the model fits below",
+  "models": {
+   "K0": {
+    "n_params": 4,
+    "k": 0.0,
+    "k_std_naive": null,
+    "train_rms_deg": 3.2743111776235962,
+    "test_trials": {
+     "rms_deg": 3.2266264152541524,
+     "p95_deg": 5.747770891123961
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 1.8351953962997731,
+     "p95_deg": 3.880274377735009
+    },
+    "jac_rank": 4,
+    "jac_condition": 81.66083090431005,
+    "flexion_axis_palm": [
+     -2.915689610731451e-17,
+     9.503592173441532e-19,
+     1.0
+    ]
+   },
+   "K": {
+    "n_params": 5,
+    "k": 1.193261389560783,
+    "k_std_naive": 0.018735307001070668,
+    "train_rms_deg": 1.510444890324345,
+    "test_trials": {
+     "rms_deg": 1.5062257662268872,
+     "p95_deg": 2.6069890691264805
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 0.7982622856528118,
+     "p95_deg": 1.523261921163453
+    },
+    "jac_rank": 5,
+    "jac_condition": 1210.0414014608732,
+    "flexion_axis_palm": [
+     -2.915689610731451e-17,
+     9.503592173441532e-19,
+     1.0
+    ]
+   },
+   "Free": {
+    "n_params": 6,
+    "k": 0.0,
+    "k_std_naive": null,
+    "train_rms_deg": 0.8848851142426567,
+    "test_trials": {
+     "rms_deg": 0.776173922295228,
+     "p95_deg": 1.4295901384498637
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 1.073516142759415,
+     "p95_deg": 1.9398984987314343
+    },
+    "jac_rank": 6,
+    "jac_condition": 107.24082539444973,
+    "flexion_axis_palm": [
+     0.8823021383518683,
+     0.46360166512912077,
+     -0.08134145775204364
+    ]
+   },
+   "FreeK": {
+    "n_params": 7,
+    "k": 0.4911536297544434,
+    "k_std_naive": 0.028708926769212547,
+    "train_rms_deg": 0.8373401772458942,
+    "test_trials": {
+     "rms_deg": 0.838157556409838,
+     "p95_deg": 1.515462698910789
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 1.433321815954579,
+     "p95_deg": 2.568848736367763
+    },
+    "jac_rank": 7,
+    "jac_condition": 161.93135491444346,
+    "flexion_axis_palm": [
+     -0.7734417440746866,
+     -0.5149757919195692,
+     0.36957787035957623
+    ]
+   }
+  },
+  "n_frames": {
+   "train": 267,
+   "test": 172,
+   "heldout_task": 157
+  }
+ },
+ "models": {
+  "C": {
+   "n_axis_params": 1,
+   "n_params_total": 7,
+   "dof_per_frame": [
+    1,
+    1
+   ],
+   "train": {
+    "rms_deg": 7.941307292942529,
+    "mcp_rms_deg": 9.679502782971197,
+    "ip_rms_deg": 5.695256703287153,
+    "p95_deg": 14.495311844334422
+   },
+   "test_heldout_trials": {
+    "rms_deg": 8.224347330445228,
+    "mcp_rms_deg": 9.987791254216605,
+    "ip_rms_deg": 5.960184886880387,
+    "p95_deg": 15.086735625353072
+   },
+   "test_heldout_task_Opp_Base": {
+    "rms_deg": 6.993603445424548,
+    "mcp_rms_deg": 7.8168718523613085,
+    "ip_rms_deg": 6.059496080324642,
+    "p95_deg": 11.314719929386175
+   },
+   "jac_rank": 5,
+   "jac_condition": 5463256.631277351,
+   "mcp_axis_palm": [
+    0.22239741029352508,
+    -0.25735992406665026,
+    -0.9403750642053101
+   ],
+   "ip_axis_palm": [
+    0.22239741029352508,
+    -0.25735992406665026,
+    -0.9403750642053101
+   ],
+   "mcp_ip_axis_angle_deg": 0.0,
+   "mcp_incl_to_bone_deg": 0.0,
+   "ip_incl_to_bone_deg": 0.0,
+   "abd_axis_palm": null
+  },
+  "Beff": {
+   "n_axis_params": 4,
+   "n_params_total": 10,
+   "dof_per_frame": [
+    1,
+    1
+   ],
+   "train": {
+    "rms_deg": 6.24845820152577,
+    "mcp_rms_deg": 7.94839009882953,
+    "ip_rms_deg": 3.8612892444438853,
+    "p95_deg": 14.223386303595106
+   },
+   "test_heldout_trials": {
+    "rms_deg": 6.639804183300518,
+    "mcp_rms_deg": 8.36988420647449,
+    "ip_rms_deg": 4.256646280272657,
+    "p95_deg": 14.222527485862448
+   },
+   "test_heldout_task_Opp_Base": {
+    "rms_deg": 4.040574433745675,
+    "mcp_rms_deg": 4.377802538604111,
+    "ip_rms_deg": 3.672509828750601,
+    "p95_deg": 6.589426769429718
+   },
+   "jac_rank": 9,
+   "jac_condition": 3880331.083391655,
+   "mcp_axis_palm": [
+    -0.022658202801061025,
+    0.39783552960680846,
+    0.9171769170821384
+   ],
+   "ip_axis_palm": [
+    -0.18353910145528185,
+    0.43541744124116455,
+    0.8813200611015187
+   ],
+   "mcp_ip_axis_angle_deg": 9.697911143432115,
+   "mcp_incl_to_bone_deg": 13.245695589885045,
+   "ip_incl_to_bone_deg": 10.040343145687544,
+   "abd_axis_palm": null
+  },
+  "Eeff": {
+   "n_axis_params": 6,
+   "n_params_total": 12,
+   "dof_per_frame": [
+    2,
+    1
+   ],
+   "train": {
+    "rms_deg": 2.920239298870353,
+    "mcp_rms_deg": 1.4649361343541314,
+    "ip_rms_deg": 3.8612895834937313,
+    "p95_deg": 6.903965746239509
+   },
+   "test_heldout_trials": {
+    "rms_deg": 3.182290602161107,
+    "mcp_rms_deg": 1.4610757635017013,
+    "ip_rms_deg": 4.25666589791984,
+    "p95_deg": 7.350316449084694
+   },
+   "test_heldout_task_Opp_Base": {
+    "rms_deg": 3.1399119239996933,
+    "mcp_rms_deg": 2.495540532689829,
+    "ip_rms_deg": 3.672924070907684,
+    "p95_deg": 5.6347182252649874
+   },
+   "jac_rank": 11,
+   "jac_condition": 1463579.20574217,
+   "mcp_axis_palm": [
+    -0.08379660916449529,
+    -0.33141642673099314,
+    -0.9397559685287413
+   ],
+   "ip_axis_palm": [
+    0.18353958290534753,
+    -0.43542630766774665,
+    -0.881315580310347
+   ],
+   "mcp_ip_axis_angle_deg": 16.833762785795336,
+   "mcp_incl_to_bone_deg": 13.364428245321506,
+   "ip_incl_to_bone_deg": 10.04077879697887,
+   "abd_axis_palm": [
+    -0.7120337632610608,
+    0.022689613492273216,
+    -0.7017785273260096
+   ]
+  }
+ },
+ "beff_leave_one_trial_out": {
+  "n_folds": 6,
+  "mcp_axis_spread_deg_max": 0.5461698892598964,
+  "ip_axis_spread_deg_max": 0.26135276543355757
+ },
+ "ip_centre_landmark_residual_mm": {
+  "C": {
+   "train": 5.573636625697302,
+   "test_trials": 5.730929993313214
+  },
+  "Beff": {
+   "train": 3.5815760215810215,
+   "test_trials": 3.559867153333995
+  },
+  "Eeff": {
+   "train": 0.38094996456665553,
+   "test_trials": 0.4855113748683767
+  }
+ },
+ "missing_marker_sensitivity": {
+  "scenario": "30 % of frames lose one random marker per thumb cluster; 10 % lose two Prox markers (pose then invalid)",
+  "prox_valid_frac": 0.6173857868020305,
+  "mcp_axis_change_deg": 0.3826040657222888,
+  "ip_axis_change_deg": 0.036929432236613956,
+  "rigid_rms_mm_p50_with_dropout": 0.7271666684193768
+ },
+ "ik_artefact_screen": {
+  "RoM_Th_FE": {
+   "cmc_flexion": {
+    "min": -23.44985093331631,
+    "max": 9.375925732175643,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -31.981209437800054,
+    "max": -2.2821679971824227,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": -16.89387649723962,
+    "max": 76.50170780026953,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -12.31233198206612,
+    "max": 20.88982320928413,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  },
+  "RoM_Th_ABAD_Palmar": {
+   "cmc_flexion": {
+    "min": -9.644758424328376,
+    "max": 15.426023912872129,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -31.732068926835257,
+    "max": -3.713667321200009,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": 3.457298886589404,
+    "max": 55.33927779292586,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -10.313085733592118,
+    "max": 14.167030697288784,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  },
+  "RoM_Th_ABAD_Radial": {
+   "cmc_flexion": {
+    "min": -26.07172137165953,
+    "max": -8.322270259947725,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -27.63664435752084,
+    "max": -12.675689902607015,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": -9.96620205599714,
+    "max": 36.41086565555973,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -19.203522766074727,
+    "max": -7.406421788612042,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  },
+  "RoM_Th_Opp_Tip": {
+   "cmc_flexion": {
+    "min": -17.21616273668729,
+    "max": 16.693326112882417,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -15.58035615936946,
+    "max": 6.918570671661463,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": -3.941966535425744,
+    "max": 44.49151773688644,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -6.234691496806898,
+    "max": 15.384271218650817,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  },
+  "RoM_Th_Opp_Base": {
+   "cmc_flexion": {
+    "min": -25.133425512914737,
+    "max": 21.05347783363124,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -15.070027278409318,
+    "max": 4.6974377716659,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": -10.27571591444618,
+    "max": 79.82886720705525,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -13.980408831142014,
+    "max": 11.78452701126254,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  },
+  "RoM_Ind_ABAD": {
+   "cmc_flexion": {
+    "min": -15.04707097594791,
+    "max": -7.736940034687914,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "cmc_abduction": {
+    "min": -12.25383632389868,
+    "max": -4.037522260901958,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "mp_flexion": {
+    "min": 4.765389979409453,
+    "max": 16.56261440325037,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   },
+   "ip_flexion": {
+    "min": -11.944823653285296,
+    "max": -5.647841708009994,
+    "frac_abs_beyond": 0.0,
+    "n_jumps": 0,
+    "flagged": false
+   }
+  }
+ },
+ "ik_vs_marker": {
+  "task": "RoM_Th_FE",
+  "pearson_r_marker_mcp_angle_vs_ik_mp_flexion": 0.981855552801228,
+  "marker_mcp_range_deg": 72.23123131311199,
+  "ik_mp_range_deg": 93.39558429750915
+ },
+ "runtime_s": 409.5,
+ "pseudo_trial_tasks": [],
+ "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
+}

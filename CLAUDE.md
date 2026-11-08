@@ -28,12 +28,13 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `spec/contact_surfaces.json`, `gesture_os/contact.py` | Contact patches and contact-location evaluation (inferred, never measured). |
 | `gesture_os/fitting.py`, `gesture_os/reference_schema.py` | IK/parameter fitting to external observations; reference-session schema (R0/R1/R2). |
 | `docs/pilot-protocol.md`, `docs/reference-datasets.md` | Reference-data collection plan and dataset licence comparison. |
-| `gesture_os/opposition_contact.py`, `web/src/core/oppositionContact.ts` | ACTIVE opposition geometry `contact-v1` (capsules + patches, revision 6: normal-opposition@1); `sphere-v0` = legacy (`geometry="sphere-v0"`). |
+| `gesture_os/opposition_contact.py`, `web/src/core/oppositionContact.ts` | ACTIVE opposition geometry `contact-v1` (capsules + patches, revision 7: purely geometric pass/fail, normal compatibility = diagnostic); `sphere-v0` = legacy (`geometry="sphere-v0"`). |
 | `gesture_os/effective_axes.py`, `docs/effective-axis-spec.md` | Effective (observable) thumb hinge axes; exact legacy α/β/γ mapping; gauges. Fitter variants `Bc_eff`/`Ec_eff`. |
 | `gesture_os/datasets/`, `spec/datasets.json`, `docs/dataset-registry.md` | External dataset adapters (RGB-HJK R1, BHaM) and the dataset/licence/lineage registry. Raw data never committed. |
-| `python/tools/import_rgbhjk.py` (M5, adapter@2), `import_rgbhjk_m4.py` (historical, PRE_SEMANTIC_AUDIT), `m4_contact_migration.py`, `m4_axis_identifiability.py` | RGB-HJK import/semantics/evaluation, contact migration (pinned to revision 5), axis identifiability. |
+| `python/tools/import_rgbhjk.py` (adapter@3), `import_rgbhjk_m4.py` (historical, PRE_SEMANTIC_AUDIT), `m4_contact_migration.py`, `m4_axis_identifiability.py` | RGB-HJK import/semantics/evaluation, contact migration (pinned to revision 5), axis identifiability. |
 | `gesture_os/datasets/bham_thumb.py`, `python/tools/m5_bham_thumb.py` | Marker-cluster functional thumb axes/centres, CMC coupling, rotation-space model comparison (BHaM). |
 | `gesture_os/capture.py`, `python/tools/process_capture.py` | Phase-A single-camera MediaPipe capture → reference session (R1). |
+| `python/tools/m6_splay_calibration.py`, `m6_bham_bootstrap.py` | Neutral-splay calibration study (S0–S3); trial-level bootstrap for BHaM thumb axes and CMC k. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -89,8 +90,11 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Synthetic data must be labelled `provenance.kind = "synthetic"`; never present synthetic errors as sensing accuracy.
 - Evidence levels: R0 synthetic (software correctness only), R1 real video/estimators (qualitative), R2 calibrated measurements
   (quantitative). Model-inferred contact is never R2 evidence. Fit models to observations, never to the opposition score.
-- Opposition pass/fail uses `contact-v1` only (revision 6: angular check `contact-v1/normal-opposition@1`). Historical tools pin
-  `geometry="sphere-v0"` or the revision-5 metric; never change historical values.
+- Opposition pass/fail uses `contact-v1` only (revision 7: purely geometric; `normal_compatibility` is an applicability-flagged
+  diagnostic, never proof of contact). Historical tools pin `geometry="sphere-v0"` or the revision-5/6 metric; never change
+  historical values.
+- New experimental thumb variants use the effective-axis representation; participant fits (e.g. BHaM B002) are never global defaults.
+- Credentials only via environment secrets / the secure credential form — never from chat text or images.
 - RGB-HJK values are 3D INCLUDED angles (publication §2.5): compare only in that measurement space; never equate an MCP or CMC
   included angle with a single joint DOF; keep original values and IDs verbatim.
 - Never fit or report independent β and γ (or α without an anchoring pose): fit effective axes, report rank/condition/std.
