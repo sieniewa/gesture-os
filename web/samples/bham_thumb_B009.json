@@ -1,6 +1,6 @@
 {
  "schema": "gesture-os/bham-thumb-study@1",
- "milestone": "M5",
+ "milestone": "M7 (rerun after the chirality audit; structure from M5/M6)",
  "participant": "B009",
  "evidence_level": "R1",
  "evidence_sources": {
@@ -9,7 +9,48 @@
   "functional_axes_centres": "fitted (this study)",
   "ik_angles": "derived by OpenSim ARMS model (screened only)"
  },
- "hand_side": "right hand (opposition moves the distal thumb toward +z = palmar)",
+ "hand_side": "recorded side left (high confidence, m7_bham_handside.json); LEFT hand mirrored to right-hand chirality by the dataset authors in the Filtered export (det -1); no further reflection \u2014 all directions below are canonical right-hand palm-frame directions",
+ "hand_decision": {
+  "participant": "B009",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Left",
+  "E2a_torso_label_side": "left",
+  "E2b_static_chirality_original": "left",
+  "E2b_detail": {
+   "thumb_palmar_m": -0.019363423025031343,
+   "fingers_palmar_m": -0.044149609637699136
+  },
+  "E2c_lab_frame_right_handed": true,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.4537075395313226,
+   "elbow_to_Left_m": 0.2804664718174882,
+   "body_triple_product_m3": -0.016150102445199557
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": -0.07512054494003759,
+   "index_flexion_2Dist_m": -0.05416825104501451
+  },
+  "recorded_side": "left",
+  "conflicts": [],
+  "confidence": "high",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "reflection",
+   "swap_torso_labels": true,
+   "det": -1.0,
+   "rms_m": 0.0005111598034909045,
+   "source_mirrored": true
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "left hand mirrored by the dataset authors in the Filtered export (det -1, torso labels swapped); analysed without a further reflection",
+  "m6_detected_side": "right",
+  "m6_reflected": false,
+  "m6_error": false,
+  "m6_static_frame_cue_filtered_m": 0.027531771531105007,
+  "own_frame_cue_filtered_m": 0.07517741424204759
+ },
  "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x \u00d7 y; directions below in this frame",
  "quality": {
   "Static_Calibration": {
@@ -969,7 +1010,7 @@
   "marker_mcp_range_deg": 77.87070276790428,
   "ik_mp_range_deg": 40.94225797407917
  },
- "runtime_s": 659.6,
+ "runtime_s": 809.9,
  "pseudo_trial_tasks": [],
- "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
+ "disclaimer": "One participant (B009), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
 }

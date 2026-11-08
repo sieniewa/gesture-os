@@ -85,9 +85,9 @@ Train: first 60 % of trials of RoM_Th_FE and RoM_Th_Opp_Tip (25 Hz). Test: remai
 
 | model | axis params / total | DOF per frame (MCP, IP) | train RMS (°) | held-out trials RMS (°) MCP / IP | held-out task RMS (°) | Jacobian rank / condition | MCP–IP axis angle (°) | MCP / IP inclination (°) | IP-centre residual train / test (mm) |
 |---|---|---|---:|---|---:|---|---:|---|---|
-| C | 1 / 7 | (1, 1) | 8.41 | 8.15 / 8.82 | 8.64 | 5 / 1762325 | 0.0 | 0.0 / 0.0 | 3.34 / 3.14 |
-| Beff | 4 / 10 | (1, 1) | 5.27 | 4.47 / 6.50 | 6.49 | 9 / 1216895 | 15.0 | 18.4 / 9.1 | 1.73 / 1.58 |
-| Eeff | 6 / 12 | (2, 1) | 4.63 | 2.51 / 6.50 | 5.67 | 12 / 979294 | 33.4 | 27.9 / 9.1 | 0.76 / 1.01 |
+| C | 1 / 7 | [1, 1] | 8.41 | 8.15 / 8.82 | 8.64 | 5 / 1762325 | 0.0 | 0.0 / 0.0 | 3.34 / 3.14 |
+| Beff | 4 / 10 | [1, 1] | 5.27 | 4.47 / 6.50 | 6.49 | 9 / 1216895 | 15.0 | 18.4 / 9.1 | 1.73 / 1.58 |
+| Eeff | 6 / 12 | [2, 1] | 4.63 | 2.51 / 6.50 | 5.67 | 12 / 979294 | 33.4 | 27.9 / 9.1 | 0.76 / 1.01 |
 
 Beff axis stability (leave-one-trial-out over RoM_Th_FE, 6 folds): MCP axis spread max 1.1°, IP 0.6°.
 
@@ -95,7 +95,7 @@ C = canonical/legacy structure (MCP ∥ IP, both ⟂ proximal bone axis); Beff =
 
 Jacobian rank deficiency of C (5/7) and Beff (8/10) is expected: the offset rotation about each 1-DOF hinge axis is a zero-angle gauge (absorbed by the per-frame angle), which also explains the large condition numbers; axis directions are judged by the leave-one-trial-out spread instead.
 
-**Failure cases / limits.** (1) The IP axis is task-dependent (44° from the pooled axis in RoM_Th_Opp_Tip, 89° in ABAD_Palmar where the IP barely moves): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx cannot be excluded. (2) The held-out IP error does not improve from Beff to Eeff (6.50°): the extra MCP DOF helps MCP only. (3) One participant, left hand reflected; trials of the same session are not independent sessions. (4) Joint centres along a near-hinge axis are weakly determined (condition 15–39 here because the motion is not pure hinge).
+**Failure cases / limits.** (1) The IP axis is task-dependent (89° from the pooled axis in RoM_Th_ABAD_Palmar; RoM_Th_Opp_Tip moves the IP least, range 41°): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx cannot be excluded. (2) Held-out IP error Beff 6.50° vs Eeff 6.50°: the extra MCP DOF of Eeff can only help the MCP. (3) One participant per report; recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection; trials of one session are not independent sessions. (4) Joint centres along a near-hinge axis are weakly determined (SCoRE condition 15–39).
 
 ## 7. OpenSim IK screening and comparison
 

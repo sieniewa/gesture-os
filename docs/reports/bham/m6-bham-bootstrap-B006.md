@@ -14,7 +14,7 @@ Resampling unit: trial (frames within a trial are never treated as independent).
 Axis-direction deviation (95th percentile of bootstrap axes from the point estimate): MCP 2.7°, IP 0.7°.
 
 k convention: (for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)
-per radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted
+per radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted
 with the CmcModels "K" structure (abduction axis in the palm plane, moving with flexion).
 
 **Scope of these intervals.** Trials are resampled; the functional metacarpal axis, the SCoRE centres and the palm frame are held at their point estimates, and each k refit uses one start from the point solution. The intervals therefore express trial-to-trial repeatability within one participant and one session. They are not between-person variability, and they are not measurement accuracy. The narrow k interval means only that B002's trials agree with each other under this model structure.

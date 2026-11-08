@@ -297,7 +297,7 @@ def main():
            "beff_leave_one_trial_out": stability, "ip_centre_landmark_residual_mm": lm_res, "missing_marker_sensitivity": dropout,
            "ik_artefact_screen": ik_screen, "ik_vs_marker": ik_vs_marker, "runtime_s": round(time.time() - t0, 1),
            "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
-           "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
+           "disclaimer": f"One participant ({pid}), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
                          "R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."}
     if a.dump:
         Path(a.dump).mkdir(parents=True, exist_ok=True)
@@ -306,6 +306,21 @@ def main():
     (ROOT / f"web/samples/bham_thumb_{pid}.json").write_text(json.dumps(out, indent=1, default=float))
     report(out)
     print(f"done in {out['runtime_s']} s")
+
+
+def failure_text(o):
+    """Participant-specific limits (values from this participant's results; M7 replaced the B002-specific M5 wording)."""
+    ipt = o["functional_axes"]["IP"]["per_task"]
+    worst = max(ipt.items(), key=lambda kv: kv[1]["angle_to_pooled_deg"])
+    least = min(ipt.items(), key=lambda kv: kv[1]["range_deg"])
+    m = o["models"]
+    ipB, ipE = m["Beff"]["test_heldout_trials"]["ip_rms_deg"], m["Eeff"]["test_heldout_trials"]["ip_rms_deg"]
+    cmin = min(v["condition"] for v in o["centres"].values()); cmax = max(v["condition"] for v in o["centres"].values())
+    return (f"(1) The IP axis is task-dependent ({worst[1]['angle_to_pooled_deg']:.0f}° from the pooled axis in {worst[0]}; {least[0]} moves the IP least, "
+            f"range {least[1]['range_deg']:.0f}°): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx "
+            f"cannot be excluded. (2) Held-out IP error Beff {ipB:.2f}° vs Eeff {ipE:.2f}°: the extra MCP DOF of Eeff can only help the MCP. "
+            f"(3) One participant per report; {o['hand_side'].split(' — ')[0]}; trials of one session are not independent sessions. "
+            f"(4) Joint centres along a near-hinge axis are weakly determined (SCoRE condition {cmin:.0f}–{cmax:.0f}).")
 
 
 def report(o):
@@ -379,11 +394,7 @@ def report(o):
           "Jacobian rank deficiency of C (5/7) and Beff (8/10) is expected: the offset rotation about each 1-DOF hinge axis is a zero-angle "
           "gauge (absorbed by the per-frame angle), which also explains the large condition numbers; axis directions are judged by the "
           "leave-one-trial-out spread instead.", "",
-          "**Failure cases / limits.** (1) The IP axis is task-dependent (44° from the pooled axis in RoM_Th_Opp_Tip, 89° in ABAD_Palmar "
-          "where the IP barely moves): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal "
-          "phalanx cannot be excluded. (2) The held-out IP error does not improve from Beff to Eeff (6.50°): the extra MCP DOF helps MCP "
-          "only. (3) One participant, left hand reflected; trials of the same session are not independent sessions. "
-          "(4) Joint centres along a near-hinge axis are weakly determined (condition 15–39 here because the motion is not pure hinge).", "",
+          "**Failure cases / limits.** " + failure_text(o), "",
           "## 7. OpenSim IK screening and comparison", ""]
     for t, v in o["ik_artefact_screen"].items():
         fl = [f"{c} {x['min']:.0f}…{x['max']:.0f}° (jumps {x['n_jumps']})" for c, x in v.items() if x["flagged"]]

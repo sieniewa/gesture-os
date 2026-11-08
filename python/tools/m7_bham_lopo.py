@@ -98,39 +98,50 @@ class CmcFixedK(T.CmcModels):
         return {"rms_deg": float(np.degrees(np.sqrt(np.mean(e ** 2))))}
 
 
+_CTX = None
+
+
+def one(p):
+    Z, AX, pids, no_cmc = _CTX
+    t0 = time.time()
+    z = Z[p]; others = [q for q in pids if q != p]
+    th = np.array([AX[q]["theta"] for q in others])
+    mu, sd = np.median(th, axis=0), np.std(th, axis=0, ddof=1)
+    k_pop = float(np.median([AX[q]["k"] for q in others]))
+    n_trials = 0.6 * 2 * 6                                    # ~60 % of 6 trials of two tasks (study split)
+    scale = math.sqrt(n_trials / len(z["Rm_tr"]))
+    res = {"participant": p, "population_theta_deg": np.degrees(mu).tolist(), "population_sd_deg": np.degrees(sd).tolist(), "k_pop": k_pop, "hinge": {}, "cmc": {}}
+    models = {"C": T.HingeModels("C", z["F"]), "Beff-pop": FixedAxes(z["F"], mu), "Beff-map": MapAxes(z["F"], mu, sd, scale),
+              "Beff": T.HingeModels("Beff", z["F"]), "Eeff": T.HingeModels("Eeff", z["F"])}
+    n_fit = {"C": 7, "Beff-pop": 6, "Beff-map": 10, "Beff": 10, "Eeff": 12}
+    for name, M in models.items():
+        f = M.fit(z["Rm_tr"], z["Ri_tr"], starts=4) if name in ("C", "Beff", "Eeff") else M.fit(z["Rm_tr"], z["Ri_tr"])
+        ev = lambda Rm, Ri: (FixedAxes.evaluate(M, f["params"], Rm, Ri) if isinstance(M, FixedAxes) else T.HingeModels.evaluate(M, f["params"], Rm, Ri))
+        res["hinge"][name] = {"n_params_fitted_on_participant": n_fit[name], "train": ev(z["Rm_tr"], z["Ri_tr"]),
+                              "heldout_trials": ev(z["Rm_te"], z["Ri_te"]), "heldout_task": ev(z["Rm_ho"], z["Ri_ho"])}
+    if not no_cmc:
+        for name, M in (("K0", T.CmcModels("K0", z["P"], z["mc_axis"])), ("K-pop", CmcFixedK(z["P"], z["mc_axis"], k_pop)), ("K", T.CmcModels("K", z["P"], z["mc_axis"]))):
+            f = M.fit(z["Rc_tr"], starts=2)
+            res["cmc"][name] = {"n_params_fitted_on_participant": {"K0": 4, "K-pop": 4, "K": 5}[name],
+                                "heldout_trials": M.evaluate(f["params"], z["Rc_te"])["rms_deg"], "heldout_task": M.evaluate(f["params"], z["Rc_ho"])["rms_deg"],
+                                **({"k": float(f["params"][-1])} if name == "K" else {})}
+    print(p, {k: round(v["heldout_task"]["rms_deg"], 2) for k, v in res["hinge"].items()}, {k: round(v["heldout_task"], 2) for k, v in res["cmc"].items()}, f"{time.time() - t0:.0f}s", flush=True)
+    return res
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--dump", required=True); ap.add_argument("--participants"); ap.add_argument("--no-cmc", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--dump", required=True); ap.add_argument("--participants"); ap.add_argument("--no-cmc", action="store_true"); ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     hs = json.loads((ROOT / "web/samples/m7_bham_handside.json").read_text())["participants"]
     pids = a.participants.split(",") if a.participants else sorted(p.stem for p in Path(a.dump).glob("B0*.npz"))
     pids = [p for p in pids if hs.get(p, {}).get("confidence") in ("high", "medium")]
     Z = {p: dict(np.load(Path(a.dump) / f"{p}.npz")) for p in pids}
     AX = {p: participant_axes(p, Z[p]["F"], Z[p]["P"]) for p in pids}
-    rows, t0 = [], time.time()
-    for p in pids:
-        z = Z[p]; others = [q for q in pids if q != p]
-        th = np.array([AX[q]["theta"] for q in others])
-        mu, sd = np.median(th, axis=0), np.std(th, axis=0, ddof=1)
-        k_pop = float(np.median([AX[q]["k"] for q in others]))
-        n_trials = 0.6 * 2 * 6                                    # ~60 % of 6 trials of two tasks (study split)
-        scale = math.sqrt(n_trials / len(z["Rm_tr"]))
-        res = {"participant": p, "population_theta_deg": np.degrees(mu).tolist(), "population_sd_deg": np.degrees(sd).tolist(), "k_pop": k_pop, "hinge": {}, "cmc": {}}
-        models = {"C": T.HingeModels("C", z["F"]), "Beff-pop": FixedAxes(z["F"], mu), "Beff-map": MapAxes(z["F"], mu, sd, scale),
-                  "Beff": T.HingeModels("Beff", z["F"]), "Eeff": T.HingeModels("Eeff", z["F"])}
-        n_fit = {"C": 7, "Beff-pop": 6, "Beff-map": 10, "Beff": 10, "Eeff": 12}
-        for name, M in models.items():
-            f = M.fit(z["Rm_tr"], z["Ri_tr"], starts=4) if name in ("C", "Beff", "Eeff") else M.fit(z["Rm_tr"], z["Ri_tr"])
-            ev = lambda Rm, Ri: (FixedAxes.evaluate(M, f["params"], Rm, Ri) if isinstance(M, FixedAxes) else T.HingeModels.evaluate(M, f["params"], Rm, Ri))
-            res["hinge"][name] = {"n_params_fitted_on_participant": n_fit[name], "train": ev(z["Rm_tr"], z["Ri_tr"]),
-                                  "heldout_trials": ev(z["Rm_te"], z["Ri_te"]), "heldout_task": ev(z["Rm_ho"], z["Ri_ho"])}
-        if not a.no_cmc:
-            for name, M in (("K0", T.CmcModels("K0", z["P"], z["mc_axis"])), ("K-pop", CmcFixedK(z["P"], z["mc_axis"], k_pop)), ("K", T.CmcModels("K", z["P"], z["mc_axis"]))):
-                f = M.fit(z["Rc_tr"], starts=2)
-                res["cmc"][name] = {"n_params_fitted_on_participant": {"K0": 4, "K-pop": 4, "K": 5}[name],
-                                    "heldout_trials": M.evaluate(f["params"], z["Rc_te"])["rms_deg"], "heldout_task": M.evaluate(f["params"], z["Rc_ho"])["rms_deg"],
-                                    **({"k": float(f["params"][-1])} if name == "K" else {})}
-        rows.append(res)
-        print(p, {k: round(v["heldout_task"]["rms_deg"], 2) for k, v in res["hinge"].items()}, {k: round(v["heldout_task"], 2) for k, v in res["cmc"].items()}, f"{time.time() - t0:.0f}s", flush=True)
+    global _CTX
+    _CTX = (Z, AX, pids, a.no_cmc)
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool(a.jobs) as pool:
+        rows = pool.map(one, pids)
     summ = summary(rows)
     out = {"schema": "gesture-os/bham-lopo@1", "milestone": "M7", "evidence_level": "R1", "participants": pids, "rows": rows, "summary": summ,
            "design": __doc__.split("For every held-out participant", 1)[1].strip()}
