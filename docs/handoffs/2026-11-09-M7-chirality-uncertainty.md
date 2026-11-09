@@ -15,7 +15,7 @@ sensing models. Evidence level of every BHaM result: **R1**. **Phase-A: PENDING*
 | 7 | Phase-A recordings | **PENDING**; workflow `tools/phase_a.py`, `docs/phase-a-workflow.md` |
 | 8 | Legacy numerical compatibility | fixtures fresh; legacy v0.2 fixtures fresh; canonical spec untouched; M6 outputs archived, not overwritten |
 | 9 | Python/browser parity and tests | Python **428 passed**; browser **276 passed**; typecheck and build OK |
-| 10 | GitHub Actions + clean checkout | see the chat reply (run number, clean-clone result) |
+| 10 | GitHub Actions + clean checkout | runs #56 (push) and #57 (pull_request) success; fresh clone of the branch: Python 428 passed, fixtures fresh, browser 276 passed |
 | 11 | Roadmap and promotion recommendation | below; `ROADMAP.md` |
 
 ## 1. Chirality (P0)
