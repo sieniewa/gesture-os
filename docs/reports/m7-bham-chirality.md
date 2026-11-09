@@ -5,7 +5,7 @@
 ## What changed
 
 - Canonicalisation changed for **12 / 28** participants (M6 reflected them; M7 does not).
-- Signed k flipped sign for 12 / 12 of them; largest change of |k| among them: 0.001. Largest k change where the canonicalisation was unchanged: 7.971 (refit noise).
+- Signed k flipped sign for 12 / 12 of them; largest change of |k| among them: 0.001. Largest k change where the canonicalisation was unchanged: 7.97 (the k-solver correction below, not chirality).
 - Reflection-invariant quantities, largest absolute change over all participants: mcp_incl 0.000°, ip_incl 0.000°, mcp_ip 0.000°.
 - Held-out-task RMS, largest absolute change: hinge C 0.000°, Beff 0.000°, Eeff 0.061°; CMC K0 0.001°, K 0.928°, Free 0.182°, FreeK 0.150°.
 - Why only the sign: every model family here is closed under reflection; a wrong reflection maps the data to a mirror-image hand that the same structures fit equally well, flipping only axial (pseudo-vector) quantities such as the sense of coupled axial rotation. Polar palm-frame coordinates change only in their palmar (z) component; angles between lines are unchanged.

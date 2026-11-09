@@ -64,3 +64,23 @@ def test_population_prior_is_experimental_and_canonical_unchanged():
 
 def test_splay_decision_s0_unchanged():
     assert load("m7_splay_feasibility.json")["decision"] == "S0 unchanged (M7 directive)"
+
+
+def test_population_signed_k_and_lopo():
+    pop = load("m7_bham_population.json")
+    sk = pop["signed_k"]
+    assert sk["n_participants"] == 28 and sk["n_negative"] == 28 and sk["median"] < 0
+    imp = pop["chirality_impact"]
+    assert imp["n_canonicalisation_changed"] == 12 and imp["k_sign_flipped_where_changed"] == 12
+    assert max(imp["max_abs_change_invariants_deg"].values()) < 1e-6        # reflection-invariant quantities unchanged
+    lo = load("m7_bham_lopo.json")
+    assert len(lo["participants"]) == 28
+    assert lo["summary"]["paired"]["K0 - K-pop (heldout_task)"]["ci95"][0] > 0   # population signed k generalises
+
+
+def test_kfit_never_worse_than_default_solver():
+    """Robust fit is never materially worse (0.01°; max_nfev-limited runs differ by ~1e-5°). FreeK can be flat in k (B012: k -0.72 vs -1.19
+    within 0.003°), one more reason k is reported as structure-dependent."""
+    for p, v in load("m7_bham_kfit.json")["participants"].items():
+        for m in ("K", "FreeK"):
+            assert v[m]["train_robust"] <= v[m]["train_default"] + 0.01, (p, m)

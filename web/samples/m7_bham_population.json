@@ -1851,6 +1851,313 @@
    "mcp_ip": 11.055225478575469
   }
  },
- "uncertainty_participants": [],
- "lopo_summary": null
+ "uncertainty_participants": [
+  "B002",
+  "B011",
+  "B024"
+ ],
+ "lopo_summary": {
+  "hinge": {
+   "C": {
+    "heldout_trials": {
+     "median": 8.526296827140488,
+     "mean": 9.002401930312868,
+     "mean_ci95": [
+      8.208133908592842,
+      9.837016680626162
+     ]
+    },
+    "heldout_task": {
+     "median": 8.281639440279676,
+     "mean": 8.598916723078188,
+     "mean_ci95": [
+      7.666325105737471,
+      9.56050083729835
+     ]
+    },
+    "n_params_fitted_on_participant": 7
+   },
+   "Beff-pop": {
+    "heldout_trials": {
+     "median": 8.13537563370982,
+     "mean": 8.662868612749092,
+     "mean_ci95": [
+      7.728063250563242,
+      9.712352461843851
+     ]
+    },
+    "heldout_task": {
+     "median": 7.641028427214853,
+     "mean": 8.191842037437981,
+     "mean_ci95": [
+      7.092386862640617,
+      9.420701296320637
+     ]
+    },
+    "n_params_fitted_on_participant": 6
+   },
+   "Beff-map": {
+    "heldout_trials": {
+     "median": 7.967400190819837,
+     "mean": 8.39004987743277,
+     "mean_ci95": [
+      7.543661465683576,
+      9.342612992034253
+     ]
+    },
+    "heldout_task": {
+     "median": 7.386830600250377,
+     "mean": 7.932360977594446,
+     "mean_ci95": [
+      6.916486006099937,
+      9.074449104851883
+     ]
+    },
+    "n_params_fitted_on_participant": 10
+   },
+   "Beff": {
+    "heldout_trials": {
+     "median": 5.586649955425546,
+     "mean": 6.208810677755184,
+     "mean_ci95": [
+      5.594340890945255,
+      6.898347631233479
+     ]
+    },
+    "heldout_task": {
+     "median": 5.187678997853293,
+     "mean": 5.668233788665067,
+     "mean_ci95": [
+      4.959294086087253,
+      6.483837109958297
+     ]
+    },
+    "n_params_fitted_on_participant": 10
+   },
+   "Eeff": {
+    "heldout_trials": {
+     "median": 4.113638394630119,
+     "mean": 4.445839603172981,
+     "mean_ci95": [
+      3.8269950017492813,
+      5.160618241746112
+     ]
+    },
+    "heldout_task": {
+     "median": 4.205110709936322,
+     "mean": 4.517506674696973,
+     "mean_ci95": [
+      3.8653469973459726,
+      5.2568368604552
+     ]
+    },
+    "n_params_fitted_on_participant": 12
+   }
+  },
+  "cmc": {
+   "K0": {
+    "heldout_trials": {
+     "median": 3.3352814442951892,
+     "mean": 3.6545111276400584,
+     "mean_ci95": [
+      3.2952441500266083,
+      4.026411274595772
+     ]
+    },
+    "heldout_task": {
+     "median": 3.3741849051722435,
+     "mean": 3.841927115770823,
+     "mean_ci95": [
+      3.26271000161693,
+      4.406363208264983
+     ]
+    },
+    "n_params_fitted_on_participant": 4
+   },
+   "K-pop": {
+    "heldout_trials": {
+     "median": 2.2602774832684256,
+     "mean": 2.435297496081591,
+     "mean_ci95": [
+      2.1146874338836033,
+      2.7949108967153933
+     ]
+    },
+    "heldout_task": {
+     "median": 1.9987028250952261,
+     "mean": 2.2104391220286446,
+     "mean_ci95": [
+      1.910089013607499,
+      2.5180260913606363
+     ]
+    },
+    "n_params_fitted_on_participant": 4
+   },
+   "K": {
+    "heldout_trials": {
+     "median": 2.096725056216264,
+     "mean": 2.1329366407734116,
+     "mean_ci95": [
+      1.8760900814576424,
+      2.4024991513335308
+     ]
+    },
+    "heldout_task": {
+     "median": 2.4512870175996007,
+     "mean": 2.4397819747899376,
+     "mean_ci95": [
+      2.0119245914519412,
+      2.9006520099741815
+     ]
+    },
+    "n_params_fitted_on_participant": 5
+   }
+  },
+  "paired": {
+   "C - Beff-pop (heldout_trials)": {
+    "mean_deg": 0.33953331756377503,
+    "ci95": [
+     -0.6780004524521918,
+     1.2674250020129523
+    ],
+    "n_participants": 28,
+    "wins_second": 18
+   },
+   "C - Beff-pop (heldout_task)": {
+    "mean_deg": 0.40707468564020827,
+    "ci95": [
+     -0.7772894281319681,
+     1.478555111667095
+    ],
+    "n_participants": 28,
+    "wins_second": 18
+   },
+   "Beff-pop - Beff (heldout_trials)": {
+    "mean_deg": 2.4540579349939087,
+    "ci95": [
+     1.6898503412124548,
+     3.379768787960515
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "Beff-pop - Beff (heldout_task)": {
+    "mean_deg": 2.523608248772914,
+    "ci95": [
+     1.648949983044962,
+     3.5218281432783334
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   },
+   "Beff-map - Beff (heldout_trials)": {
+    "mean_deg": 2.1812391996775844,
+    "ci95": [
+     1.4977720811899957,
+     3.002497212249919
+    ],
+    "n_participants": 28,
+    "wins_second": 27
+   },
+   "Beff-map - Beff (heldout_task)": {
+    "mean_deg": 2.2641271889293795,
+    "ci95": [
+     1.4645868222969751,
+     3.177280928259402
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   },
+   "Beff - Eeff (heldout_trials)": {
+    "mean_deg": 1.7629710745822025,
+    "ci95": [
+     1.4394244973827397,
+     2.089526280942385
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "Beff - Eeff (heldout_task)": {
+    "mean_deg": 1.1507271139680937,
+    "ci95": [
+     0.9065156459248745,
+     1.418296976354759
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "C - Beff (heldout_trials)": {
+    "mean_deg": 2.7935912525576834,
+    "ci95": [
+     2.0955681791601637,
+     3.5607275384506383
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "C - Beff (heldout_task)": {
+    "mean_deg": 2.9306829344131224,
+    "ci95": [
+     2.2171295206186077,
+     3.7149000516198405
+    ],
+    "n_participants": 28,
+    "wins_second": 27
+   },
+   "K0 - K-pop (heldout_trials)": {
+    "mean_deg": 1.2192136315584674,
+    "ci95": [
+     0.8694592859472609,
+     1.5771911218736876
+    ],
+    "n_participants": 28,
+    "wins_second": 24
+   },
+   "K0 - K-pop (heldout_task)": {
+    "mean_deg": 1.6314879937421785,
+    "ci95": [
+     1.1689569712005394,
+     2.1119432620696865
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "K-pop - K (heldout_trials)": {
+    "mean_deg": 0.3023608553081793,
+    "ci95": [
+     0.1654273075458876,
+     0.4678566599344669
+    ],
+    "n_participants": 28,
+    "wins_second": 22
+   },
+   "K-pop - K (heldout_task)": {
+    "mean_deg": -0.22934285276129368,
+    "ci95": [
+     -0.5357034359076135,
+     0.09040169775269946
+    ],
+    "n_participants": 28,
+    "wins_second": 11
+   },
+   "K0 - K (heldout_trials)": {
+    "mean_deg": 1.5215744868666465,
+    "ci95": [
+     1.1956786826552959,
+     1.858963140403627
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "K0 - K (heldout_task)": {
+    "mean_deg": 1.4021451409808847,
+    "ci95": [
+     0.957611327884227,
+     1.8620629375010962
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   }
+  }
+ }
 }

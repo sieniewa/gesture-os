@@ -261,11 +261,16 @@ def report_population(o, prior, unc, lopo):
     if "B002" in unc:
         u = unc["B002"]; sc = u["scenarios"]
         comb = sc["combined_trial_noise_sta1"]["k_K"]; m6 = u.get("m6_trial_bootstrap_fixed_geometry") or {}
-        L += ["", f"**B002 coupling interval re-evaluated.** M6 reported k CI {fmt_ci(m6.get('ci95'))} (trial bootstrap, centres/frames/axis fixed, one start). "
+        L += ["", f"**B002 coupling interval re-evaluated.** The M6 method (trial bootstrap, centres/frames/axis fixed, one start; M6 reported +1.51 … +1.53 before the sign correction) gives {fmt_ci(m6.get('ci95'))}. "
               f"With centres, palm frame and metacarpal axis recomputed per resample and 3 starts: {fmt_ci(sc['U6_trial_bootstrap_recomputed']['k_K']['ci95'])}; "
-              f"adding marker noise and the 1 mm/1° skin-sliding scenario: {fmt_ci(comb['ci95'])}. Structure (K vs FreeK) moves k by {u['structure_U9']['abs_difference']:.2f}, "
-              "larger than any of these intervals: the dominant uncertainty of k is the model structure, then the between-participant spread, "
-              "not trial noise. The narrow M6 interval measured only trial-to-trial repeatability under fixed geometry."]
+              f"adding marker noise and the 1 mm/1° skin-sliding scenario: {fmt_ci(comb['ci95'])} (sd {comb['sd']:.2f}). Structure (K vs FreeK) moves B002's k by "
+              f"{u['structure_U9']['abs_difference']:.2f} (population median {o['signed_k']['structure_K_vs_FreeK_median_abs_diff']:.2f}); the between-participant τ is "
+              f"{o['signed_k']['random_effects']['tau']:.2f}. The M6-method sd is ~{(m6.get('sd') or 0) and comb['sd'] / m6['sd']:.0f}× smaller than the combined sd: it measured "
+              "only trial-to-trial repeatability under fixed geometry, "
+              "not measurement accuracy. Other participants: B024 shows that k can be bimodal under trial resampling (B024 recomputed-bootstrap CI "
+              "spans both signs) — per-participant k is not always identifiable from the available trials, which is a further reason to use the population "
+              "value as a prior rather than a per-participant constant. Skin sliding of 3 mm/3° (assumed) would make the individual inclinations uncertain by "
+              "~10° while the MCP–IP separation stays within ~1.5–3°: separations are more robust than absolute inclinations."]
     L += ["", "## 2. Within- vs between-participant variation (one value per participant; trial-bootstrap variances)", "",
           "| quantity | median (participant-bootstrap 95 % CI) | random-effects μ (se) | between-participant τ | median within-participant sd | I² | n |", "|---|---|---|---:|---:|---:|---:|"]
     for k, lab in (("mcp_incl", "MCP inclination (°)"), ("ip_incl", "IP inclination (°)"), ("mcp_ip", "MCP–IP angle (°)"), ("k", "signed k")):
@@ -301,7 +306,15 @@ def report_population(o, prior, unc, lopo):
             L.append(f"| {k} | {v['mean_deg']:+.2f}° ({v['ci95'][0]:+.2f} … {v['ci95'][1]:+.2f}) | {v['wins_second']}/{v['n_participants']} |")
         L += ["", "Complexity: Beff-pop calibrates nothing about the axes on the new participant (6 offsets only), Beff-map regularises 4 axis parameters "
               "toward the population, Beff/Eeff fit them freely (Eeff adds a per-frame DOF). Frames are autocorrelated, so information criteria on frame "
-              "counts would over-reward parameters; the held-out errors above are the comparison criterion."]
+              "counts would over-reward parameters; the held-out errors above are the comparison criterion.", "",
+              "**Interpretation.** (1) Population-only axes (Beff-pop) are not reliably better than the legacy structure on a new participant; the gain of "
+              "effective axes comes from per-participant calibration (Beff vs C). A population prior is therefore a starting point for calibration, not a "
+              "replacement for it; Beff-map (prior-regularised, trial-weighted) stays close to the prior with this weighting and does not recover the "
+              "individual gain. (2) Eeff is lower than Beff on held-out data for every participant, but Eeff adds a per-frame DOF (MCP abduction): extra "
+              "per-frame freedom lowers rotation-space residuals whether or not the joint has that DOF, so this is not evidence of a generalisable structure; "
+              "Beff remains the primary comparator until an observation constrains MCP abduction independently. (3) CMC: a FIXED population signed k "
+              "(no parameter calibrated on the participant) beats no coupling on the held-out task for all participants and is indistinguishable from "
+              "an individually fitted k there — the signed coupling generalises across participants."]
     (ROOT / "docs/reports/m7-bham-population.md").write_text("\n".join(L) + "\n")
 
 

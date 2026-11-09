@@ -1,0 +1,4290 @@
+{
+ "schema": "gesture-os/bham-lopo@1",
+ "milestone": "M7",
+ "evidence_level": "R1",
+ "participants": [
+  "B002",
+  "B003",
+  "B004",
+  "B005",
+  "B006",
+  "B007",
+  "B008",
+  "B009",
+  "B010",
+  "B011",
+  "B012",
+  "B013",
+  "B014",
+  "B015",
+  "B016",
+  "B017",
+  "B019",
+  "B020",
+  "B021",
+  "B022",
+  "B023",
+  "B024",
+  "B025",
+  "B026",
+  "B027",
+  "B028",
+  "B029",
+  "B030"
+ ],
+ "rows": [
+  {
+   "participant": "B002",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.934955285634235,
+    8.953606459634138,
+    16.511652563322528,
+    8.805743237256632
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.40576054406792,
+      "mcp_rms_deg": 8.57115193329306,
+      "ip_rms_deg": 8.23704893665351,
+      "p95_deg": 14.48161466377315
+     },
+     "heldout_trials": {
+      "rms_deg": 8.494878960418836,
+      "mcp_rms_deg": 8.152234097123428,
+      "ip_rms_deg": 8.824228936855128,
+      "p95_deg": 13.683837627167634
+     },
+     "heldout_task": {
+      "rms_deg": 8.643332366124405,
+      "mcp_rms_deg": 7.879274901002342,
+      "ip_rms_deg": 9.345127918708336,
+      "p95_deg": 13.949144295101723
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 5.8751440268805535,
+      "mcp_rms_deg": 4.02896336804827,
+      "ip_rms_deg": 7.266504582817356,
+      "p95_deg": 11.41439235501595
+     },
+     "heldout_trials": {
+      "rms_deg": 6.35962365278971,
+      "mcp_rms_deg": 4.474391207022593,
+      "ip_rms_deg": 7.80188754961026,
+      "p95_deg": 11.719692765272367
+     },
+     "heldout_task": {
+      "rms_deg": 6.483761315482233,
+      "mcp_rms_deg": 5.18802307490367,
+      "ip_rms_deg": 7.5606043519387285,
+      "p95_deg": 11.609344918891626
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.726128385799795,
+      "mcp_rms_deg": 4.019783669335105,
+      "ip_rms_deg": 7.029824452507411,
+      "p95_deg": 10.949915842162632
+     },
+     "heldout_trials": {
+      "rms_deg": 6.195464465018013,
+      "mcp_rms_deg": 4.471411190311095,
+      "ip_rms_deg": 7.534855130774752,
+      "p95_deg": 11.004529292431084
+     },
+     "heldout_task": {
+      "rms_deg": 6.453733123072569,
+      "mcp_rms_deg": 5.188402129681118,
+      "ip_rms_deg": 7.5087832428702095,
+      "p95_deg": 11.45178718661918
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.272411607855209,
+      "mcp_rms_deg": 3.9388125696892033,
+      "ip_rms_deg": 6.331066566239137,
+      "p95_deg": 10.079077616950565
+     },
+     "heldout_trials": {
+      "rms_deg": 5.579110603955331,
+      "mcp_rms_deg": 4.473856244648633,
+      "ip_rms_deg": 6.499043049907582,
+      "p95_deg": 9.508642199034838
+     },
+     "heldout_task": {
+      "rms_deg": 6.489383263884418,
+      "mcp_rms_deg": 5.251804722163426,
+      "ip_rms_deg": 7.526136954070681,
+      "p95_deg": 10.917260303531677
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.626370653886771,
+      "mcp_rms_deg": 1.6505160343021483,
+      "ip_rms_deg": 6.331066867029673,
+      "p95_deg": 10.079351685232183
+     },
+     "heldout_trials": {
+      "rms_deg": 4.925099729620367,
+      "mcp_rms_deg": 2.5054759173165873,
+      "ip_rms_deg": 6.498907994514143,
+      "p95_deg": 9.507717757736469
+     },
+     "heldout_task": {
+      "rms_deg": 5.6666909867779784,
+      "mcp_rms_deg": 2.7551657599542376,
+      "ip_rms_deg": 7.525412620875838,
+      "p95_deg": 10.91639184811254
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.3981771261327123,
+     "heldout_task": 3.831257008006143
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.722262727597672,
+     "heldout_task": 3.2787449701137255
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.1418442960632875,
+     "heldout_task": 0.9268080028112836,
+     "k": -1.5224622548615376
+    }
+   }
+  },
+  {
+   "participant": "B003",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    21.33899996610295,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.254201104979437,
+    8.840206326707579,
+    16.31884223829646,
+    8.789122997070644
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 13.622019311907042,
+      "mcp_rms_deg": 15.127376323315717,
+      "ip_rms_deg": 11.928172778792396,
+      "p95_deg": 21.18494882853502
+     },
+     "heldout_trials": {
+      "rms_deg": 13.9109102931449,
+      "mcp_rms_deg": 15.482105084991394,
+      "ip_rms_deg": 12.138009412796364,
+      "p95_deg": 20.888243435406313
+     },
+     "heldout_task": {
+      "rms_deg": 13.508141409972165,
+      "mcp_rms_deg": 12.837515244151962,
+      "ip_rms_deg": 14.147012796338863,
+      "p95_deg": 18.496555399038417
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 12.678226957046247,
+      "mcp_rms_deg": 13.328474503989892,
+      "ip_rms_deg": 11.992774697510152,
+      "p95_deg": 17.786425948731686
+     },
+     "heldout_trials": {
+      "rms_deg": 12.08592307636497,
+      "mcp_rms_deg": 13.127379540478525,
+      "ip_rms_deg": 10.945820189270806,
+      "p95_deg": 17.18781560052092
+     },
+     "heldout_task": {
+      "rms_deg": 13.141273320393843,
+      "mcp_rms_deg": 14.862656320702003,
+      "ip_rms_deg": 11.157400058046083,
+      "p95_deg": 19.283757529945028
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 11.831997054639837,
+      "mcp_rms_deg": 12.552657219891522,
+      "ip_rms_deg": 11.064497517823245,
+      "p95_deg": 16.901196528090146
+     },
+     "heldout_trials": {
+      "rms_deg": 11.30560300602951,
+      "mcp_rms_deg": 12.360370552027744,
+      "ip_rms_deg": 10.141723644255567,
+      "p95_deg": 16.29212216868033
+     },
+     "heldout_task": {
+      "rms_deg": 12.55665528774895,
+      "mcp_rms_deg": 14.10807078363626,
+      "ip_rms_deg": 10.784318374130851,
+      "p95_deg": 18.5916424816563
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.483282698730269,
+      "mcp_rms_deg": 6.559013789822142,
+      "ip_rms_deg": 8.305322269674702,
+      "p95_deg": 13.550095120642085
+     },
+     "heldout_trials": {
+      "rms_deg": 7.488199697281282,
+      "mcp_rms_deg": 6.783032876484751,
+      "ip_rms_deg": 8.132449471669283,
+      "p95_deg": 13.414134504758
+     },
+     "heldout_task": {
+      "rms_deg": 8.833010438747312,
+      "mcp_rms_deg": 8.075021167129462,
+      "ip_rms_deg": 9.530906566137823,
+      "p95_deg": 12.307228860228472
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 6.024571692705255,
+      "mcp_rms_deg": 1.9006702968461846,
+      "ip_rms_deg": 8.305322425034296,
+      "p95_deg": 13.538122476465755
+     },
+     "heldout_trials": {
+      "rms_deg": 5.979153637544018,
+      "mcp_rms_deg": 2.315333778250109,
+      "ip_rms_deg": 8.132637083874197,
+      "p95_deg": 13.413741618027043
+     },
+     "heldout_task": {
+      "rms_deg": 7.043705239737792,
+      "mcp_rms_deg": 2.894164526169805,
+      "ip_rms_deg": 9.531598958416135,
+      "p95_deg": 12.067472064941871
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.2556297126994505,
+     "heldout_task": 2.7853300571015494
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.3018777341289,
+     "heldout_task": 2.071285749538056
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.630804177493882,
+     "heldout_task": 3.333526760846391,
+     "k": -0.5822653091561252
+    }
+   }
+  },
+  {
+   "participant": "B004",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.200567027836943,
+    8.948174472123819,
+    16.03090388237769,
+    8.756264966718113
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.423261823348147,
+      "mcp_rms_deg": 9.801592547256002,
+      "ip_rms_deg": 6.769893871171414,
+      "p95_deg": 14.586361515110507
+     },
+     "heldout_trials": {
+      "rms_deg": 8.162778916502823,
+      "mcp_rms_deg": 8.844448195869814,
+      "ip_rms_deg": 7.418736778588469,
+      "p95_deg": 13.698582868098885
+     },
+     "heldout_task": {
+      "rms_deg": 8.08907810936376,
+      "mcp_rms_deg": 8.131460750960143,
+      "ip_rms_deg": 8.04647223162863,
+      "p95_deg": 12.427574019046698
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 10.513909007681091,
+      "mcp_rms_deg": 10.218979483353051,
+      "ip_rms_deg": 10.80078809913446,
+      "p95_deg": 17.460125612677416
+     },
+     "heldout_trials": {
+      "rms_deg": 10.252001958956933,
+      "mcp_rms_deg": 10.717782392329704,
+      "ip_rms_deg": 9.7640272901903,
+      "p95_deg": 15.578443399866297
+     },
+     "heldout_task": {
+      "rms_deg": 10.20296883503923,
+      "mcp_rms_deg": 12.048575322584123,
+      "ip_rms_deg": 7.939331130112943,
+      "p95_deg": 15.004394652306331
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 10.066459718160992,
+      "mcp_rms_deg": 9.941843374191222,
+      "ip_rms_deg": 10.189552141177051,
+      "p95_deg": 16.358692521210106
+     },
+     "heldout_trials": {
+      "rms_deg": 9.910348055531154,
+      "mcp_rms_deg": 10.466353519584183,
+      "ip_rms_deg": 9.321236032127286,
+      "p95_deg": 15.026354149046185
+     },
+     "heldout_task": {
+      "rms_deg": 9.905998711572714,
+      "mcp_rms_deg": 11.760544848635352,
+      "ip_rms_deg": 7.612306208409977,
+      "p95_deg": 14.792009900941995
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.1801457297847895,
+      "mcp_rms_deg": 6.100543626828083,
+      "ip_rms_deg": 6.2587354904902,
+      "p95_deg": 11.095570107965559
+     },
+     "heldout_trials": {
+      "rms_deg": 6.77966961127285,
+      "mcp_rms_deg": 6.71985659549118,
+      "ip_rms_deg": 6.838959527008974,
+      "p95_deg": 11.370352278664456
+     },
+     "heldout_task": {
+      "rms_deg": 6.62645275481366,
+      "mcp_rms_deg": 6.622868481154797,
+      "ip_rms_deg": 6.630035090773008,
+      "p95_deg": 10.176204684707901
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.625715977121768,
+      "mcp_rms_deg": 1.9033459741147056,
+      "ip_rms_deg": 6.258735551596706,
+      "p95_deg": 10.056583406469464
+     },
+     "heldout_trials": {
+      "rms_deg": 5.050816620709373,
+      "mcp_rms_deg": 2.0615233292287836,
+      "ip_rms_deg": 6.838977894036036,
+      "p95_deg": 10.505563632989338
+     },
+     "heldout_task": {
+      "rms_deg": 5.024830474178133,
+      "mcp_rms_deg": 2.5570496186573344,
+      "ip_rms_deg": 6.630183997158968,
+      "p95_deg": 9.387901494507906
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.688744673208468,
+     "heldout_task": 4.331301281421953
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.9902530406568606,
+     "heldout_task": 2.0050122639246575
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.899570708996667,
+     "heldout_task": 2.0577222913797435,
+     "k": -0.9835272897177513
+    }
+   }
+  },
+  {
+   "participant": "B005",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.90654057551676,
+    8.953547016063478,
+    16.53647982153854,
+    8.630921718983554
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.69182127732376,
+      "mcp_rms_deg": 8.524614411244864,
+      "ip_rms_deg": 8.85587168908134,
+      "p95_deg": 13.784828061801882
+     },
+     "heldout_trials": {
+      "rms_deg": 8.322753871368073,
+      "mcp_rms_deg": 8.175954709427128,
+      "ip_rms_deg": 8.467008243538025,
+      "p95_deg": 13.161945355335853
+     },
+     "heldout_task": {
+      "rms_deg": 8.222742405841862,
+      "mcp_rms_deg": 6.534789701875351,
+      "ip_rms_deg": 9.618914122598447,
+      "p95_deg": 13.11797124662219
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 8.178762117791287,
+      "mcp_rms_deg": 5.843646094960973,
+      "ip_rms_deg": 9.981788410684882,
+      "p95_deg": 14.707113234330452
+     },
+     "heldout_trials": {
+      "rms_deg": 7.649072862264375,
+      "mcp_rms_deg": 5.579847711910688,
+      "ip_rms_deg": 9.267250445323235,
+      "p95_deg": 13.432528562733822
+     },
+     "heldout_task": {
+      "rms_deg": 5.552438159501862,
+      "mcp_rms_deg": 3.69341382993086,
+      "ip_rms_deg": 6.9294901191256715,
+      "p95_deg": 9.275411339771276
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 8.065695036589815,
+      "mcp_rms_deg": 5.828290028711559,
+      "ip_rms_deg": 9.80519801879394,
+      "p95_deg": 14.528098439107286
+     },
+     "heldout_trials": {
+      "rms_deg": 7.54707558107806,
+      "mcp_rms_deg": 5.570539891970136,
+      "ip_rms_deg": 9.104163056809716,
+      "p95_deg": 13.524066003852976
+     },
+     "heldout_task": {
+      "rms_deg": 5.638361906802113,
+      "mcp_rms_deg": 3.701883404595594,
+      "ip_rms_deg": 7.062457733886558,
+      "p95_deg": 9.577320043425518
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.272383075243331,
+      "mcp_rms_deg": 5.593939967002434,
+      "ip_rms_deg": 8.630350330765497,
+      "p95_deg": 13.674338691805822
+     },
+     "heldout_trials": {
+      "rms_deg": 7.041929344538052,
+      "mcp_rms_deg": 5.569860966167117,
+      "ip_rms_deg": 8.255554893797274,
+      "p95_deg": 13.4976877017315
+     },
+     "heldout_task": {
+      "rms_deg": 7.455808141998433,
+      "mcp_rms_deg": 4.294962543901477,
+      "ip_rms_deg": 9.629716862248006,
+      "p95_deg": 13.48084032419229
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 6.245451551818171,
+      "mcp_rms_deg": 1.878374376801318,
+      "ip_rms_deg": 8.630355721103983,
+      "p95_deg": 13.673060044176326
+     },
+     "heldout_trials": {
+      "rms_deg": 5.991715386711933,
+      "mcp_rms_deg": 1.9125980568251935,
+      "ip_rms_deg": 8.254894016506181,
+      "p95_deg": 13.49635134855339
+     },
+     "heldout_task": {
+      "rms_deg": 6.972692931280028,
+      "mcp_rms_deg": 2.140813306801066,
+      "ip_rms_deg": 9.625685004885025,
+      "p95_deg": 13.473790601626773
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.6818603206524947,
+     "heldout_task": 5.373116558706422
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.242015194752609,
+     "heldout_task": 2.444684003585785
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.2348375395706435,
+     "heldout_task": 2.655830998182283,
+     "k": -0.9681280139964431
+    }
+   }
+  },
+  {
+   "participant": "B006",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.935220394834708,
+    8.752690149025248,
+    15.74651455139909,
+    8.80649916687784
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 11.377171339300357,
+      "mcp_rms_deg": 14.091590202121214,
+      "ip_rms_deg": 7.765767247547169,
+      "p95_deg": 20.300562955348678
+     },
+     "heldout_trials": {
+      "rms_deg": 11.526508456816586,
+      "mcp_rms_deg": 14.86700323344886,
+      "ip_rms_deg": 6.685283035650006,
+      "p95_deg": 22.89662934388785
+     },
+     "heldout_task": {
+      "rms_deg": 10.014168520080773,
+      "mcp_rms_deg": 12.8651921914272,
+      "ip_rms_deg": 5.920639507248697,
+      "p95_deg": 19.181028615856448
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 11.744100129188707,
+      "mcp_rms_deg": 6.196806453152302,
+      "ip_rms_deg": 15.409327223178513,
+      "p95_deg": 21.110363303559602
+     },
+     "heldout_trials": {
+      "rms_deg": 10.848790642714674,
+      "mcp_rms_deg": 7.908153432042263,
+      "ip_rms_deg": 13.147380960259161,
+      "p95_deg": 18.34864820247819
+     },
+     "heldout_task": {
+      "rms_deg": 9.679961801569299,
+      "mcp_rms_deg": 8.741487181075955,
+      "ip_rms_deg": 10.535166008315496,
+      "p95_deg": 14.377794425165709
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 10.225088620136797,
+      "mcp_rms_deg": 6.137890286221127,
+      "ip_rms_deg": 13.093172931478998,
+      "p95_deg": 17.992311983774282
+     },
+     "heldout_trials": {
+      "rms_deg": 9.624122005841167,
+      "mcp_rms_deg": 7.857345058521194,
+      "ip_rms_deg": 11.113486284598771,
+      "p95_deg": 15.365758741691074
+     },
+     "heldout_task": {
+      "rms_deg": 8.941772944008648,
+      "mcp_rms_deg": 8.708435760216322,
+      "ip_rms_deg": 9.169174083558218,
+      "p95_deg": 13.053346495086561
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 4.1399917585713695,
+      "mcp_rms_deg": 4.897008825131666,
+      "ip_rms_deg": 3.2091070547210316,
+      "p95_deg": 7.66277165332267
+     },
+     "heldout_trials": {
+      "rms_deg": 5.132615899768289,
+      "mcp_rms_deg": 6.549825460277041,
+      "ip_rms_deg": 3.128462623880158,
+      "p95_deg": 10.399134541081374
+     },
+     "heldout_task": {
+      "rms_deg": 5.821249970869431,
+      "mcp_rms_deg": 7.5246558378249535,
+      "ip_rms_deg": 3.339679171564472,
+      "p95_deg": 11.359715602387132
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.6137183563483917,
+      "mcp_rms_deg": 1.834306195944536,
+      "ip_rms_deg": 3.2091070521477723,
+      "p95_deg": 5.021646739982656
+     },
+     "heldout_trials": {
+      "rms_deg": 2.5928354652792547,
+      "mcp_rms_deg": 1.9126309769581629,
+      "ip_rms_deg": 3.128487533297814,
+      "p95_deg": 4.969210220364914
+     },
+     "heldout_task": {
+      "rms_deg": 3.0123146851579814,
+      "mcp_rms_deg": 2.644799956631646,
+      "ip_rms_deg": 3.339627631074773,
+      "p95_deg": 5.159796694854153
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.4149331758909276,
+     "heldout_task": 4.884195119313836
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.893329516690326,
+     "heldout_task": 3.7940646523046198
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 3.286214786087514,
+     "heldout_task": 5.028774952285317,
+     "k": -0.16660364272953637
+    }
+   }
+  },
+  {
+   "participant": "B007",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.442358514781382,
+    21.33899996610295,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.932711554188252,
+    8.929830169404243,
+    16.43452337403779,
+    8.807593407237158
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.19754360094854,
+      "mcp_rms_deg": 8.657899872335484,
+      "ip_rms_deg": 7.709747854470853,
+      "p95_deg": 12.837319977546079
+     },
+     "heldout_trials": {
+      "rms_deg": 9.171353233877314,
+      "mcp_rms_deg": 9.907514071137264,
+      "ip_rms_deg": 8.37069920683576,
+      "p95_deg": 13.518641740543046
+     },
+     "heldout_task": {
+      "rms_deg": 8.644421769910192,
+      "mcp_rms_deg": 5.6540570468486715,
+      "ip_rms_deg": 10.838989546225024,
+      "p95_deg": 13.89572081166839
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.994278875046052,
+      "mcp_rms_deg": 6.870429039307051,
+      "ip_rms_deg": 7.115973494868943,
+      "p95_deg": 10.785194915000284
+     },
+     "heldout_trials": {
+      "rms_deg": 8.30145173864322,
+      "mcp_rms_deg": 8.274138479614553,
+      "ip_rms_deg": 8.328675426393254,
+      "p95_deg": 13.133874335149496
+     },
+     "heldout_task": {
+      "rms_deg": 6.151912387009809,
+      "mcp_rms_deg": 4.028216733503648,
+      "ip_rms_deg": 7.711389108507666,
+      "p95_deg": 10.395917458665277
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.942830883662931,
+      "mcp_rms_deg": 6.86465185532824,
+      "ip_rms_deg": 7.020139333619109,
+      "p95_deg": 10.796749009986549
+     },
+     "heldout_trials": {
+      "rms_deg": 8.220840697840975,
+      "mcp_rms_deg": 8.26950852731549,
+      "ip_rms_deg": 8.171883031175458,
+      "p95_deg": 12.83329631646497
+     },
+     "heldout_task": {
+      "rms_deg": 6.067416054723255,
+      "mcp_rms_deg": 4.005969051674736,
+      "ip_rms_deg": 7.588101680871917,
+      "p95_deg": 10.324769756489545
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.474866066124822,
+      "mcp_rms_deg": 6.747041628547128,
+      "ip_rms_deg": 6.190735853770662,
+      "p95_deg": 11.014634706642052
+     },
+     "heldout_trials": {
+      "rms_deg": 7.488943869179134,
+      "mcp_rms_deg": 8.09911826013479,
+      "ip_rms_deg": 6.824429936616147,
+      "p95_deg": 11.73783610968094
+     },
+     "heldout_task": {
+      "rms_deg": 5.251492236164264,
+      "mcp_rms_deg": 3.380042263977714,
+      "ip_rms_deg": 6.612991434041896,
+      "p95_deg": 8.87430610782462
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.464860788584989,
+      "mcp_rms_deg": 1.2428804362457941,
+      "ip_rms_deg": 6.190735977578515,
+      "p95_deg": 9.835669415129251
+     },
+     "heldout_trials": {
+      "rms_deg": 5.115760924211089,
+      "mcp_rms_deg": 2.4030932317709657,
+      "ip_rms_deg": 6.824013671351102,
+      "p95_deg": 10.126629459903377
+     },
+     "heldout_task": {
+      "rms_deg": 4.868582725704649,
+      "mcp_rms_deg": 1.9129511552479963,
+      "ip_rms_deg": 6.614137388329242,
+      "p95_deg": 8.874547369485482
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.3991156856553095,
+     "heldout_task": 6.304561800984859
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.0135866768097386,
+     "heldout_task": 1.992393386265795
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.3105604588472852,
+     "heldout_task": 2.825342147402137,
+     "k": -1.1925325495207135
+    }
+   }
+  },
+  {
+   "participant": "B008",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.884479898060246,
+    8.520097662660175,
+    16.346411576593063,
+    8.793628304093952
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 11.725772496828002,
+      "mcp_rms_deg": 15.115398935120583,
+      "ip_rms_deg": 6.819985067937583,
+      "p95_deg": 20.675898974752275
+     },
+     "heldout_trials": {
+      "rms_deg": 12.187616807599575,
+      "mcp_rms_deg": 15.862912593402712,
+      "ip_rms_deg": 6.741217319730393,
+      "p95_deg": 25.021427923752597
+     },
+     "heldout_task": {
+      "rms_deg": 12.508346140624473,
+      "mcp_rms_deg": 14.843933533130919,
+      "ip_rms_deg": 9.621594650126443,
+      "p95_deg": 22.984861123693758
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 8.528835400090012,
+      "mcp_rms_deg": 9.64807656874236,
+      "ip_rms_deg": 7.238555455844886,
+      "p95_deg": 14.05412219262986
+     },
+     "heldout_trials": {
+      "rms_deg": 8.330542730985847,
+      "mcp_rms_deg": 9.296679591090713,
+      "ip_rms_deg": 7.236548415243256,
+      "p95_deg": 13.720232212522967
+     },
+     "heldout_task": {
+      "rms_deg": 8.866143193190355,
+      "mcp_rms_deg": 9.265238553531958,
+      "ip_rms_deg": 8.448215479641627,
+      "p95_deg": 12.4644028735752
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 8.278028799496255,
+      "mcp_rms_deg": 9.542837013731543,
+      "ip_rms_deg": 6.7812818360494385,
+      "p95_deg": 13.838738562788953
+     },
+     "heldout_trials": {
+      "rms_deg": 8.055179444692158,
+      "mcp_rms_deg": 9.164530471490894,
+      "ip_rms_deg": 6.76632936011077,
+      "p95_deg": 13.327344456098626
+     },
+     "heldout_task": {
+      "rms_deg": 8.74338610797713,
+      "mcp_rms_deg": 9.167649027278147,
+      "ip_rms_deg": 8.297458199893569,
+      "p95_deg": 12.24983131092286
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.1391645585921175,
+      "mcp_rms_deg": 7.530800923525526,
+      "ip_rms_deg": 4.320384289062047,
+      "p95_deg": 12.06209266074748
+     },
+     "heldout_trials": {
+      "rms_deg": 5.664654088853808,
+      "mcp_rms_deg": 6.798425718783229,
+      "ip_rms_deg": 4.237690366098387,
+      "p95_deg": 11.664137879451063
+     },
+     "heldout_task": {
+      "rms_deg": 8.123081495345135,
+      "mcp_rms_deg": 8.364137699797642,
+      "ip_rms_deg": 7.874649611180225,
+      "p95_deg": 12.31501566344874
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.1942186535109047,
+      "mcp_rms_deg": 1.3192144023738013,
+      "ip_rms_deg": 4.320386437975609,
+      "p95_deg": 6.685366431580905
+     },
+     "heldout_trials": {
+      "rms_deg": 3.1555486595518394,
+      "mcp_rms_deg": 1.3981644644192337,
+      "ip_rms_deg": 4.237937094393226,
+      "p95_deg": 6.522198938407382
+     },
+     "heldout_task": {
+      "rms_deg": 5.640940213800125,
+      "mcp_rms_deg": 1.268762533332374,
+      "ip_rms_deg": 7.875954204116908,
+      "p95_deg": 10.800551588228107
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.8010348827442546,
+     "heldout_task": 3.1608433595395824
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.684049481612733,
+     "heldout_task": 2.635736083245567
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.6978896880478,
+     "heldout_task": 2.62487213470223,
+     "k": -1.0425330532607766
+    }
+   }
+  },
+  {
+   "participant": "B009",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.931106678058791,
+    8.953500615824597,
+    16.567016491652712,
+    8.771899613637334
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.7076153672509795,
+      "mcp_rms_deg": 7.996275717038061,
+      "ip_rms_deg": 5.103310933802724,
+      "p95_deg": 10.735444032424084
+     },
+     "heldout_trials": {
+      "rms_deg": 7.0514051765649315,
+      "mcp_rms_deg": 8.472744411744525,
+      "ip_rms_deg": 5.25901436216192,
+      "p95_deg": 11.307919127628875
+     },
+     "heldout_task": {
+      "rms_deg": 5.437260143628028,
+      "mcp_rms_deg": 6.651737673557575,
+      "ip_rms_deg": 3.857717156706362,
+      "p95_deg": 9.408282583428297
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 3.7203063005289154,
+      "mcp_rms_deg": 3.061616771501681,
+      "ip_rms_deg": 4.278768594346966,
+      "p95_deg": 6.521412405083969
+     },
+     "heldout_trials": {
+      "rms_deg": 4.03282343133081,
+      "mcp_rms_deg": 3.2206307729604204,
+      "ip_rms_deg": 4.706895694706011,
+      "p95_deg": 7.15415965759732
+     },
+     "heldout_task": {
+      "rms_deg": 3.5218699228042,
+      "mcp_rms_deg": 3.4395274366050823,
+      "ip_rms_deg": 3.602330706521347,
+      "p95_deg": 5.924899172254359
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 3.6884130889670916,
+      "mcp_rms_deg": 3.0303502106077542,
+      "ip_rms_deg": 4.245675426925269,
+      "p95_deg": 6.468573006591334
+     },
+     "heldout_trials": {
+      "rms_deg": 3.99274955607124,
+      "mcp_rms_deg": 3.1816424102644625,
+      "ip_rms_deg": 4.664895455229486,
+      "p95_deg": 7.014360159538237
+     },
+     "heldout_task": {
+      "rms_deg": 3.500087208777149,
+      "mcp_rms_deg": 3.4121291429123835,
+      "ip_rms_deg": 3.5858884045908113,
+      "p95_deg": 5.888493711382644
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 3.397024247983646,
+      "mcp_rms_deg": 2.776571197433114,
+      "ip_rms_deg": 3.9204846471275143,
+      "p95_deg": 5.776535357899889
+     },
+     "heldout_trials": {
+      "rms_deg": 3.555478847458185,
+      "mcp_rms_deg": 2.8186995172588634,
+      "ip_rms_deg": 4.163867517206787,
+      "p95_deg": 6.104911489427085
+     },
+     "heldout_task": {
+      "rms_deg": 3.281017930439086,
+      "mcp_rms_deg": 3.146993610998111,
+      "ip_rms_deg": 3.409778369932955,
+      "p95_deg": 5.489912627339188
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.875496550233963,
+      "mcp_rms_deg": 1.080167046181463,
+      "ip_rms_deg": 3.920484660492687,
+      "p95_deg": 5.705218594468599
+     },
+     "heldout_trials": {
+      "rms_deg": 3.0421513045772985,
+      "mcp_rms_deg": 1.0823797702030427,
+      "ip_rms_deg": 4.163871173912316,
+      "p95_deg": 6.079596254110353
+     },
+     "heldout_task": {
+      "rms_deg": 2.5700807574449036,
+      "mcp_rms_deg": 1.2589635914913317,
+      "ip_rms_deg": 3.409639405402921,
+      "p95_deg": 4.911217967232823
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.215382791888604,
+     "heldout_task": 2.9616350358716628
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.4156036155060912,
+     "heldout_task": 1.6261570217721162
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.2646678108188785,
+     "heldout_task": 1.2937938629041823,
+     "k": -1.1817589559737425
+    }
+   }
+  },
+  {
+   "participant": "B010",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.442358514781382,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.835925651911632,
+    8.901492258826199,
+    16.31923239030611,
+    8.613394366259959
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 7.465386817933045,
+      "mcp_rms_deg": 7.5477203623445615,
+      "ip_rms_deg": 7.382135058002278,
+      "p95_deg": 12.758474818013916
+     },
+     "heldout_trials": {
+      "rms_deg": 7.939363675256767,
+      "mcp_rms_deg": 7.533060179509317,
+      "ip_rms_deg": 8.325863046427338,
+      "p95_deg": 13.759769406743118
+     },
+     "heldout_task": {
+      "rms_deg": 7.692981447200797,
+      "mcp_rms_deg": 7.252013285893154,
+      "ip_rms_deg": 8.110008039156341,
+      "p95_deg": 12.97735806220077
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 9.757082180486869,
+      "mcp_rms_deg": 6.646701987464653,
+      "ip_rms_deg": 12.092256118830024,
+      "p95_deg": 18.7030984245489
+     },
+     "heldout_trials": {
+      "rms_deg": 10.191035986858545,
+      "mcp_rms_deg": 6.724022261452298,
+      "ip_rms_deg": 12.747625410184668,
+      "p95_deg": 18.922506120805803
+     },
+     "heldout_task": {
+      "rms_deg": 7.9828482425675045,
+      "mcp_rms_deg": 5.5435305873810385,
+      "ip_rms_deg": 9.834683561482647,
+      "p95_deg": 13.739748656360513
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 9.103464868335024,
+      "mcp_rms_deg": 6.615542441332852,
+      "ip_rms_deg": 11.04448927859246,
+      "p95_deg": 16.782226581694935
+     },
+     "heldout_trials": {
+      "rms_deg": 9.52235310879671,
+      "mcp_rms_deg": 6.6900680860136985,
+      "ip_rms_deg": 11.687318189461674,
+      "p95_deg": 16.783808637598337
+     },
+     "heldout_task": {
+      "rms_deg": 7.386665895185962,
+      "mcp_rms_deg": 5.513959296140873,
+      "ip_rms_deg": 8.872537347045009,
+      "p95_deg": 12.580956649331675
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.647442274220821,
+      "mcp_rms_deg": 5.99864689180825,
+      "ip_rms_deg": 7.238315622131671,
+      "p95_deg": 12.840023722732614
+     },
+     "heldout_trials": {
+      "rms_deg": 7.1093404560573825,
+      "mcp_rms_deg": 5.986039664724767,
+      "ip_rms_deg": 8.077918826814876,
+      "p95_deg": 13.127419410301588
+     },
+     "heldout_task": {
+      "rms_deg": 6.305028384840875,
+      "mcp_rms_deg": 5.102009503286956,
+      "ip_rms_deg": 7.312746740840124,
+      "p95_deg": 11.03423242302653
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 5.311071174371157,
+      "mcp_rms_deg": 2.005413692422848,
+      "ip_rms_deg": 7.238319553647476,
+      "p95_deg": 12.2789637375191
+     },
+     "heldout_trials": {
+      "rms_deg": 5.902490734906274,
+      "mcp_rms_deg": 2.1036754725142446,
+      "ip_rms_deg": 8.07795415050437,
+      "p95_deg": 13.129593033565483
+     },
+     "heldout_task": {
+      "rms_deg": 5.328852990661096,
+      "mcp_rms_deg": 1.813357204435877,
+      "ip_rms_deg": 7.314716948814623,
+      "p95_deg": 11.036225124813381
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 5.382327690500633,
+     "heldout_task": 4.9381397018061755
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.863305045456409,
+     "heldout_task": 3.482450563140347
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.6400120870280532,
+     "heldout_task": 3.172172775664065,
+     "k": -1.0792356462629156
+    }
+   }
+  },
+  {
+   "participant": "B011",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.442358514781382,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.89136549545988,
+    8.950428543651038,
+    16.490986862119744,
+    8.807030502193415
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 7.271001579291302,
+      "mcp_rms_deg": 7.500797707627724,
+      "ip_rms_deg": 7.033701847630441,
+      "p95_deg": 11.993365869487416
+     },
+     "heldout_trials": {
+      "rms_deg": 7.032540538389514,
+      "mcp_rms_deg": 7.531119935087581,
+      "ip_rms_deg": 6.49580521348279,
+      "p95_deg": 11.489321115609496
+     },
+     "heldout_task": {
+      "rms_deg": 7.092093708148098,
+      "mcp_rms_deg": 7.97548466015852,
+      "ip_rms_deg": 6.08171281514376,
+      "p95_deg": 10.99339190367308
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 5.9196801475693395,
+      "mcp_rms_deg": 4.953084588259561,
+      "ip_rms_deg": 6.749235450078676,
+      "p95_deg": 11.047662866629695
+     },
+     "heldout_trials": {
+      "rms_deg": 5.37276863688405,
+      "mcp_rms_deg": 4.565415453189441,
+      "ip_rms_deg": 6.073735867713448,
+      "p95_deg": 9.51484386026956
+     },
+     "heldout_task": {
+      "rms_deg": 3.654201425204777,
+      "mcp_rms_deg": 3.638456394660218,
+      "ip_rms_deg": 3.669878904826891,
+      "p95_deg": 5.487036514177931
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.862936417107584,
+      "mcp_rms_deg": 4.9170380469897035,
+      "ip_rms_deg": 6.676135387074495,
+      "p95_deg": 11.006401423993701
+     },
+     "heldout_trials": {
+      "rms_deg": 5.2991526452176165,
+      "mcp_rms_deg": 4.509048721838066,
+      "ip_rms_deg": 5.9858597660423225,
+      "p95_deg": 9.497239389418967
+     },
+     "heldout_task": {
+      "rms_deg": 3.5768661383652174,
+      "mcp_rms_deg": 3.5903841021235197,
+      "ip_rms_deg": 3.5632968923156114,
+      "p95_deg": 5.448025313287751
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.3985798804748715,
+      "mcp_rms_deg": 4.4897727720011975,
+      "ip_rms_deg": 6.175052219012632,
+      "p95_deg": 11.237582101098557
+     },
+     "heldout_trials": {
+      "rms_deg": 4.560539515050443,
+      "mcp_rms_deg": 3.700196609404658,
+      "ip_rms_deg": 5.282573841265576,
+      "p95_deg": 9.14018554341094
+     },
+     "heldout_task": {
+      "rms_deg": 3.309620079335612,
+      "mcp_rms_deg": 3.2537638186840607,
+      "ip_rms_deg": 3.364549175046405,
+      "p95_deg": 5.528365516211004
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.523589685588079,
+      "mcp_rms_deg": 1.6716630569919884,
+      "ip_rms_deg": 6.175052219293851,
+      "p95_deg": 11.237519157010613
+     },
+     "heldout_trials": {
+      "rms_deg": 3.9012835661180056,
+      "mcp_rms_deg": 1.591817583430814,
+      "ip_rms_deg": 5.282626591725496,
+      "p95_deg": 9.140177961114784
+     },
+     "heldout_task": {
+      "rms_deg": 2.9705260961102806,
+      "mcp_rms_deg": 2.5152258680105373,
+      "ip_rms_deg": 3.364771821124726,
+      "p95_deg": 5.0045306555819336
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.1844966112370794,
+     "heldout_task": 2.7057116828963768
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.218319242152928,
+     "heldout_task": 2.366114561648592
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.1648077430345247,
+     "heldout_task": 2.395348281011327,
+     "k": -1.236997827683211
+    }
+   }
+  },
+  {
+   "participant": "B012",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    21.33899996610295,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.795105795716996,
+    8.43145995293428,
+    16.55959807909164,
+    8.730798506202762
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 10.529059576304356,
+      "mcp_rms_deg": 9.311548740638214,
+      "ip_rms_deg": 11.619692387212831,
+      "p95_deg": 16.53370884499917
+     },
+     "heldout_trials": {
+      "rms_deg": 11.643957624524493,
+      "mcp_rms_deg": 10.262811471012844,
+      "ip_rms_deg": 12.877818100667959,
+      "p95_deg": 20.016853150924568
+     },
+     "heldout_task": {
+      "rms_deg": 12.996879838515417,
+      "mcp_rms_deg": 12.347193355120607,
+      "ip_rms_deg": 13.615600880052357,
+      "p95_deg": 18.85705482291302
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.959411742403045,
+      "mcp_rms_deg": 6.066281180382278,
+      "ip_rms_deg": 7.750293945466492,
+      "p95_deg": 11.008283252863427
+     },
+     "heldout_trials": {
+      "rms_deg": 7.356178058557118,
+      "mcp_rms_deg": 6.770734425848657,
+      "ip_rms_deg": 7.898345813714553,
+      "p95_deg": 11.466132208802478
+     },
+     "heldout_task": {
+      "rms_deg": 7.567866037745548,
+      "mcp_rms_deg": 7.719222734246577,
+      "ip_rms_deg": 7.413419798555574,
+      "p95_deg": 10.699080277069113
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.8210199671733385,
+      "mcp_rms_deg": 6.018722909011711,
+      "ip_rms_deg": 7.538408408257831,
+      "p95_deg": 10.981904931377075
+     },
+     "heldout_trials": {
+      "rms_deg": 7.217693503702726,
+      "mcp_rms_deg": 6.710056998469785,
+      "ip_rms_deg": 7.691900552143907,
+      "p95_deg": 11.427405196691
+     },
+     "heldout_task": {
+      "rms_deg": 7.386995305314794,
+      "mcp_rms_deg": 7.657963681205499,
+      "ip_rms_deg": 7.105701340390203,
+      "p95_deg": 10.542569610497628
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.050400198880411,
+      "mcp_rms_deg": 3.8473738958923875,
+      "ip_rms_deg": 6.017540896654413,
+      "p95_deg": 10.498361583802017
+     },
+     "heldout_trials": {
+      "rms_deg": 4.513228620510646,
+      "mcp_rms_deg": 2.9843811442628856,
+      "ip_rms_deg": 5.641979647939277,
+      "p95_deg": 9.363699841423848
+     },
+     "heldout_task": {
+      "rms_deg": 4.087555952679344,
+      "mcp_rms_deg": 3.9390332893056854,
+      "ip_rms_deg": 4.230868005304625,
+      "p95_deg": 6.239834683554531
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.4166723460023745,
+      "mcp_rms_deg": 1.6742685744196397,
+      "ip_rms_deg": 6.017542186357739,
+      "p95_deg": 10.498733453198486
+     },
+     "heldout_trials": {
+      "rms_deg": 4.141941538552826,
+      "mcp_rms_deg": 1.5770401899575694,
+      "ip_rms_deg": 5.641303365077728,
+      "p95_deg": 9.364212705719417
+     },
+     "heldout_task": {
+      "rms_deg": 3.2502720339170805,
+      "mcp_rms_deg": 1.8019467993055747,
+      "ip_rms_deg": 4.22865514335224,
+      "p95_deg": 5.977691576308021
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.2126115300019777,
+     "heldout_task": 3.8220190583516285
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.3371133512286557,
+     "heldout_task": 1.4800696012408499
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.1874980400646191,
+     "heldout_task": 1.0591549516189096,
+     "k": -1.1091796747774523
+    }
+   }
+  },
+  {
+   "participant": "B013",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    21.33899996610295,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.856170890489308,
+    8.800855201414533,
+    16.390565462100277,
+    8.461835614597431
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 7.114736226655312,
+      "mcp_rms_deg": 9.083120802444828,
+      "ip_rms_deg": 4.328493922596743,
+      "p95_deg": 12.647721790806779
+     },
+     "heldout_trials": {
+      "rms_deg": 8.580851658592062,
+      "mcp_rms_deg": 11.140195917692528,
+      "ip_rms_deg": 4.81228275239007,
+      "p95_deg": 14.102613805131545
+     },
+     "heldout_task": {
+      "rms_deg": 8.693513649628452,
+      "mcp_rms_deg": 10.92353128920149,
+      "ip_rms_deg": 5.6418811868372805,
+      "p95_deg": 16.977308652944597
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 4.890741252941282,
+      "mcp_rms_deg": 5.869442558317553,
+      "ip_rms_deg": 3.659008617242382,
+      "p95_deg": 9.279957574277093
+     },
+     "heldout_trials": {
+      "rms_deg": 6.0777083876695785,
+      "mcp_rms_deg": 7.539167675201648,
+      "ip_rms_deg": 4.127714774096301,
+      "p95_deg": 10.780082706991138
+     },
+     "heldout_task": {
+      "rms_deg": 5.160335132067057,
+      "mcp_rms_deg": 5.669815825126498,
+      "ip_rms_deg": 4.594704110128985,
+      "p95_deg": 8.262901988068522
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 4.86512374388707,
+      "mcp_rms_deg": 5.833792286666419,
+      "ip_rms_deg": 3.64770141907186,
+      "p95_deg": 9.209154036475528
+     },
+     "heldout_trials": {
+      "rms_deg": 6.053394692392785,
+      "mcp_rms_deg": 7.506840664129418,
+      "ip_rms_deg": 4.115157086570481,
+      "p95_deg": 10.682625640919314
+     },
+     "heldout_task": {
+      "rms_deg": 5.11656012622436,
+      "mcp_rms_deg": 5.60777408917895,
+      "ip_rms_deg": 4.572881456507621,
+      "p95_deg": 8.20456668581356
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 3.9125577417637527,
+      "mcp_rms_deg": 4.888793454678091,
+      "ip_rms_deg": 2.5915081946171044,
+      "p95_deg": 7.2603133290359185
+     },
+     "heldout_trials": {
+      "rms_deg": 5.124261767596871,
+      "mcp_rms_deg": 6.571932369196342,
+      "ip_rms_deg": 3.053820928021054,
+      "p95_deg": 9.3488094690447
+     },
+     "heldout_task": {
+      "rms_deg": 3.4194135208982828,
+      "mcp_rms_deg": 3.9673545218715853,
+      "ip_rms_deg": 2.7649368440507045,
+      "p95_deg": 6.163545917568484
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.0408834167493586,
+      "mcp_rms_deg": 1.2706289619780244,
+      "ip_rms_deg": 2.591507723798584,
+      "p95_deg": 3.957773828755449
+     },
+     "heldout_trials": {
+      "rms_deg": 2.390952545138555,
+      "mcp_rms_deg": 1.4517159660637715,
+      "ip_rms_deg": 3.053822015128681,
+      "p95_deg": 4.613395350100803
+     },
+     "heldout_task": {
+      "rms_deg": 2.279904319887509,
+      "mcp_rms_deg": 1.6585657250023518,
+      "ip_rms_deg": 2.7649750724971964,
+      "p95_deg": 4.227135093172859
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 5.291655558892189,
+     "heldout_task": 6.441059004641287
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.0927001987910425,
+     "heldout_task": 2.9550601751945775
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.2568292498398637,
+     "heldout_task": 3.2323084150808454,
+     "k": -0.850455140344833
+    }
+   }
+  },
+  {
+   "participant": "B014",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.52460349394391,
+    8.92868937720865,
+    15.751745296804469,
+    8.814319487682011
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.694003063551009,
+      "mcp_rms_deg": 6.972977734132736,
+      "ip_rms_deg": 6.402884939536997,
+      "p95_deg": 10.878689331348209
+     },
+     "heldout_trials": {
+      "rms_deg": 6.361046831706761,
+      "mcp_rms_deg": 6.862561756231645,
+      "ip_rms_deg": 5.816449065558821,
+      "p95_deg": 10.831775162802366
+     },
+     "heldout_task": {
+      "rms_deg": 5.61215150732866,
+      "mcp_rms_deg": 4.957455520190354,
+      "ip_rms_deg": 6.198074204763675,
+      "p95_deg": 9.42118960169148
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 9.162290709016242,
+      "mcp_rms_deg": 7.45354497870139,
+      "ip_rms_deg": 10.599047566811178,
+      "p95_deg": 16.343981495163327
+     },
+     "heldout_trials": {
+      "rms_deg": 9.270651673340724,
+      "mcp_rms_deg": 8.079652670061163,
+      "ip_rms_deg": 10.325172038663757,
+      "p95_deg": 16.658879886618262
+     },
+     "heldout_task": {
+      "rms_deg": 9.623164945144286,
+      "mcp_rms_deg": 8.423727729840772,
+      "ip_rms_deg": 10.688845506247123,
+      "p95_deg": 16.855696932769792
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 8.911819227440052,
+      "mcp_rms_deg": 7.327400540728569,
+      "ip_rms_deg": 10.2542793603876,
+      "p95_deg": 15.75576278140304
+     },
+     "heldout_trials": {
+      "rms_deg": 9.011921830630682,
+      "mcp_rms_deg": 7.940515414589451,
+      "ip_rms_deg": 9.968835694977773,
+      "p95_deg": 16.235030766571867
+     },
+     "heldout_task": {
+      "rms_deg": 9.345381881570656,
+      "mcp_rms_deg": 8.256658798267694,
+      "ip_rms_deg": 10.319879384652078,
+      "p95_deg": 16.37787159742199
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.167748125601241,
+      "mcp_rms_deg": 5.019004293283037,
+      "ip_rms_deg": 5.312328800377166,
+      "p95_deg": 9.641215603293404
+     },
+     "heldout_trials": {
+      "rms_deg": 4.843287150457252,
+      "mcp_rms_deg": 4.9581842448880575,
+      "ip_rms_deg": 4.725597299528653,
+      "p95_deg": 9.171335240541634
+     },
+     "heldout_task": {
+      "rms_deg": 3.769740769756089,
+      "mcp_rms_deg": 3.619515354046003,
+      "ip_rms_deg": 3.914204841873724,
+      "p95_deg": 6.86600625407284
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.93373626062704,
+      "mcp_rms_deg": 1.6514101130268595,
+      "ip_rms_deg": 5.312382382221431,
+      "p95_deg": 8.654879556910922
+     },
+     "heldout_trials": {
+      "rms_deg": 3.5518372699697878,
+      "mcp_rms_deg": 1.7021688760633018,
+      "ip_rms_deg": 4.725856229515903,
+      "p95_deg": 8.238975225904527
+     },
+     "heldout_task": {
+      "rms_deg": 3.03171089899579,
+      "mcp_rms_deg": 1.7355514349714471,
+      "ip_rms_deg": 3.920510574752768,
+      "p95_deg": 5.860357029559207
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.637329485519978,
+     "heldout_task": 1.6699185953763396
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.5128456283926146,
+     "heldout_task": 1.0301086379189006
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.53179228013116,
+     "heldout_task": 1.084584536284452,
+     "k": -1.0768593868039076
+    }
+   }
+  },
+  {
+   "participant": "B015",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.667837458789334,
+    8.795606525340256,
+    15.86644451965909,
+    8.79349756976673
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 11.855694634490487,
+      "mcp_rms_deg": 13.779038425344485,
+      "ip_rms_deg": 9.552648355584603,
+      "p95_deg": 19.82658618274533
+     },
+     "heldout_trials": {
+      "rms_deg": 13.307268816196114,
+      "mcp_rms_deg": 12.89567013190879,
+      "ip_rms_deg": 13.706512997185188,
+      "p95_deg": 22.172578962039697
+     },
+     "heldout_task": {
+      "rms_deg": 14.571647448905344,
+      "mcp_rms_deg": 11.115214380881229,
+      "ip_rms_deg": 17.352746987650985,
+      "p95_deg": 24.663635694559606
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 13.162193842050485,
+      "mcp_rms_deg": 9.826979500535195,
+      "ip_rms_deg": 15.808768686000956,
+      "p95_deg": 22.053290023357622
+     },
+     "heldout_trials": {
+      "rms_deg": 14.663416372985703,
+      "mcp_rms_deg": 12.626084167452166,
+      "ip_rms_deg": 16.45033610755428,
+      "p95_deg": 23.262095087829724
+     },
+     "heldout_task": {
+      "rms_deg": 14.627228010909972,
+      "mcp_rms_deg": 13.31758029101417,
+      "ip_rms_deg": 15.82888668727809,
+      "p95_deg": 25.963649685040096
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 12.040371518411508,
+      "mcp_rms_deg": 9.63305876783557,
+      "ip_rms_deg": 14.040842972491939,
+      "p95_deg": 19.697727085804555
+     },
+     "heldout_trials": {
+      "rms_deg": 13.885691486444111,
+      "mcp_rms_deg": 12.4635154232701,
+      "ip_rms_deg": 15.175165218452195,
+      "p95_deg": 21.733750673706012
+     },
+     "heldout_task": {
+      "rms_deg": 14.130901176951525,
+      "mcp_rms_deg": 13.089375516634375,
+      "ip_rms_deg": 15.100761064597796,
+      "p95_deg": 24.680209997435373
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.693508886807739,
+      "mcp_rms_deg": 7.38623930205168,
+      "ip_rms_deg": 7.988969079650165,
+      "p95_deg": 13.576892259905952
+     },
+     "heldout_trials": {
+      "rms_deg": 10.953143233289786,
+      "mcp_rms_deg": 10.298513313709215,
+      "ip_rms_deg": 11.570795863089014,
+      "p95_deg": 17.08870802371157
+     },
+     "heldout_task": {
+      "rms_deg": 12.59111846529246,
+      "mcp_rms_deg": 9.472246818460567,
+      "ip_rms_deg": 15.07809897249057,
+      "p95_deg": 20.191050287331684
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 5.882138825707379,
+      "mcp_rms_deg": 2.3183796204738054,
+      "ip_rms_deg": 7.989006838472482,
+      "p95_deg": 13.399166871177897
+     },
+     "heldout_trials": {
+      "rms_deg": 8.38655879549603,
+      "mcp_rms_deg": 2.59059900892712,
+      "ip_rms_deg": 11.574002489872267,
+      "p95_deg": 16.747956086711728
+     },
+     "heldout_task": {
+      "rms_deg": 10.833953554696347,
+      "mcp_rms_deg": 2.6796414047989576,
+      "ip_rms_deg": 15.085377727863573,
+      "p95_deg": 20.083726841848126
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.552714809993371,
+     "heldout_task": 6.584507337241198
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.92633859890665,
+     "heldout_task": 3.870471828095782
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 3.0703907249089224,
+     "heldout_task": 5.492433425906015,
+     "k": -0.47546462386529886
+    }
+   }
+  },
+  {
+   "participant": "B016",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.309890374717202,
+    8.655618051342687,
+    16.574812244471573,
+    8.301676553503356
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 9.063246373740494,
+      "mcp_rms_deg": 8.038136032367966,
+      "ip_rms_deg": 9.983648570907741,
+      "p95_deg": 14.501015871863379
+     },
+     "heldout_trials": {
+      "rms_deg": 10.40480556384463,
+      "mcp_rms_deg": 9.10384419594223,
+      "ip_rms_deg": 11.560275883335713,
+      "p95_deg": 19.224128377613937
+     },
+     "heldout_task": {
+      "rms_deg": 10.698874724521037,
+      "mcp_rms_deg": 7.564540204576086,
+      "ip_rms_deg": 13.10379991587716,
+      "p95_deg": 18.742485108572712
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.921008318537863,
+      "mcp_rms_deg": 6.201416894455226,
+      "ip_rms_deg": 7.57252539062801,
+      "p95_deg": 12.212732381990815
+     },
+     "heldout_trials": {
+      "rms_deg": 7.893871177896815,
+      "mcp_rms_deg": 6.767489966366595,
+      "ip_rms_deg": 8.878484324567316,
+      "p95_deg": 15.192703958412462
+     },
+     "heldout_task": {
+      "rms_deg": 8.735195457767592,
+      "mcp_rms_deg": 6.926537276649502,
+      "ip_rms_deg": 10.228898314383228,
+      "p95_deg": 15.590031037658285
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.84622797954839,
+      "mcp_rms_deg": 6.143921214614601,
+      "ip_rms_deg": 7.482907670452115,
+      "p95_deg": 12.157524925821292
+     },
+     "heldout_trials": {
+      "rms_deg": 7.817188482692216,
+      "mcp_rms_deg": 6.70469589331247,
+      "ip_rms_deg": 8.789990018542147,
+      "p95_deg": 15.00500566433401
+     },
+     "heldout_task": {
+      "rms_deg": 8.641207571111186,
+      "mcp_rms_deg": 6.873114526627115,
+      "ip_rms_deg": 10.104515489518825,
+      "p95_deg": 15.420980625473154
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 4.180560266425395,
+      "mcp_rms_deg": 3.425924532190002,
+      "ip_rms_deg": 4.818423952099717,
+      "p95_deg": 8.432236303276827
+     },
+     "heldout_trials": {
+      "rms_deg": 5.432829351134228,
+      "mcp_rms_deg": 3.9427731250457354,
+      "ip_rms_deg": 6.594377120055253,
+      "p95_deg": 11.670809829126842
+     },
+     "heldout_task": {
+      "rms_deg": 5.123865759542324,
+      "mcp_rms_deg": 4.012055017174815,
+      "ip_rms_deg": 6.0341872015030225,
+      "p95_deg": 11.066601150780262
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.651299170472441,
+      "mcp_rms_deg": 1.8565426413233939,
+      "ip_rms_deg": 4.8184251250313554,
+      "p95_deg": 7.612025315257953
+     },
+     "heldout_trials": {
+      "rms_deg": 4.833396026412815,
+      "mcp_rms_deg": 1.7997663794812786,
+      "ip_rms_deg": 6.5942607831033815,
+      "p95_deg": 11.66981626199438
+     },
+     "heldout_task": {
+      "rms_deg": 4.522325896086408,
+      "mcp_rms_deg": 2.1187423906718044,
+      "ip_rms_deg": 6.034384285310126,
+      "p95_deg": 11.066705885407801
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.699444486308633,
+     "heldout_task": 3.290023526506857
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.0154095853557257,
+     "heldout_task": 1.8718497155157054
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.0818147921160217,
+     "heldout_task": 1.3876912707103755,
+     "k": -1.1857612844037115
+    }
+   }
+  },
+  {
+   "participant": "B017",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.546313899073933,
+    8.258211296975256,
+    16.002122572003024,
+    8.814285585582388
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.37059336256658,
+      "mcp_rms_deg": 8.02974293208455,
+      "ip_rms_deg": 8.698097201545036,
+      "p95_deg": 11.878396854213959
+     },
+     "heldout_trials": {
+      "rms_deg": 7.6212371907735115,
+      "mcp_rms_deg": 6.668625125937863,
+      "ip_rms_deg": 8.467346193806467,
+      "p95_deg": 11.936905149618037
+     },
+     "heldout_task": {
+      "rms_deg": 8.340536474717492,
+      "mcp_rms_deg": 5.410449470723105,
+      "ip_rms_deg": 10.481227690348963,
+      "p95_deg": 14.103743623787608
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 10.879079693827629,
+      "mcp_rms_deg": 9.521218867535763,
+      "ip_rms_deg": 12.085327519177389,
+      "p95_deg": 19.775984094413158
+     },
+     "heldout_trials": {
+      "rms_deg": 10.026230914657086,
+      "mcp_rms_deg": 8.351834049418434,
+      "ip_rms_deg": 11.4585112784788,
+      "p95_deg": 19.159227727624973
+     },
+     "heldout_task": {
+      "rms_deg": 14.355545248786692,
+      "mcp_rms_deg": 6.913620208330165,
+      "ip_rms_deg": 19.088352846563087,
+      "p95_deg": 27.457157778833874
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 10.618372259495532,
+      "mcp_rms_deg": 9.49686523896394,
+      "ip_rms_deg": 11.63224868696534,
+      "p95_deg": 19.13051426323218
+     },
+     "heldout_trials": {
+      "rms_deg": 9.747964754750784,
+      "mcp_rms_deg": 8.318433473376206,
+      "ip_rms_deg": 10.993147787087247,
+      "p95_deg": 18.312402512376792
+     },
+     "heldout_task": {
+      "rms_deg": 13.851807721004764,
+      "mcp_rms_deg": 6.863394406368451,
+      "ip_rms_deg": 18.347723877963848,
+      "p95_deg": 26.468592755624663
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.873607980403308,
+      "mcp_rms_deg": 8.019884723739859,
+      "ip_rms_deg": 7.72456175301003,
+      "p95_deg": 11.206688827889693
+     },
+     "heldout_trials": {
+      "rms_deg": 6.7451823877565955,
+      "mcp_rms_deg": 6.6148158658683025,
+      "ip_rms_deg": 6.873076599955837,
+      "p95_deg": 10.734248383300105
+     },
+     "heldout_task": {
+      "rms_deg": 6.501969878321272,
+      "mcp_rms_deg": 5.157751454970838,
+      "ip_rms_deg": 7.61241252993691,
+      "p95_deg": 11.139442959716567
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 5.539184391890042,
+      "mcp_rms_deg": 1.302397783666085,
+      "ip_rms_deg": 7.724563901465129,
+      "p95_deg": 10.388916047850797
+     },
+     "heldout_trials": {
+      "rms_deg": 5.040794846893425,
+      "mcp_rms_deg": 1.8898762492272618,
+      "ip_rms_deg": 6.8736884668670655,
+      "p95_deg": 9.596090597661691
+     },
+     "heldout_task": {
+      "rms_deg": 6.160431776700888,
+      "mcp_rms_deg": 4.228724045733274,
+      "ip_rms_deg": 7.617068484384878,
+      "p95_deg": 11.098229007478214
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.605460764697852,
+     "heldout_task": 1.9767191738099874
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.4727586458627164,
+     "heldout_task": 1.636393045569151
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.02908516473277,
+     "heldout_task": 1.8046644041502093,
+     "k": -0.6866902237612258
+    }
+   }
+  },
+  {
+   "participant": "B019",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.824118322281498,
+    8.720044713009461,
+    16.542694099042777,
+    8.709494592781411
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 9.151990773072239,
+      "mcp_rms_deg": 10.215057544823104,
+      "ip_rms_deg": 7.947985252675764,
+      "p95_deg": 15.81246757311946
+     },
+     "heldout_trials": {
+      "rms_deg": 9.11830812139672,
+      "mcp_rms_deg": 10.21169983561482,
+      "ip_rms_deg": 7.8745331582744,
+      "p95_deg": 15.830711532459837
+     },
+     "heldout_task": {
+      "rms_deg": 7.50630241053542,
+      "mcp_rms_deg": 8.939055719081047,
+      "ip_rms_deg": 5.72559469470064,
+      "p95_deg": 12.794173279883022
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.728499887848307,
+      "mcp_rms_deg": 7.123696770236351,
+      "ip_rms_deg": 6.308594598424719,
+      "p95_deg": 12.178957957369104
+     },
+     "heldout_trials": {
+      "rms_deg": 6.661543587031443,
+      "mcp_rms_deg": 6.975357652108999,
+      "ip_rms_deg": 6.332196423754077,
+      "p95_deg": 12.437377255161314
+     },
+     "heldout_task": {
+      "rms_deg": 5.4280651320534234,
+      "mcp_rms_deg": 5.67792536705454,
+      "ip_rms_deg": 5.16613450093848,
+      "p95_deg": 8.985362324064058
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.631763454742251,
+      "mcp_rms_deg": 7.087087760603286,
+      "ip_rms_deg": 6.142781138280678,
+      "p95_deg": 11.938356164804615
+     },
+     "heldout_trials": {
+      "rms_deg": 6.558692021864616,
+      "mcp_rms_deg": 6.941874323128363,
+      "ip_rms_deg": 6.151687813700583,
+      "p95_deg": 12.285826288621475
+     },
+     "heldout_task": {
+      "rms_deg": 5.3659758410630936,
+      "mcp_rms_deg": 5.6225857821838146,
+      "ip_rms_deg": 5.096461770260813,
+      "p95_deg": 8.906967281001144
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.231037917848203,
+      "mcp_rms_deg": 6.0169789644316465,
+      "ip_rms_deg": 4.303891208838625,
+      "p95_deg": 9.499599419575029
+     },
+     "heldout_trials": {
+      "rms_deg": 5.16818025979338,
+      "mcp_rms_deg": 6.03387425034413,
+      "ip_rms_deg": 4.124625549849343,
+      "p95_deg": 9.440535268697479
+     },
+     "heldout_task": {
+      "rms_deg": 3.863494371210907,
+      "mcp_rms_deg": 3.521260556855752,
+      "ip_rms_deg": 4.177786687169254,
+      "p95_deg": 6.739627881496815
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.20470976437292,
+      "mcp_rms_deg": 1.4201582665738468,
+      "ip_rms_deg": 4.303891244631564,
+      "p95_deg": 6.712068652890705
+     },
+     "heldout_trials": {
+      "rms_deg": 3.0917387138863965,
+      "mcp_rms_deg": 1.4508673995328065,
+      "ip_rms_deg": 4.124643055933535,
+      "p95_deg": 6.31810886908928
+     },
+     "heldout_task": {
+      "rms_deg": 3.147415790226124,
+      "mcp_rms_deg": 1.5355490664573945,
+      "ip_rms_deg": 4.177863255018203,
+      "p95_deg": 6.322212320042174
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.7263153568717184,
+     "heldout_task": 2.2505127040550934
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.6831277222566046,
+     "heldout_task": 0.9513256855847324
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.5738502802201175,
+     "heldout_task": 1.807063389172165,
+     "k": -0.8182908948947939
+    }
+   }
+  },
+  {
+   "participant": "B020",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.884592873577596,
+    8.894999617450349,
+    16.581612400325874,
+    8.812231251203587
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 7.941307293348008,
+      "mcp_rms_deg": 9.679487770101527,
+      "ip_rms_deg": 5.695282219804344,
+      "p95_deg": 14.495343372355885
+     },
+     "heldout_trials": {
+      "rms_deg": 8.224348646220673,
+      "mcp_rms_deg": 9.987782359982113,
+      "ip_rms_deg": 5.960203422603438,
+      "p95_deg": 15.086764677347533
+     },
+     "heldout_task": {
+      "rms_deg": 6.9936086429534035,
+      "mcp_rms_deg": 7.816888900873998,
+      "ip_rms_deg": 6.059486084890203,
+      "p95_deg": 11.314734437966253
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.778480587705813,
+      "mcp_rms_deg": 8.650999002837748,
+      "ip_rms_deg": 4.129868570391724,
+      "p95_deg": 12.612286753697028
+     },
+     "heldout_trials": {
+      "rms_deg": 6.949202988772148,
+      "mcp_rms_deg": 8.706686575807026,
+      "ip_rms_deg": 4.558119483842132,
+      "p95_deg": 12.786527910046004
+     },
+     "heldout_task": {
+      "rms_deg": 3.8449709415427304,
+      "mcp_rms_deg": 3.321777289949506,
+      "ip_rms_deg": 4.3050434049602435,
+      "p95_deg": 6.7039890638147615
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.730686874076013,
+      "mcp_rms_deg": 8.59484434986728,
+      "ip_rms_deg": 4.090591912580961,
+      "p95_deg": 12.512711383120635
+     },
+     "heldout_trials": {
+      "rms_deg": 6.911357122377374,
+      "mcp_rms_deg": 8.667239029348147,
+      "ip_rms_deg": 4.518039636193676,
+      "p95_deg": 12.61693504340522
+     },
+     "heldout_task": {
+      "rms_deg": 3.7969936777493944,
+      "mcp_rms_deg": 3.278492709622478,
+      "ip_rms_deg": 4.252741178427158,
+      "p95_deg": 6.611103170331876
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.248458201576146,
+      "mcp_rms_deg": 7.948390098908906,
+      "ip_rms_deg": 3.8612892444435296,
+      "p95_deg": 14.22338429781146
+     },
+     "heldout_trials": {
+      "rms_deg": 6.639804009108719,
+      "mcp_rms_deg": 8.36988389474534,
+      "ip_rms_deg": 4.256646349796396,
+      "p95_deg": 14.222524244674682
+     },
+     "heldout_task": {
+      "rms_deg": 4.0405729723942825,
+      "mcp_rms_deg": 4.377800429688979,
+      "ip_rms_deg": 3.6725091270548673,
+      "p95_deg": 6.58942619059507
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.9201876725269194,
+      "mcp_rms_deg": 1.4647308643126151,
+      "ip_rms_deg": 3.86128936764475,
+      "p95_deg": 6.903669691376108
+     },
+     "heldout_trials": {
+      "rms_deg": 3.1820025753193453,
+      "mcp_rms_deg": 1.4598468012743362,
+      "ip_rms_deg": 4.256656915407557,
+      "p95_deg": 7.350111545320466
+     },
+     "heldout_task": {
+      "rms_deg": 3.1377789562659477,
+      "mcp_rms_deg": 2.4904064287809957,
+      "ip_rms_deg": 3.67276317998549,
+      "p95_deg": 5.634334640810439
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.2266689844597476,
+     "heldout_task": 1.8354698556476825
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.8994979780579608,
+     "heldout_task": 1.1701173519315755
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.5062341266469126,
+     "heldout_task": 0.7983972904511533,
+     "k": -1.1932500059978826
+    }
+   }
+  },
+  {
+   "participant": "B021",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.830889370035942,
+    8.953407865717331,
+    16.527546505478213,
+    7.2922381396858
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.493842762016621,
+      "mcp_rms_deg": 9.895731861641133,
+      "ip_rms_deg": 6.809201175925472,
+      "p95_deg": 12.767013364149465
+     },
+     "heldout_trials": {
+      "rms_deg": 8.55771469386214,
+      "mcp_rms_deg": 9.91501462882707,
+      "ip_rms_deg": 6.939844845040353,
+      "p95_deg": 12.41552813065668
+     },
+     "heldout_task": {
+      "rms_deg": 9.713497796630975,
+      "mcp_rms_deg": 9.208747349130718,
+      "ip_rms_deg": 10.193284610477015,
+      "p95_deg": 16.07044055505819
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.494788500159575,
+      "mcp_rms_deg": 6.71469369875932,
+      "ip_rms_deg": 6.267171918453491,
+      "p95_deg": 10.425610935079044
+     },
+     "heldout_trials": {
+      "rms_deg": 6.160644925942817,
+      "mcp_rms_deg": 6.132582618040069,
+      "ip_rms_deg": 6.188579985748165,
+      "p95_deg": 10.562333358799659
+     },
+     "heldout_task": {
+      "rms_deg": 6.479970010775578,
+      "mcp_rms_deg": 5.401826113597536,
+      "ip_rms_deg": 7.4027222911275965,
+      "p95_deg": 11.125735673180067
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.417924176004617,
+      "mcp_rms_deg": 6.568808581102748,
+      "ip_rms_deg": 6.2634060448545075,
+      "p95_deg": 10.294609260339872
+     },
+     "heldout_trials": {
+      "rms_deg": 6.092835705698238,
+      "mcp_rms_deg": 6.0010995923822295,
+      "ip_rms_deg": 6.18321094218631,
+      "p95_deg": 10.46100358671707
+     },
+     "heldout_task": {
+      "rms_deg": 6.416378198439067,
+      "mcp_rms_deg": 5.271517373374403,
+      "ip_rms_deg": 7.385859662423878,
+      "p95_deg": 10.992046111165303
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.408411914184916,
+      "mcp_rms_deg": 5.492943459914262,
+      "ip_rms_deg": 5.322538023648102,
+      "p95_deg": 9.23793745233558
+     },
+     "heldout_trials": {
+      "rms_deg": 5.486827313138837,
+      "mcp_rms_deg": 5.359721173108173,
+      "ip_rms_deg": 5.61105488076428,
+      "p95_deg": 9.37779247823473
+     },
+     "heldout_task": {
+      "rms_deg": 4.968295863721121,
+      "mcp_rms_deg": 5.050306920891879,
+      "ip_rms_deg": 4.884908144860902,
+      "p95_deg": 8.195595745393522
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.8787815403947628,
+      "mcp_rms_deg": 1.326831504508507,
+      "ip_rms_deg": 5.322537988108496,
+      "p95_deg": 8.607398938515736
+     },
+     "heldout_trials": {
+      "rms_deg": 4.08533525070741,
+      "mcp_rms_deg": 1.3794065588044055,
+      "ip_rms_deg": 5.610451476206932,
+      "p95_deg": 8.963161566134538
+     },
+     "heldout_task": {
+      "rms_deg": 3.6407337021621524,
+      "mcp_rms_deg": 1.6349601429479157,
+      "ip_rms_deg": 4.882293427385371,
+      "p95_deg": 7.639800450194214
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.791414681914675,
+     "heldout_task": 6.105761078913257
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.2590991687765594,
+     "heldout_task": 3.4517003990332875
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.9873673162477434,
+     "heldout_task": 4.143697784980487,
+     "k": -0.7729898602586939
+    }
+   }
+  },
+  {
+   "participant": "B022",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.442358514781382,
+    21.33899996610295,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.502498332345116,
+    8.437459951598813,
+    16.31839503664238,
+    8.692237661710188
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.290975059338586,
+      "mcp_rms_deg": 6.604985952126573,
+      "ip_rms_deg": 5.960444192059086,
+      "p95_deg": 11.121138358512932
+     },
+     "heldout_trials": {
+      "rms_deg": 11.791730086587034,
+      "mcp_rms_deg": 6.0976696499452725,
+      "ip_rms_deg": 15.52121843509652,
+      "p95_deg": 11.184959707908993
+     },
+     "heldout_task": {
+      "rms_deg": 5.279208984169517,
+      "mcp_rms_deg": 5.498355950413804,
+      "ip_rms_deg": 5.0505620320536,
+      "p95_deg": 9.405668704497222
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 10.369265568868162,
+      "mcp_rms_deg": 10.488356852021836,
+      "ip_rms_deg": 10.248790534500944,
+      "p95_deg": 16.316739506554196
+     },
+     "heldout_trials": {
+      "rms_deg": 11.240425121354603,
+      "mcp_rms_deg": 9.891637262561732,
+      "ip_rms_deg": 12.443867006821455,
+      "p95_deg": 19.26883592772115
+     },
+     "heldout_task": {
+      "rms_deg": 9.677539453232221,
+      "mcp_rms_deg": 8.57945461477649,
+      "ip_rms_deg": 10.663137354959035,
+      "p95_deg": 14.83617630452977
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 9.801578231741015,
+      "mcp_rms_deg": 10.290369808760154,
+      "ip_rms_deg": 9.287096471170956,
+      "p95_deg": 14.697552827232414
+     },
+     "heldout_trials": {
+      "rms_deg": 11.057723426008785,
+      "mcp_rms_deg": 9.648157485458041,
+      "ip_rms_deg": 12.306890422361246,
+      "p95_deg": 17.524635917847643
+     },
+     "heldout_task": {
+      "rms_deg": 9.003784422857319,
+      "mcp_rms_deg": 8.371709686321095,
+      "ip_rms_deg": 9.594307937237254,
+      "p95_deg": 13.543643229112394
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.0433207840969665,
+      "mcp_rms_deg": 6.480492352136468,
+      "ip_rms_deg": 5.57195397261118,
+      "p95_deg": 10.591484121125834
+     },
+     "heldout_trials": {
+      "rms_deg": 11.188796323969955,
+      "mcp_rms_deg": 5.641563455050226,
+      "ip_rms_deg": 14.78347348024844,
+      "p95_deg": 10.789696354852508
+     },
+     "heldout_task": {
+      "rms_deg": 4.829314737397941,
+      "mcp_rms_deg": 5.121891015655682,
+      "ip_rms_deg": 4.517830684016777,
+      "p95_deg": 8.180385800345478
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.1989044156698485,
+      "mcp_rms_deg": 2.053028099199417,
+      "ip_rms_deg": 5.5719540744483105,
+      "p95_deg": 8.563817620458241
+     },
+     "heldout_trials": {
+      "rms_deg": 10.575197800951752,
+      "mcp_rms_deg": 2.2602196797276224,
+      "ip_rms_deg": 14.783809524540063,
+      "p95_deg": 8.594701645404642
+     },
+     "heldout_task": {
+      "rms_deg": 3.9870687470929878,
+      "mcp_rms_deg": 3.373843278517765,
+      "ip_rms_deg": 4.517810965511039,
+      "p95_deg": 7.328783694815312
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.09600047113046,
+     "heldout_task": 5.164068882856442
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.5607579852040225,
+     "heldout_task": 1.4786113085647277
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.5385028936053593,
+     "heldout_task": 1.2131086202283285,
+     "k": -1.0944468913020993
+    }
+   }
+  },
+  {
+   "participant": "B023",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.442358514781382,
+    23.809030002448445,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.918352926217446,
+    8.921648166993199,
+    16.580459236828013,
+    8.808490001972714
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.697639718722627,
+      "mcp_rms_deg": 8.969052050285878,
+      "ip_rms_deg": 8.417480541864382,
+      "p95_deg": 13.80238046689104
+     },
+     "heldout_trials": {
+      "rms_deg": 9.928843247087919,
+      "mcp_rms_deg": 10.521341172727348,
+      "ip_rms_deg": 9.298668527136504,
+      "p95_deg": 14.76758377532193
+     },
+     "heldout_task": {
+      "rms_deg": 9.594022818804222,
+      "mcp_rms_deg": 6.599355815544635,
+      "ip_rms_deg": 11.854916723254929,
+      "p95_deg": 16.174278373442988
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 7.68236586858581,
+      "mcp_rms_deg": 7.984933824227566,
+      "ip_rms_deg": 7.367382337053708,
+      "p95_deg": 11.474349586701901
+     },
+     "heldout_trials": {
+      "rms_deg": 8.964703283134662,
+      "mcp_rms_deg": 9.783892474753616,
+      "ip_rms_deg": 8.062707854793597,
+      "p95_deg": 13.594166743977402
+     },
+     "heldout_task": {
+      "rms_deg": 7.714190816684159,
+      "mcp_rms_deg": 6.441744055213868,
+      "ip_rms_deg": 8.8046245484714,
+      "p95_deg": 12.593671257135666
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.669537574543814,
+      "mcp_rms_deg": 7.977815426870041,
+      "ip_rms_deg": 7.34833819509372,
+      "p95_deg": 11.480505264204387
+     },
+     "heldout_trials": {
+      "rms_deg": 8.952422482080193,
+      "mcp_rms_deg": 9.777551275440219,
+      "ip_rms_deg": 8.043085704594173,
+      "p95_deg": 13.569759222627795
+     },
+     "heldout_task": {
+      "rms_deg": 7.686608835547085,
+      "mcp_rms_deg": 6.421261730357801,
+      "ip_rms_deg": 8.771277476608718,
+      "p95_deg": 12.58380326272258
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.551345794440696,
+      "mcp_rms_deg": 7.819362697442356,
+      "ip_rms_deg": 7.273459535893585,
+      "p95_deg": 11.737992089200748
+     },
+     "heldout_trials": {
+      "rms_deg": 8.836666755957125,
+      "mcp_rms_deg": 9.622649282070922,
+      "ip_rms_deg": 7.973580093404444,
+      "p95_deg": 13.3606464863858
+     },
+     "heldout_task": {
+      "rms_deg": 7.361108263579744,
+      "mcp_rms_deg": 5.715233256459504,
+      "ip_rms_deg": 8.7010308906786,
+      "p95_deg": 12.428452363402274
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 5.304498673766375,
+      "mcp_rms_deg": 1.8363134708093984,
+      "ip_rms_deg": 7.273469955729685,
+      "p95_deg": 11.069215588007863
+     },
+     "heldout_trials": {
+      "rms_deg": 5.809082144091456,
+      "mcp_rms_deg": 1.978686854612933,
+      "ip_rms_deg": 7.973435209806771,
+      "p95_deg": 12.963124416192583
+     },
+     "heldout_task": {
+      "rms_deg": 6.3033822343656905,
+      "mcp_rms_deg": 1.9594120186158095,
+      "ip_rms_deg": 8.696318745672672,
+      "p95_deg": 12.42737871477179
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 5.486683964095636,
+     "heldout_task": 2.93809729227127
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.2785397717842426,
+     "heldout_task": 1.8930501800775514
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.8379595762844445,
+     "heldout_task": 1.7305540979364586,
+     "k": -1.159496023091773
+    }
+   }
+  },
+  {
+   "participant": "B024",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    12.255976054431011,
+    8.94593500770938,
+    15.095420228177897,
+    8.808113802175948
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 8.666371719670526,
+      "mcp_rms_deg": 9.654868035924679,
+      "ip_rms_deg": 7.549537785579331,
+      "p95_deg": 13.18090615581115
+     },
+     "heldout_trials": {
+      "rms_deg": 8.801731417120205,
+      "mcp_rms_deg": 9.903933648919724,
+      "ip_rms_deg": 7.540096163580237,
+      "p95_deg": 13.153110640194177
+     },
+     "heldout_task": {
+      "rms_deg": 9.029398266901548,
+      "mcp_rms_deg": 9.053041290950524,
+      "ip_rms_deg": 9.005693172043687,
+      "p95_deg": 13.26731947186765
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 17.12316087240486,
+      "mcp_rms_deg": 14.6317385812144,
+      "ip_rms_deg": 19.295530638350314,
+      "p95_deg": 27.47452194947954
+     },
+     "heldout_trials": {
+      "rms_deg": 16.99336502414979,
+      "mcp_rms_deg": 14.465920939689903,
+      "ip_rms_deg": 19.19078010542135,
+      "p95_deg": 26.756701154724606
+     },
+     "heldout_task": {
+      "rms_deg": 15.841819040517116,
+      "mcp_rms_deg": 11.082168309581153,
+      "ip_rms_deg": 19.470798817282677,
+      "p95_deg": 27.23027066465056
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 15.957282771688666,
+      "mcp_rms_deg": 14.213837330560443,
+      "ip_rms_deg": 17.528165199233783,
+      "p95_deg": 25.56771436846022
+     },
+     "heldout_trials": {
+      "rms_deg": 15.83047539761162,
+      "mcp_rms_deg": 14.052510116921383,
+      "ip_rms_deg": 17.4279907632118,
+      "p95_deg": 25.556551925307126
+     },
+     "heldout_task": {
+      "rms_deg": 14.620923781697089,
+      "mcp_rms_deg": 10.66039524359545,
+      "ip_rms_deg": 17.71718932874846,
+      "p95_deg": 24.872287679092807
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.348965220374309,
+      "mcp_rms_deg": 6.776267392447285,
+      "ip_rms_deg": 3.362299523184039,
+      "p95_deg": 9.757192380880086
+     },
+     "heldout_trials": {
+      "rms_deg": 5.594189306895761,
+      "mcp_rms_deg": 7.221435062778058,
+      "ip_rms_deg": 3.2312201467639796,
+      "p95_deg": 10.477423918713058
+     },
+     "heldout_task": {
+      "rms_deg": 5.625544430875989,
+      "mcp_rms_deg": 6.969604544250884,
+      "ip_rms_deg": 3.836419265966264,
+      "p95_deg": 10.720418468466272
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.832541897164664,
+      "mcp_rms_deg": 2.1775010420598315,
+      "ip_rms_deg": 3.3623022484920555,
+      "p95_deg": 5.299551355177583
+     },
+     "heldout_trials": {
+      "rms_deg": 2.65599013810965,
+      "mcp_rms_deg": 1.914914748467003,
+      "ip_rms_deg": 3.2313571040005757,
+      "p95_deg": 5.224157623354074
+     },
+     "heldout_task": {
+      "rms_deg": 3.201019191647174,
+      "mcp_rms_deg": 2.4050815810778343,
+      "ip_rms_deg": 3.835183218432621,
+      "p95_deg": 6.122878801473579
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.612763109220824,
+     "heldout_task": 2.825091766881325
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.4324529996266966,
+     "heldout_task": 2.6509302138537922
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.46937541799061,
+     "heldout_task": 2.704131006932438,
+     "k": -1.0234981800020222
+    }
+   }
+  },
+  {
+   "participant": "B025",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.653433964870255,
+    8.647681122323815,
+    16.532296565845716,
+    8.790112395046865
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.799330699141517,
+      "mcp_rms_deg": 4.9627501583811116,
+      "ip_rms_deg": 8.236073504896906,
+      "p95_deg": 11.644757581189019
+     },
+     "heldout_trials": {
+      "rms_deg": 7.293984180123764,
+      "mcp_rms_deg": 5.117718093261694,
+      "ip_rms_deg": 8.956191822292183,
+      "p95_deg": 13.253738004439768
+     },
+     "heldout_task": {
+      "rms_deg": 7.626040459921987,
+      "mcp_rms_deg": 4.442974516737438,
+      "ip_rms_deg": 9.827154401776541,
+      "p95_deg": 14.422279496986583
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 7.112413429841845,
+      "mcp_rms_deg": 7.067702672053853,
+      "ip_rms_deg": 7.156844872807576,
+      "p95_deg": 12.649792400705131
+     },
+     "heldout_trials": {
+      "rms_deg": 7.307754247719479,
+      "mcp_rms_deg": 6.390038587259562,
+      "ip_rms_deg": 8.12243505012247,
+      "p95_deg": 13.848798141805617
+     },
+     "heldout_task": {
+      "rms_deg": 7.517493620759535,
+      "mcp_rms_deg": 3.764588133527771,
+      "ip_rms_deg": 9.942499527846229,
+      "p95_deg": 15.328715584194537
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.944647164073917,
+      "mcp_rms_deg": 6.938728729179618,
+      "ip_rms_deg": 6.950560559394989,
+      "p95_deg": 12.449813702192193
+     },
+     "heldout_trials": {
+      "rms_deg": 7.128661216687515,
+      "mcp_rms_deg": 6.257886843191391,
+      "ip_rms_deg": 7.9040795632648795,
+      "p95_deg": 13.67738438207537
+     },
+     "heldout_task": {
+      "rms_deg": 7.344395673947507,
+      "mcp_rms_deg": 3.6693205515720853,
+      "ip_rms_deg": 9.716809266462343,
+      "p95_deg": 14.984064213895923
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 4.808823047970725,
+      "mcp_rms_deg": 3.862213430686905,
+      "ip_rms_deg": 5.597576764030181,
+      "p95_deg": 9.540132413543352
+     },
+     "heldout_trials": {
+      "rms_deg": 5.203082592275236,
+      "mcp_rms_deg": 3.989639152495021,
+      "ip_rms_deg": 6.182791954849686,
+      "p95_deg": 11.741735980405405
+     },
+     "heldout_task": {
+      "rms_deg": 5.603838308387844,
+      "mcp_rms_deg": 3.867530698228553,
+      "ip_rms_deg": 6.917240336389218,
+      "p95_deg": 10.610997968994084
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 4.075555298515041,
+      "mcp_rms_deg": 1.373833311445049,
+      "ip_rms_deg": 5.5975784063175,
+      "p95_deg": 9.540489419825347
+     },
+     "heldout_trials": {
+      "rms_deg": 4.489830517847902,
+      "mcp_rms_deg": 1.4460262862535371,
+      "ip_rms_deg": 6.1827311228502015,
+      "p95_deg": 11.741813558078348
+     },
+     "heldout_task": {
+      "rms_deg": 4.975365260569875,
+      "mcp_rms_deg": 1.291764868900498,
+      "ip_rms_deg": 6.916636644760628,
+      "p95_deg": 10.608908728761865
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.0874727759695695,
+     "heldout_task": 2.3630221675299734
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.623496145705057,
+     "heldout_task": 1.6971549897600136
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 2.1116353203165055,
+     "heldout_task": 2.7570378403874245,
+     "k": -0.6930914886141841
+    }
+   }
+  },
+  {
+   "participant": "B026",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.519740735556296,
+    8.48865027098643,
+    16.381473561391726,
+    7.876083479429613
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.395287796060744,
+      "mcp_rms_deg": 6.489417540914647,
+      "ip_rms_deg": 6.299751738644649,
+      "p95_deg": 9.618354989174014
+     },
+     "heldout_trials": {
+      "rms_deg": 7.67448425308647,
+      "mcp_rms_deg": 8.61950723638446,
+      "ip_rms_deg": 6.595415991706686,
+      "p95_deg": 10.885746779043858
+     },
+     "heldout_task": {
+      "rms_deg": 7.172802947277586,
+      "mcp_rms_deg": 7.325992562817558,
+      "ip_rms_deg": 7.016269465356207,
+      "p95_deg": 14.097945533205094
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 9.145245030959483,
+      "mcp_rms_deg": 7.709155765543662,
+      "ip_rms_deg": 10.384600653619913,
+      "p95_deg": 15.549028847131286
+     },
+     "heldout_trials": {
+      "rms_deg": 9.29164823058777,
+      "mcp_rms_deg": 8.791661002779252,
+      "ip_rms_deg": 9.766071395099473,
+      "p95_deg": 14.483592466489778
+     },
+     "heldout_task": {
+      "rms_deg": 9.29532921968897,
+      "mcp_rms_deg": 7.01705575354534,
+      "ip_rms_deg": 11.1160793068619,
+      "p95_deg": 16.45823174419507
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 8.981038072635547,
+      "mcp_rms_deg": 7.686553818053623,
+      "ip_rms_deg": 10.11113149585266,
+      "p95_deg": 15.031101972963132
+     },
+     "heldout_trials": {
+      "rms_deg": 9.165584669646291,
+      "mcp_rms_deg": 8.781489317087473,
+      "ip_rms_deg": 9.534218900716974,
+      "p95_deg": 14.044984011978382
+     },
+     "heldout_task": {
+      "rms_deg": 9.088121021925833,
+      "mcp_rms_deg": 7.019689609440138,
+      "ip_rms_deg": 10.766236352851383,
+      "p95_deg": 15.834367713054466
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.874928957587292,
+      "mcp_rms_deg": 6.313668332413085,
+      "ip_rms_deg": 5.400664098208625,
+      "p95_deg": 9.948658356569979
+     },
+     "heldout_trials": {
+      "rms_deg": 7.388176257546772,
+      "mcp_rms_deg": 8.595158994097465,
+      "ip_rms_deg": 5.940836531275801,
+      "p95_deg": 11.689727222194444
+     },
+     "heldout_task": {
+      "rms_deg": 8.49770619316474,
+      "mcp_rms_deg": 7.944787817542689,
+      "ip_rms_deg": 9.01678255393386,
+      "p95_deg": 16.19622430297538
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.9966188762636787,
+      "mcp_rms_deg": 1.6669589624629755,
+      "ip_rms_deg": 5.40066409820854,
+      "p95_deg": 8.551101181340217
+     },
+     "heldout_trials": {
+      "rms_deg": 4.392184354219661,
+      "mcp_rms_deg": 1.8135679160373794,
+      "ip_rms_deg": 5.940836491338892,
+      "p95_deg": 10.008280559547162
+     },
+     "heldout_task": {
+      "rms_deg": 6.740288147926012,
+      "mcp_rms_deg": 3.0920219829048183,
+      "ip_rms_deg": 9.016782613070868,
+      "p95_deg": 14.628851893764791
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.8932771820370284,
+     "heldout_task": 3.45834628383763
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.67961015530967,
+     "heldout_task": 1.3143584334265501
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.6464589929947722,
+     "heldout_task": 1.2986851867018392,
+     "k": -1.0526498927679824
+    }
+   }
+  },
+  {
+   "participant": "B027",
+   "population_theta_deg": [
+    15.93798910695785,
+    18.22338934789815,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.929138759542127,
+    8.889048708146044,
+    16.121773661897855,
+    8.627152802271143
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 10.401525835611817,
+      "mcp_rms_deg": 11.401722493442168,
+      "ip_rms_deg": 9.294310281044801,
+      "p95_deg": 16.15822030420058
+     },
+     "heldout_trials": {
+      "rms_deg": 10.089692172022945,
+      "mcp_rms_deg": 11.44080008762716,
+      "ip_rms_deg": 8.527125518444802,
+      "p95_deg": 16.7407144568855
+     },
+     "heldout_task": {
+      "rms_deg": 10.558721232304752,
+      "mcp_rms_deg": 10.10045698232249,
+      "ip_rms_deg": 10.997906931380134,
+      "p95_deg": 15.415012896399642
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 8.70639390001051,
+      "mcp_rms_deg": 6.7267641089255825,
+      "ip_rms_deg": 10.312770438012818,
+      "p95_deg": 16.56180912132725
+     },
+     "heldout_trials": {
+      "rms_deg": 8.237394614891064,
+      "mcp_rms_deg": 7.118548042376799,
+      "ip_rms_deg": 9.221475687288132,
+      "p95_deg": 15.030090424493904
+     },
+     "heldout_task": {
+      "rms_deg": 9.59561573324884,
+      "mcp_rms_deg": 5.298138923784476,
+      "ip_rms_deg": 12.493254441682726,
+      "p95_deg": 19.131959030100287
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 8.424413296016192,
+      "mcp_rms_deg": 6.703373453805099,
+      "ip_rms_deg": 9.849175757544888,
+      "p95_deg": 15.592514490351594
+     },
+     "heldout_trials": {
+      "rms_deg": 8.015624338979785,
+      "mcp_rms_deg": 7.094354494972371,
+      "ip_rms_deg": 8.84141399251022,
+      "p95_deg": 14.103785518605498
+     },
+     "heldout_task": {
+      "rms_deg": 9.161276926416338,
+      "mcp_rms_deg": 5.297942330459358,
+      "ip_rms_deg": 11.823273527585485,
+      "p95_deg": 17.9980042169251
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.527997478186047,
+      "mcp_rms_deg": 6.305960244738231,
+      "ip_rms_deg": 4.620863299151311,
+      "p95_deg": 10.020478150414654
+     },
+     "heldout_trials": {
+      "rms_deg": 5.704690168466011,
+      "mcp_rms_deg": 6.62124717857383,
+      "ip_rms_deg": 4.609345467266869,
+      "p95_deg": 9.871173092587437
+     },
+     "heldout_task": {
+      "rms_deg": 4.844398022012197,
+      "mcp_rms_deg": 5.643734275412608,
+      "ip_rms_deg": 3.883895958941782,
+      "p95_deg": 8.426248398194463
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.4151252776464402,
+      "mcp_rms_deg": 1.4049064239381206,
+      "ip_rms_deg": 4.62086564011731,
+      "p95_deg": 7.119674834214306
+     },
+     "heldout_trials": {
+      "rms_deg": 3.3998938560865537,
+      "mcp_rms_deg": 1.3678843449007558,
+      "ip_rms_deg": 4.609495512991159,
+      "p95_deg": 7.116796114980068
+     },
+     "heldout_task": {
+      "rms_deg": 2.961490731862976,
+      "mcp_rms_deg": 1.5674688752958323,
+      "ip_rms_deg": 3.8837991753950702,
+      "p95_deg": 5.900177251962067
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.185556885102476,
+     "heldout_task": 2.590152024036253
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.477135914222853,
+     "heldout_task": 2.4152330008403284
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.4856294831890549,
+     "heldout_task": 2.5072257541878744,
+     "k": -1.0307259341846882
+    }
+   }
+  },
+  {
+   "participant": "B028",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.22338934789815,
+    23.809030002448445,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.927114211051736,
+    8.929169446231521,
+    16.578698749143324,
+    8.572044989656437
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 7.779160310801483,
+      "mcp_rms_deg": 10.004564075139813,
+      "ip_rms_deg": 4.5759554137600515,
+      "p95_deg": 13.134734055788028
+     },
+     "heldout_trials": {
+      "rms_deg": 8.068281446717009,
+      "mcp_rms_deg": 10.16671878642844,
+      "ip_rms_deg": 5.1799768459481434,
+      "p95_deg": 13.702460032648446
+     },
+     "heldout_task": {
+      "rms_deg": 7.513708411283761,
+      "mcp_rms_deg": 9.015051070076218,
+      "ip_rms_deg": 5.624987322964412,
+      "p95_deg": 12.000785419842748
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.33199701293891,
+      "mcp_rms_deg": 6.248591579057277,
+      "ip_rms_deg": 6.414318016895408,
+      "p95_deg": 10.095544425852099
+     },
+     "heldout_trials": {
+      "rms_deg": 6.312570853377129,
+      "mcp_rms_deg": 5.954415978900226,
+      "ip_rms_deg": 6.651468402392858,
+      "p95_deg": 10.112742273804205
+     },
+     "heldout_task": {
+      "rms_deg": 5.347778605059259,
+      "mcp_rms_deg": 3.1862650723876405,
+      "ip_rms_deg": 6.8589494024917315,
+      "p95_deg": 10.717442558995069
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.250383886101247,
+      "mcp_rms_deg": 6.228702628250731,
+      "ip_rms_deg": 6.271990195790383,
+      "p95_deg": 9.98601637684236
+     },
+     "heldout_trials": {
+      "rms_deg": 6.239054574844945,
+      "mcp_rms_deg": 5.942797546816853,
+      "ip_rms_deg": 6.521867929767886,
+      "p95_deg": 10.036108298533087
+     },
+     "heldout_task": {
+      "rms_deg": 5.201706746426126,
+      "mcp_rms_deg": 3.170792558238504,
+      "ip_rms_deg": 6.637889777952741,
+      "p95_deg": 10.412357177184811
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.2857569253498005,
+      "mcp_rms_deg": 5.961631051598456,
+      "ip_rms_deg": 4.509701514777206,
+      "p95_deg": 9.76494555684576
+     },
+     "heldout_trials": {
+      "rms_deg": 5.517757114119696,
+      "mcp_rms_deg": 5.881752937276104,
+      "ip_rms_deg": 5.127988838295279,
+      "p95_deg": 10.056870113554936
+     },
+     "heldout_task": {
+      "rms_deg": 4.7459873091729134,
+      "mcp_rms_deg": 3.350461640418065,
+      "ip_rms_deg": 5.815771477091221,
+      "p95_deg": 9.861667567363005
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.3543617190704302,
+      "mcp_rms_deg": 1.4717579197352921,
+      "ip_rms_deg": 4.5097021753577815,
+      "p95_deg": 7.443014735959682
+     },
+     "heldout_trials": {
+      "rms_deg": 3.7974937480758073,
+      "mcp_rms_deg": 1.594699841313471,
+      "ip_rms_deg": 5.128240434053816,
+      "p95_deg": 9.296096319184866
+     },
+     "heldout_task": {
+      "rms_deg": 4.423152672779656,
+      "mcp_rms_deg": 2.299109306162898,
+      "ip_rms_deg": 5.817444072077599,
+      "p95_deg": 9.864431331636844
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 5.912274503461977,
+     "heldout_task": 4.7251376314322195
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 4.569975745275527,
+     "heldout_task": 2.9407646546088504
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 4.051021979683513,
+     "heldout_task": 3.366895714362634,
+     "k": -0.8829632745019147
+    }
+   }
+  },
+  {
+   "participant": "B029",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    9.39614068862021
+   ],
+   "population_sd_deg": [
+    13.469840728288224,
+    8.596647564915433,
+    16.06576551692253,
+    8.805752104059874
+   ],
+   "k_pop": -1.0307259341846882,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 4.438765144904644,
+      "mcp_rms_deg": 4.852463941817193,
+      "ip_rms_deg": 3.982319137965292,
+      "p95_deg": 7.667518231160626
+     },
+     "heldout_trials": {
+      "rms_deg": 4.636576657152337,
+      "mcp_rms_deg": 4.8245182910061155,
+      "ip_rms_deg": 4.440687948398008,
+      "p95_deg": 7.805400132688787
+     },
+     "heldout_task": {
+      "rms_deg": 3.6136740089790464,
+      "mcp_rms_deg": 3.6852688462323955,
+      "ip_rms_deg": 3.5406317539854864,
+      "p95_deg": 6.542561182903979
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 6.714005116136898,
+      "mcp_rms_deg": 7.482379170959611,
+      "ip_rms_deg": 5.8454881182853,
+      "p95_deg": 14.655713661265729
+     },
+     "heldout_trials": {
+      "rms_deg": 8.033356652528575,
+      "mcp_rms_deg": 9.058096008250926,
+      "ip_rms_deg": 6.857152099724702,
+      "p95_deg": 15.504601118633921
+     },
+     "heldout_task": {
+      "rms_deg": 6.982637696896351,
+      "mcp_rms_deg": 8.368344735113016,
+      "ip_rms_deg": 5.242639107028272,
+      "p95_deg": 12.303415193529469
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 6.6246430780321885,
+      "mcp_rms_deg": 7.397488005696569,
+      "ip_rms_deg": 5.748822751504432,
+      "p95_deg": 14.509817233285798
+     },
+     "heldout_trials": {
+      "rms_deg": 7.919176042659888,
+      "mcp_rms_deg": 8.953768227371521,
+      "ip_rms_deg": 6.7273124589087505,
+      "p95_deg": 15.344297645890187
+     },
+     "heldout_task": {
+      "rms_deg": 6.8756302638644575,
+      "mcp_rms_deg": 8.252495231668316,
+      "ip_rms_deg": 5.142461035538276,
+      "p95_deg": 12.186361340145098
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 3.809662466099784,
+      "mcp_rms_deg": 4.582627136817133,
+      "ip_rms_deg": 2.83312278874852,
+      "p95_deg": 7.176131556925047
+     },
+     "heldout_trials": {
+      "rms_deg": 3.8042044511413438,
+      "mcp_rms_deg": 4.7321906579605795,
+      "ip_rms_deg": 2.5593582376990214,
+      "p95_deg": 7.424193596855164
+     },
+     "heldout_task": {
+      "rms_deg": 2.7013116129662946,
+      "mcp_rms_deg": 3.225100530769405,
+      "ip_rms_deg": 2.047656081260726,
+      "p95_deg": 4.768087790515775
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 2.2075054145309423,
+      "mcp_rms_deg": 1.311324707367628,
+      "ip_rms_deg": 2.8331233333926815,
+      "p95_deg": 4.278314263118134
+     },
+     "heldout_trials": {
+      "rms_deg": 2.100849730262108,
+      "mcp_rms_deg": 1.5092513918375368,
+      "ip_rms_deg": 2.559159904054688,
+      "p95_deg": 3.6821565217498646
+     },
+     "heldout_task": {
+      "rms_deg": 2.05969038611064,
+      "mcp_rms_deg": 2.07202355278919,
+      "ip_rms_deg": 2.0472829237699557,
+      "p95_deg": 3.9972562784925856
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.898226140270685,
+     "heldout_task": 1.7547067109401513
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 1.2846615577145353,
+     "heldout_task": 1.5042147528940197
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.1472886311436912,
+     "heldout_task": 1.4160112381115932,
+     "k": -1.099307194933534
+    }
+   }
+  },
+  {
+   "participant": "B030",
+   "population_theta_deg": [
+    18.140964284053382,
+    18.442358514781382,
+    23.809030002448445,
+    10.040344706876617
+   ],
+   "population_sd_deg": [
+    13.663055101362303,
+    8.953572799857671,
+    15.725189345677245,
+    8.722503610044896
+   ],
+   "k_pop": -1.0425330532607766,
+   "hinge": {
+    "C": {
+     "n_params_fitted_on_participant": 7,
+     "train": {
+      "rms_deg": 6.360476027873986,
+      "mcp_rms_deg": 7.867446219264937,
+      "ip_rms_deg": 4.360573424366702,
+      "p95_deg": 10.933057872794217
+     },
+     "heldout_trials": {
+      "rms_deg": 6.1622815118061895,
+      "mcp_rms_deg": 7.634542909530142,
+      "ip_rms_deg": 4.2025208415949376,
+      "p95_deg": 11.267064916726365
+     },
+     "heldout_task": {
+      "rms_deg": 5.4025126019161265,
+      "mcp_rms_deg": 6.53995951381124,
+      "ip_rms_deg": 3.95009042750099,
+      "p95_deg": 8.917816143911379
+     }
+    },
+    "Beff-pop": {
+     "n_params_fitted_on_participant": 6,
+     "train": {
+      "rms_deg": 7.064797505324117,
+      "mcp_rms_deg": 7.277188157023593,
+      "ip_rms_deg": 6.845820630847942,
+      "p95_deg": 12.628012155823034
+     },
+     "heldout_trials": {
+      "rms_deg": 7.6956203245849535,
+      "mcp_rms_deg": 7.655897327912032,
+      "ip_rms_deg": 7.735139330664925,
+      "p95_deg": 14.657928247926426
+     },
+     "heldout_task": {
+      "rms_deg": 6.339453342621023,
+      "mcp_rms_deg": 7.069424394908979,
+      "ip_rms_deg": 5.513671743149344,
+      "p95_deg": 11.43950693832513
+     }
+    },
+    "Beff-map": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 7.027076435912241,
+      "mcp_rms_deg": 7.2587758300730725,
+      "ip_rms_deg": 6.787472277737358,
+      "p95_deg": 12.565005945802596
+     },
+     "heldout_trials": {
+      "rms_deg": 7.6430462529283645,
+      "mcp_rms_deg": 7.629191694499548,
+      "ip_rms_deg": 7.656875742584813,
+      "p95_deg": 14.587767913773202
+     },
+     "heldout_task": {
+      "rms_deg": 6.300514822300185,
+      "mcp_rms_deg": 7.036969493759084,
+      "ip_rms_deg": 5.465714445152864,
+      "p95_deg": 11.380067118547798
+     }
+    },
+    "Beff": {
+     "n_params_fitted_on_participant": 10,
+     "train": {
+      "rms_deg": 5.555930125640706,
+      "mcp_rms_deg": 6.630081193126364,
+      "ip_rms_deg": 4.216484613342728,
+      "p95_deg": 8.923822486660274
+     },
+     "heldout_trials": {
+      "rms_deg": 5.301909980572184,
+      "mcp_rms_deg": 6.423136945225075,
+      "ip_rms_deg": 3.8683085020544277,
+      "p95_deg": 9.391725781592244
+     },
+     "heldout_task": {
+      "rms_deg": 4.639164954809899,
+      "mcp_rms_deg": 5.52104060039403,
+      "ip_rms_deg": 3.5442648948228173,
+      "p95_deg": 7.590981258025317
+     }
+    },
+    "Eeff": {
+     "n_params_fitted_on_participant": 12,
+     "train": {
+      "rms_deg": 3.154717759288089,
+      "mcp_rms_deg": 1.45799351240103,
+      "ip_rms_deg": 4.216484696916595,
+      "p95_deg": 6.886319685441885
+     },
+     "heldout_trials": {
+      "rms_deg": 2.9015730075925443,
+      "mcp_rms_deg": 1.3693147674104822,
+      "ip_rms_deg": 3.86823330533861,
+      "p95_deg": 5.972429244368643
+     },
+     "heldout_task": {
+      "rms_deg": 2.7349854893690195,
+      "mcp_rms_deg": 1.549441817535026,
+      "ip_rms_deg": 3.5439414933364723,
+      "p95_deg": 5.50484955988718
+     }
+    }
+   },
+   "cmc": {
+    "K0": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 3.9887382133629097,
+     "heldout_task": 6.503254541605875
+    },
+    "K-pop": {
+     "n_params_fitted_on_participant": 4,
+     "heldout_trials": 2.7382064624491496,
+     "heldout_task": 1.884238187152383
+    },
+    "K": {
+     "n_params_fitted_on_participant": 5,
+     "heldout_trials": 1.9382823755509122,
+     "heldout_task": 4.1960581597261,
+     "k": -0.7690681178194759
+    }
+   }
+  }
+ ],
+ "summary": {
+  "hinge": {
+   "C": {
+    "heldout_trials": {
+     "median": 8.526296827140488,
+     "mean": 9.002401930312868,
+     "mean_ci95": [
+      8.208133908592842,
+      9.837016680626162
+     ]
+    },
+    "heldout_task": {
+     "median": 8.281639440279676,
+     "mean": 8.598916723078188,
+     "mean_ci95": [
+      7.666325105737471,
+      9.56050083729835
+     ]
+    },
+    "n_params_fitted_on_participant": 7
+   },
+   "Beff-pop": {
+    "heldout_trials": {
+     "median": 8.13537563370982,
+     "mean": 8.662868612749092,
+     "mean_ci95": [
+      7.728063250563242,
+      9.712352461843851
+     ]
+    },
+    "heldout_task": {
+     "median": 7.641028427214853,
+     "mean": 8.191842037437981,
+     "mean_ci95": [
+      7.092386862640617,
+      9.420701296320637
+     ]
+    },
+    "n_params_fitted_on_participant": 6
+   },
+   "Beff-map": {
+    "heldout_trials": {
+     "median": 7.967400190819837,
+     "mean": 8.39004987743277,
+     "mean_ci95": [
+      7.543661465683576,
+      9.342612992034253
+     ]
+    },
+    "heldout_task": {
+     "median": 7.386830600250377,
+     "mean": 7.932360977594446,
+     "mean_ci95": [
+      6.916486006099937,
+      9.074449104851883
+     ]
+    },
+    "n_params_fitted_on_participant": 10
+   },
+   "Beff": {
+    "heldout_trials": {
+     "median": 5.586649955425546,
+     "mean": 6.208810677755184,
+     "mean_ci95": [
+      5.594340890945255,
+      6.898347631233479
+     ]
+    },
+    "heldout_task": {
+     "median": 5.187678997853293,
+     "mean": 5.668233788665067,
+     "mean_ci95": [
+      4.959294086087253,
+      6.483837109958297
+     ]
+    },
+    "n_params_fitted_on_participant": 10
+   },
+   "Eeff": {
+    "heldout_trials": {
+     "median": 4.113638394630119,
+     "mean": 4.445839603172981,
+     "mean_ci95": [
+      3.8269950017492813,
+      5.160618241746112
+     ]
+    },
+    "heldout_task": {
+     "median": 4.205110709936322,
+     "mean": 4.517506674696973,
+     "mean_ci95": [
+      3.8653469973459726,
+      5.2568368604552
+     ]
+    },
+    "n_params_fitted_on_participant": 12
+   }
+  },
+  "cmc": {
+   "K0": {
+    "heldout_trials": {
+     "median": 3.3352814442951892,
+     "mean": 3.6545111276400584,
+     "mean_ci95": [
+      3.2952441500266083,
+      4.026411274595772
+     ]
+    },
+    "heldout_task": {
+     "median": 3.3741849051722435,
+     "mean": 3.841927115770823,
+     "mean_ci95": [
+      3.26271000161693,
+      4.406363208264983
+     ]
+    },
+    "n_params_fitted_on_participant": 4
+   },
+   "K-pop": {
+    "heldout_trials": {
+     "median": 2.2602774832684256,
+     "mean": 2.435297496081591,
+     "mean_ci95": [
+      2.1146874338836033,
+      2.7949108967153933
+     ]
+    },
+    "heldout_task": {
+     "median": 1.9987028250952261,
+     "mean": 2.2104391220286446,
+     "mean_ci95": [
+      1.910089013607499,
+      2.5180260913606363
+     ]
+    },
+    "n_params_fitted_on_participant": 4
+   },
+   "K": {
+    "heldout_trials": {
+     "median": 2.096725056216264,
+     "mean": 2.1329366407734116,
+     "mean_ci95": [
+      1.8760900814576424,
+      2.4024991513335308
+     ]
+    },
+    "heldout_task": {
+     "median": 2.4512870175996007,
+     "mean": 2.4397819747899376,
+     "mean_ci95": [
+      2.0119245914519412,
+      2.9006520099741815
+     ]
+    },
+    "n_params_fitted_on_participant": 5
+   }
+  },
+  "paired": {
+   "C - Beff-pop (heldout_trials)": {
+    "mean_deg": 0.33953331756377503,
+    "ci95": [
+     -0.6780004524521918,
+     1.2674250020129523
+    ],
+    "n_participants": 28,
+    "wins_second": 18
+   },
+   "C - Beff-pop (heldout_task)": {
+    "mean_deg": 0.40707468564020827,
+    "ci95": [
+     -0.7772894281319681,
+     1.478555111667095
+    ],
+    "n_participants": 28,
+    "wins_second": 18
+   },
+   "Beff-pop - Beff (heldout_trials)": {
+    "mean_deg": 2.4540579349939087,
+    "ci95": [
+     1.6898503412124548,
+     3.379768787960515
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "Beff-pop - Beff (heldout_task)": {
+    "mean_deg": 2.523608248772914,
+    "ci95": [
+     1.648949983044962,
+     3.5218281432783334
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   },
+   "Beff-map - Beff (heldout_trials)": {
+    "mean_deg": 2.1812391996775844,
+    "ci95": [
+     1.4977720811899957,
+     3.002497212249919
+    ],
+    "n_participants": 28,
+    "wins_second": 27
+   },
+   "Beff-map - Beff (heldout_task)": {
+    "mean_deg": 2.2641271889293795,
+    "ci95": [
+     1.4645868222969751,
+     3.177280928259402
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   },
+   "Beff - Eeff (heldout_trials)": {
+    "mean_deg": 1.7629710745822025,
+    "ci95": [
+     1.4394244973827397,
+     2.089526280942385
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "Beff - Eeff (heldout_task)": {
+    "mean_deg": 1.1507271139680937,
+    "ci95": [
+     0.9065156459248745,
+     1.418296976354759
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "C - Beff (heldout_trials)": {
+    "mean_deg": 2.7935912525576834,
+    "ci95": [
+     2.0955681791601637,
+     3.5607275384506383
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "C - Beff (heldout_task)": {
+    "mean_deg": 2.9306829344131224,
+    "ci95": [
+     2.2171295206186077,
+     3.7149000516198405
+    ],
+    "n_participants": 28,
+    "wins_second": 27
+   },
+   "K0 - K-pop (heldout_trials)": {
+    "mean_deg": 1.2192136315584674,
+    "ci95": [
+     0.8694592859472609,
+     1.5771911218736876
+    ],
+    "n_participants": 28,
+    "wins_second": 24
+   },
+   "K0 - K-pop (heldout_task)": {
+    "mean_deg": 1.6314879937421785,
+    "ci95": [
+     1.1689569712005394,
+     2.1119432620696865
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "K-pop - K (heldout_trials)": {
+    "mean_deg": 0.3023608553081793,
+    "ci95": [
+     0.1654273075458876,
+     0.4678566599344669
+    ],
+    "n_participants": 28,
+    "wins_second": 22
+   },
+   "K-pop - K (heldout_task)": {
+    "mean_deg": -0.22934285276129368,
+    "ci95": [
+     -0.5357034359076135,
+     0.09040169775269946
+    ],
+    "n_participants": 28,
+    "wins_second": 11
+   },
+   "K0 - K (heldout_trials)": {
+    "mean_deg": 1.5215744868666465,
+    "ci95": [
+     1.1956786826552959,
+     1.858963140403627
+    ],
+    "n_participants": 28,
+    "wins_second": 28
+   },
+   "K0 - K (heldout_task)": {
+    "mean_deg": 1.4021451409808847,
+    "ci95": [
+     0.957611327884227,
+     1.8620629375010962
+    ],
+    "n_participants": 28,
+    "wins_second": 25
+   }
+  }
+ },
+ "design": "p, the population quantities come ONLY from the other participants (leave-one-participant-out).\nAll models see the same observations of p: its training trials (calibration budget) and are scored on its held-out trials and\nits held-out task (RoM_Th_Opp_Base). Parameters fitted on p are counted explicitly.\n\nHinge models (MCP + IP relative rotations; every model also fits the 6 static offset parameters R0 on p's training trials):\n  C          legacy structure, 1 axis parameter (common tilt, MCP \u2225 IP, incl 0)                       -> 1 + 6 fitted on p\n  Beff-pop   effective axes FIXED at the leave-p-out population centre (no axis calibration on p)       -> 0 + 6\n  Beff-map   effective axes fitted with a Gaussian population prior (centre and spread from others)    -> 4 + 6 (regularised)\n  Beff       effective axes fitted freely on p                                                         -> 4 + 6\n  Eeff       Beff + MCP abduction DOF (extra per-frame DOF and 2 axis parameters)                      -> 6 + 6\nCMC models (metacarpal-in-palm rotations; psi + R0 always fitted on p):\n  K0         canonical, no coupling                                                                    -> 4\n  K-pop      coupled with k FIXED at the leave-p-out population median (signed; chirality adjudicated) -> 4\n  K          coupled, k fitted on p                                                                    -> 5\nBeff-map weighting: the data term counts each training TRIAL as one independent observation (frames are autocorrelated), i.e.\nresiduals are scaled by sqrt(n_trials / n_frames); the prior term is (theta - mu) / sd_population."
+}
