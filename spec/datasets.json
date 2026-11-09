@@ -20,7 +20,7 @@
    "downloaded": "2026-11-07, official Kaggle API, full archive (10.2 MB)",
    "contents_inspected": "20 workbooks (Raw/ and Processed/ Subject01-10.xlsx; sheets Data, Metadata) + cleaning_summary.json. participants_demographics.csv and Grip_Legend.csv listed in the Kaggle description are NOT in the archive.",
    "evidence_level": "R1",
-   "reference_method": "MediaPipe Hands 21 landmarks from monocular RGB (about 27 Hz effective) -> 3D included angles at 11 joints (publication \u00a72.5)",
+   "reference_method": "MediaPipe Hands 21 landmarks from monocular RGB (about 27 Hz effective) -> 3D included angles at 11 joints (publication §2.5)",
    "adapter": "python/gesture_os/datasets/rgbhjk.py (rgbhjk-adapter@3, mapping rgbhjk-mapping@3; M6: neutral IDs observed_block_id / observed_repetition_id + paper-literal alternative). Historical: rgbhjk_v1.py (PRE_SEMANTIC_AUDIT)",
    "lineage": "Kaggle archive -> python/tools/import_rgbhjk.py (M5; openpyxl, SHA256 per workbook in web/samples/rgbhjk_summary.json) -> observation-space comparison, MCP investigation, held-out templates",
    "committed_derivatives": [
@@ -39,7 +39,7 @@
     "web/samples/rgbhjk_summary.json",
     "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json"
    ],
-   "product_use": "Permitted by the licence with attribution; still R1 estimator data \u2014 not suitable as quantitative anatomical ground truth.",
+   "product_use": "Permitted by the licence with attribution; still R1 estimator data — not suitable as quantitative anatomical ground truth.",
    "semantics": "Trial_ID/Grasp_ID: publication Table 5 wording conflicts with the files; resolved by data (Trial_ID = grasp block, Grasp_ID = instance counter), author confirmation requested. Grasp names unresolved. See docs/reports/m5-rgbhjk-semantics.md",
    "release_check": "Processed/*.xlsx = exactly the active rows of Raw/*.xlsx (28,111/28,111 identical in values, Time_sec, Trial_ID, Grasp_ID); verified M6",
    "participants": "10 right-handed participants (publication); hand side per recording not stated in the files; no independent left-hand validation",
@@ -58,7 +58,7 @@
    ],
    "restrictions": "Attribution required. Participant attributes include quasi-identifiers (age, sex, race, MRI date): not imported. The preprint/article licences were not checked.",
    "attribution": "BHaM Biomechanics Hand Modeling Dataset, doi:10.34740/kaggle/ds/7895310 (CC BY 4.0); described in doi:10.1101/2025.08.21.671503.",
-   "downloaded": "2026-11-07, official Kaggle API: DataHeaderDictionary.xlsx, BiomechanicsCollectionNotes.pdf, Demographics.csv (audit only, not committed); BiomechanicsDataset.hdf5 (97.6 GB) NOT downloaded \u2014 structure and participant B002 hand tasks read via HTTP range requests (about 23 MB)",
+   "downloaded": "2026-11-07, official Kaggle API: DataHeaderDictionary.xlsx, BiomechanicsCollectionNotes.pdf, Demographics.csv (audit only, not committed); BiomechanicsDataset.hdf5 (97.6 GB) NOT downloaded — structure and participant B002 hand tasks read via HTTP range requests (about 23 MB); M7: OpenSimModels/BHaM_<id>_Scaled.osim + _ScalingTools.xml, BHaM_GenericModel.osim, HandImagePoints/Measurements.csv (audit only, not committed)",
    "evidence_level": "R1 (R2 candidate once marker/IK measurement uncertainty is documented)",
    "reference_method": "Vicon optical motion capture, 100 Hz, 48 skin markers (31 on the hand) + OpenSim 4.4 inverse kinematics with the ARMS hand / MoBL-ARMS models",
    "adapter": "python/gesture_os/datasets/bham.py (bham-adapter@1)",
@@ -72,19 +72,32 @@
     "docs/reports/m5-bham-thumb.md",
     "docs/reports/m6-bham-bootstrap.md",
     "docs/reports/m6-bham-multi.md",
+    "docs/reports/m6-bham-multi_M6_PRE_CHIRALITY_AUDIT.md",
     "docs/reports/m6-splay-calibration.md",
+    "docs/reports/m7-bham-chirality.md",
+    "docs/reports/m7-bham-handside.md",
+    "docs/reports/m7-bham-population.md",
+    "docs/reports/m7-splay-feasibility.md",
+    "spec/priors/thumb_effective_axes_bham_m7.json",
     "web/samples/bham_thumb_B*.json",
     "web/samples/bham_thumb_B002.json",
     "web/samples/m6_bham_bootstrap_B*.json",
     "web/samples/m6_bham_bootstrap_B002.json",
-    "web/samples/m6_bham_handside.json",
-    "web/samples/m6_bham_multi.json"
+    "web/samples/m6_bham_handside_M6_PRE_CHIRALITY_AUDIT.json",
+    "web/samples/m6_bham_multi_M6_PRE_CHIRALITY_AUDIT.json",
+    "web/samples/m7_bham_handside.json",
+    "web/samples/m7_bham_lopo.json",
+    "web/samples/m7_bham_population.json",
+    "web/samples/m7_bham_uncertainty_B*.json",
+    "web/samples/m7_splay_feasibility.json"
    ],
    "product_use": "Permitted by the licence with attribution; suitability for CMC/MCP axis validation see docs/bham-audit.md.",
    "participants_analysed": [
-    "B002\u2013B030 except B018 (no usable static calibration); B001 skipped (dataset notes: not recommended); 28 usable"
+    "B002–B030 except B018 (no usable static calibration); B001 skipped (dataset notes: not recommended); 28 usable; recorded side resolved for all (M7)"
    ],
-   "access": "Kaggle API token stored as an environment network secret (proxy-injected); never in code, logs or messages"
+   "access": "Kaggle API token stored as an environment network secret (proxy-injected); never in code, logs or messages",
+   "recorded_side": "M7 adjudication (gesture_os/datasets/bham_handside.py): no per-recording hand-side field exists; from the Original export (torso-label side + static hand chirality + lab-frame check) 25 right / 4 left (B009, B011, B018, B022), equal to Demographics Dominant_Hand for all 29 with data",
+   "export_conventions": "FilteredTrajectories ('gap filled, filtered, and rotated') = proper rotation of OriginalTrajectories for right arms; for the left arms B009/B011/B022 it is a REFLECTION (det -1) with the torso labels Left/Right swapped (0.5 mm residual), i.e. left arms are presented as right arms (consistent with the single right-arm OpenSim model). Filtered data therefore all have right-hand chirality and must not be reflected again."
   },
   "FreiHAND": {
    "licence": "research only, no commercial use (M3b review)",

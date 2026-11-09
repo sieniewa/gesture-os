@@ -1,17 +1,49 @@
 {
  "schema": "gesture-os/bham-bootstrap@1",
- "milestone": "M6",
+ "milestone": "M7 (rerun after the chirality audit)",
  "participant": "B016",
  "evidence_level": "R1",
  "hand_reflected_to_canonical_right": false,
  "hand_decision": {
-  "opp_dz_m": -0.007016519677085871,
-  "index_flex_dz_m": 0.024443817647666562,
-  "side": "right",
-  "decided_by": "index_flexion",
-  "agree": false,
-  "ambiguous": false,
-  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+  "participant": "B016",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Right",
+  "E2a_torso_label_side": null,
+  "E2b_static_chirality_original": "right",
+  "E2b_detail": {
+   "thumb_palmar_m": 0.028353809423242417,
+   "fingers_palmar_m": 0.019739430415323927
+  },
+  "E2c_lab_frame_right_handed": null,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.3025535870166441,
+   "elbow_to_Left_m": null,
+   "body_triple_product_m3": null
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": 0.06703095754660862,
+   "index_flexion_2Dist_m": 0.013952678611722837
+  },
+  "recorded_side": "right",
+  "conflicts": [],
+  "confidence": "medium",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "rotation",
+   "swap_torso_labels": false,
+   "det": 1.0,
+   "rms_m": 0.0005202883087656038,
+   "source_mirrored": false
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+  "m6_detected_side": "right",
+  "m6_reflected": false,
+  "m6_error": false,
+  "m6_static_frame_cue_filtered_m": -0.007016519677085686,
+  "own_frame_cue_filtered_m": 0.06713642579461471
  },
  "resampling_unit": "trial",
  "axes": {
@@ -23,18 +55,18 @@
   },
   "reps": 40,
   "point": {
-   "mcp_incl": 28.750639148995553,
-   "ip_incl": 25.34674327221201,
+   "mcp_incl": 28.7506391489962,
+   "ip_incl": 25.346743272212507,
    "mcp_ip": 20.27089556187339
   },
   "ci95": {
    "mcp_incl": [
-    27.985075631447657,
-    29.337794571799588
+    27.985075631448304,
+    29.337794571800227
    ],
    "ip_incl": [
-    23.685415122300174,
-    28.411790927492525
+    23.685415122300686,
+    28.411790927493016
    ],
    "mcp_ip": [
     18.16820989393986,
@@ -56,16 +88,17 @@
   },
   "reps": 20,
   "frames_per_fit": 211,
-  "point": -1.1405767546483498,
+  "point": -1.140667519787652,
   "ci95": [
-   -1.1804971915133788,
-   -1.1015298274416514
+   -1.221134213997621,
+   -1.0794381349685491
   ],
-  "sd": 0.023343298428965226,
-  "m5_naive_gauss_newton_sd": 0.02,
-  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (left hands explicitly reflected), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+  "sd": 0.040834782228596045,
+  "m5_naive_gauss_newton_sd": null,
+  "solver": "M7 robust (multi-start k, |k| <= 3; resamples start at the point estimate)",
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
  },
  "pseudo_trial_tasks": [],
- "participant_level": "NOT POSSIBLE: one participant available (multi-participant access blocked); trial-level only",
- "disclaimer": "Within-participant (trial-level) uncertainty only; no population inference."
+ "participant_level": "trial-level only here; participant-level analysis in tools/m7_bham_population.py",
+ "disclaimer": "Within-participant (trial-level) uncertainty only, geometry held fixed (see m7_bham_uncertainty.py for recomputed geometry); no population inference."
 }

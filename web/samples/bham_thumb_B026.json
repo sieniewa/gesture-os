@@ -1,6 +1,6 @@
 {
  "schema": "gesture-os/bham-thumb-study@1",
- "milestone": "M5",
+ "milestone": "M7 (rerun after the chirality audit; structure from M5/M6)",
  "participant": "B026",
  "evidence_level": "R1",
  "evidence_sources": {
@@ -9,15 +9,47 @@
   "functional_axes_centres": "fitted (this study)",
   "ik_angles": "derived by OpenSim ARMS model (screened only)"
  },
- "hand_side": "right hand (opposition moves the distal thumb toward +z = palmar)",
+ "hand_side": "recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection \u2014 all directions below are canonical right-hand palm-frame directions",
  "hand_decision": {
-  "opp_dz_m": 0.06259819785983058,
-  "index_flex_dz_m": 0.04786745498129874,
-  "side": "right",
-  "decided_by": "opposition",
-  "agree": true,
-  "ambiguous": false,
-  "rule": "side = sign of the cue with the larger |dz| (palmar = +z of the right-hand construction); |dz| < 1 cm = ambiguous"
+  "participant": "B026",
+  "E1_explicit_record": null,
+  "E1_note": "no per-recording hand-side field in the files inspected",
+  "dominant_hand_demographics": "Right",
+  "E2a_torso_label_side": "right",
+  "E2b_static_chirality_original": "right",
+  "E2b_detail": {
+   "thumb_palmar_m": 0.022674497559022747,
+   "fingers_palmar_m": 0.03584013597150888
+  },
+  "E2c_lab_frame_right_handed": true,
+  "E2_detail": {
+   "elbow_to_Right_m": 0.32620858874562325,
+   "elbow_to_Left_m": 0.5249411638085187,
+   "body_triple_product_m3": -0.018941030289860147
+  },
+  "E3_motion_original": {
+   "opposition_distal_thumb_m": 0.08495598433453141,
+   "index_flexion_2Dist_m": 0.04137589371148738
+  },
+  "recorded_side": "right",
+  "conflicts": [],
+  "confidence": "high",
+  "matches_dominance": true,
+  "filtered_chirality": "right",
+  "export_relation": {
+   "relation": "rotation",
+   "swap_torso_labels": false,
+   "det": 1.0,
+   "rms_m": 0.0005175871340558077,
+   "source_mirrored": false
+  },
+  "reflect_filtered_to_canonical_right": false,
+  "canonicalisation_note": "right hand; Filtered = proper rotation of Original; no reflection",
+  "m6_detected_side": "right",
+  "m6_reflected": false,
+  "m6_error": false,
+  "m6_static_frame_cue_filtered_m": 0.06259819785983117,
+  "own_frame_cue_filtered_m": 0.08498584027371733
  },
  "palm_frame_note": "x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x \u00d7 y; directions below in this frame",
  "quality": {
@@ -584,24 +616,26 @@
    },
    "K": {
     "n_params": 5,
-    "k": -1.0526329741858667,
-    "k_std_naive": 0.01572475906211369,
-    "train_rms_deg": 1.4806630320333396,
+    "k": -1.0526498927679824,
+    "k_std_naive": 0.015666292645453363,
+    "train_rms_deg": 1.4806630359482946,
     "test_trials": {
-     "rms_deg": 1.646486037294807,
-     "p95_deg": 3.1423774969052714
+     "rms_deg": 1.6464589929947722,
+     "p95_deg": 3.1424451132346647
     },
     "test_task_Opp_Base": {
-     "rms_deg": 1.2986899949658894,
-     "p95_deg": 2.5682781636180283
+     "rms_deg": 1.2986851867018392,
+     "p95_deg": 2.5682508813300853
     },
     "jac_rank": 5,
-    "jac_condition": 628.608465835722,
+    "jac_condition": 1053.001918336107,
     "flexion_axis_palm": [
      3.565620520264387e-18,
      -2.0792541155025646e-17,
      1.0
-    ]
+    ],
+    "solver": "M7 robust: starts 2 x k0 (-1.5, -0.5, 0.5, 1.5), |k| <= 3.0",
+    "k_at_bound": false
    },
    "Free": {
     "n_params": 6,
@@ -626,6 +660,57 @@
    },
    "FreeK": {
     "n_params": 7,
+    "k": 0.6643952750704127,
+    "k_std_naive": 0.019295416058864714,
+    "train_rms_deg": 1.0552396806507407,
+    "test_trials": {
+     "rms_deg": 1.4057753022730906,
+     "p95_deg": 2.6582749590326937
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 1.5025782704736612,
+     "p95_deg": 3.303246043475606
+    },
+    "jac_rank": 7,
+    "jac_condition": 111.6603536959187,
+    "flexion_axis_palm": [
+     -0.15979854857639164,
+     -0.9646139334015663,
+     -0.20972454162648074
+    ],
+    "solver": "M7 robust: starts 2 x k0 (-1.5, -0.5, 0.5, 1.5), |k| <= 3.0",
+    "k_at_bound": false
+   }
+  },
+  "n_frames": {
+   "train": 300,
+   "test": 198,
+   "heldout_task": 179
+  },
+  "models_default_solver": {
+   "K": {
+    "n_params": 5,
+    "k": -1.0526329741858667,
+    "k_std_naive": 0.01572475906211369,
+    "train_rms_deg": 1.4806630320333396,
+    "test_trials": {
+     "rms_deg": 1.646486037294807,
+     "p95_deg": 3.1423774969052714
+    },
+    "test_task_Opp_Base": {
+     "rms_deg": 1.2986899949658894,
+     "p95_deg": 2.5682781636180283
+    },
+    "jac_rank": 5,
+    "jac_condition": 628.608465835722,
+    "flexion_axis_palm": [
+     3.565620520264387e-18,
+     -2.0792541155025646e-17,
+     1.0
+    ]
+   },
+   "FreeK": {
+    "n_params": 7,
     "k": 0.6608208290260064,
     "k_std_naive": 0.024341532405427403,
     "train_rms_deg": 1.0553281900865223,
@@ -645,11 +730,6 @@
      -0.20629011080684698
     ]
    }
-  },
-  "n_frames": {
-   "train": 300,
-   "test": 198,
-   "heldout_task": 179
   }
  },
  "models": {
@@ -998,7 +1078,7 @@
   "marker_mcp_range_deg": 48.23368471366787,
   "ik_mp_range_deg": 55.246972294286955
  },
- "runtime_s": 485.1,
+ "runtime_s": 539.2,
  "pseudo_trial_tasks": [],
- "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
+ "disclaimer": "One participant (B026), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."
 }

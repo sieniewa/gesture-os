@@ -9,7 +9,7 @@
 - **functional_axes_centres**: fitted (this study)
 - **ik_angles**: derived by OpenSim ARMS model (screened only)
 
-Hand side check: LEFT hand (opposition moved the distal thumb dorsally in the right-hand construction); converted to the canonical right hand by the explicit reflection diag(-1,1,1) — all directions below are canonical right-hand palm-frame directions. x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
+Hand side check: recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection — all directions below are canonical right-hand palm-frame directions. x radial (5DistMC->2DistMC), y distal (wrist->3DistMC), z = x × y; directions below in this frame.
 
 ## 2. Measurement quality
 
@@ -34,9 +34,9 @@ Rigid-fit RMS = non-rigidity of a skin-marker cluster (soft-tissue artefact + no
 
 | joint | residual (mm) | condition | centre in palm frame (mm) | note |
 |---|---:|---:|---|---|
-| CMC | 1.74 | 39 | 18, 28, -18 | determined |
-| MCP | 1.79 | 17 | 40, 61, -37 | determined |
-| IP | 1.67 | 15 | 40, 94, -46 | determined |
+| CMC | 1.74 | 39 | 18, 28, 18 | determined |
+| MCP | 1.79 | 17 | 40, 61, 37 | determined |
+| IP | 1.67 | 15 | 40, 94, 46 | determined |
 
 Functional segment lengths: metacarpal (CMC→MCP) 44.2 mm, proximal phalanx (MCP→IP) 34.4 mm (GOS-Hand-1 legacy: 36 / 27 mm, uncalibrated).
 
@@ -56,15 +56,15 @@ Per task (angle of the task's axis to the pooled axis, single-axis fraction, ran
 
 ## 5. CMC
 
-Rotation variance by principal component (pooled thumb tasks): 96.4 %, 2.6 %, 1.0 %. Axial rotation about the metacarpal axis vs flexion about the palm normal: slope **1.19** rad/rad, R² 0.92 (twist range 32°, flexion range 23°). Ec's exploratory default is k_flex = 1.0.
+Rotation variance by principal component (pooled thumb tasks): 96.4 %, 2.6 %, 1.0 %. Axial rotation about the metacarpal axis vs flexion about the palm normal: slope **-1.19** rad/rad, R² 0.92 (twist range 32°, flexion range 23°). Ec's exploratory default is k_flex = 1.0.
 
 | task | PC1 / PC2 / PC3 | coupling slope | R² |
 |---|---|---:|---:|
-| RoM_Th_FE | 82 / 14 / 5 % | 0.47 | 0.17 |
-| RoM_Th_ABAD_Palmar | 96 / 3 / 0 % | 1.94 | 0.80 |
-| RoM_Th_ABAD_Radial | 74 / 17 / 8 % | 0.56 | 0.35 |
-| RoM_Th_Opp_Tip | 98 / 1 / 0 % | 1.69 | 0.97 |
-| RoM_Th_Opp_Base | 99 / 1 / 0 % | 1.62 | 0.98 |
+| RoM_Th_FE | 82 / 14 / 5 % | -0.47 | 0.17 |
+| RoM_Th_ABAD_Palmar | 96 / 3 / 0 % | -1.94 | 0.80 |
+| RoM_Th_ABAD_Radial | 74 / 17 / 8 % | -0.56 | 0.35 |
+| RoM_Th_Opp_Tip | 98 / 1 / 0 % | -1.69 | 0.97 |
+| RoM_Th_Opp_Base | 99 / 1 / 0 % | -1.62 | 0.98 |
 
 Note: descriptive only: the two-axis CMC gimbal alone produces apparent axial twist (the same metric gives 0.95 for Bc with k = 0 and 2.19 for Ec with k = 1 on model-sampled motion); k is estimated by the model fits below.
 
@@ -72,10 +72,10 @@ CMC structure fitted in rotation space (train 290 / test 176 / held-out task 154
 
 | CMC model | params | coupled axial k (naive std) | train RMS (°) | held-out trials RMS (°) | held-out task RMS (°) | Jacobian rank / condition | flexion axis (palm frame) |
 |---|---:|---|---:|---:|---:|---|---|
-| K0 | 4 | 0 (fixed) | 2.31 | 2.40 | 3.83 | 4 / 376 | 0.00, -0.00, 1.00 |
-| K | 5 | 1.52 (0.02) | 1.16 | 1.14 | 0.93 | 5 / 136 | 0.00, -0.00, 1.00 |
-| Free | 6 | 0 (fixed) | 1.25 | 1.22 | 1.20 | 6 / 215 | 0.94, -0.34, -0.04 |
-| FreeK | 7 | 1.47 (0.04) | 1.06 | 1.11 | 0.81 | 7 / 199 | -0.03, -0.32, 0.95 |
+| K0 | 4 | 0 (fixed) | 2.31 | 2.40 | 3.83 | 4 / 1280 | -0.00, 0.00, 1.00 |
+| K | 5 | 3.33 (0.37) | 2.00 | 2.29 | 2.16 | 5 / 199 | -0.00, 0.00, 1.00 |
+| Free | 6 | 0 (fixed) | 1.25 | 1.24 | 1.01 | 6 / 209 | 0.93, -0.36, 0.09 |
+| FreeK | 7 | -0.71 (0.10) | 1.14 | 1.16 | 1.08 | 7 / 151 | 0.88, -0.08, 0.47 |
 
 K0 = canonical CMC (flexion about the palm normal, abduction in-plane, no coupling); K = + coupled axial rotation k·flexion (Ec structure); Free/FreeK = flexion axis direction fitted. Naive std = Gauss–Newton estimate from the residual scale (frames are autocorrelated: optimistic).
 
@@ -85,9 +85,9 @@ Train: first 60 % of trials of RoM_Th_FE and RoM_Th_Opp_Tip (25 Hz). Test: remai
 
 | model | axis params / total | DOF per frame (MCP, IP) | train RMS (°) | held-out trials RMS (°) MCP / IP | held-out task RMS (°) | Jacobian rank / condition | MCP–IP axis angle (°) | MCP / IP inclination (°) | IP-centre residual train / test (mm) |
 |---|---|---|---:|---|---:|---|---:|---|---|
-| C | 1 / 7 | [1, 1] | 8.41 | 8.15 / 8.82 | 8.64 | 5 / 1902119 | 0.0 | 0.0 / 0.0 | 3.34 / 3.14 |
-| Beff | 4 / 10 | [1, 1] | 5.27 | 4.47 / 6.50 | 6.49 | 8 / 1324395 | 15.0 | 18.4 / 9.1 | 1.73 / 1.58 |
-| Eeff | 6 / 12 | [2, 1] | 4.63 | 2.51 / 6.50 | 5.67 | 12 / 631143 | 32.5 | 31.4 / 9.1 | 0.75 / 1.01 |
+| C | 1 / 7 | [1, 1] | 8.41 | 8.15 / 8.82 | 8.64 | 5 / 1762325 | 0.0 | 0.0 / 0.0 | 3.34 / 3.14 |
+| Beff | 4 / 10 | [1, 1] | 5.27 | 4.47 / 6.50 | 6.49 | 9 / 1216895 | 15.0 | 18.4 / 9.1 | 1.73 / 1.58 |
+| Eeff | 6 / 12 | [2, 1] | 4.63 | 2.51 / 6.50 | 5.67 | 12 / 979294 | 33.4 | 27.9 / 9.1 | 0.76 / 1.01 |
 
 Beff axis stability (leave-one-trial-out over RoM_Th_FE, 6 folds): MCP axis spread max 1.1°, IP 0.6°.
 
@@ -95,7 +95,7 @@ C = canonical/legacy structure (MCP ∥ IP, both ⟂ proximal bone axis); Beff =
 
 Jacobian rank deficiency of C (5/7) and Beff (8/10) is expected: the offset rotation about each 1-DOF hinge axis is a zero-angle gauge (absorbed by the per-frame angle), which also explains the large condition numbers; axis directions are judged by the leave-one-trial-out spread instead.
 
-**Failure cases / limits.** (1) The IP axis is task-dependent (44° from the pooled axis in RoM_Th_Opp_Tip, 89° in ABAD_Palmar where the IP barely moves): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx cannot be excluded. (2) The held-out IP error does not improve from Beff to Eeff (6.50°): the extra MCP DOF helps MCP only. (3) One participant, left hand reflected; trials of the same session are not independent sessions. (4) Joint centres along a near-hinge axis are weakly determined (condition 15–39 here because the motion is not pure hinge).
+**Failure cases / limits.** (1) The IP axis is task-dependent (89° from the pooled axis in RoM_Th_ABAD_Palmar; RoM_Th_Opp_Tip moves the IP least, range 41°): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx cannot be excluded. (2) Held-out IP error Beff 6.50° vs Eeff 6.50°: the extra MCP DOF of Eeff can only help the MCP. (3) One participant per report; recorded side right (high confidence, m7_bham_handside.json); right hand, no reflection; trials of one session are not independent sessions. (4) Joint centres along a near-hinge axis are weakly determined (SCoRE condition 15–39).
 
 ## 7. OpenSim IK screening and comparison
 

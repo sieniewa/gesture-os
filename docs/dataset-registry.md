@@ -12,7 +12,7 @@ The machine-readable registry is `spec/datasets.json`. Policy (M4, approved):
 | dataset | licence | evidence | status | dependent outputs |
 |---|---|---|---|---|
 | RGB-HJK (doi:10.3390/data11060142; data doi:10.34740/kaggle/dsv/16123762) | CC BY 4.0 | R1 (MediaPipe estimates) | integrated (`rgbhjk-adapter@1`) | `web/samples/rgbhjk_summary.json`, `web/samples/rgbhjk_handlab.json`, `docs/reports/m4-rgbhjk.md`, `docs/examples/reference_session_rgbhjk_S01_R1.json` |
-| BHaM (doi:10.34740/kaggle/ds/7895310) | CC BY 4.0 | R1 (R2 candidate) | audited, small adapter (`bham-adapter@1`) | `docs/bham-audit.md` |
+| BHaM (doi:10.34740/kaggle/ds/7895310) | CC BY 4.0 | R1 (R2 candidate) | 28-participant thumb study; recorded side adjudicated (M7, `bham-handside@1`; Filtered left arms are source-mirrored) | `docs/bham-audit.md`, `docs/reports/m7-bham-handside.md` |
 | FreiHAND, InterHand2.6M, MANO, ARCTIC, GRAB | non-commercial / research-only | — | not used | — |
 | ContactPose, DexYCB | MIT (data) / unverified | — | not used | — |
 

@@ -36,7 +36,9 @@ def trial_ranges(tm, n):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--subset", required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--subset", required=True)
+    ap.add_argument("--dump", help="directory for a compact npz of the fitted rotation sets (M7 held-out-participant study; never committed)")
+    a = ap.parse_args()
     t0 = time.time()
     z = np.load(a.subset + ".npz"); meta = json.load(open(a.subset + ".json"))
     pid = meta["participant"]
@@ -75,24 +77,23 @@ def main():
         P_ = T.palm_frame({m: st_[mi[m]] for m in ("Radius", "Ulna", "3DistMC", "2DistMC", "5DistMC")})
         return st_, tpl_, P_
     st, tpl, P = setup()
-    # hand side: opposition must move the distal thumb cluster palmar (+z of the right-hand construction)
-    cen_dist = np.nanmean(X["RoM_Th_Opp_Tip"][:, idx["Dist"]], axis=1)           # distal cluster centroid per frame
-    dz = float(np.nanmean((cen_dist - np.nanmean(tpl["Dist"], axis=0)) @ P[:, 2]))
-    reflected = dz < 0
-    _hs = ROOT / "web/samples/m6_bham_handside.json"                    # two-cue decision (opposition + index flexion), if available
-    HAND_DECISION = None
-    if _hs.exists():
-        HAND_DECISION = json.loads(_hs.read_text()).get(pid)
-        if HAND_DECISION and HAND_DECISION.get("side"):
-            reflected = HAND_DECISION["side"] == "left"
+    # hand side (M7): adjudicated from the source exports (tools/m7_bham_handside.py, evidence hierarchy E1-E3). The FILTERED
+    # analysis input is reflected only if it still has left-hand chirality; the authors already mirrored left arms (det -1).
+    # The M6 cue (task positions vs the static palm frame) was defective and is no longer used.
+    HAND_DECISION = json.loads((ROOT / "web/samples/m7_bham_handside.json").read_text())["participants"].get(pid)
+    if not HAND_DECISION or HAND_DECISION.get("reflect_filtered_to_canonical_right") is None:
+        raise SystemExit(f"{pid}: no hand-side adjudication (run tools/m7_bham_handside.py)")
+    reflected = bool(HAND_DECISION["reflect_filtered_to_canonical_right"])
     if reflected:                     # LEFT hand -> canonical right by the explicit reflection diag(-1, 1, 1) (lab x); never a rotation
         S = np.array([-1.0, 1.0, 1.0])
         X = {t: v * S for t, v in X.items()}
         XO = {t: v * S for t, v in XO.items()}
         st, tpl, P = setup()
-    side = ("LEFT hand (opposition moved the distal thumb dorsally in the right-hand construction); converted to the canonical right hand "
-            "by the explicit reflection diag(-1,1,1) — all directions below are canonical right-hand palm-frame directions") if reflected else \
-           "right hand (opposition moves the distal thumb toward +z = palmar)"
+    side = (f"recorded side {HAND_DECISION['recorded_side']} ({HAND_DECISION['confidence']} confidence, m7_bham_handside.json); "
+            + ("Filtered export had LEFT-hand chirality: reflected by diag(-1,1,1)" if reflected else
+               ("LEFT hand mirrored to right-hand chirality by the dataset authors in the Filtered export (det -1); no further reflection"
+                if HAND_DECISION["recorded_side"] == "left" else "right hand, no reflection"))
+            + " — all directions below are canonical right-hand palm-frame directions")
 
     # ---- quality: masks, gap filling, cluster rigidity
     quality, poses = {}, {}
@@ -284,7 +285,7 @@ def main():
                         "marker_mcp_range_deg": float(D(np.nanmax(th) - np.nanmin(th))), "ik_mp_range_deg": float(np.ptp(ik_mp))}
     else:
         ik_vs_marker = {"task": "RoM_Th_FE", "note": "no InverseKinematics array in the source for this task (IK comparison skipped)"}
-    out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M5", "participant": pid, "evidence_level": "R1",
+    out = {"schema": "gesture-os/bham-thumb-study@1", "milestone": "M7 (rerun after the chirality audit; structure from M5/M6)", "participant": pid, "evidence_level": "R1",
            "evidence_sources": {"marker_positions": "observed (optical mocap, Filtered = gap-filled/filtered by the dataset authors)",
                                 "segment_poses": "derived (rigid cluster fit)", "functional_axes_centres": "fitted (this study)",
                                 "ik_angles": "derived by OpenSim ARMS model (screened only)"},
@@ -296,11 +297,30 @@ def main():
            "beff_leave_one_trial_out": stability, "ip_centre_landmark_residual_mm": lm_res, "missing_marker_sensitivity": dropout,
            "ik_artefact_screen": ik_screen, "ik_vs_marker": ik_vs_marker, "runtime_s": round(time.time() - t0, 1),
            "pseudo_trial_tasks": sorted(PSEUDO_TRIAL_TASKS),
-           "disclaimer": "One participant (B002), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
+           "disclaimer": f"One participant ({pid}), thumb only; skin markers (soft-tissue artefact), filtered trajectories from the dataset authors. "
                          "R1 until marker/IK uncertainty is documented. Not population evidence; no model is promoted on this basis."}
+    if a.dump:
+        Path(a.dump).mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(Path(a.dump) / f"{pid}.npz", F=F, P=P, mc_axis=mc_axis, prox_axis=prox_axis, Rm_tr=Rm_tr, Ri_tr=Ri_tr, Rm_te=Rm_te, Ri_te=Ri_te,
+                            Rm_ho=Rm_ho, Ri_ho=Ri_ho, Rc_tr=Rc_tr, Rc_te=Rc_te, Rc_ho=Rc_ho)
     (ROOT / f"web/samples/bham_thumb_{pid}.json").write_text(json.dumps(out, indent=1, default=float))
     report(out)
     print(f"done in {out['runtime_s']} s")
+
+
+def failure_text(o):
+    """Participant-specific limits (values from this participant's results; M7 replaced the B002-specific M5 wording)."""
+    ipt = o["functional_axes"]["IP"]["per_task"]
+    worst = max(ipt.items(), key=lambda kv: kv[1]["angle_to_pooled_deg"])
+    least = min(ipt.items(), key=lambda kv: kv[1]["range_deg"])
+    m = o["models"]
+    ipB, ipE = m["Beff"]["test_heldout_trials"]["ip_rms_deg"], m["Eeff"]["test_heldout_trials"]["ip_rms_deg"]
+    cmin = min(v["condition"] for v in o["centres"].values()); cmax = max(v["condition"] for v in o["centres"].values())
+    return (f"(1) The IP axis is task-dependent ({worst[1]['angle_to_pooled_deg']:.0f}° from the pooled axis in {worst[0]}; {least[0]} moves the IP least, "
+            f"range {least[1]['range_deg']:.0f}°): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal phalanx "
+            f"cannot be excluded. (2) Held-out IP error Beff {ipB:.2f}° vs Eeff {ipE:.2f}°: the extra MCP DOF of Eeff can only help the MCP. "
+            f"(3) One participant per report; {o['hand_side'].split(' — ')[0]}; trials of one session are not independent sessions. "
+            f"(4) Joint centres along a near-hinge axis are weakly determined (SCoRE condition {cmin:.0f}–{cmax:.0f}).")
 
 
 def report(o):
@@ -374,11 +394,7 @@ def report(o):
           "Jacobian rank deficiency of C (5/7) and Beff (8/10) is expected: the offset rotation about each 1-DOF hinge axis is a zero-angle "
           "gauge (absorbed by the per-frame angle), which also explains the large condition numbers; axis directions are judged by the "
           "leave-one-trial-out spread instead.", "",
-          "**Failure cases / limits.** (1) The IP axis is task-dependent (44° from the pooled axis in RoM_Th_Opp_Tip, 89° in ABAD_Palmar "
-          "where the IP barely moves): a single fixed IP hinge does not describe all tasks, and skin-marker artefact on the short distal "
-          "phalanx cannot be excluded. (2) The held-out IP error does not improve from Beff to Eeff (6.50°): the extra MCP DOF helps MCP "
-          "only. (3) One participant, left hand reflected; trials of the same session are not independent sessions. "
-          "(4) Joint centres along a near-hinge axis are weakly determined (condition 15–39 here because the motion is not pure hinge).", "",
+          "**Failure cases / limits.** " + failure_text(o), "",
           "## 7. OpenSim IK screening and comparison", ""]
     for t, v in o["ik_artefact_screen"].items():
         fl = [f"{c} {x['min']:.0f}…{x['max']:.0f}° (jumps {x['n_jumps']})" for c, x in v.items() if x["flagged"]]

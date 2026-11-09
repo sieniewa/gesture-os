@@ -35,6 +35,9 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `gesture_os/datasets/bham_thumb.py`, `python/tools/m5_bham_thumb.py` | Marker-cluster functional thumb axes/centres, CMC coupling, rotation-space model comparison (BHaM). |
 | `gesture_os/capture.py`, `python/tools/process_capture.py` | Phase-A single-camera MediaPipe capture → reference session (R1). |
 | `python/tools/m6_splay_calibration.py`, `m6_bham_bootstrap.py` | Neutral-splay calibration study (S0–S3); trial-level bootstrap for BHaM thumb axes and CMC k. |
+| `gesture_os/datasets/bham_handside.py`, `python/tools/m7_bham_handside.py` | BHaM recorded-hand adjudication (evidence hierarchy; Filtered left arms are source-mirrored → never reflect them again). `web/samples/m7_bham_handside.json` drives every BHaM tool. |
+| `python/tools/m7_bham_uncertainty.py`, `m7_bham_lopo.py`, `m7_bham_population.py`, `m7_splay_feasibility.py` | M7 uncertainty components, held-out-participant model comparison, population layer + experimental prior (`spec/priors/`), splay feasibility. |
+| `python/tools/phase_a.py`, `docs/phase-a-workflow.md` | Phase-A recording workflow (private storage outside the repo, annotate, detect, process, compare, Hand Lab export). |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -97,6 +100,8 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Credentials only via environment secrets / the secure credential form — never from chat text or images.
 - RGB-HJK values are 3D INCLUDED angles (publication §2.5): compare only in that measurement space; never equate an MCP or CMC
   included angle with a single joint DOF; keep original values and IDs verbatim.
+- BHaM hand side comes only from `m7_bham_handside.json` (never from dominance or ad-hoc motion cues); signed axial quantities (k, hinge sense)
+  flip under a wrong reflection — test chirality with independently specified left/right geometry. Priors in `spec/priors/` are experimental only.
 - Never fit or report independent β and γ (or α without an anchoring pose): fit effective axes, report rank/condition/std.
 - External data: register it in `spec/datasets.json` (source, DOI, version, licence, lineage, dependent outputs) before use;
   observed estimator angles go to `derived_angles`, never `joint_angles`; unobserved joints stay null; assumptions are labelled.

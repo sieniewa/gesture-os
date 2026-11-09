@@ -94,3 +94,19 @@ until an uncertainty statement is available (R2 candidate).** It must not be tre
    effective-axis parameters (`docs/effective-axis-spec.md`).
 2. Before any R2 claim, obtain or estimate marker and IK uncertainty (IK marker residuals, static-trial repeatability).
 3. Keep the 97.6 GB file remote: read per participant and task via HTTP range requests, as done for B002.
+
+## 7. Hand side and export conventions (M7 audit)
+
+- **No per-recording hand-side field** exists in the HDF5 attributes, `DataHeaderDictionary.xlsx` or the collection notes;
+  `Handedness` / `Dominant_Hand` describe dominance only.
+- **Recorded side from the data** (Original export, `gesture_os/datasets/bham_handside.py`): arm next to the torso marker
+  labelled Right/Left, static hand chirality in a right-handed lab frame (body triple product check), motion cues in the
+  moving palm frame. Result: 25 right, 4 left (B009, B011, B018, B022) = dominance for all 29 participants with data.
+- **FilteredTrajectories of left arms are mirrored**: for B009/B011/B022 the Filtered export is a reflection (det −1) of the
+  Original with the torso labels Left↔Right swapped (0.5 mm residual); right arms are a proper rotation. All Filtered data
+  thus have right-hand chirality (consistent with the single right-arm OpenSim model, `OpenSimModels/BHaM_<id>_Scaled.osim`,
+  scaled from `Static_Calibration_transformed_6hz.trc`). The dictionary describes Filtered only as "gap filled, filtered, and
+  rotated"; the mirroring is undocumented and was established from the data.
+- **M6 consequence**: the M6 hand-side cue (task positions against the static trial's palm frame) was placement-dependent and
+  reflected 12 participants wrongly; M6 aggregate outputs are archived as `*_M6_PRE_CHIRALITY_AUDIT`. See
+  `docs/reports/m7-bham-handside.md` and `m7-bham-chirality.md`.

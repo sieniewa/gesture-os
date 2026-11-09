@@ -1,0 +1,452 @@
+{
+ "schema": "gesture-os/bham-uncertainty@1",
+ "milestone": "M7",
+ "participant": "B024",
+ "evidence_level": "R1",
+ "hand": {
+  "recorded_side": "right",
+  "confidence": "high",
+  "reflect_filtered_to_canonical_right": false
+ },
+ "measured": {
+  "U1_marker_noise": {
+   "original": {
+    "palm": {
+     "framediff_noise_sd_mm": 0.04810622666127439,
+     "static_total_sd_mm": 1.494283366057915
+    },
+    "MC": {
+     "framediff_noise_sd_mm": 0.05123612938834298,
+     "static_total_sd_mm": 1.7280068590104394
+    },
+    "Prox": {
+     "framediff_noise_sd_mm": 0.10942782021079014,
+     "static_total_sd_mm": 1.6972333678215583
+    },
+    "Dist": {
+     "framediff_noise_sd_mm": 0.05786480749898385,
+     "static_total_sd_mm": 1.7115053857495455
+    }
+   },
+   "filtered": {
+    "palm": {
+     "framediff_noise_sd_mm": 0.14602353676619548,
+     "static_total_sd_mm": 1.5145015519624347
+    },
+    "MC": {
+     "framediff_noise_sd_mm": 0.15107622538789395,
+     "static_total_sd_mm": 1.7302882920441904
+    },
+    "Prox": {
+     "framediff_noise_sd_mm": 0.1608502606937855,
+     "static_total_sd_mm": 1.7295821041098913
+    },
+    "Dist": {
+     "framediff_noise_sd_mm": 0.1510762253878939,
+     "static_total_sd_mm": 1.6827105693962712
+    }
+   }
+  },
+  "U3_cluster_rigidity": {
+   "palm": {
+    "static_rms_mm_p50": 0.42825033432802495,
+    "movement_rms_mm_p50": 1.7213973334104338,
+    "movement_rms_mm_p95": 9.732491466800825,
+    "nonrigid_excess_mm": 1.6672763510049817
+   },
+   "MC": {
+    "static_rms_mm_p50": 0.401991439981141,
+    "movement_rms_mm_p50": 0.9671536484705555,
+    "movement_rms_mm_p95": 1.8113097111109977,
+    "nonrigid_excess_mm": 0.8796528076075216
+   },
+   "Prox": {
+    "static_rms_mm_p50": 0.24395157193228972,
+    "movement_rms_mm_p50": 0.5116833491785818,
+    "movement_rms_mm_p95": 2.762123476260801,
+    "nonrigid_excess_mm": 0.44978603844314174
+   },
+   "Dist": {
+    "static_rms_mm_p50": 0.2623015201212837,
+    "movement_rms_mm_p50": 0.3544795787488681,
+    "movement_rms_mm_p95": 0.7839483068076708,
+    "nonrigid_excess_mm": 0.23844010629933626
+   }
+  },
+  "static_frames": 329
+ },
+ "noise_sd_used_mm": 0.054550468443663416,
+ "point": {
+  "mcp_incl": 18.095471847737684,
+  "ip_incl": 15.029877924801625,
+  "mcp_ip": 3.0851504196301605,
+  "len_mc_mm": 49.79396612404853,
+  "len_prox_mm": 34.57360990785802,
+  "centres_palm_mm": {
+   "CMC": [
+    14.555078622756417,
+    35.24301720796736,
+    14.964073064605163
+   ],
+   "MCP": [
+    27.900609863235264,
+    60.39262750849133,
+    55.815425061865604
+   ],
+   "IP": [
+    45.47666288320012,
+    89.5254738593993,
+    61.954979263475934
+   ]
+  },
+  "axes_palm": {
+   "mcp": [
+    -0.3406929792897551,
+    -0.347196069917861,
+    0.8737180225314474
+   ],
+   "ip": [
+    -0.3226740936746015,
+    -0.30211794509988316,
+    0.896998426152409
+   ]
+  },
+  "k_K": -1.0365698183326422,
+  "k_FreeK": 0.37988420045879684
+ },
+ "scenarios": {
+  "U6_trial_bootstrap_recomputed": {
+   "mcp_incl": {
+    "sd": 0.6503747816846353,
+    "ci95": [
+     16.73281697846244,
+     18.96446571155067
+    ],
+    "n": 20
+   },
+   "ip_incl": {
+    "sd": 0.79606306598282,
+    "ci95": [
+     13.355952513423148,
+     16.161977894003922
+    ],
+    "n": 20
+   },
+   "mcp_ip": {
+    "sd": 0.47913672571495386,
+    "ci95": [
+     2.658883752609317,
+     4.075501001912912
+    ],
+    "n": 20
+   },
+   "len_mc_mm": {
+    "sd": 0.786035931037249,
+    "ci95": [
+     48.32674287881821,
+     51.00786595881497
+    ],
+    "n": 20
+   },
+   "len_prox_mm": {
+    "sd": 0.18860592465665055,
+    "ci95": [
+     34.297167422685014,
+     34.925335097577964
+    ],
+    "n": 20
+   },
+   "k_K": {
+    "sd": 0.8094223082391264,
+    "ci95": [
+     -1.0584001454674705,
+     1.1281853825578845
+    ],
+    "n": 20
+   },
+   "centre_spread_mm_p95": {
+    "CMC": 2.843194866766534,
+    "MCP": 0.4510257065580506,
+    "IP": 0.38808757153293344
+   },
+   "axis_spread_deg_p95": {
+    "mcp": 1.194111528304845,
+    "ip": 0.6386784391027788
+   }
+  },
+  "U1_marker_noise_mc": {
+   "mcp_incl": {
+    "sd": 0.1006765690556478,
+    "ci95": [
+     17.940106442289274,
+     18.23983200243871
+    ],
+    "n": 10
+   },
+   "ip_incl": {
+    "sd": 0.08165996022095987,
+    "ci95": [
+     14.895725565574544,
+     15.144557505549944
+    ],
+    "n": 10
+   },
+   "mcp_ip": {
+    "sd": 0.03552276079962244,
+    "ci95": [
+     3.0433201929862794,
+     3.148638784342871
+    ],
+    "n": 10
+   },
+   "len_mc_mm": {
+    "sd": 0.023593990839928868,
+    "ci95": [
+     49.75979096449004,
+     49.82567304480424
+    ],
+    "n": 10
+   },
+   "len_prox_mm": {
+    "sd": 0.01634704570593281,
+    "ci95": [
+     34.547037029850145,
+     34.59460734280219
+    ],
+    "n": 10
+   },
+   "k_K": {
+    "sd": 0.0008129889440854441,
+    "ci95": [
+     -1.0380273981512198,
+     -1.03575972914774
+    ],
+    "n": 10
+   },
+   "centre_spread_mm_p95": {
+    "CMC": 0.09063333061569112,
+    "MCP": 0.056532251441176844,
+    "IP": 0.062433886744310614
+   },
+   "axis_spread_deg_p95": {
+    "mcp": 0.043724593827199267,
+    "ip": 0.03613742063452147
+   }
+  },
+  "U2_sta_scenario_1mm_1deg": {
+   "mcp_incl": {
+    "sd": 3.1530582036015242,
+    "ci95": [
+     12.307340617388293,
+     22.20300011004838
+    ],
+    "n": 10
+   },
+   "ip_incl": {
+    "sd": 2.8557270057857775,
+    "ci95": [
+     9.562203671254657,
+     18.959372142206238
+    ],
+    "n": 10
+   },
+   "mcp_ip": {
+    "sd": 0.8378419033002459,
+    "ci95": [
+     1.8945722092407264,
+     4.599378356933379
+    ],
+    "n": 10
+   },
+   "len_mc_mm": {
+    "sd": 0.7317242911909845,
+    "ci95": [
+     48.5917134879996,
+     50.920974114185725
+    ],
+    "n": 10
+   },
+   "len_prox_mm": {
+    "sd": 1.194774125828438,
+    "ci95": [
+     33.07775120555103,
+     36.58499691335997
+    ],
+    "n": 10
+   },
+   "k_K": {
+    "sd": 0.014471855813969876,
+    "ci95": [
+     -1.0627592115666098,
+     -1.0174016238306958
+    ],
+    "n": 10
+   },
+   "centre_spread_mm_p95": {
+    "CMC": 2.83031131116839,
+    "MCP": 1.9187951739233728,
+    "IP": 3.2406136680868385
+   },
+   "axis_spread_deg_p95": {
+    "mcp": 1.192142201999823,
+    "ip": 1.2353982854169092
+   }
+  },
+  "U2_sta_scenario_3mm_3deg": {
+   "mcp_incl": {
+    "sd": 7.64727460917587,
+    "ci95": [
+     3.6010058713156923,
+     25.05624353611092
+    ],
+    "n": 10
+   },
+   "ip_incl": {
+    "sd": 7.564176265267081,
+    "ci95": [
+     0.8739225874568913,
+     22.748508049546395
+    ],
+    "n": 10
+   },
+   "mcp_ip": {
+    "sd": 1.6061758869229468,
+    "ci95": [
+     1.7231461107002943,
+     6.4600673380721485
+    ],
+    "n": 10
+   },
+   "len_mc_mm": {
+    "sd": 3.7646587193725227,
+    "ci95": [
+     42.265574450345014,
+     53.80875510321133
+    ],
+    "n": 10
+   },
+   "len_prox_mm": {
+    "sd": 1.3155992831851977,
+    "ci95": [
+     31.958396114289112,
+     35.88181184423388
+    ],
+    "n": 10
+   },
+   "k_K": {
+    "sd": 0.040943011158807996,
+    "ci95": [
+     -1.1265825146830646,
+     -1.0008138468271022
+    ],
+    "n": 10
+   },
+   "centre_spread_mm_p95": {
+    "CMC": 5.653909792817463,
+    "MCP": 8.760423371601926,
+    "IP": 6.100770243415236
+   },
+   "axis_spread_deg_p95": {
+    "mcp": 3.072032077102742,
+    "ip": 4.078806577870362
+   }
+  },
+  "combined_trial_noise_sta1": {
+   "mcp_incl": {
+    "sd": 4.507824113052384,
+    "ci95": [
+     12.535409360477756,
+     25.987764508316424
+    ],
+    "n": 20
+   },
+   "ip_incl": {
+    "sd": 4.512293070272405,
+    "ci95": [
+     9.557640060617398,
+     22.68638571739715
+    ],
+    "n": 20
+   },
+   "mcp_ip": {
+    "sd": 1.003843392624087,
+    "ci95": [
+     1.4016474981195999,
+     4.991994577219557
+    ],
+    "n": 20
+   },
+   "len_mc_mm": {
+    "sd": 1.3119999225214714,
+    "ci95": [
+     48.02387153011707,
+     52.037953017994454
+    ],
+    "n": 20
+   },
+   "len_prox_mm": {
+    "sd": 1.7127801102981877,
+    "ci95": [
+     32.424925416286435,
+     38.20148003224613
+    ],
+    "n": 20
+   },
+   "k_K": {
+    "sd": 1.0255837106115457,
+    "ci95": [
+     -1.1341759010964403,
+     2.3049286453872173
+    ],
+    "n": 20
+   },
+   "centre_spread_mm_p95": {
+    "CMC": 3.983586761501181,
+    "MCP": 2.7882151285971704,
+    "IP": 3.9481952793256183
+   },
+   "axis_spread_deg_p95": {
+    "mcp": 1.8021320002620789,
+    "ip": 1.4411735969578896
+   }
+  }
+ },
+ "structure_U9": {
+  "k_K": -1.0365698183326422,
+  "k_FreeK": 0.37988420045879684,
+  "abs_difference": 1.416454018791439,
+  "synthetic_solver_bias_note": "known k = -0.80 recovered as -0.84 (right) / -0.84 (canonicalised left) on noise-free synthetic data: ~0.04 bias of the CmcModels solver (tests/test_bham_handside.py)"
+ },
+ "m6_trial_bootstrap_fixed_geometry": {
+  "n_participants": 1,
+  "n_trials": {
+   "RoM_Th_FE": 5,
+   "RoM_Th_ABAD_Palmar": 5,
+   "RoM_Th_ABAD_Radial": 4,
+   "RoM_Th_Opp_Tip": 5
+  },
+  "reps": 20,
+  "frames_per_fit": 186,
+  "point": -1.054279879131996,
+  "ci95": [
+   -1.0916956136019251,
+   -1.0412837865536022
+  ],
+  "sd": 0.014649045637083554,
+  "m5_naive_gauss_newton_sd": null,
+  "solver": "M7 robust (multi-start k, |k| <= 3; resamples start at the point estimate)",
+  "convention": "(for cross-participant comparison): axial rotation about the functional metacarpal axis (CMC->MCP centre line)\nper radian of CMC flexion about the palm normal, canonical right-hand palm frame (M7: chirality adjudicated; Filtered left arms are pre-mirrored by the authors), fitted\nwith the CmcModels \"K\" structure (abduction axis in the palm plane, moving with flexion)."
+ },
+ "pseudo_trial_tasks": [],
+ "reps": 20,
+ "runtime_s": 11147.5,
+ "not_estimable": {
+  "U2_rigid_skin_sliding": "no bone reference registered to the motion capture (MRI subset is static and not co-registered)",
+  "U7_session_to_session": "one hand session per participant"
+ },
+ "assumptions": [
+  "STA scenarios are assumed magnitudes, not measured",
+  "noise added on top of already-filtered data (conservative)",
+  "trial = resampling unit; frames within a trial never treated as independent"
+ ]
+}

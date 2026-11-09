@@ -104,4 +104,20 @@ require multi-participant evidence. M6 provides it for 28 BHaM participants (`do
 - inclined, non-parallel hinges generalise (they beat the legacy structure on held-out data in 27/28);
 - typical values: MCP inclination 17.3° (IQR 13.5–23.9°), IP 12.7°, MCP–IP 11.1°, CMC |k| 1.05;
 - individual variation is large, so use these as priors with participant calibration;
-- the sign of k is open (chirality).
+- the sign of k is open (chirality). **Resolved in M7, see §8.**
+
+## 8. M7: chirality resolved, population-informed experimental prior
+
+- The M6 sign confound was a defect in the M6 hand-side cue (12 participants wrongly reflected; the dataset's Filtered
+  export already mirrors left arms). With the M7 adjudication (`docs/reports/m7-bham-handside.md`) and a robust k solver
+  (multi-start, |k| ≤ 3: the M5/M6 default stopped in aliased large-|k| minima for 7 participants), **signed k is negative
+  for all 28 participants**, median −1.05 (participant-bootstrap 95 % CI −1.11 … −0.88), right hands −1.01 (n = 25), left
+  hands −1.16 (n = 3). k < 0 = anatomical pronation with flexion (CmcModels convention, verified on independently
+  specified synthetic left/right hands). k depends on the CMC structure (FreeK median −0.73).
+- Experimental prior: `spec/priors/thumb_effective_axes_bham_m7.json` (status EXPERIMENTAL, not canonical). Centre = the
+  component-wise median of (mcp_tilt, mcp_incl, ip_tilt, ip_incl) in each participant's functional frame — a valid axis pair
+  by construction; it implies MCP 18.3°, IP 9.7°, MCP–IP 10.1°, i.e. NOT the marginal medians (17.3°, 12.7°, 11.1°),
+  which are not jointly realisable. Full participant covariance, |k| distribution, a PROPOSED signed k (pending review),
+  functional lengths (52.2 / 34.9 mm) and B002 as a labelled example profile only.
+- Held-out-participant comparison of C / Beff / Eeff and coupled vs uncoupled CMC: `docs/reports/m7-bham-population.md` §4.
+- Canonical GOS-Hand-1 and the historical Bc/Ec files are unchanged.
