@@ -2,6 +2,28 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M7] — 2026-11-09 — BHaM chirality audit, uncertainty model, population priors, held-out-participant comparison (canonical model unchanged)
+Implements "M6 Review / M7 Authorization". Model 0.5.0 unchanged; Ec not promoted; no hardware or sensing models.
+### Fixed
+- **BHaM hand side.** The M6 cue (task positions vs the static trial's palm frame) was placement-dependent and reflected 12/28
+  participants wrongly. New `gesture_os/datasets/bham_handside.py` (bham-handside@1) + `tools/m7_bham_handside.py`: evidence
+  hierarchy (no explicit record; torso-label side, static chirality and lab-frame check in the Original export; motion cues in the
+  moving palm frame). 25 right / 4 left = dominance for all 29 with data. The Filtered export already mirrors left arms (det −1,
+  torso labels swapped): no Filtered recording is reflected. M6 outputs archived as `*_M6_PRE_CHIRALITY_AUDIT`.
+- **CMC k solver.** Opt-in multi-start, bounded fit (`CmcModels.fit(k_starts=..., k_bound=...)`); the M5/M6 default stopped in
+  aliased large-|k| minima (k ≈ 3–11, higher training cost) for 7 participants. `tools/m7_bham_kfit.py`, k-only bootstrap mode.
+- Per-participant report text no longer copies B002-specific M5 wording.
+### Added
+- Rerun of all 28 participants (study + bootstrap). Signed k negative in 28/28, median −1.05 (CI −1.11 … −0.88).
+- `tools/m7_bham_uncertainty.py`: U1–U9 components (marker noise, skin-sliding scenarios, rigidity, recomputed trial bootstrap,
+  structure); B002, B011, B024.
+- `tools/m7_bham_lopo.py`: held-out-participant C / Beff-pop / Beff-map / Beff / Eeff and K0 / K-pop / K.
+- `tools/m7_bham_population.py`: chirality impact, random effects, experimental prior `spec/priors/thumb_effective_axes_bham_m7.json`.
+- `tools/m7_splay_feasibility.py`: abduction-resolving splay feasibility on BHaM long fingers (S0 unchanged).
+- `tools/phase_a.py` + `docs/phase-a-workflow.md` (Phase-A workflow; PHASE-A PENDING); `docs/product-capability-note.md`.
+- Tests: `test_bham_handside.py` (independent left/right geometry, axial vs polar, k sign, robust solver), `test_phase_a.py`,
+  `test_m7_outputs.py`.
+
 ## [M6] — 2026-11-07 — provenance, splay calibration study, contact diagnostics revision 7, B002 bootstrap (canonical model unchanged)
 Implements "M5 Review / M6 Authorization". Model 0.5.0 unchanged; opposition revision 7; Ec not promoted.
 ### Changed

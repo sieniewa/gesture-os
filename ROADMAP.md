@@ -39,11 +39,18 @@ Done: RGB-HJK provenance (adapter@3), neutral-splay calibration study (S0 stays 
 multi-participant thumb study (28 participants). **Pending:** Phase-A recording (developer). **Open:** BHaM k sign (chirality).
 Handoff: `docs/handoffs/2026-11-07-M6-multi-participant.md`.
 
-## M7 — Next (proposed, needs authorisation)
-1. Resolve the BHaM recorded-side / chirality question (signed k), then set effective-axis priors from the 28-participant study.
-2. Phase-A sessions A and B recorded by the developer and processed (`tools/process_capture.py`).
-3. Abduction-resolving reference data (multi-view or markers) before any splay change.
-4. Population effective-axis estimates only after multi-participant evidence.
+## M7 — Chirality, uncertainty, priors ✅ (branch `m7-chirality-uncertainty`; Phase-A pending)
+BHaM hand side adjudicated (M6 cue defect fixed; Filtered left arms source-mirrored), robust k solver, signed k resolved
+(28/28 negative), uncertainty components, experimental effective-axis prior, held-out-participant comparison, splay
+feasibility (S0 kept), Phase-A workflow, product capability note. Handoff: `docs/handoffs/2026-11-09-M7-chirality-uncertainty.md`.
+
+## M8 — Next (proposed, needs authorisation)
+1. Phase-A sessions A and B (developer) through `tools/phase_a.py`.
+2. Decide the signed-k prior and the effective-axis prior use (architect review).
+3. Calibration protocol: population prior as the start, per-participant calibration from a short task set (the LOPO result
+   shows the gain comes from calibration).
+4. Observable feature layer definition (product note §3) next to GOS-Bench-1.
+5. An observation that constrains thumb MCP abduction independently (before any Eeff decision).
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
