@@ -20,7 +20,7 @@
    "downloaded": "2026-11-07, official Kaggle API, full archive (10.2 MB)",
    "contents_inspected": "20 workbooks (Raw/ and Processed/ Subject01-10.xlsx; sheets Data, Metadata) + cleaning_summary.json. participants_demographics.csv and Grip_Legend.csv listed in the Kaggle description are NOT in the archive.",
    "evidence_level": "R1",
-   "reference_method": "MediaPipe Hands 21 landmarks from monocular RGB (about 27 Hz effective) -> 3D included angles at 11 joints (publication \u00a72.5)",
+   "reference_method": "MediaPipe Hands 21 landmarks from monocular RGB (about 27 Hz effective) -> 3D included angles at 11 joints (publication §2.5)",
    "adapter": "python/gesture_os/datasets/rgbhjk.py (rgbhjk-adapter@3, mapping rgbhjk-mapping@3; M6: neutral IDs observed_block_id / observed_repetition_id + paper-literal alternative). Historical: rgbhjk_v1.py (PRE_SEMANTIC_AUDIT)",
    "lineage": "Kaggle archive -> python/tools/import_rgbhjk.py (M5; openpyxl, SHA256 per workbook in web/samples/rgbhjk_summary.json) -> observation-space comparison, MCP investigation, held-out templates",
    "committed_derivatives": [
@@ -39,7 +39,7 @@
     "web/samples/rgbhjk_summary.json",
     "web/samples/rgbhjk_summary_M4_PRE_SEMANTIC_AUDIT.json"
    ],
-   "product_use": "Permitted by the licence with attribution; still R1 estimator data \u2014 not suitable as quantitative anatomical ground truth.",
+   "product_use": "Permitted by the licence with attribution; still R1 estimator data — not suitable as quantitative anatomical ground truth.",
    "semantics": "Trial_ID/Grasp_ID: publication Table 5 wording conflicts with the files; resolved by data (Trial_ID = grasp block, Grasp_ID = instance counter), author confirmation requested. Grasp names unresolved. See docs/reports/m5-rgbhjk-semantics.md",
    "release_check": "Processed/*.xlsx = exactly the active rows of Raw/*.xlsx (28,111/28,111 identical in values, Time_sec, Trial_ID, Grasp_ID); verified M6",
    "participants": "10 right-handed participants (publication); hand side per recording not stated in the files; no independent left-hand validation",
@@ -58,7 +58,7 @@
    ],
    "restrictions": "Attribution required. Participant attributes include quasi-identifiers (age, sex, race, MRI date): not imported. The preprint/article licences were not checked.",
    "attribution": "BHaM Biomechanics Hand Modeling Dataset, doi:10.34740/kaggle/ds/7895310 (CC BY 4.0); described in doi:10.1101/2025.08.21.671503.",
-   "downloaded": "2026-11-07, official Kaggle API: DataHeaderDictionary.xlsx, BiomechanicsCollectionNotes.pdf, Demographics.csv (audit only, not committed); BiomechanicsDataset.hdf5 (97.6 GB) NOT downloaded \u2014 structure and participant B002 hand tasks read via HTTP range requests (about 23 MB)",
+   "downloaded": "2026-11-07, official Kaggle API: DataHeaderDictionary.xlsx, BiomechanicsCollectionNotes.pdf, Demographics.csv (audit only, not committed); BiomechanicsDataset.hdf5 (97.6 GB) NOT downloaded — structure and participant B002 hand tasks read via HTTP range requests (about 23 MB)",
    "evidence_level": "R1 (R2 candidate once marker/IK measurement uncertainty is documented)",
    "reference_method": "Vicon optical motion capture, 100 Hz, 48 skin markers (31 on the hand) + OpenSim 4.4 inverse kinematics with the ARMS hand / MoBL-ARMS models",
    "adapter": "python/gesture_os/datasets/bham.py (bham-adapter@1)",
@@ -82,7 +82,7 @@
    ],
    "product_use": "Permitted by the licence with attribution; suitability for CMC/MCP axis validation see docs/bham-audit.md.",
    "participants_analysed": [
-    "B002\u2013B030 except B018 (no usable static calibration); B001 skipped (dataset notes: not recommended); 28 usable"
+    "B002–B030 except B018 (no usable static calibration); B001 skipped (dataset notes: not recommended); 28 usable"
    ],
    "access": "Kaggle API token stored as an environment network secret (proxy-injected); never in code, logs or messages"
   },
@@ -114,6 +114,78 @@
   "DexYCB": {
    "licence": "toolkit GPL-3.0; dataset licence unverified (M3b review)",
    "status": "not used"
+  },
+  "GRABMyo": {
+   "title": "Gesture Recognition and Biometrics ElectroMyogram (GRABMyo) v1.1.0",
+   "publication_doi": "10.1038/s41597-022-01836-y",
+   "dataset_doi": "10.13026/cadk-kw71",
+   "host": "PhysioNet (physionet.org/content/grabmyo/1.1.0/)",
+   "licence": "Creative Commons Attribution 4.0 International (PhysioNet page); bundled readme states Open Data Commons Attribution License v1.0 — both permit commercial use with attribution; discrepancy recorded",
+   "commercial_use": "permitted with attribution",
+   "downloaded": "2026-11-24: participants 1-10, sessions 1-3, gestures 1,4,9,11,12,15,16,17, all 7 trials (scratch only, never committed)",
+   "evidence_level": "R2-signal for gesture classification (no kinematics)",
+   "adapter": "python/tools/m8_grabmyo_baseline.py (WFDB format-16 reader, no wfdb dependency)",
+   "dependent_outputs": [
+    "web/samples/m8_grabmyo_baseline.json",
+    "docs/reports/m8-grabmyo-baseline.md"
+   ],
+   "status": "used (M8 baseline)",
+   "registered": "M8 (2026-11-24)"
+  },
+  "Hyser": {
+   "title": "Hyser HD-sEMG dataset v2.0.0",
+   "dataset_doi": "10.13026/hxan-pe94",
+   "publication_doi": "10.1109/TNSRE.2021.3082551",
+   "host": "PhysioNet",
+   "licence": "Open Data Commons Attribution License v1.0",
+   "commercial_use": "permitted with attribution",
+   "content": "256-ch forearm HD-sEMG; 34 gestures; finger forces (1-DoF, N-DoF, random, MVC)",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
+  },
+  "emg2pose": {
+   "title": "emg2pose",
+   "publication": "NeurIPS 2024 D&B, arXiv 2412.02725",
+   "host": "github.com/facebookresearch/emg2pose (S3 download, full 431 GiB, mini ~600 MiB)",
+   "licence": "CC BY-NC-SA 4.0 (UmeTrack component CC BY-NC 4.0)",
+   "commercial_use": "NO — isolated academic research only; never product assets or commercial model training",
+   "content": "193 users, 370 h, 16-ch 2 kHz wrist sEMG + mocap joint angles",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
+  },
+  "generic-neuromotor-interface": {
+   "title": "Kaifosh et al. 2025 released data (discrete_gestures, handwriting, wrist)",
+   "host": "github.com/facebookresearch/generic-neuromotor-interface",
+   "licence": "CC BY-NC 4.0 (dataset and code)",
+   "commercial_use": "NO — non-commercial",
+   "content": "100 participants per task (80/10/10)",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
+  },
+  "emg2qwerty": {
+   "title": "emg2qwerty",
+   "host": "github.com/facebookresearch/emg2qwerty",
+   "licence": "README CC-BY-NC-4.0 vs LICENSE file CC BY-NC-SA 4.0 (discrepancy; non-commercial either way)",
+   "commercial_use": "NO",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
+  },
+  "Ninapro": {
+   "title": "Ninapro DB1-DB10",
+   "host": "ninapro.hevs.ch",
+   "licence": "NOT STATED on the site (citation requested); treat as uncleared for commercial use until written terms are obtained",
+   "commercial_use": "unknown — do not use for product work",
+   "content": "DB2/DB8 include CyberGlove kinematics (DB8 glove on the contralateral hand)",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
+  },
+  "putEMG": {
+   "title": "putEMG",
+   "publication_doi": "10.3390/s19163548",
+   "licence": "CC BY-NC 4.0",
+   "commercial_use": "NO",
+   "status": "candidate, not used",
+   "registered": "M8 (2026-11-24)"
   }
  }
 }
