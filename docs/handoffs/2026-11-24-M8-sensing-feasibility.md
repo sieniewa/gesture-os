@@ -17,7 +17,11 @@ selected or purchased; no wearable inference model trained.** Main report: `docs
   ninapro.hevs.ch and pmc.ncbi.nlm.nih.gov added to the allowed hosts (approved) to read primary sources.
 
 **Verified**
-- `tests/test_m8_sensing.py` (11) passes, as do the full Python and browser suites (counts in the chat reply).
+- `tests/test_m8_sensing.py` (11) passes. Local: Python 414 passed, browser 276 passed, fixtures fresh, typecheck and build OK.
+- GitHub Actions: run #61 (push) success; run #62 (pull_request) failed on attempt 1 and succeeded on attempt 2.
+  The failure was pre-existing fixture-freshness noise unrelated to M8: `normal_opposition_error_rad` differs by ≤ 2.1e-8 rad
+  between runners (acos near 0 amplifies float rounding). It should be fixed separately, e.g. with an angle tolerance for
+  that field in the freshness check.
 
 **Key results**
 
