@@ -80,3 +80,6 @@ Sources: "Architecture Clarifications for Claude Code M0", "M1 Architecture Revi
 | BHaM multi-participant | M6: DONE, 28 usable participants (token stored as an environment secret). Effective axes beat the legacy hinge structure 27/28; CMC coupling helps 25/28; signed k OPEN (chirality confounded with detected side), \|k\| reported | `docs/reports/m6-bham-multi.md` |
 | BHaM recorded side | Varies by participant; decided by the stronger of two motion cues; left hands explicitly reflected; disagreements flagged | `web/samples/m6_bham_handside.json` |
 | Credentials | Never accepted through chat (text or images); only environment secrets / secure credential form | M6 directive §3 |
+| Sensing architecture (M8) | PROPOSED research shortlist, NOT a selection: (1) dry multichannel sEMG band + IMU for the V1 controller (first test E1), (2) active acoustic band as the alternative; Full path: sEMG + EM ring after E1. No parts selected or purchased | `docs/reports/m8-sensing-feasibility.md` |
+| V1 vs Full | M8: assessed separately; V1 gestures should rely on observable dynamics (static holds are weak for sEMG) | report §2, §6 |
+| Training data licences (M8) | Product work only on commercially usable data (GRABMyo, Hyser, own recordings); emg2pose / Kaifosh release / putEMG are non-commercial; Ninapro licence not stated | `spec/datasets.json` |
