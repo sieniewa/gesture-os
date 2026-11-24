@@ -35,6 +35,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `gesture_os/datasets/bham_thumb.py`, `python/tools/m5_bham_thumb.py` | Marker-cluster functional thumb axes/centres, CMC coupling, rotation-space model comparison (BHaM). |
 | `gesture_os/capture.py`, `python/tools/process_capture.py` | Phase-A single-camera MediaPipe capture → reference session (R1). |
 | `python/tools/m6_splay_calibration.py`, `m6_bham_bootstrap.py` | Neutral-splay calibration study (S0–S3); trial-level bootstrap for BHaM thumb axes and CMC k. |
+| `research/m8/`, `gesture_os/sensing/`, `python/tools/m8_*.py` | M8 sensing feasibility: evidence registry (verification level + claim type per claim), assessment/scoring with sensitivity, GRABMyo baseline, ring observability. Research only — no component selection. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands

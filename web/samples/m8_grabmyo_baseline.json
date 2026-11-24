@@ -1,0 +1,227 @@
+{
+ "schema": "gesture-os/m8-grabmyo-baseline@1",
+ "milestone": "M8",
+ "evidence_level": "R2-signal / classification only (no pose)",
+ "dataset": {
+  "name": "GRABMyo v1.1.0",
+  "doi": "10.13026/cadk-kw71",
+  "paper": "doi:10.1038/s41597-022-01836-y",
+  "licence": "CC BY 4.0 (PhysioNet page) / ODC-By 1.0 (bundled readme)",
+  "participants_used": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sessions": [
+   1,
+   2,
+   3
+  ]
+ },
+ "gestures": {
+  "1": "lateral_prehension",
+  "4": "thumb_index_opposition",
+  "9": "index_extension",
+  "11": "wrist_extension",
+  "12": "wrist_flexion",
+  "15": "hand_open",
+  "16": "hand_close",
+  "17": "rest"
+ },
+ "finger_only_subset": [
+  1,
+  4,
+  9,
+  15,
+  16,
+  17
+ ],
+ "method": "(accuracy = trial-level majority vote over 200 ms windows; window accuracy also reported):\n  P1 within-day       train trials 1-4, test 5-7, same participant and day\n  P2 cross-day        train day 1 (all trials), test days 2 and 3 (electrodes re-applied between days)\n  P3 cross-day + 1    as P2 plus ONE trial per gesture of the test day in training; test the remaining 6\n  P4 cross-user       leave-one-participant-out, day 1 only\n  P5 cross-user+day   train other participants day 1, test held-out participant days 2-3",
+ "pipeline": "TD features (MAV, WL, ZC, SSC, logRMS), 200 ms windows / 100 ms step, first 0.5 s dropped, shrinkage LDA (0.1)",
+ "results": {
+  "wrist12": {
+   "all8": {
+    "P1_within_day": {
+     "n_evaluations": 30,
+     "trial_acc_mean": 0.9375,
+     "trial_acc_min": 0.8333333333333334,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.05764162967217675,
+     "window_acc_mean": 0.8633074935400518
+    },
+    "P2_cross_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.7437499999999999,
+     "trial_acc_min": 0.5892857142857143,
+     "trial_acc_max": 0.9642857142857143,
+     "trial_acc_sd": 0.1104251317442293,
+     "window_acc_mean": 0.6891818936877077
+    },
+    "P3_cross_day_plus1": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.8875,
+     "trial_acc_min": 0.7083333333333334,
+     "trial_acc_max": 0.9791666666666666,
+     "trial_acc_sd": 0.08009040943964842,
+     "window_acc_mean": 0.8122093023255813
+    },
+    "P4_cross_user": {
+     "n_evaluations": 10,
+     "trial_acc_mean": 0.6303571428571428,
+     "trial_acc_min": 0.39285714285714285,
+     "trial_acc_max": 0.7857142857142857,
+     "trial_acc_sd": 0.15928598120840332,
+     "window_acc_mean": 0.5622923588039866
+    },
+    "P5_cross_user_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.5919642857142857,
+     "trial_acc_min": 0.42857142857142855,
+     "trial_acc_max": 0.875,
+     "trial_acc_sd": 0.12059574528514999,
+     "window_acc_mean": 0.5558970099667774
+    }
+   },
+   "finger6": {
+    "P1_within_day": {
+     "n_evaluations": 30,
+     "trial_acc_mean": 0.9555555555555554,
+     "trial_acc_min": 0.8333333333333334,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.049260171493103966,
+     "window_acc_mean": 0.8887596899224806
+    },
+    "P2_cross_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.7857142857142857,
+     "trial_acc_min": 0.5476190476190477,
+     "trial_acc_max": 0.9761904761904762,
+     "trial_acc_sd": 0.1191728664458019,
+     "window_acc_mean": 0.7373477297895902
+    },
+    "P3_cross_day_plus1": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.898611111111111,
+     "trial_acc_min": 0.6111111111111112,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.09549425138082199,
+     "window_acc_mean": 0.8421834625322996
+    },
+    "P4_cross_user": {
+     "n_evaluations": 10,
+     "trial_acc_mean": 0.7380952380952379,
+     "trial_acc_min": 0.42857142857142855,
+     "trial_acc_max": 0.9047619047619048,
+     "trial_acc_sd": 0.1778202897016514,
+     "window_acc_mean": 0.6608527131782946
+    },
+    "P5_cross_user_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.65,
+     "trial_acc_min": 0.38095238095238093,
+     "trial_acc_max": 0.9047619047619048,
+     "trial_acc_sd": 0.15889506888766514,
+     "window_acc_mean": 0.6243632336655593
+    }
+   }
+  },
+  "wrist6": {
+   "all8": {
+    "P1_within_day": {
+     "n_evaluations": 30,
+     "trial_acc_mean": 0.9236111111111112,
+     "trial_acc_min": 0.7916666666666666,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.057986792216157254,
+     "window_acc_mean": 0.8333010335917314
+    },
+    "P2_cross_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.7383928571428571,
+     "trial_acc_min": 0.5178571428571429,
+     "trial_acc_max": 0.9464285714285714,
+     "trial_acc_sd": 0.13565924388381284,
+     "window_acc_mean": 0.6789036544850499
+    },
+    "P3_cross_day_plus1": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.8302083333333334,
+     "trial_acc_min": 0.625,
+     "trial_acc_max": 0.9583333333333334,
+     "trial_acc_sd": 0.09421182545495844,
+     "window_acc_mean": 0.7574612403100776
+    },
+    "P4_cross_user": {
+     "n_evaluations": 10,
+     "trial_acc_mean": 0.5732142857142857,
+     "trial_acc_min": 0.26785714285714285,
+     "trial_acc_max": 0.75,
+     "trial_acc_sd": 0.18737240556535248,
+     "window_acc_mean": 0.5156561461794019
+    },
+    "P5_cross_user_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.59375,
+     "trial_acc_min": 0.2857142857142857,
+     "trial_acc_max": 0.8035714285714286,
+     "trial_acc_sd": 0.14598031057000072,
+     "window_acc_mean": 0.5464285714285715
+    }
+   },
+   "finger6": {
+    "P1_within_day": {
+     "n_evaluations": 30,
+     "trial_acc_mean": 0.9407407407407408,
+     "trial_acc_min": 0.8333333333333334,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.05246850975010271,
+     "window_acc_mean": 0.8577950043066321
+    },
+    "P2_cross_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.8023809523809524,
+     "trial_acc_min": 0.5476190476190477,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.11355762225418997,
+     "window_acc_mean": 0.7424695459579181
+    },
+    "P3_cross_day_plus1": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.8972222222222221,
+     "trial_acc_min": 0.7777777777777778,
+     "trial_acc_max": 1.0,
+     "trial_acc_sd": 0.060523490625366945,
+     "window_acc_mean": 0.8167312661498707
+    },
+    "P4_cross_user": {
+     "n_evaluations": 10,
+     "trial_acc_mean": 0.6619047619047619,
+     "trial_acc_min": 0.35714285714285715,
+     "trial_acc_max": 0.9047619047619048,
+     "trial_acc_sd": 0.17596868637353125,
+     "window_acc_mean": 0.5957918050941307
+    },
+    "P5_cross_user_day": {
+     "n_evaluations": 20,
+     "trial_acc_mean": 0.6654761904761906,
+     "trial_acc_min": 0.23809523809523808,
+     "trial_acc_max": 0.9523809523809523,
+     "trial_acc_sd": 0.18482774709817335,
+     "window_acc_mean": 0.6184939091915836
+    }
+   }
+  }
+ },
+ "chance": {
+  "all8": 0.125,
+  "finger6": 0.16666666666666666
+ },
+ "runtime_s": 24.9
+}

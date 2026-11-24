@@ -1,0 +1,528 @@
+{
+ "schema": "gesture-os/m8-sensing-scores@1",
+ "status": "PROPOSED research assessment (M8). No component is selected. Scores are engineering judgements anchored to cited evidence, with explicit ranges.",
+ "architectures": [
+  "sEMG_band",
+  "acoustic_band",
+  "EIT_band",
+  "ultrasound_band",
+  "optical_wrist",
+  "ring_alone",
+  "sEMG_band+EM_ring",
+  "sEMG+ultrasound_band",
+  "acoustic_band+EM_ring",
+  "optical_wrist+IMU"
+ ],
+ "criteria": [
+  "tracking",
+  "gesture",
+  "generalization",
+  "latency",
+  "power",
+  "size",
+  "complexity",
+  "cost",
+  "accessibility"
+ ],
+ "profiles": {
+  "V1_controller": {
+   "weights": {
+    "tracking": 0.0,
+    "gesture": 0.3,
+    "generalization": 0.2,
+    "latency": 0.1,
+    "power": 0.1,
+    "size": 0.1,
+    "complexity": 0.08,
+    "cost": 0.07,
+    "accessibility": 0.05
+   },
+   "score": {
+    "sEMG_band": 3.67,
+    "acoustic_band": 3.27,
+    "EIT_band": 2.82,
+    "ultrasound_band": 2.6,
+    "optical_wrist": 2.6,
+    "ring_alone": 3.12,
+    "sEMG_band+EM_ring": 3.32,
+    "sEMG+ultrasound_band": 2.72,
+    "acoustic_band+EM_ring": 2.92,
+    "optical_wrist+IMU": 2.6
+   },
+   "rank": {
+    "sEMG_band": 1,
+    "acoustic_band": 3,
+    "EIT_band": 6,
+    "ultrasound_band": 8,
+    "optical_wrist": 9,
+    "ring_alone": 4,
+    "sEMG_band+EM_ring": 2,
+    "sEMG+ultrasound_band": 7,
+    "acoustic_band+EM_ring": 5,
+    "optical_wrist+IMU": 10
+   },
+   "p_first": {
+    "sEMG_band": 0.684,
+    "acoustic_band": 0.039,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.006,
+    "sEMG_band+EM_ring": 0.27,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.001,
+    "optical_wrist+IMU": 0.0
+   },
+   "p_top2": {
+    "sEMG_band": 0.945,
+    "acoustic_band": 0.165,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.001,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.04,
+    "sEMG_band+EM_ring": 0.838,
+    "sEMG+ultrasound_band": 0.003,
+    "acoustic_band+EM_ring": 0.007,
+    "optical_wrist+IMU": 0.0
+   },
+   "mean_rank": {
+    "sEMG_band": 1.38,
+    "acoustic_band": 3.64,
+    "EIT_band": 7.67,
+    "ultrasound_band": 7.98,
+    "optical_wrist": 8.02,
+    "ring_alone": 4.63,
+    "sEMG_band+EM_ring": 1.92,
+    "sEMG+ultrasound_band": 7.01,
+    "acoustic_band+EM_ring": 4.54,
+    "optical_wrist+IMU": 8.2
+   },
+   "leader_without_criterion": {
+    "gesture": "sEMG_band",
+    "generalization": "sEMG_band",
+    "latency": "sEMG_band",
+    "power": "sEMG_band",
+    "size": "sEMG_band",
+    "complexity": "sEMG_band",
+    "cost": "sEMG_band",
+    "accessibility": "sEMG_band"
+   }
+  },
+  "Full_tracking": {
+   "weights": {
+    "tracking": 0.35,
+    "gesture": 0.05,
+    "generalization": 0.2,
+    "latency": 0.1,
+    "power": 0.08,
+    "size": 0.07,
+    "complexity": 0.05,
+    "cost": 0.03,
+    "accessibility": 0.07
+   },
+   "score": {
+    "sEMG_band": 3.39,
+    "acoustic_band": 3.09,
+    "EIT_band": 2.06,
+    "ultrasound_band": 2.43,
+    "optical_wrist": 2.65,
+    "ring_alone": 2.7,
+    "sEMG_band+EM_ring": 3.45,
+    "sEMG+ultrasound_band": 2.58,
+    "acoustic_band+EM_ring": 2.86,
+    "optical_wrist+IMU": 2.65
+   },
+   "rank": {
+    "sEMG_band": 2,
+    "acoustic_band": 3,
+    "EIT_band": 10,
+    "ultrasound_band": 9,
+    "optical_wrist": 6,
+    "ring_alone": 5,
+    "sEMG_band+EM_ring": 1,
+    "sEMG+ultrasound_band": 8,
+    "acoustic_band+EM_ring": 4,
+    "optical_wrist+IMU": 7
+   },
+   "p_first": {
+    "sEMG_band": 0.431,
+    "acoustic_band": 0.047,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.0,
+    "sEMG_band+EM_ring": 0.517,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.004,
+    "optical_wrist+IMU": 0.0
+   },
+   "p_top2": {
+    "sEMG_band": 0.835,
+    "acoustic_band": 0.18,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.001,
+    "optical_wrist": 0.008,
+    "ring_alone": 0.004,
+    "sEMG_band+EM_ring": 0.923,
+    "sEMG+ultrasound_band": 0.003,
+    "acoustic_band+EM_ring": 0.041,
+    "optical_wrist+IMU": 0.004
+   },
+   "mean_rank": {
+    "sEMG_band": 1.8,
+    "acoustic_band": 3.58,
+    "EIT_band": 9.88,
+    "ultrasound_band": 7.81,
+    "optical_wrist": 6.13,
+    "ring_alone": 6.61,
+    "sEMG_band+EM_ring": 1.57,
+    "sEMG+ultrasound_band": 6.89,
+    "acoustic_band+EM_ring": 4.44,
+    "optical_wrist+IMU": 6.29
+   },
+   "leader_without_criterion": {
+    "tracking": "sEMG_band",
+    "gesture": "sEMG_band+EM_ring",
+    "generalization": "sEMG_band+EM_ring",
+    "latency": "sEMG_band+EM_ring",
+    "power": "sEMG_band+EM_ring",
+    "size": "sEMG_band+EM_ring",
+    "complexity": "sEMG_band+EM_ring",
+    "cost": "sEMG_band+EM_ring",
+    "accessibility": "sEMG_band+EM_ring"
+   }
+  },
+  "Research_first": {
+   "weights": {
+    "tracking": 0.15,
+    "gesture": 0.1,
+    "generalization": 0.1,
+    "latency": 0.0,
+    "power": 0.0,
+    "size": 0.0,
+    "complexity": 0.2,
+    "cost": 0.15,
+    "accessibility": 0.3
+   },
+   "score": {
+    "sEMG_band": 3.85,
+    "acoustic_band": 3.1,
+    "EIT_band": 2.45,
+    "ultrasound_band": 2.25,
+    "optical_wrist": 2.9,
+    "ring_alone": 2.7,
+    "sEMG_band+EM_ring": 3.05,
+    "sEMG+ultrasound_band": 2.15,
+    "acoustic_band+EM_ring": 2.75,
+    "optical_wrist+IMU": 2.9
+   },
+   "rank": {
+    "sEMG_band": 1,
+    "acoustic_band": 2,
+    "EIT_band": 8,
+    "ultrasound_band": 9,
+    "optical_wrist": 4,
+    "ring_alone": 7,
+    "sEMG_band+EM_ring": 3,
+    "sEMG+ultrasound_band": 10,
+    "acoustic_band+EM_ring": 6,
+    "optical_wrist+IMU": 5
+   },
+   "p_first": {
+    "sEMG_band": 0.966,
+    "acoustic_band": 0.016,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.002,
+    "ring_alone": 0.0,
+    "sEMG_band+EM_ring": 0.017,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.0,
+    "optical_wrist+IMU": 0.0
+   },
+   "p_top2": {
+    "sEMG_band": 0.996,
+    "acoustic_band": 0.24,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.116,
+    "ring_alone": 0.012,
+    "sEMG_band+EM_ring": 0.58,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.0,
+    "optical_wrist+IMU": 0.056
+   },
+   "mean_rank": {
+    "sEMG_band": 1.04,
+    "acoustic_band": 3.61,
+    "EIT_band": 8.54,
+    "ultrasound_band": 8.96,
+    "optical_wrist": 4.11,
+    "ring_alone": 6.1,
+    "sEMG_band+EM_ring": 2.64,
+    "sEMG+ultrasound_band": 8.93,
+    "acoustic_band+EM_ring": 6.49,
+    "optical_wrist+IMU": 4.58
+   },
+   "leader_without_criterion": {
+    "tracking": "sEMG_band",
+    "gesture": "sEMG_band",
+    "generalization": "sEMG_band",
+    "complexity": "sEMG_band",
+    "cost": "sEMG_band",
+    "accessibility": "acoustic_band"
+   }
+  },
+  "Wearable_product": {
+   "weights": {
+    "tracking": 0.0,
+    "gesture": 0.2,
+    "generalization": 0.2,
+    "latency": 0.1,
+    "power": 0.2,
+    "size": 0.2,
+    "complexity": 0.0,
+    "cost": 0.1,
+    "accessibility": 0.0
+   },
+   "score": {
+    "sEMG_band": 3.6,
+    "acoustic_band": 3.5,
+    "EIT_band": 2.9,
+    "ultrasound_band": 2.5,
+    "optical_wrist": 2.4,
+    "ring_alone": 3.2,
+    "sEMG_band+EM_ring": 3.3,
+    "sEMG+ultrasound_band": 2.7,
+    "acoustic_band+EM_ring": 3.0,
+    "optical_wrist+IMU": 2.4
+   },
+   "rank": {
+    "sEMG_band": 1,
+    "acoustic_band": 2,
+    "EIT_band": 6,
+    "ultrasound_band": 8,
+    "optical_wrist": 9,
+    "ring_alone": 4,
+    "sEMG_band+EM_ring": 3,
+    "sEMG+ultrasound_band": 7,
+    "acoustic_band+EM_ring": 5,
+    "optical_wrist+IMU": 10
+   },
+   "p_first": {
+    "sEMG_band": 0.487,
+    "acoustic_band": 0.263,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.012,
+    "sEMG_band+EM_ring": 0.233,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.004,
+    "optical_wrist+IMU": 0.0
+   },
+   "p_top2": {
+    "sEMG_band": 0.803,
+    "acoustic_band": 0.512,
+    "EIT_band": 0.001,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.058,
+    "sEMG_band+EM_ring": 0.59,
+    "sEMG+ultrasound_band": 0.001,
+    "acoustic_band+EM_ring": 0.035,
+    "optical_wrist+IMU": 0.0
+   },
+   "mean_rank": {
+    "sEMG_band": 1.77,
+    "acoustic_band": 2.53,
+    "EIT_band": 6.68,
+    "ultrasound_band": 8.07,
+    "optical_wrist": 8.9,
+    "ring_alone": 4.62,
+    "sEMG_band+EM_ring": 2.33,
+    "sEMG+ultrasound_band": 7.09,
+    "acoustic_band+EM_ring": 4.14,
+    "optical_wrist+IMU": 8.86
+   },
+   "leader_without_criterion": {
+    "gesture": "acoustic_band",
+    "generalization": "acoustic_band",
+    "latency": "sEMG_band",
+    "power": "sEMG_band",
+    "size": "sEMG_band",
+    "cost": "sEMG_band"
+   }
+  },
+  "Equal": {
+   "weights": {
+    "tracking": 0.1111,
+    "gesture": 0.1111,
+    "generalization": 0.1111,
+    "latency": 0.1111,
+    "power": 0.1111,
+    "size": 0.1111,
+    "complexity": 0.1111,
+    "cost": 0.1111,
+    "accessibility": 0.1112
+   },
+   "score": {
+    "sEMG_band": 3.667,
+    "acoustic_band": 3.444,
+    "EIT_band": 2.667,
+    "ultrasound_band": 2.444,
+    "optical_wrist": 2.667,
+    "ring_alone": 3.0,
+    "sEMG_band+EM_ring": 3.222,
+    "sEMG+ultrasound_band": 2.444,
+    "acoustic_band+EM_ring": 3.0,
+    "optical_wrist+IMU": 2.667
+   },
+   "rank": {
+    "sEMG_band": 1,
+    "acoustic_band": 2,
+    "EIT_band": 8,
+    "ultrasound_band": 9,
+    "optical_wrist": 6,
+    "ring_alone": 4,
+    "sEMG_band+EM_ring": 3,
+    "sEMG+ultrasound_band": 10,
+    "acoustic_band+EM_ring": 5,
+    "optical_wrist+IMU": 7
+   },
+   "p_first": {
+    "sEMG_band": 0.766,
+    "acoustic_band": 0.152,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.0,
+    "ring_alone": 0.0,
+    "sEMG_band+EM_ring": 0.082,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.0,
+    "optical_wrist+IMU": 0.0
+   },
+   "p_top2": {
+    "sEMG_band": 0.95,
+    "acoustic_band": 0.504,
+    "EIT_band": 0.0,
+    "ultrasound_band": 0.0,
+    "optical_wrist": 0.001,
+    "ring_alone": 0.009,
+    "sEMG_band+EM_ring": 0.532,
+    "sEMG+ultrasound_band": 0.0,
+    "acoustic_band+EM_ring": 0.004,
+    "optical_wrist+IMU": 0.0
+   },
+   "mean_rank": {
+    "sEMG_band": 1.29,
+    "acoustic_band": 2.45,
+    "EIT_band": 7.94,
+    "ultrasound_band": 8.76,
+    "optical_wrist": 6.89,
+    "ring_alone": 5.1,
+    "sEMG_band+EM_ring": 2.46,
+    "sEMG+ultrasound_band": 8.4,
+    "acoustic_band+EM_ring": 4.48,
+    "optical_wrist+IMU": 7.23
+   },
+   "leader_without_criterion": {
+    "tracking": "sEMG_band",
+    "gesture": "sEMG_band",
+    "generalization": "sEMG_band",
+    "latency": "sEMG_band",
+    "power": "sEMG_band",
+    "size": "sEMG_band",
+    "complexity": "sEMG_band",
+    "cost": "sEMG_band",
+    "accessibility": "acoustic_band"
+   }
+  }
+ },
+ "global_random_weights_p_first": {
+  "sEMG_band": 0.667,
+  "acoustic_band": 0.3,
+  "EIT_band": 0.0,
+  "ultrasound_band": 0.0,
+  "optical_wrist": 0.0,
+  "ring_alone": 0.0,
+  "sEMG_band+EM_ring": 0.033,
+  "sEMG+ultrasound_band": 0.0,
+  "acoustic_band+EM_ring": 0.0,
+  "optical_wrist+IMU": 0.0
+ },
+ "global_random_weights_no_tracking_p_first": {
+  "sEMG_band": 0.695,
+  "acoustic_band": 0.305,
+  "EIT_band": 0.0,
+  "ultrasound_band": 0.0,
+  "optical_wrist": 0.0,
+  "ring_alone": 0.0,
+  "sEMG_band+EM_ring": 0.0,
+  "sEMG+ultrasound_band": 0.0,
+  "acoustic_band+EM_ring": 0.0,
+  "optical_wrist+IMU": 0.0
+ },
+ "claim_type_counts": {
+  "sEMG_band": {
+   "measured_fact": 4,
+   "paper_claim": 0,
+   "engineering_estimate": 5,
+   "hypothesis": 0
+  },
+  "acoustic_band": {
+   "measured_fact": 6,
+   "paper_claim": 0,
+   "engineering_estimate": 3,
+   "hypothesis": 0
+  },
+  "EIT_band": {
+   "measured_fact": 3,
+   "paper_claim": 0,
+   "engineering_estimate": 6,
+   "hypothesis": 0
+  },
+  "ultrasound_band": {
+   "measured_fact": 6,
+   "paper_claim": 0,
+   "engineering_estimate": 3,
+   "hypothesis": 0
+  },
+  "optical_wrist": {
+   "measured_fact": 3,
+   "paper_claim": 0,
+   "engineering_estimate": 6,
+   "hypothesis": 0
+  },
+  "ring_alone": {
+   "measured_fact": 5,
+   "paper_claim": 0,
+   "engineering_estimate": 4,
+   "hypothesis": 0
+  },
+  "sEMG_band+EM_ring": {
+   "measured_fact": 1,
+   "paper_claim": 0,
+   "engineering_estimate": 5,
+   "hypothesis": 3
+  },
+  "sEMG+ultrasound_band": {
+   "measured_fact": 6,
+   "paper_claim": 0,
+   "engineering_estimate": 3,
+   "hypothesis": 0
+  },
+  "acoustic_band+EM_ring": {
+   "measured_fact": 1,
+   "paper_claim": 0,
+   "engineering_estimate": 5,
+   "hypothesis": 3
+  },
+  "optical_wrist+IMU": {
+   "measured_fact": 2,
+   "paper_claim": 0,
+   "engineering_estimate": 7,
+   "hypothesis": 0
+  }
+ }
+}

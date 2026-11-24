@@ -2,6 +2,13 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M8] — 2026-11-24 — sensing architecture feasibility (research only; model unchanged)
+### Added
+- `research/m8/` evidence registry and assessment; `gesture_os/sensing/` (scoring, EMG baseline); tools
+  `m8_sensing_scoring.py`, `m8_grabmyo_baseline.py`, `m8_ring_observability.py`; reports `m8-sensing-feasibility.md`,
+  `m8-sensing-matrices.md`, `m8-grabmyo-baseline.md`, `m8-ring-observability.md`; datasets registered (GRABMyo used;
+  Hyser, emg2pose, Kaifosh release, emg2qwerty, Ninapro, putEMG candidates); tests `test_m8_sensing.py`.
+
 ## [M6] — 2026-11-07 — provenance, splay calibration study, contact diagnostics revision 7, B002 bootstrap (canonical model unchanged)
 Implements "M5 Review / M6 Authorization". Model 0.5.0 unchanged; opposition revision 7; Ec not promoted.
 ### Changed

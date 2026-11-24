@@ -1,0 +1,1273 @@
+{
+ "schema": "gesture-os/m8-ring-observability@1",
+ "milestone": "M8",
+ "evidence_level": "R0 (model analysis)",
+ "model_version": "0.5.0",
+ "joints": [
+  "thumb_cmc_abd",
+  "thumb_cmc_flex",
+  "thumb_mcp_flex",
+  "thumb_ip_flex",
+  "index_mcp_flex",
+  "index_mcp_abd",
+  "index_pip_flex",
+  "index_dip_flex",
+  "middle_mcp_flex",
+  "middle_mcp_abd",
+  "middle_pip_flex",
+  "middle_dip_flex",
+  "ring_mcp_flex",
+  "ring_mcp_abd",
+  "ring_pip_flex",
+  "ring_dip_flex",
+  "pinky_mcp_flex",
+  "pinky_mcp_abd",
+  "pinky_pip_flex",
+  "pinky_dip_flex",
+  "wrist_flex",
+  "wrist_dev"
+ ],
+ "poses": [
+  "neutral",
+  "open",
+  "fist",
+  "point",
+  "spread",
+  "pinch"
+ ],
+ "results": {
+  "index_ring | EM5 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 4,
+    "point": 4,
+    "spread": 4,
+    "pinch": 4
+   },
+   "n_obs": 6,
+   "n_identifiable_of_22": 4
+  },
+  "index_ring | EM5 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 4,
+    "point": 4,
+    "spread": 4,
+    "pinch": 4
+   },
+   "n_obs": 8,
+   "n_identifiable_of_22": 4
+  },
+  "index_ring | POS3 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [
+    "index_mcp_abd",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 3,
+    "point": 3,
+    "spread": 3,
+    "pinch": 3
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "index_ring | POS3 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 4,
+    "point": 4,
+    "spread": 4,
+    "pinch": 4
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 4
+  },
+  "index_ring | ORI2 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 2,
+    "point": 3,
+    "spread": 3,
+    "pinch": 2
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "index_ring | ORI2 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 4,
+    "point": 4,
+    "spread": 4,
+    "pinch": 4
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 4
+  },
+  "thumb_ring | EM5 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 5,
+    "open": 5,
+    "fist": 5,
+    "point": 5,
+    "spread": 5,
+    "pinch": 5
+   },
+   "n_obs": 6,
+   "n_identifiable_of_22": 5
+  },
+  "thumb_ring | EM5 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 5,
+    "open": 5,
+    "fist": 5,
+    "point": 5,
+    "spread": 5,
+    "pinch": 5
+   },
+   "n_obs": 8,
+   "n_identifiable_of_22": 5
+  },
+  "thumb_ring | POS3 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 3,
+    "point": 3,
+    "spread": 3,
+    "pinch": 3
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "thumb_ring | POS3 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 5,
+    "point": 5,
+    "spread": 4,
+    "pinch": 5
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 3
+  },
+  "thumb_ring | ORI2 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 3,
+    "point": 3,
+    "spread": 3,
+    "pinch": 3
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "thumb_ring | ORI2 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 5,
+    "point": 4,
+    "spread": 4,
+    "pinch": 5
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 2
+  },
+  "thumb+index_rings | EM5 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 7,
+    "open": 7,
+    "fist": 7,
+    "point": 7,
+    "spread": 7,
+    "pinch": 7
+   },
+   "n_obs": 12,
+   "n_identifiable_of_22": 7
+  },
+  "thumb+index_rings | EM5 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 7,
+    "open": 7,
+    "fist": 7,
+    "point": 7,
+    "spread": 7,
+    "pinch": 7
+   },
+   "n_obs": 14,
+   "n_identifiable_of_22": 7
+  },
+  "thumb+index_rings | POS3 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 6,
+    "open": 6,
+    "fist": 6,
+    "point": 6,
+    "spread": 6,
+    "pinch": 6
+   },
+   "n_obs": 6,
+   "n_identifiable_of_22": 0
+  },
+  "thumb+index_rings | POS3 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 6,
+    "open": 6,
+    "fist": 7,
+    "point": 7,
+    "spread": 6,
+    "pinch": 7
+   },
+   "n_obs": 8,
+   "n_identifiable_of_22": 5
+  },
+  "thumb+index_rings | ORI2 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 5,
+    "open": 5,
+    "fist": 5,
+    "point": 5,
+    "spread": 5,
+    "pinch": 5
+   },
+   "n_obs": 6,
+   "n_identifiable_of_22": 0
+  },
+  "thumb+index_rings | ORI2 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 6,
+    "open": 6,
+    "fist": 6,
+    "point": 6,
+    "spread": 6,
+    "pinch": 7
+   },
+   "n_obs": 8,
+   "n_identifiable_of_22": 4
+  },
+  "index_ring_middle_phalanx (hypothetical) | EM5 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "index_mcp_abd",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_pip_flex",
+    "wrist_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 5,
+    "point": 4,
+    "spread": 4,
+    "pinch": 5
+   },
+   "n_obs": 6,
+   "n_identifiable_of_22": 2
+  },
+  "index_ring_middle_phalanx (hypothetical) | EM5 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 5,
+    "open": 5,
+    "fist": 5,
+    "point": 5,
+    "spread": 5,
+    "pinch": 5
+   },
+   "n_obs": 8,
+   "n_identifiable_of_22": 5
+  },
+  "index_ring_middle_phalanx (hypothetical) | POS3 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [
+    "index_mcp_abd",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 3,
+    "point": 3,
+    "spread": 3,
+    "pinch": 3
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "index_ring_middle_phalanx (hypothetical) | POS3 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_pip_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 5,
+    "point": 4,
+    "spread": 4,
+    "pinch": 5
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 3
+  },
+  "index_ring_middle_phalanx (hypothetical) | ORI2 | wrist unknown": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "index_pip_flex",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 3,
+    "open": 3,
+    "fist": 3,
+    "point": 3,
+    "spread": 3,
+    "pinch": 2
+   },
+   "n_obs": 3,
+   "n_identifiable_of_22": 0
+  },
+  "index_ring_middle_phalanx (hypothetical) | ORI2 | wrist known": {
+   "rings": [
+    [
+     "index",
+     "middle"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "index_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "index_mcp_flex",
+    "index_pip_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 4,
+    "open": 4,
+    "fist": 4,
+    "point": 4,
+    "spread": 4,
+    "pinch": 4
+   },
+   "n_obs": 5,
+   "n_identifiable_of_22": 3
+  },
+  "rings_on_all_five | EM5 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 13,
+    "open": 13,
+    "fist": 13,
+    "point": 13,
+    "spread": 13,
+    "pinch": 13
+   },
+   "n_obs": 30,
+   "n_identifiable_of_22": 13
+  },
+  "rings_on_all_five | EM5 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "EM5",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [],
+   "rank_by_pose": {
+    "neutral": 13,
+    "open": 13,
+    "fist": 13,
+    "point": 13,
+    "spread": 13,
+    "pinch": 13
+   },
+   "n_obs": 32,
+   "n_identifiable_of_22": 13
+  },
+  "rings_on_all_five | POS3 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "index_mcp_abd",
+    "middle_mcp_abd",
+    "ring_mcp_abd",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "middle_mcp_flex",
+    "ring_mcp_flex",
+    "pinky_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 12,
+    "open": 12,
+    "fist": 13,
+    "point": 13,
+    "spread": 12,
+    "pinch": 13
+   },
+   "n_obs": 15,
+   "n_identifiable_of_22": 7
+  },
+  "rings_on_all_five | POS3 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "POS3",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "thumb_cmc_abd",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 12,
+    "open": 12,
+    "fist": 13,
+    "point": 13,
+    "spread": 12,
+    "pinch": 13
+   },
+   "n_obs": 17,
+   "n_identifiable_of_22": 11
+  },
+  "rings_on_all_five | ORI2 | wrist unknown": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": false,
+   "identifiable_at_all_poses": [],
+   "identifiable_at_some_poses": [],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "rank_by_pose": {
+    "neutral": 11,
+    "open": 11,
+    "fist": 11,
+    "point": 11,
+    "spread": 11,
+    "pinch": 11
+   },
+   "n_obs": 15,
+   "n_identifiable_of_22": 0
+  },
+  "rings_on_all_five | ORI2 | wrist known": {
+   "rings": [
+    [
+     "thumb",
+     "proximal"
+    ],
+    [
+     "index",
+     "proximal"
+    ],
+    [
+     "middle",
+     "proximal"
+    ],
+    [
+     "ring",
+     "proximal"
+    ],
+    [
+     "pinky",
+     "proximal"
+    ]
+   ],
+   "sensing": "ORI2",
+   "wrist_known": true,
+   "identifiable_at_all_poses": [
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "identifiable_at_some_poses": [
+    "thumb_cmc_abd",
+    "index_mcp_flex",
+    "index_mcp_abd",
+    "middle_mcp_flex",
+    "middle_mcp_abd",
+    "ring_mcp_flex",
+    "ring_mcp_abd",
+    "pinky_mcp_flex",
+    "pinky_mcp_abd",
+    "wrist_flex",
+    "wrist_dev"
+   ],
+   "sensed_but_confounded": [
+    "thumb_cmc_abd",
+    "thumb_cmc_flex",
+    "thumb_mcp_flex"
+   ],
+   "rank_by_pose": {
+    "neutral": 12,
+    "open": 12,
+    "fist": 12,
+    "point": 12,
+    "spread": 12,
+    "pinch": 12
+   },
+   "n_obs": 17,
+   "n_identifiable_of_22": 10
+  }
+ },
+ "method": "finite-difference Jacobian of the stacked observations w.r.t. the 22 joint angles at several poses (presets), rank and\nper-joint identifiability (joint column outside the numerical null space of the observation Jacobian). Wrist convention\nR = Rz(-dev) Rx(flex) about the wrist landmark (approved software convention)."
+}

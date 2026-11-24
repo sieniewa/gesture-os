@@ -45,6 +45,14 @@ Handoff: `docs/handoffs/2026-11-07-M6-multi-participant.md`.
 3. Abduction-resolving reference data (multi-view or markers) before any splay change.
 4. Population effective-axis estimates only after multi-participant evidence.
 
+## M8 — Sensing architecture feasibility ✅ (branch `m8-sensing-feasibility`, research only)
+Evidence registry (25 sources), observability matrix, dataset/licence inventory, feasibility scoring with sensitivity,
+GRABMyo cross-day/user baseline, ring observability, experiment designs E1–E3. Shortlist: sEMG band (+IMU), alternative
+active acoustic band. Handoff: `docs/handoffs/2026-11-24-M8-sensing-feasibility.md`.
+
+## M9 — Decision gates (proposed)
+G1 sEMG V1 viability (E1), G2 static-hold modality need, G3 ring benefit (E3), G4 licence-clean data plan.
+
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
 v0.2 archive and parity, reference-data preparation.
