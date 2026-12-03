@@ -2,6 +2,15 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M9] — 2026-12-03 — sEMG + IMU rig design, gates, real-time core (research only; model unchanged; nothing purchased)
+### Added
+- GRABMyo benchmark audit (`tools/m9_grabmyo_audit.py`); E1 acceptance gates + evaluator (`gesture_os/sensing/gates.py`);
+  data manifests + provenance checker (`spec/data_manifests/`, `gesture_os/data_provenance.py`); real-time core
+  (`gesture_os/rt/`), live viewer, replay harness; hardware package `docs/m9/` (requirements, designs, safety/power, sync
+  spec, protocols, architecture, gates, risks) and proposed BOM (`research/m9/bom.json`, `tools/m9_bom.py`); tests.
+### Unchanged
+- M8 outputs preserved; the audit reproduces them exactly.
+
 ## [M8] — 2026-11-24 — sensing architecture feasibility (research only; model unchanged)
 ### Added
 - `research/m8/` evidence registry and assessment; `gesture_os/sensing/` (scoring, EMG baseline); tools

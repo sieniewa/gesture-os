@@ -126,11 +126,16 @@
    "evidence_level": "R2-signal for gesture classification (no kinematics)",
    "adapter": "python/tools/m8_grabmyo_baseline.py (WFDB format-16 reader, no wfdb dependency)",
    "dependent_outputs": [
+    "docs/reports/m8-grabmyo-baseline.md",
+    "docs/reports/m9-grabmyo-audit.md",
+    "docs/reports/m9-rt-replay.md",
     "web/samples/m8_grabmyo_baseline.json",
-    "docs/reports/m8-grabmyo-baseline.md"
+    "web/samples/m9_grabmyo_audit.json",
+    "web/samples/m9_rt_replay.json"
    ],
    "status": "used (M8 baseline)",
-   "registered": "M8 (2026-11-24)"
+   "registered": "M8 (2026-11-24)",
+   "audit": "M9: monopolar recording (28 ch; wrist two rings of 6, W1-W6 ring 1, W7-W12 ring 2), pre-gelled Ambu AM-N00S/E electrodes on shaved/abraded skin, experimenter placement, days 1/8/29; bipolar pairs = ring1_i - ring2_i (derived). docs/reports/m9-grabmyo-audit.md"
   },
   "Hyser": {
    "title": "Hyser HD-sEMG dataset v2.0.0",

@@ -50,8 +50,14 @@ Evidence registry (25 sources), observability matrix, dataset/licence inventory,
 GRABMyo cross-day/user baseline, ring observability, experiment designs E1–E3. Shortlist: sEMG band (+IMU), alternative
 active acoustic band. Handoff: `docs/handoffs/2026-11-24-M8-sensing-feasibility.md`.
 
-## M9 — Decision gates (proposed)
-G1 sEMG V1 viability (E1), G2 static-hold modality need, G3 ring benefit (E3), G4 licence-clean data plan.
+## M9 — sEMG + IMU rig design and procurement readiness ✅ (branch `m9-semg-rig-design`; nothing purchased)
+GRABMyo audit (M8 reproduced; bipolar fragility, negative transfer), E1 gates + evaluator, data manifests + provenance checker,
+real-time core (`gesture_os/rt`), live viewer, replay harness, requirements, three rig designs, safety/power, sync spec,
+protocols, BOM with sourced price indications. Handoff: `docs/handoffs/2026-12-03-M9-semg-rig-design.md`.
+
+## M10 — Proposed
+Verify Design B streaming link and quotes; electrical-safety review and leakage test; E1a developer bench validation;
+then E1b interaction prototype (G1/G2 decision gates from M8 remain).
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
