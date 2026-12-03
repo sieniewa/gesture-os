@@ -51,7 +51,9 @@ tolerance as the browser parity test. Fixture values are unchanged; all other fl
 
 **Verified**
 - New tests: `test_m9_gates_provenance.py` (6), `test_m9_realtime.py` (11), `test_m9_bom.py` (3).
-- Full suites, CI and clean-clone counts: see the chat reply.
+- Full suites: Python 435 passed, browser 276 passed, fixtures and legacy fixtures fresh, typecheck and build OK.
+- GitHub Actions: runs #70 (push) and #71 (pull_request) both succeeded.
+- A fresh clone of the branch gives the same counts (435 / 276, fixtures fresh).
 
 **Key findings**
 - **Montage:** with the classical pipeline, 6 bipolar pairs (closest to a bipolar band) drop to ≈ 53–56 % across days,
