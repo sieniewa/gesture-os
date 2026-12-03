@@ -45,6 +45,10 @@ remains conditional. Index of deliverables: `docs/m9/README.md`.
    - risks/decision;
    - proposed BOM with sourced price indications (`research/m9/bom.json` → `docs/m9/bom.md`).
 
+**Also fixed:** the recurring fixture-freshness flake from M8 (`normal_opposition_error_rad` acos noise ≤ 2.1e-8 rad between
+CI runners). `tools/fixture_compare.py` now applies a 1e-7 tolerance to the two acos-derived angle fields only, the same
+tolerance as the browser parity test. Fixture values are unchanged; all other floats keep 1e-9.
+
 **Verified**
 - New tests: `test_m9_gates_provenance.py` (6), `test_m9_realtime.py` (11), `test_m9_bom.py` (3).
 - Full suites, CI and clean-clone counts: see the chat reply.

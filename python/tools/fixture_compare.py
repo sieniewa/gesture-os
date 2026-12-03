@@ -9,6 +9,11 @@ import json
 import math
 
 ABS_TOL = 1e-9
+# acos-derived angles near 0 (normal-opposition error): d(acos)/dx is unbounded at x -> 1, so a last-bit difference of the dot
+# product (1e-16) becomes ~1.5e-8 rad between CPU types. Same tolerance as the browser parity test for this field
+# (web/tests/oppositionContact.test.ts). Values in the fixtures are unchanged; only the freshness comparison is tolerant.
+ACOS_ANGLE_TOL = 1e-7
+ACOS_ANGLE_KEYS = ("normal_opposition_error_rad", "normal_compatibility.error_rad")
 
 
 def diff(a, b, path="$", tol=ABS_TOL, out=None, limit=5):
@@ -22,7 +27,9 @@ def diff(a, b, path="$", tol=ABS_TOL, out=None, limit=5):
         if isinstance(a, int) and isinstance(b, int):
             if a != b:
                 out.append(f"{path}: {a} != {b}")
-        elif not (math.isclose(a, b, rel_tol=0.0, abs_tol=tol) or (math.isnan(a) and math.isnan(b))):
+            return out
+        t = max(tol, ACOS_ANGLE_TOL) if path.endswith(ACOS_ANGLE_KEYS) else tol
+        if not (math.isclose(a, b, rel_tol=0.0, abs_tol=t) or (math.isnan(a) and math.isnan(b))):
             out.append(f"{path}: {a!r} != {b!r} (|d| = {abs(a - b):.3g})")
     elif isinstance(a, list) and isinstance(b, list):
         if len(a) != len(b):

@@ -95,3 +95,10 @@ def test_audit_reproduces_m8_and_preserves_it():
     assert abs(m8["results"]["wrist12"]["all8"]["P2_cross_day"]["trial_acc_mean"] - 0.744) < 1e-3   # M8 value unchanged
     v = a["variants"]
     assert v["bip6_causal"]["P2_cross_day_day29"]["trial_acc_participant_mean"] < v["mono12_M8"]["P2_cross_day_day29"]["trial_acc_participant_mean"]
+
+
+def test_fixture_compare_acos_tolerance_is_narrow():
+    from fixture_compare import diff
+    assert diff({"c": {"normal_opposition_error_rad": 0.0}}, {"c": {"normal_opposition_error_rad": 2.1e-8}}) == []
+    assert diff({"c": {"normal_opposition_error_rad": 0.0}}, {"c": {"normal_opposition_error_rad": 2e-7}}) != []
+    assert diff({"c": {"patch_gap_m": 0.0}}, {"c": {"patch_gap_m": 2e-8}}) != []          # every other float keeps 1e-9
