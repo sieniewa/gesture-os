@@ -62,3 +62,24 @@ def majority(pred: np.ndarray, groups: np.ndarray) -> tuple[np.ndarray, np.ndarr
         v, c = np.unique(pred[groups == g], return_counts=True)
         out.append(v[np.argmax(c)])
     return ids, np.array(out)
+
+
+# ------------------------------------------------------------------ M9 audit helpers (montages and causal filtering)
+def common_average(x: np.ndarray) -> np.ndarray:
+    """Re-reference monopolar channels to their common average (per sample)."""
+    return x - x.mean(axis=1, keepdims=True)
+
+
+def longitudinal_bipolar(ring_a: np.ndarray, ring_b: np.ndarray) -> np.ndarray:
+    """Bipolar derivation between corresponding electrodes of two rings (e.g. GRABMyo wrist rings 2 cm apart): a_i - b_i."""
+    if ring_a.shape != ring_b.shape:
+        raise ValueError("rings must have the same shape")
+    return ring_a - ring_b
+
+
+def causal_bandpass(x: np.ndarray, fs: float, lo: float = 20.0, hi: float = 450.0, order: int = 4) -> np.ndarray:
+    """Causal (forward-only) Butterworth band-pass, as a real-time system would apply it (state starts at zero)."""
+    from scipy.signal import butter, sosfilt
+    hi = min(hi, 0.45 * fs)
+    sos = butter(order, [lo, hi], btype="bandpass", fs=fs, output="sos")
+    return sosfilt(sos, x, axis=0)
