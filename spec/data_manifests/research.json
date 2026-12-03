@@ -1,0 +1,15 @@
+{
+ "schema": "gesture-os/data-manifest@1",
+ "environment": "research-noncommercial",
+ "rule": "Non-commercial datasets may be used ONLY in a separate, explicitly permitted non-commercial research environment. Derived models, checkpoints, features or statistics inherit the restriction and are never transferred to the product track.",
+ "requires_isolated_environment": true,
+ "permission": "Use of each entry requires an explicit permission record (who approved, when, which environment) before any download.",
+ "datasets": [
+  {"id": "emg2pose", "version": "public release (NeurIPS 2024 D&B)", "licence_spdx": "CC-BY-NC-SA-4.0", "share_alike": true,
+   "restrictions": "non-commercial; share-alike for adaptations; UmeTrack component CC BY-NC 4.0", "permission": null, "status": "listed, not permitted yet", "usage": []},
+  {"id": "generic-neuromotor-interface", "version": "public release (Kaifosh et al. 2025)", "licence_spdx": "CC-BY-NC-4.0", "restrictions": "non-commercial", "permission": null, "status": "listed, not permitted yet", "usage": []},
+  {"id": "emg2qwerty", "version": "public release", "licence_spdx": "CC-BY-NC-SA-4.0", "licence_note": "README says CC-BY-NC-4.0, LICENSE file says CC BY-NC-SA 4.0; the stricter applies", "restrictions": "non-commercial", "permission": null, "status": "listed, not permitted yet", "usage": []},
+  {"id": "putEMG", "version": "public release", "licence_spdx": "CC-BY-NC-4.0", "restrictions": "non-commercial", "permission": null, "status": "listed, not permitted yet", "usage": []},
+  {"id": "Ninapro", "version": "DB1-DB10", "licence_spdx": "UNKNOWN", "restrictions": "no licence stated; treat as non-commercial until written terms are obtained", "permission": null, "status": "listed, not permitted yet", "usage": []}
+ ]
+}

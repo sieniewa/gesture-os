@@ -1,0 +1,129 @@
+{
+ "schema": "gesture-os/e1-acceptance-gates@1",
+ "milestone": "M9",
+ "statistics": {
+  "confidence": 0.95,
+  "proportions": "Clopper-Pearson exact interval; 'demonstrated' = lower bound >= target",
+  "rates": "exact Poisson (Garwood) interval on events / monitored hours; 'demonstrated' = upper bound <= target",
+  "quantiles": "distribution-free order-statistic interval for the quantile; 'demonstrated' = upper bound of the p95 <= target",
+  "maxima": "safe-stop gate uses the largest observed value AND the count of exceedances (any exceedance fails)",
+  "reporting": "every gate is reported pooled AND per participant, with n (attempts, trials, events, hours); point estimates alone never claim a pass"
+ },
+ "gates": [
+  {
+   "id": "A1-activation",
+   "status": "APPROVED",
+   "source": "M9 directive (preserved approved requirement)",
+   "requirement_topic": "I01 activation",
+   "metric": "fraction of deliberate activation attempts detected within the activation window",
+   "unit": "proportion",
+   "target": 0.99,
+   "comparator": ">=",
+   "data": "activation.attempts / activation.detected per participant",
+   "note": "with the two-sided 95% Clopper-Pearson interval, demonstrating >= 99% needs >= 368 attempts with zero misses (299 with a one-sided 95% bound)"
+  },
+  {
+   "id": "A2-accidental-actions",
+   "status": "APPROVED",
+   "source": "M9 directive",
+   "requirement_topic": "I07 safety",
+   "metric": "accidental EXTERNAL actions per monitored hour of continuous wear including background activity",
+   "unit": "events/hour",
+   "target": 0.125,
+   "comparator": "<=",
+   "data": "false_actions.events and false_actions.monitored_hours per participant (background activity included)",
+   "note": "8 h without an event does NOT demonstrate the rate: with zero events the two-sided 95% upper bound is 3.69/T, so T >= 29.5 h of event-free monitored wear is needed (24 h with a one-sided bound); each observed event raises the requirement"
+  },
+  {
+   "id": "A3-core-gestures",
+   "status": "APPROVED",
+   "source": "M9 directive",
+   "requirement_topic": "I02 gesture vocabulary",
+   "metric": "number of core gestures in the evaluated vocabulary",
+   "unit": "count",
+   "target": [
+    6,
+    8
+   ],
+   "comparator": "in_range",
+   "data": "vocabulary"
+  },
+  {
+   "id": "A4-action-latency",
+   "status": "APPROVED",
+   "source": "M9 directive",
+   "requirement_topic": "I04/I06",
+   "metric": "local post-recognition action latency (recognition decision timestamp -> local action executed), p95",
+   "unit": "s",
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "data": "latency.action_s"
+  },
+  {
+   "id": "A5-feedback-latency",
+   "status": "APPROVED",
+   "source": "M9 directive",
+   "requirement_topic": "I06 feedback",
+   "metric": "feedback latency (recognition decision -> feedback rendered), p95",
+   "unit": "s",
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "data": "latency.feedback_s",
+   "note": "the directive gives <= 200 ms without a statistic; p95 is applied as for A4 (to be confirmed)"
+  },
+  {
+   "id": "A6-safe-stop",
+   "status": "APPROVED",
+   "source": "M9 directive",
+   "requirement_topic": "I07 safety",
+   "metric": "time from detected clutch release to all continuous actions stopped",
+   "unit": "s",
+   "target": 0.1,
+   "comparator": "max<=",
+   "data": "latency.safe_stop_s"
+  },
+  {
+   "id": "P1-within-session",
+   "status": "PROVISIONAL",
+   "source": "M9 directive (experiment target)",
+   "metric": "within-session gesture recognition (trial level, per participant)",
+   "unit": "proportion",
+   "target": 0.95,
+   "comparator": ">=",
+   "data": "recognition.within_session"
+  },
+  {
+   "id": "P2-after-redonning",
+   "status": "PROVISIONAL",
+   "source": "M9 directive (experiment target)",
+   "metric": "recognition after re-donning and brief calibration (per participant)",
+   "unit": "proportion",
+   "target": 0.9,
+   "comparator": ">=",
+   "data": "recognition.after_recalibration"
+  },
+  {
+   "id": "P3-recalibration-time",
+   "status": "PROVISIONAL",
+   "source": "M9 directive (experiment target)",
+   "metric": "duration of the recalibration procedure (user-facing, start to model ready)",
+   "unit": "s",
+   "target": 60.0,
+   "comparator": "max<=",
+   "data": "recalibration.duration_s"
+  },
+  {
+   "id": "W1-poor-generalisation",
+   "status": "PROVISIONAL",
+   "source": "M9 directive (warning)",
+   "kind": "warning",
+   "metric": "recognition after recalibration below 85% for any participant -> investigate before progressing",
+   "unit": "proportion",
+   "target": 0.85,
+   "comparator": ">=",
+   "data": "recognition.after_recalibration"
+  }
+ ]
+}

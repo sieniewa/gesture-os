@@ -36,6 +36,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `gesture_os/capture.py`, `python/tools/process_capture.py` | Phase-A single-camera MediaPipe capture → reference session (R1). |
 | `python/tools/m6_splay_calibration.py`, `m6_bham_bootstrap.py` | Neutral-splay calibration study (S0–S3); trial-level bootstrap for BHaM thumb axes and CMC k. |
 | `research/m8/`, `gesture_os/sensing/`, `python/tools/m8_*.py` | M8 sensing feasibility: evidence registry (verification level + claim type per claim), assessment/scoring with sensitivity, GRABMyo baseline, ring observability. Research only — no component selection. |
+| `docs/m9/`, `gesture_os/rt/`, `gesture_os/sensing/gates.py`, `gesture_os/data_provenance.py`, `spec/data_manifests/`, `research/m9/` | M9 E1 rig design package (nothing purchased), real-time core (dispatcher DISABLED by default; recordings never in the repo), acceptance-gate evaluator (interval-based), research/product data manifests. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -102,6 +103,8 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - External data: register it in `spec/datasets.json` (source, DOI, version, licence, lineage, dependent outputs) before use;
   observed estimator angles go to `derived_angles`, never `joint_angles`; unobserved joints stay null; assumptions are labelled.
   Non-commercial datasets never feed product assets. Raw dataset files are never committed (attributed test subsets only).
+- Product-track data and checkpoints must pass `gesture_os.data_provenance.check_manifests`. Never connect improvised,
+  unisolated electronics to the body; body-side rig electronics are battery-only until a safety review signs off (docs/m9/safety-power.md).
 
 ## Changing the model
 1. Edit `spec/hand_model.json` (and Python/TS interpreters only if the *structure* changes — keep them line-for-line equivalent).

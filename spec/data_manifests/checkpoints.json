@@ -1,0 +1,5 @@
+{
+ "schema": "gesture-os/checkpoint-provenance@1",
+ "rule": "Every trained model or checkpoint (including classical classifiers saved for reuse) is registered here with its training/validation data (dataset id + manifest), code commit and environment. A product checkpoint may only reference product-manifest datasets; anything trained on research-manifest data is research-only and non-transferable.",
+ "checkpoints": []
+}
