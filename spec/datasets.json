@@ -186,6 +186,15 @@
    "commercial_use": "NO",
    "status": "candidate, not used",
    "registered": "M8 (2026-11-24)"
+  },
+  "GestureOS-E1": {
+   "title": "Gesture OS E1 wrist sEMG + IMU recordings (own data)",
+   "licence": "own recordings; permitted uses defined by the consent form version recorded per session",
+   "commercial_use": "permitted within the consent given (to be confirmed by the consent form and any ethics review)",
+   "status": "approved (M9), not yet recorded",
+   "registered": "M9 (2026-12-03)",
+   "schema": "gesture-os/emg-session@1 (docs/m9/acquisition-sync-spec.md)",
+   "raw_data_committed": false
   }
  }
 }

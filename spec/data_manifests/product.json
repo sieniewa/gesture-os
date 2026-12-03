@@ -1,0 +1,18 @@
+{
+ "schema": "gesture-os/data-manifest@1",
+ "environment": "product",
+ "rule": "Only datasets whose licence permits commercial use, with attribution and provenance recorded, may be used for product-track training, evaluation or assets. Any ambiguity is reviewed before commercial training or deployment.",
+ "allowed_licences": ["CC-BY-4.0", "ODC-By-1.0", "CC0-1.0", "own-recording-with-consent"],
+ "datasets": [
+  {"id": "GRABMyo", "version": "1.1.0", "licence_spdx": "CC-BY-4.0", "licence_note": "PhysioNet page: CC BY 4.0; bundled readme: ODC-By 1.0 (both permit commercial use with attribution; discrepancy recorded, attribution satisfies both)",
+   "attribution": "Pradhan A., He J., Jiang N. Multi-day dataset of forearm and wrist electromyogram for hand gesture recognition and biometrics. Sci Data 9, 733 (2022). PhysioNet doi:10.13026/cadk-kw71.",
+   "approved_by": "M9 directive", "status": "approved",
+   "usage": [{"date": "2026-11-24", "purpose": "M8 classical wrist-sEMG baseline", "tool": "python/tools/m8_grabmyo_baseline.py", "outputs": ["web/samples/m8_grabmyo_baseline.json"]},
+             {"date": "2026-12-03", "purpose": "M9 benchmark audit", "tool": "python/tools/m9_grabmyo_audit.py", "outputs": ["web/samples/m9_grabmyo_audit.json"]}]},
+  {"id": "Hyser", "version": "2.0.0", "licence_spdx": "ODC-By-1.0", "attribution": "Jiang X., Dai C., Liu X., Fan J. Hyser dataset (PhysioNet) doi:10.13026/hxan-pe94; IEEE TNSRE doi:10.1109/TNSRE.2021.3082551.",
+   "approved_by": "M9 directive", "status": "approved", "usage": []},
+  {"id": "GestureOS-E1", "version": "none yet", "licence_spdx": "own-recording-with-consent",
+   "attribution": "Gesture OS E1 recordings (pseudonymised); consent form version and permitted uses recorded per session",
+   "approved_by": "M9 directive (subject to consent, privacy and applicable ethics requirements)", "status": "approved, not yet recorded", "usage": []}
+ ]
+}
