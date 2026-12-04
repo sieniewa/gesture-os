@@ -1,0 +1,29 @@
+{
+  "schema": "gesture-os/emg-layout@1",
+  "id": "grabmyo-wrist12-v1",
+  "status": "PRIMARY first montage (M10): GRABMyo-comparable wrist layout",
+  "recorded_as": "monopolar",
+  "description": "12 monopolar electrodes in two rings of 6, equally spaced around the wrist, ring centre-to-centre 20 mm, recorded against one common reference electrode with a separate bias/DRL electrode. Bipolar pairs are derived in software from corresponding electrodes (ring_1[i] - ring_2[i]), never recorded instead of the monopolar signals.",
+  "rings": [
+    {"name": "ring_1", "electrodes": ["W1", "W2", "W3", "W4", "W5", "W6"]},
+    {"name": "ring_2", "electrodes": ["W7", "W8", "W9", "W10", "W11", "W12"]}
+  ],
+  "ring_spacing_mm": 20.0,
+  "angular_spacing": "equal (360/6 = 60 deg)",
+  "electrode1_landmark": "first electrode of each ring on the volar midline (GRABMyo: centre-line of the elbow crease projected to the ring)",
+  "index_direction": "UNDECIDED for GRABMyo (not stated in the paper); Gesture OS protocol: indices increase from the volar midline toward the ULNAR border (handedness-independent)",
+  "ring_axial_position": "UNDECIDED in the GRABMyo text (wrist circumference measured 2 cm proximal to the ulnar styloid); record the measured distance of each ring centre from the ulnar styloid every session",
+  "reference": {"count": 1, "site": "UNDECIDED: electrically quiet bony site away from the rings (candidates: olecranon, lateral epicondyle, ulnar styloid if clear of ring_2); GRABMyo reference site not stated in the paper text", "record_in_metadata": true},
+  "bias": {"count": 1, "site": "UNDECIDED: separate site from the reference; series current limiting reviewed by the safety reviewer", "record_in_metadata": true},
+  "derivations": ["monopolar", "car_ring", "car_all", "bipolar_longitudinal", "bipolar_transverse"],
+  "grabmyo_reference_conditions": {
+    "amplifier": "OT Bioelettronica EMGUSB2+, gain 500, 2048 Hz",
+    "hardware_band_pass": "10-500 Hz (dataset conversion script header)",
+    "electrodes": "pre-gelled Ag/AgCl Ambu AM-N00S/E",
+    "skin_prep": "shaved, alcohol swab, abraded with paper towel",
+    "placement_marks": "no skin marks between sessions (intentional placement variability)",
+    "sessions": "day 1, day 8, day 29"
+  },
+  "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9712490/", "https://physionet.org/content/grabmyo/1.0.0/"],
+  "equivalence_warning": "Gel and dry electrodes are not assumed equivalent; GRABMyo results do not transfer to dry bands without E1a/E1b measurement."
+}

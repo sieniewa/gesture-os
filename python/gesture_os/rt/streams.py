@@ -19,6 +19,8 @@ class StreamInfo:
     units: str                     # e.g. "uV", "m/s^2|rad/s", "label"
     channel_labels: tuple = ()
     clock: str = "device"          # device | host
+    dtype: str = "float32"         # float32 | int32 (int32 = raw ADC counts, exact; see scale_to_units)
+    scale_to_units: float | None = None   # units per raw count for int32 streams (e.g. uV/count)
 
 
 @dataclass
@@ -32,6 +34,7 @@ class Block:
     host_rx_ns: int
     t_device_ns: np.ndarray | None = None
     seq: int = 0                   # block sequence number (gap detection)
+    sample_seq: np.ndarray | None = None   # per-sample device sequence counter (e.g. ADC frame index), if the device has one
 
     def times_device_ns(self) -> np.ndarray:
         if self.t_device_ns is not None:

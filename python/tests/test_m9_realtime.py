@@ -61,9 +61,15 @@ def test_ring_buffer_and_gap_detection():
     assert rb.last(5)[:, 0].tolist() == [4, 5, 6, 7, 8] and rb.gaps == 1 and rb.total == 9
 
 
+PLACEMENT = {"layout_id": "grabmyo-wrist12-v1", "recorded_as": "monopolar", "arm": "right", "electrode_type": "gel_AgAgCl",
+             "skin_prep": "synthetic", "circumference_mm": 160.0, "ring_axial_from_ulnar_styloid_mm": [30.0, 50.0],
+             "electrode1_landmark": "volar_midline", "index_direction": "toward_ulnar", "reference": {"site": "olecranon", "electrode_type": "gel_AgAgCl"},
+             "bias": {"site": "lateral_epicondyle", "electrode_type": "gel_AgAgCl"}, "donning_index": 1}
+
+
 def test_recorder_roundtrip_and_refuses_repo(tmp_path):
     meta = {"session_id": "E1a-dev-001", "participant_code": "P-DEV-01", "consent_form_version": "dev-self", "data_environment": "product",
-            "device": {"class": "synthetic"}, "montage": {"rings": [list(range(6)), list(range(6, 12))]}, "protocol": "E1a"}
+            "contact": "none", "device": {"class": "synthetic"}, "montage": PLACEMENT, "protocol": "E1a"}
     info = [StreamInfo("emg", "emg", 12, FS, "uV"), StreamInfo("markers", "marker", 1, 0.0, "label")]
     with pytest.raises(ValueError):
         SessionRecorder(ROOT / "tmp_rec", meta, info, repo_root=ROOT)
