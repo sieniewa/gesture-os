@@ -11,11 +11,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECKLIST = ROOT / "research" / "m10" / "safety_checklist.json"
+ADDENDA = (ROOT / "research" / "m11" / "safety_checklist_addendum.json",)   # M11 section 3: configuration-specific items
 PASSING = ("pass", "not_applicable")
 
 
-def load_checklist(path: Path = CHECKLIST) -> dict:
-    return json.loads(Path(path).read_text())
+def load_checklist(path: Path = CHECKLIST, addenda: tuple = ADDENDA) -> dict:
+    """The M10 checklist plus every addendum (their items are required by wear_permitted too)."""
+    ck = json.loads(Path(path).read_text())
+    for a in addenda:
+        add = json.loads(Path(a).read_text())
+        ck["areas"] = {**ck["areas"], **add["areas"]}
+        ck["items"] = ck["items"] + add["items"]
+        ck.setdefault("addenda", []).append(add["schema"])
+    return ck
 
 
 def wear_permitted(signoff: dict | None, device_config_id: str, today: str | None = None,

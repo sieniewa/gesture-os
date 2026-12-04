@@ -1,0 +1,77 @@
+{
+ "schema": "gesture-os/emg-layout@1",
+ "id": "pieeg16-phantom-v1",
+ "kind": "phantom",
+ "status": "BENCH ONLY (M11): passive phantom wiring for PiEEG-16 bench tests; never used with contact='body'",
+ "recorded_as": "monopolar",
+ "description": "All 16 PiEEG-16 inputs; ring = ADC chip (IN1-IN8 chip 1, IN9-IN16 chip 2).",
+ "rings": [
+  {
+   "name": "chip_1",
+   "electrodes": [
+    "IN1",
+    "IN2",
+    "IN3",
+    "IN4",
+    "IN5",
+    "IN6",
+    "IN7",
+    "IN8"
+   ]
+  },
+  {
+   "name": "chip_2",
+   "electrodes": [
+    "IN9",
+    "IN10",
+    "IN11",
+    "IN12",
+    "IN13",
+    "IN14",
+    "IN15",
+    "IN16"
+   ]
+  }
+ ],
+ "ring_spacing_mm": null,
+ "angular_spacing": "n/a (phantom)",
+ "electrode1_landmark": "n/a (phantom)",
+ "index_direction": "PiEEG input order",
+ "ring_axial_position": "n/a (phantom)",
+ "acquisition": {
+  "device": "PiEEG-16",
+  "native_channels": 16,
+  "channel_index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "note": "PiEEG has no 12-channel mode (C4): 12-channel configurations acquire 16 channels and keep these inputs"
+ },
+ "reference": {
+  "count": 1,
+  "site": "SRB1/REF header pin wired to the phantom common node",
+  "record_in_metadata": true
+ },
+ "bias": {
+  "count": 1,
+  "site": "BIAS header pin wired to the phantom common node through the phantom's bias resistor (or left open, as recorded)",
+  "record_in_metadata": true
+ },
+ "derivations": [
+  "monopolar"
+ ]
+}

@@ -150,6 +150,120 @@ def lead_off_detection(event_t_ns: np.ndarray, flag_t_ns: np.ndarray, max_delay_
     return {"events": int(len(ev)), "detected": int((d <= max_delay_s).sum()), "max_delay_s": float(d.max()) if len(d) else 0.0}
 
 
+# ---------------------------------------------------------------- M11 additions (PiEEG native-path caveats C5, C6, C12, C13)
+def duplicate_frames(x: np.ndarray, groups: list | None = None) -> dict:
+    """Consecutive frames identical on every channel of a group (C6: a late reader services a queued DRDY edge with newer data).
+
+    groups: channel index lists, one per ADC chip (e.g. [range(8), range(8, 16)]); chip 1 is read for the queued edge while
+    chip 2 is read on its own next edge, so repeats can occur in one chip only. With 24-bit converters and noise, exact
+    repeats across a chip's channels do not occur in a healthy record."""
+    x = np.asarray(x)
+    groups = [list(range(x.shape[1]))] if groups is None else [list(g) for g in groups]
+    per, total = [], 0
+    for g in groups:
+        xs = x[:, g]
+        same = np.all(xs[1:] == xs[:-1], axis=1) if len(xs) > 1 else np.zeros(0, bool)
+        runs = int(np.sum(same & ~np.r_[False, same[:-1]])) if len(same) else 0
+        longest, cur = 0, 0
+        for v in same:
+            cur = cur + 1 if v else 0
+            longest = max(longest, cur)
+        per.append({"channels": [int(c) for c in g], "duplicates": int(same.sum()), "runs": runs, "longest_run": longest,
+                    "first_indices": (np.flatnonzero(same) + 1)[:20].tolist()})
+        total += int(same.sum())
+    return {"duplicates": total, "groups": per}
+
+
+def interchip_slip(x: np.ndarray, fs: float, f0: float, ch_a: int, ch_b: int, sample_index: np.ndarray | None = None,
+                   win: int | None = None, tol_samples: float = 0.3) -> dict:
+    """Track the sampling offset of chip B relative to chip A through a run (C5). offset_us_span is smoothed (rolling median).
+
+    A common test sine on one channel of each chip. Per window, the phase difference gives the time offset of chip B. A constant
+    offset is skew (BG7); a linear trend is drift between separate clocks; a step of about one sample period is a SLIP (a chip-B
+    sample skipped or repeated) that no sequence counter can show."""
+    x = np.asarray(x, float)
+    idx = np.arange(len(x)) if sample_index is None else np.asarray(sample_index, np.int64)
+    win = win or int(round(4 * fs / f0))
+    off, tmid = [], []
+    for s in range(0, len(x) - win + 1, win):
+        t = (idx[s:s + win] - idx[s]) / fs
+        _, pa, _ = sine_fit(x[s:s + win, ch_a], t, f0)
+        _, pb, _ = sine_fit(x[s:s + win, ch_b], t, f0)
+        off.append(np.angle(np.exp(1j * (pb - pa))) / (2 * np.pi * f0))    # s; positive = chip B samples later
+        tmid.append((idx[s] + win / 2) / fs)
+    off, tmid = np.array(off), np.array(tmid)
+    if len(off) < 3:
+        return {"windows": int(len(off)), "slips": 0, "slip_samples_est": 0, "offset_us_median": float(np.median(off) * 1e6) if len(off) else 0.0,
+                "offset_us_span": 0.0, "drift_ppm": 0.0}
+    d = np.diff(off)
+    base = np.median(d)
+    resid = (d - base) * fs                                               # samples
+    bad = np.abs(resid) > tol_samples
+    events = int(np.sum(bad & ~np.r_[False, bad[:-1]]))                   # clusters of consecutive flagged boundaries
+    # drift from the slip-free trend (median increment per window)
+    drift_ppm = float(base / np.median(np.diff(tmid)) * 1e6)
+    med = float(np.median(off))
+    return {"windows": int(len(off)), "slips": events, "slip_samples_est": int(np.round(np.abs(resid[bad]).sum())) if bad.any() else 0,
+            "offset_us_median": med * 1e6, "offset_samples_median": med * fs,
+            "integer_sample_skew": bool(abs(med * fs - round(med * fs)) < 0.05 and round(med * fs) != 0),
+            "offset_us_span": _smoothed_span_us(off), "drift_ppm": drift_ppm}
+
+
+def _smoothed_span_us(off: np.ndarray, k: int = 9) -> float:
+    """1st-99th percentile span of the window offsets after a rolling median over k windows (suppresses phase-estimate noise;
+    slips are detected separately on the raw steps)."""
+    if len(off) < k:
+        return float((off.max() - off.min()) * 1e6)
+    sm = np.array([np.median(off[i:i + k]) for i in range(len(off) - k + 1)])
+    return float((np.percentile(sm, 99) - np.percentile(sm, 1)) * 1e6)
+
+
+def channel_order_check(x: np.ndarray, fs: float, f0: float, expected_ratio) -> dict:
+    """Channel ordering with an amplitude-coded phantom: one sine through a divider ladder gives channel k the known relative
+    amplitude expected_ratio[k]. Each recorded channel is matched to the nearest expected ratio; any mismatch is a wiring or
+    channel-map error."""
+    x = np.asarray(x, float)
+    t = np.arange(len(x)) / fs
+    amp = []
+    for c in range(x.shape[1]):                                  # robust to isolated corrupted frames (they are judged by BG16)
+        v = x[:, c]
+        dev = np.abs(v - np.median(v))
+        ok = dev <= 10 * max(np.median(dev), 1e-9) * 1.4826 + 1e-9
+        amp.append(sine_fit(v[ok], t[ok], f0)[0])
+    amp = np.array(amp)
+    exp = np.asarray(expected_ratio, float)
+    meas = amp / amp.max() * exp.max()
+    match = [int(np.argmin(np.abs(exp - m))) for m in meas]
+    wrong = [(c, m) for c, m in enumerate(match) if m != c]
+    return {"measured_ratio": meas.tolist(), "matched_index": match, "mismatches": wrong, "order_ok": not wrong,
+            "max_abs_ratio_error": float(np.max(np.abs(meas - exp)))}
+
+
+PIEEG_UV_PER_COUNT = 4.5e6 / 16_777_215          # pieeg-core decode (C12): no gain term
+ADS1299_UV_PER_COUNT_GAIN1 = 2 * 4.5e6 / 2 ** 24  # ADS1299 data-format rule: LSB = 2 VREF / gain / 2^24
+
+
+def absolute_scale(counts: np.ndarray, fs: float, f0: float, amp_in_uv: float) -> dict:
+    """Implied uV per count from a sine of known input amplitude (calibrated attenuator), compared with the candidate scales."""
+    c = np.asarray(counts, float)
+    t = np.arange(len(c)) / fs
+    a = np.median([sine_fit(c[:, k], t, f0)[0] for k in range(c.shape[1])]) if c.ndim == 2 else sine_fit(c, t, f0)[0]
+    implied = amp_in_uv / a
+    cand = {"pieeg_decode": PIEEG_UV_PER_COUNT, "ads1299_gain1": ADS1299_UV_PER_COUNT_GAIN1}
+    err = {k: float(implied / v - 1) for k, v in cand.items()}
+    return {"implied_uv_per_count": float(implied), "relative_error": err, "nearest": min(err, key=lambda k: abs(err[k]))}
+
+
+def decode_signature(decoded: np.ndarray) -> dict:
+    """Zero-crossing signature of the pieeg-core negative-code offset (C13): codes -2/-1 decode to 0/+1, so the decoded values
+    0 and 1 collect about twice the density of their neighbours in a noisy zero-mean record. Ratio near 1 = no offset."""
+    v = np.asarray(decoded, np.int64).ravel()
+    n = {k: int((v == k).sum()) for k in (-2, -1, 0, 1, 2, 3)}
+    den = (n[-1] + n[2] + n[-2] + n[3]) / 2
+    ratio = (n[0] + n[1]) / den if den else float("nan")
+    return {"counts": n, "ratio_01_vs_neighbours": float(ratio)}
+
+
 # ---------------------------------------------------------------- synthetic bench sessions (R0, for testing the analysis)
 def synthetic_bench(fs: float = 2000.0, n_ch: int = 16, seconds: float = 20.0, f0: float = 7.3, amp_uv: float = 500.0,
                     noise_uv: float = 1.0, seq_drops: tuple = (), silent_drops: tuple = (), skew_us: tuple = (),

@@ -1,0 +1,363 @@
+{
+ "schema": "gesture-os/software-licenses@1",
+ "status": "ENGINEERING LICENCE AUDIT (M11), not legal advice. Obligations are summarised from the licence texts; a qualified lawyer must review before any distribution or commercial use. No PiEEG code is copied into Gesture OS.",
+ "accessed": "2026-12-04",
+ "policy": {
+  "rule_1": "gesture_os (python/gesture_os) and web/src never import, link or vendor pieeg_core or any AGPL code (enforced by test_m11_licenses.py).",
+  "rule_2": "AGPL components run only in a separate capture process on the Pi; the only interface to Gesture OS is files written to disk (pieeg-native-capture@1) that the gesture_os importer reads.",
+  "rule_3": "Nothing AGPL is conveyed (shared outside the project, shipped on an image, offered over a network) without the owner's decision and legal review.",
+  "rule_4": "Non-licensed code (no licence file) is reference-only: read, never copied.",
+  "rule_5": "Every dependency used on the acquisition path is recorded here with version, source and licence before use."
+ },
+ "components": [
+  {
+   "id": "pieeg-core",
+   "version": "0.5.1",
+   "source": "https://github.com/pieeg-club/PiEEG-core (commit 0ff3003); PyPI wheel",
+   "artifact_sha256": {
+    "pieeg_core-0.5.1-cp311-cp311-manylinux2014_aarch64.whl": "df29eea140ba7c7c0792d258d3a93ca9f5c2ebc41a984fe0346f0545d7e68236"
+   },
+   "license": "AGPL-3.0-or-later",
+   "license_evidence": "LICENSE (AGPL v3 text), Cargo.toml/pyproject license fields, wheel METADATA classifier",
+   "commercial_option": "COMMERCIAL_LICENSE.md: separate commercial licence required for closed-source products, internal proprietary systems or SaaS 'without AGPL obligations'; contact pieeg@pieeg.com",
+   "role": "native SPI/DRDY acquisition (the B1 2 kHz path)",
+   "use_in_gesture_os": "bench capture process only (separate process, files)",
+   "obligations": {
+    "separate_process": "Running the unmodified library privately triggers no AGPL obligation (AGPL s2: running is unrestricted). The capture program that imports it should be treated as a work based on pieeg-core (conservative reading for a Python import into one process); Gesture OS stays a separate program if it only exchanges files. If the capture program is conveyed, convey it under AGPL-3.0-or-later with Corresponding Source.",
+    "modification": "Allowed. Private modification with no conveyance and no network users triggers nothing. Conveying a modified version: AGPL s5 (prominent change notices, whole work under AGPL) + s6 (Corresponding Source). Letting users interact with a modified version over a network: AGPL s13 (offer Corresponding Source to those users).",
+    "redistribution": "Conveying binaries or source (e.g. a Pi image, a kit for collaborators): include the licence, keep notices, provide Corresponding Source (s4-s6), no additional restrictions (s10), patent licence terms (s11).",
+    "incorporation": "Importing/linking pieeg-core into Gesture OS makes the combination a work based on it: conveying or network-serving a modified combination requires the whole combination under AGPL-3.0-or-later. Incompatible with a proprietary product unless a commercial licence is obtained. NOT PERMITTED by project policy rule 1."
+   },
+   "notice_on_rationale": "The 'commercial use' statement in COMMERCIAL_LICENSE.md describes the copyright holder's dual-licensing offer; AGPL terms govern until a separate agreement is signed."
+  },
+  {
+   "id": "pieeg-server",
+   "version": "0.52.1",
+   "source": "https://github.com/pieeg-club/PiEEG-server (commit b7db5e2); PyPI",
+   "license": "MIT",
+   "license_evidence": "LICENSE (MIT, (c) 2025 PiEEG Community); pyproject classifier",
+   "role": "reference implementation and vendor tooling (doctor, dashboard); NOT used for M11 captures (stock recorder loses seq, C1/C2)",
+   "use_in_gesture_os": "none (reference reading only)",
+   "obligations": {
+    "separate_process": "none beyond MIT notice if conveyed",
+    "modification": "allowed; keep notice",
+    "redistribution": "keep copyright + permission notice",
+    "incorporation": "allowed with notice; note its optional extra [fast] pulls AGPL pieeg-core"
+   },
+   "notes": "Default install is MIT-only; 'pip install pieeg-server[fast]' adds AGPL pieeg-core (stated in its README)."
+  },
+  {
+   "id": "PiEEG-16-sdk",
+   "version": "commit c4f0498",
+   "source": "https://github.com/pieeg-club/PiEEG-16",
+   "license": "NONE IN TREE",
+   "license_evidence": "license.txt ('MIT License for Software and SDK' + hardware liability terms) was deleted in commit af6bc48 (2026-06-27); README states no licence",
+   "role": "vendor Python SDK scripts (gpiod 1.5.4, spidev) and datasets",
+   "use_in_gesture_os": "none: reference-only",
+   "obligations": {
+    "separate_process": "no licence currently granted in the tree: do not copy, modify or redistribute; earlier MIT-licensed commits may remain usable under that grant, but this needs legal review before reliance",
+    "modification": "no licence currently granted in the tree: do not copy, modify or redistribute; earlier MIT-licensed commits may remain usable under that grant, but this needs legal review before reliance",
+    "redistribution": "no licence currently granted in the tree: do not copy, modify or redistribute; earlier MIT-licensed commits may remain usable under that grant, but this needs legal review before reliance",
+    "incorporation": "no licence currently granted in the tree: do not copy, modify or redistribute; earlier MIT-licensed commits may remain usable under that grant, but this needs legal review before reliance"
+   }
+  },
+  {
+   "id": "ADS1299-datasheet",
+   "version": "TI SBAS499",
+   "source": "https://www.ti.com/product/ADS1299",
+   "license": "TI documentation terms",
+   "role": "register semantics",
+   "use_in_gesture_os": "reference",
+   "obligations": {
+    "separate_process": "not code",
+    "modification": "not code",
+    "redistribution": "not code",
+    "incorporation": "not code"
+   }
+  },
+  {
+   "id": "python:spidev",
+   "version": ">=3.6 (3.8 current)",
+   "source": "PyPI spidev",
+   "license": "MIT",
+   "role": "pieeg-server Python SPI path (not the native path)",
+   "use_in_gesture_os": "none",
+   "obligations": {
+    "separate_process": "MIT notice",
+    "modification": "MIT notice",
+    "redistribution": "MIT notice",
+    "incorporation": "MIT notice"
+   }
+  },
+  {
+   "id": "python:websockets",
+   "version": ">=12 (17.4 current)",
+   "source": "PyPI",
+   "license": "BSD-3-Clause",
+   "role": "pieeg-server dependency",
+   "use_in_gesture_os": "none",
+   "obligations": {
+    "separate_process": "BSD notice",
+    "modification": "BSD notice",
+    "redistribution": "BSD notice",
+    "incorporation": "BSD notice"
+   }
+  },
+  {
+   "id": "python:scipy",
+   "version": ">=1.10",
+   "source": "PyPI",
+   "license": "BSD-3-Clause",
+   "role": "pieeg-server + gesture_os dependency",
+   "use_in_gesture_os": "yes (existing)",
+   "obligations": {
+    "separate_process": "BSD notice",
+    "modification": "BSD notice",
+    "redistribution": "BSD notice",
+    "incorporation": "BSD notice"
+   }
+  },
+  {
+   "id": "python:rich",
+   "version": ">=13",
+   "source": "PyPI",
+   "license": "MIT",
+   "role": "pieeg-server dependency",
+   "use_in_gesture_os": "none",
+   "obligations": {
+    "separate_process": "MIT notice",
+    "modification": "MIT notice",
+    "redistribution": "MIT notice",
+    "incorporation": "MIT notice"
+   }
+  },
+  {
+   "id": "python:pylsl",
+   "version": ">=1.16",
+   "source": "PyPI",
+   "license": "MIT",
+   "role": "optional LSL streaming in pieeg-server",
+   "use_in_gesture_os": "none",
+   "obligations": {
+    "separate_process": "MIT notice",
+    "modification": "MIT notice",
+    "redistribution": "MIT notice",
+    "incorporation": "MIT notice"
+   }
+  },
+  {
+   "id": "python:gpiod",
+   "version": "1.5.4 (SDK pin)",
+   "source": "PyPI gpiod",
+   "license": "LGPL-2.1-or-later",
+   "role": "PiEEG-16 SDK scripts only",
+   "use_in_gesture_os": "none",
+   "obligations": {
+    "separate_process": "LGPL: dynamic use permitted; modifications to the library must be offered under LGPL when conveyed",
+    "modification": "LGPL: dynamic use permitted; modifications to the library must be offered under LGPL when conveyed",
+    "redistribution": "LGPL: dynamic use permitted; modifications to the library must be offered under LGPL when conveyed",
+    "incorporation": "LGPL: dynamic use permitted; modifications to the library must be offered under LGPL when conveyed"
+   }
+  },
+  {
+   "id": "capture-tool",
+   "version": "M11 (this repository: bench/pieeg_capture)",
+   "source": "Gesture OS",
+   "license": "UNDECIDED (owner decision): written to be distributable under AGPL-3.0-or-later because it runs combined with pieeg-core; never imported by gesture_os",
+   "role": "Pi-side capture to pieeg-native-capture@1 files",
+   "use_in_gesture_os": "separate process",
+   "obligations": {
+    "separate_process": "keep separate",
+    "modification": "ours",
+    "redistribution": "only under AGPL-compatible terms if conveyed together with pieeg-core use",
+    "incorporation": "never into gesture_os"
+   }
+  }
+ ],
+ "rust_dependencies_of_pieeg_core": {
+  "source": "CycloneDX 1.5 SBOM inside the wheel (pieeg_core-0.5.1.dist-info/sboms/pieeg-core.cyclonedx.json)",
+  "items": [
+   {
+    "name": "autocfg",
+    "version": "1.5.1",
+    "license": "Apache-2.0 OR MIT",
+    "use": "build"
+   },
+   {
+    "name": "bitflags",
+    "version": "1.3.2",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "bitflags",
+    "version": "2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "crossbeam-queue",
+    "version": "0.3.14",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "crossbeam-utils",
+    "version": "0.8.23",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "gpio-cdev",
+    "version": "0.6.0",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "heck",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "indoc",
+    "version": "2.0.8",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "libc",
+    "version": "0.2.191",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "memoffset",
+    "version": "0.7.1",
+    "license": "MIT",
+    "use": "runtime"
+   },
+   {
+    "name": "memoffset",
+    "version": "0.9.1",
+    "license": "MIT",
+    "use": "runtime"
+   },
+   {
+    "name": "nix",
+    "version": "0.26.4",
+    "license": "MIT",
+    "use": "runtime"
+   },
+   {
+    "name": "nix",
+    "version": "0.27.1",
+    "license": "MIT",
+    "use": "runtime"
+   },
+   {
+    "name": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "pin-utils",
+    "version": "0.1.1",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "proc-macro2",
+    "version": "1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "pyo3-build-config",
+    "version": "0.22.6",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "pyo3-ffi",
+    "version": "0.22.6",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "pyo3-macros-backend",
+    "version": "0.22.6",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "pyo3-macros",
+    "version": "0.22.6",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "pyo3",
+    "version": "0.22.6",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "rustversion",
+    "version": "1.0.23",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "spidev",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "use": "runtime"
+   },
+   {
+    "name": "syn",
+    "version": "2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   },
+   {
+    "name": "target-lexicon",
+    "version": "0.12.16",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "use": "build"
+   },
+   {
+    "name": "unicode-ident",
+    "version": "1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "use": "build"
+   },
+   {
+    "name": "unindent",
+    "version": "0.2.4",
+    "license": "MIT OR Apache-2.0",
+    "use": "build"
+   }
+  ],
+  "summary": "All permissive (MIT / Apache-2.0 / Unicode-3.0 / Apache-2.0 WITH LLVM-exception). Binary redistribution must carry their notices."
+ },
+ "recommendations": [
+  "Research use now: install unmodified pieeg-core from PyPI on the bench Pi; use it only in the separate capture process; do not convey it.",
+  "Before any product decision: either (a) obtain a commercial licence for pieeg-core, or (b) write an independent acquisition driver from the ADS1299 datasheet (clean-room; no copying of AGPL or unlicensed code), or (c) choose different acquisition hardware with a permissive SDK.",
+  "Ask PiEEG to clarify the licence status of the PiEEG-16 SDK repository (licence file removed).",
+  "Legal review of the AGPL position before sharing the repository or a bench image outside the project."
+ ]
+}

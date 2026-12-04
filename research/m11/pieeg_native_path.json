@@ -1,0 +1,435 @@
+{
+ "schema": "gesture-os/pieeg-native-path@1",
+ "status": "DOCUMENTATION-LEVEL ANALYSIS (M11). Source reading only; nothing measured. B1 remains CANDIDATE.",
+ "accessed": "2026-12-04",
+ "sources": {
+  "pieeg_core": {
+   "repo": "https://github.com/pieeg-club/PiEEG-core",
+   "commit": "0ff3003",
+   "date": "2026-11-08",
+   "version": "0.5.1",
+   "license": "AGPL-3.0-or-later (commercial licence on request)"
+  },
+  "pieeg_server": {
+   "repo": "https://github.com/pieeg-club/PiEEG-server",
+   "commit": "b7db5e2",
+   "date": "2026-11-26",
+   "version": "0.52.1",
+   "license": "MIT"
+  },
+  "pieeg16_repo": {
+   "repo": "https://github.com/pieeg-club/PiEEG-16",
+   "commit": "c4f0498",
+   "date": "2026-10-29",
+   "license": "none in tree (license.txt with MIT text removed in af6bc48, 2026-06-27)"
+  },
+  "docs": {
+   "site": "https://docs.pieeg.com/hardware/devices/pieeg-16/",
+   "pages": [
+    "",
+    "specification/",
+    "safety/",
+    "required-equipment/",
+    "connections/",
+    "troubleshooting/"
+   ],
+   "last_updated": "2026-12-01 (page footer)"
+  },
+  "listing": {
+   "url": "https://www.elecrow.com/pieeg-16.html",
+   "accessed": "2026-12-04"
+  }
+ },
+ "hardware_revision": {
+  "documented": "PiEEG-16 V1.1 (docs, Electrodes & Pinout page, mounting table)",
+  "listing": "not stated (Elecrow SKU CQA240229G16)",
+  "status": "UNCONFIRMED for the unit that would be supplied: ask the supplier before payment; photograph the silkscreen on delivery"
+ },
+ "native_path": {
+  "entry": "pieeg_core.NativeAcquisition(num_channels, sample_rate, gpiochip, spi_speed_hz=4e6, rt_priority=80, ...) -> read_batch() -> (seq, t_wall, [uV...])",
+  "channels_supported": [
+   8,
+   16,
+   24
+  ],
+  "rates_sps": [
+   250,
+   500,
+   1000,
+   2000,
+   4000
+  ],
+  "wheels": "PyPI pieeg-core 0.5.1 (2026-11-08): manylinux2014 aarch64/armv7l/x86_64 + win_amd64, CPython 3.11-3.13, built with --features hardware (release workflow); aarch64 cp311 wheel sha256 df29eea140ba7c7c0792d258d3a93ca9f5c2ebc41a984fe0346f0545d7e68236",
+  "hosts": "Raspberry Pi 4 or 5 (board README, docs); OS release not specified by the vendor (Raspberry Pi OS)"
+ },
+ "spi_budget": {
+  "bytes_per_chip_frame": 27,
+  "chips": 2,
+  "bits_per_frame": 432,
+  "us_per_frame": {
+   "4MHz": 108,
+   "2MHz": 216
+  },
+  "period_us": {
+   "1000": 1000,
+   "2000": 500,
+   "4000": 250
+  }
+ },
+ "caveats": [
+  {
+   "id": "C1",
+   "finding": "The stock recorder (`pieeg-server record --native`) writes CSV `timestamp, ch1..chN` only: the per-sample sequence number that pieeg-core provides is discarded.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/recorder.py",
+     "where": "line 74"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/acquisition.py",
+     "where": "line 184"
+    }
+   ],
+   "consequence": "Visible loss cannot be audited from a stock CSV.",
+   "mitigation": "Capture with the M11 capture tool (writes seq); stock CSV imports are flagged sequence_available=false.",
+   "bench_tests": [
+    "T3"
+   ]
+  },
+  {
+   "id": "C2",
+   "finding": "The recorder's subscriber queue (maxsize 4096) drops the OLDEST frame when full and does not count it; pieeg-core's `dropped` counts only its own ring.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/recorder.py",
+     "where": "line 41"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/acquisition.py",
+     "where": "lines 274-285"
+    }
+   ],
+   "consequence": "Silent loss is possible in stock CSV recordings, contrary to the README's 'never silent' (which applies to the native ring only).",
+   "mitigation": "Capture tool drains pieeg-core directly; phase continuity on every run.",
+   "bench_tests": [
+    "T3",
+    "T13"
+   ]
+  },
+  {
+   "id": "C3",
+   "finding": "Unknown sample rates silently fall back to 250 SPS (CONFIG1 mapping); the CLI option has no choices list.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/adc_config.rs",
+     "where": "line 17"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/__main__.py",
+     "where": "line 160"
+    }
+   ],
+   "consequence": "A typo would silently reduce the rate.",
+   "mitigation": "Capture tool accepts only 250/500/1000/2000/4000 and checks the effective rate (BG2).",
+   "bench_tests": [
+    "T3"
+   ]
+  },
+  {
+   "id": "C4",
+   "finding": "pieeg-core supports 8, 16 or 24 channels; there is no 12-channel mode and no API to power down channels.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 453-457 (num_channels check)"
+    }
+   ],
+   "consequence": "A 12-channel configuration is a 16-channel acquisition with 12 channels used: identical SPI load, 4 unused channels recorded.",
+   "mitigation": "12-ch matrix rows = 16-ch acquisition + channel map; documented in every session.",
+   "bench_tests": [
+    "T3",
+    "T12"
+   ]
+  },
+  {
+   "id": "C5",
+   "finding": "Inter-chip timing (16-ch): chip 2 is configured and started by its own SPI START after chip 1 (CONFIG1.CLK_EN = 0 on both); clock sharing on PiEEG-16 is not documented (PiEEG-24 explicitly shares chip 1's CLK); chip 2 is read after busy-waiting for its own DRDY falling edge.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 118-135, 577-581"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "'Default register settings', 'Chip arrangement'"
+    }
+   ],
+   "consequence": "Constant inter-chip offset of up to one sample period; if the chips run on separate oscillators the offset drifts and chip-2 samples can slip (skipped or repeated) with no sequence gap.",
+   "mitigation": "Track inter-chip phase over >= 30 min (`interchip_slip`); BG7 skew; ask the vendor (RFQ).",
+   "bench_tests": [
+    "T2",
+    "T3"
+   ]
+  },
+  {
+   "id": "C6",
+   "finding": "The ADS1299 has no sample FIFO (each conversion overwrites the output register), while DRDY edges are queued by the kernel. A late read thread services a queued older edge with newer data.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 205-245"
+    }
+   ],
+   "consequence": "Duplicate frames plus missing samples with a continuous sequence counter (engineering inference from code + ADS1299 RDATAC behaviour; to be tested).",
+   "mitigation": "Duplicate-frame audit + phase continuity on every run.",
+   "bench_tests": [
+    "T3",
+    "T13"
+   ]
+  },
+  {
+   "id": "C7",
+   "finding": "DRDY edges lost before the kernel event queue (queue overflow) never reach the sequence counter.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 205-245"
+    }
+   ],
+   "consequence": "Silent drops (M10 finding).",
+   "mitigation": "Phase continuity (BG1b).",
+   "bench_tests": [
+    "T3",
+    "T13"
+   ]
+  },
+  {
+   "id": "C8",
+   "finding": "Per-frame timestamp = wall clock (SystemTime) at read time, not the kernel edge timestamp.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "line 240"
+    }
+   ],
+   "consequence": "Subject to NTP steps and read jitter.",
+   "mitigation": "Device time = seq / fs; capture tool adds host monotonic receive time per batch; ClockSync audit.",
+   "bench_tests": [
+    "T3"
+   ]
+  },
+  {
+   "id": "C9",
+   "finding": "SCHED_FIFO priority 80 needs root or CAP_SYS_NICE; on failure pieeg-core only prints a warning and continues. Vendor code comment: elevation 'turns the ~16% jittery loss at 2 kSPS into a clean stream'.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 270-330, 435"
+    }
+   ],
+   "consequence": "Without RT scheduling, large loss at 2 kHz is expected by the vendor itself.",
+   "mitigation": "Capture tool verifies the read thread's policy in /proc and records it; refuses non-RT runs unless --allow-non-rt (labelled).",
+   "bench_tests": [
+    "T3",
+    "T13"
+   ]
+  },
+  {
+   "id": "C10",
+   "finding": "Native path sets CHnSET = 0x00: gain 1 on every channel; no API to change gain.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "line 389"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "Gain row"
+    }
+   ],
+   "consequence": "Highest input-referred noise of the ADS1299 gain settings; adequacy for sEMG unknown.",
+   "mitigation": "T1 noise floor decides; other gains need a modified pieeg-core (licence audit: internal modification allowed).",
+   "bench_tests": [
+    "T1"
+   ]
+  },
+  {
+   "id": "C11",
+   "finding": "Lead-off detection is disabled (LOFF = 0, LOFF_SENSP/N = 0) and the native API exposes neither the internal test signal nor input-short.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 378-383"
+    }
+   ],
+   "consequence": "T7/BG11 cannot run on the stock native path; T1 needs physical shorting on the phantom.",
+   "mitigation": "BG11 reported NOT TESTABLE (stock); a lead-off check needs a modified configuration and its own review.",
+   "bench_tests": [
+    "T1",
+    "T7"
+   ]
+  },
+  {
+   "id": "C12",
+   "finding": "Decode: uV = 4.5e6 * s / (2^24 - 1) (about 0.268 uV/count) with no gain term. The ADS1299 data-format rule (LSB = 2*VREF/gain/2^24) gives about 0.536 uV/count at gain 1.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/decode.rs",
+     "where": "lines 9-39"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "conversion code"
+    }
+   ],
+   "consequence": "Apparent factor-2 amplitude discrepancy (documentation-level; must be measured).",
+   "mitigation": "T14 absolute scale with a calibrated amplitude; importer keeps raw counts and both candidate scales.",
+   "bench_tests": [
+    "T14",
+    "T2"
+   ]
+  },
+  {
+   "id": "C13",
+   "finding": "Negative codes use offset 16,777,214 instead of 2^24 = 16,777,216.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/decode.rs",
+     "where": "lines 10, 32"
+    }
+   ],
+   "consequence": "Negative samples shifted by +2 counts (about 0.5 uV); counts -2..1 are not uniquely recoverable.",
+   "mitigation": "Importer inverts the decode and flags ambiguous samples; T14 zero-crossing check.",
+   "bench_tests": [
+    "T14"
+   ]
+  },
+  {
+   "id": "C14",
+   "finding": "Decoded values are rounded to 0.01 uV.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/decode.rs",
+     "where": "line 39"
+    }
+   ],
+   "consequence": "Negligible (0.04 count).",
+   "mitigation": "None.",
+   "bench_tests": []
+  },
+  {
+   "id": "C15",
+   "finding": "16-ch mode validates only chip 2's status word; a corrupted chip-1 status is counted (bad_frames[0]) but the frame is still delivered; a bad chip-2 status drops the frame (sequence gap).",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 140-165"
+    }
+   ],
+   "consequence": "Corrupted chip-1 data can enter the record.",
+   "mitigation": "Capture tool records bad_frames; a run with bad_frames[0] > 0 fails integrity.",
+   "bench_tests": [
+    "T3",
+    "T13"
+   ]
+  },
+  {
+   "id": "C16",
+   "finding": "SPI clock: the native path uses the 4 MHz default on Pi 4 and Pi 5 (pieeg-server does not pass a speed), while the docs say the server uses 2 MHz on Pi 5 (Python path).",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "line 430"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-server/blob/b7db5e2/pieeg_server/acquisition.py",
+     "where": "lines 156-160"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "SPI clock row"
+    }
+   ],
+   "consequence": "Budget: 2 x 27 bytes = 432 bit per frame = 108 us at 4 MHz (216 us at 2 MHz) vs 500 us period at 2 kHz: feasible on paper only.",
+   "mitigation": "Record SPI speed; test at 4 MHz first, 2 MHz if glitches.",
+   "bench_tests": [
+    "T3"
+   ]
+  },
+  {
+   "id": "C17",
+   "finding": "Default GPIO chip is /dev/gpiochip4 (pieeg-core default and pieeg-server profiles); docs: Pi 4 = /dev/gpiochip0, Pi 5 = pinctrl-rp1 (gpiochip0 on newer OS, gpiochip4 on older).",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "line 429"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "GPIO chip"
+    }
+   ],
+   "consequence": "Wrong chip = no data or wrong lines.",
+   "mitigation": "Capture tool requires --gpiochip; preflight runs `gpiodetect` and records it.",
+   "bench_tests": []
+  },
+  {
+   "id": "C18",
+   "finding": "pieeg-core ring: capacity max(4*fs, 4096) frames; on overflow the newest frame is dropped, counted, and visible as a sequence gap.",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "line 463"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/spsc.rs",
+     "where": "lines 9-30, 70-75"
+    }
+   ],
+   "consequence": "Visible, counted loss (good).",
+   "mitigation": "BG1a.",
+   "bench_tests": [
+    "T3"
+   ]
+  },
+  {
+   "id": "C19",
+   "finding": "Bias/reference: MISC1 = 0x20 (SRB1 = common reference to all inverting inputs), CONFIG3 = 0xFF (internal bias reference, bias buffer on), BIAS_SENSP/N = 0x00 (no channel feeds the bias amplifier).",
+   "evidence": [
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-core/blob/0ff3003/src/acquisition.rs",
+     "where": "lines 376-384"
+    },
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/specification/",
+     "where": "Default register settings"
+    }
+   ],
+   "consequence": "The bias electrode is driven towards the internal mid-supply reference without common-mode feedback; series current limiting on electrode and bias lines is not documented.",
+   "mitigation": "Safety review S4.1/S4.2; T6 CMRR; vendor question.",
+   "bench_tests": [
+    "T6",
+    "T9"
+   ]
+  },
+  {
+   "id": "C20",
+   "finding": "Manufacturer: no patient isolation circuitry; not a medical device; not certified for use with the human body; battery only.",
+   "evidence": [
+    {
+     "source": "https://docs.pieeg.com/hardware/devices/pieeg-16/safety/",
+     "where": "Rules 1-2, isolation statement"
+    },
+    {
+     "source": "https://github.com/pieeg-club/PiEEG-16/blob/c4f0498/README.md",
+     "where": "WARNING/CAUTION"
+    }
+   ],
+   "consequence": "Battery-only operation is a vendor instruction, not proof of electrical safety.",
+   "mitigation": "Independent review before any body contact (wear gate).",
+   "bench_tests": [
+    "T9"
+   ]
+  }
+ ]
+}

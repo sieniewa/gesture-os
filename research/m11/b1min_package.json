@@ -1,0 +1,386 @@
+{
+ "schema": "gesture-os/b1min-package@1",
+ "status": "DRAFT PURCHASE REQUEST FOR OWNER APPROVAL. Not sent; nothing purchased; no money may be spent without separate owner approval. Prices are listings or estimates, not quotations.",
+ "accessed": "2026-12-04",
+ "currency": "USD",
+ "excluded": [
+  "taxes and duties",
+  "shipping",
+  "independent electrical-safety review",
+  "engineering time"
+ ],
+ "configurations": {
+  "B1-bench": {
+   "requested": true,
+   "purpose": "E1a phantom/bench verification only (T1-T14). No electrodes on skin, no body contact, no participant.",
+   "device_config": {
+    "name": "B1-bench",
+    "contact_permitted": [
+     "none",
+     "phantom"
+    ],
+    "acquisition_board": "PiEEG-16 (revision to be recorded from the silkscreen; documented V1.1)",
+    "host": "Raspberry Pi 4 Model B 4 GB (model string from /proc/device-tree/model recorded per session)",
+    "power": "5 V / 3 A power bank (model recorded per session); bench rule: mains-powered instruments only while no person is attached",
+    "os": "Raspberry Pi OS 64-bit (exact release + kernel recorded per session)",
+    "python": "3.11-3.13",
+    "pieeg_core": {
+     "version": "0.5.1",
+     "wheel_sha256_aarch64_cp311": "df29eea140ba7c7c0792d258d3a93ca9f5c2ebc41a984fe0346f0545d7e68236",
+     "build": "PyPI wheel, unmodified"
+    },
+    "capture": "bench/pieeg_capture/pieeg_capture.py (separate process; files only)",
+    "adc_registers": {
+     "CONFIG1": "0x90|DR (0x94 = 1 kSPS, 0x93 = 2 kSPS)",
+     "CONFIG2": "0xD4",
+     "CONFIG3": "0xFF",
+     "LOFF": "0x00",
+     "CHnSET": "0x00 (gain 1)",
+     "BIAS_SENSP": "0x00",
+     "BIAS_SENSN": "0x00",
+     "LOFF_SENSP/N": "0x00",
+     "MISC1": "0x20 (SRB1)",
+     "CONFIG4": "0x00"
+    },
+    "spi_hz": 4000000,
+    "rt_priority": 80
+   },
+   "device_config_id": "b1-bench-draft-b69699d087",
+   "device_config_note": "Draft id (hash of the planned configuration). The final id is recomputed after delivery with serials, revision and OS release; any change gives a new id.",
+   "items": [
+    {
+     "id": "pieeg16",
+     "item": "PiEEG-16 shield (2 x ADS1299; 16 ch + REF + BIAS); revision V1.1 per vendor docs, to be confirmed for the supplied unit",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "listing",
+      "low": 450,
+      "high": 450,
+      "source": "https://www.elecrow.com/pieeg-16.html",
+      "note": "'Availability: In stock', sold by PiEEG (United Kingdom); 'Package includes: 1 x PiEEG-16 shield' only"
+     }
+    },
+    {
+     "id": "rpi4",
+     "item": "Raspberry Pi 4 Model B 4 GB (8 GB option 135 USD); Pi 5 is also documented but its price could not be verified",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "listing",
+      "low": 85,
+      "high": 135,
+      "source": "https://www.elecrow.com/pieeg-16.html",
+      "note": "'Also Add' prices on the PiEEG-16 page (4 GB 85, 8 GB 135); raspberrypi.com and resellers not reachable from this environment"
+     }
+    },
+    {
+     "id": "storage",
+     "item": "microSD 32 GB (A2) for Raspberry Pi OS 64-bit + captures (vendor minimum 16 GB)",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 10,
+      "high": 20,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "cooling",
+     "item": "heatsinks/fan or open frame compatible with a HAT (sustained 2 kHz capture under load)",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 10,
+      "high": 30,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "power_banks",
+     "item": "5 V / 3 A power banks, up to 10,000 mAh (vendor spec); two, so one charges away from the rig",
+     "qty": 2,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 50,
+      "high": 120,
+      "source": null,
+      "note": "pair"
+     }
+    },
+    {
+     "id": "usb_cable",
+     "item": "short, thick USB cable(s) for the power bank (vendor troubleshooting advice)",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 5,
+      "high": 15,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "signal_source",
+     "item": "battery-powered test-signal source (sine/chirp/square; low-frequency 7.3 Hz continuity tone and 10-600 Hz steps)",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 30,
+      "high": 250,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "phantoms",
+     "item": "passive phantoms: precision 1000:1 attenuator, amplitude-coded divider ladder (channel order), shorting jumpers to REF (noise floor), electrode-skin RC models, metal enclosure",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 50,
+      "high": 160,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "wiring",
+     "item": "2.54 mm jumper leads, headers, perfboard; GPIO-to-phantom loopback lead with series resistor (latency test)",
+     "qty": 1,
+     "required": true,
+     "price": {
+      "type": "estimate",
+      "low": 10,
+      "high": 25,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "multimeter",
+     "item": "multimeter (resistor/attenuator verification)",
+     "qty": 1,
+     "required": false,
+     "price": {
+      "type": "estimate",
+      "low": 0,
+      "high": 40,
+      "source": null,
+      "note": "0 if available"
+     }
+    },
+    {
+     "id": "scope",
+     "item": "battery-powered oscilloscope or borrowed lab scope (bench only)",
+     "qty": 1,
+     "required": false,
+     "price": {
+      "type": "estimate",
+      "low": 0,
+      "high": 600,
+      "source": null,
+      "note": "0 if borrowed"
+     }
+    },
+    {
+     "id": "imu",
+     "item": "I2C IMU breakout on the Pi clock (T11 sync; example, not a selection)",
+     "qty": 1,
+     "required": false,
+     "price": {
+      "type": "estimate",
+      "low": 15,
+      "high": 40,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "laptop",
+     "item": "existing laptop for SSH over WiFi (bench: no person attached)",
+     "qty": 1,
+     "required": false,
+     "price": {
+      "type": "existing",
+      "low": 0,
+      "high": 0,
+      "source": null,
+      "note": "existing"
+     }
+    }
+   ],
+   "total_required": {
+    "low": 700,
+    "high": 1205
+   },
+   "total_with_optional": {
+    "low": 715,
+    "high": 1885
+   }
+  },
+  "B1-wear": {
+   "requested": false,
+   "purpose": "LATER body-contact configuration. NOT part of this request. Needs: B1-bench gates passed, V0-V9 complete, independent human-signed review of the exact configuration, separate owner authorization (safety_gate.wear_permitted).",
+   "items": [
+    {
+     "id": "independent_review",
+     "item": "independent electrical-safety review incl. leakage measurement of the exact configuration",
+     "price": {
+      "type": "quote",
+      "low": 200,
+      "high": 3000,
+      "source": null,
+      "note": "M9 estimate; quote required"
+     }
+    },
+    {
+     "id": "electrodes",
+     "item": "Ag/AgCl surface electrodes (gel and dry variants), skin prep",
+     "price": {
+      "type": "quote",
+      "low": null,
+      "high": null,
+      "source": null,
+      "note": "after reviewer requirements"
+     }
+    },
+    {
+     "id": "leads",
+     "item": "electrode leads/connectors acceptable to the reviewer (shrouded, strain relief, break-away)",
+     "price": {
+      "type": "quote",
+      "low": null,
+      "high": null,
+      "source": null,
+      "note": "reviewer decides"
+     }
+    },
+    {
+     "id": "emg_kit",
+     "item": "PiEEG 'Kit to measure EMG/ECG/EKG' (contents unconfirmed)",
+     "price": {
+      "type": "listing",
+      "low": 85,
+      "high": 85,
+      "source": "https://www.elecrow.com/pieeg-16.html",
+      "note": "listing; contents to be confirmed"
+     }
+    },
+    {
+     "id": "band",
+     "item": "two-ring elastic band / electrode carrier (layout grabmyo-wrist12-v1)",
+     "price": {
+      "type": "quote",
+      "low": null,
+      "high": null,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "enclosure",
+     "item": "insulating enclosure for Pi + shield (no exposed conductors), mounting",
+     "price": {
+      "type": "quote",
+      "low": null,
+      "high": null,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "thermal",
+     "item": "thermocouple logger for T10 (body-side surface temperature)",
+     "price": {
+      "type": "estimate",
+      "low": 15,
+      "high": 40,
+      "source": null,
+      "note": null
+     }
+    },
+    {
+     "id": "modifications",
+     "item": "any reviewer-required changes (e.g. series current limiting, bias configuration)",
+     "price": {
+      "type": "quote",
+      "low": null,
+      "high": null,
+      "source": null,
+      "note": "unknown until review"
+     }
+    }
+   ],
+   "note": "Unpriced items are open cost risks, never counted as zero."
+  }
+ },
+ "pre_payment_checklist": [
+  {
+   "id": "PP1",
+   "requirement": "current supplier availability and itemized price",
+   "status": "PARTIAL",
+   "evidence": "Elecrow listing 2026-12-04: PiEEG-16 450 USD 'In stock'; Pi 4 add-on 85/135 USD. Written quotation incl. shipping/taxes not requested (owner action).",
+   "blocker": "owner must request the quotation"
+  },
+  {
+   "id": "PP2",
+   "requirement": "exact PiEEG-16 hardware revision supplied",
+   "status": "OPEN",
+   "evidence": "docs state 'PiEEG-16 V1.1'; listing states no revision",
+   "blocker": "supplier confirmation in writing; silkscreen photo on delivery"
+  },
+  {
+   "id": "PP3",
+   "requirement": "Raspberry Pi compatibility and supported acquisition software versions",
+   "status": "DOCUMENTED",
+   "evidence": "docs/m11/compatibility.md: Pi 4/5; pieeg-core 0.5.1 wheels cp311-313 aarch64 with hardware feature; caveats C16/C17",
+   "blocker": "bench confirmation"
+  },
+  {
+   "id": "PP4",
+   "requirement": "native acquisition path and documented channel/sample-rate combinations",
+   "status": "DOCUMENTED (with caveats)",
+   "evidence": "8/16/24 ch x 250-4000 SPS; no 12-ch mode (C4); stock recorder loses seq (C1/C2)",
+   "blocker": "bench verification T3"
+  },
+  {
+   "id": "PP5",
+   "requirement": "all additional components for a functioning phantom bench",
+   "status": "DONE (list)",
+   "evidence": "items above",
+   "blocker": null
+  },
+  {
+   "id": "PP6",
+   "requirement": "university borrowing checked",
+   "status": "OPEN",
+   "evidence": "docs/m11/borrowing-feasibility.md (request text ready)",
+   "blocker": "owner contact with labs"
+  },
+  {
+   "id": "PP7",
+   "requirement": "qualified electrical-safety reviewer identified and requirements obtained",
+   "status": "OPEN",
+   "evidence": "docs/m11/safety-review-pathway.md (intake request ready)",
+   "blocker": "owner must contact candidate reviewers; no identity may be invented"
+  }
+ ],
+ "supplier_questions": [
+  "Which PiEEG-16 board revision ships today (V1.1?), and how is it marked on the PCB?",
+  "Do the two ADS1299 share one clock (CLKSEL/CLK net) and are they started synchronously? (Native code starts them separately; C5)",
+  "Series current limiting / protection on electrode, SRB1 and BIAS lines? Schematic available to an independent safety reviewer under NDA?",
+  "Measured drop rate of pieeg-core NativeAcquisition at 16 ch x 2 kSPS on Pi 4 and Pi 5 with SCHED_FIFO?",
+  "Is the decode scale 4.5 V/(2^24-1) per count intended at gain 1 (datasheet LSB is 2*VREF/gain/2^24)? (C12)",
+  "Commercial licence terms for pieeg-core (if ever needed in a product)?",
+  "Written quotation incl. shipping to the owner's country, taxes, delivery time, warranty and returns."
+ ]
+}
