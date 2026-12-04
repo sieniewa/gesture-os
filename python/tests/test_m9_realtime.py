@@ -142,7 +142,11 @@ def test_dispatcher_defaults_and_allowlist():
                 d.dispatch(c)
             t += 0.05
     assert d.external_actions == 0 and not calls and any(e.get("outcome") == "suppressed" for e in d.log)
-    d2 = ActionDispatcher("enabled"); d2.register("next_slide", lambda c: calls.append(c))
+    with pytest.raises(PermissionError):                               # M10: 'enabled' needs a reviewed E1b gate record
+        ActionDispatcher("enabled")
+    from test_m10_safeguards import e1b_fixture
+    d2 = ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")
+    d2.register("next_slide", lambda c: calls.append(c))
     from gesture_os.rt.interaction import Command
     d2.dispatch(Command("action", "next_slide", 0, 0)); d2.dispatch(Command("stop", "pointer_move", 0, 0))
     assert d2.external_actions == 1 and len(calls) == 1 and len(d2.latency["safe_stop_s"]) == 1

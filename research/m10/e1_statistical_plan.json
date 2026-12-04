@@ -1,0 +1,90 @@
+{
+ "schema": "gesture-os/e1-statistical-plan@1",
+ "milestone": "M10",
+ "status": "PROPOSED statistical procedure; gate targets and their status (APPROVED / PROVISIONAL) are carried over unchanged from research/m9/acceptance_gates.json",
+ "confidence": 0.95,
+ "sidedness": "two-sided intervals throughout; a gate is 'demonstrated' only through the relevant interval bound, never through a point estimate",
+ "interpretation": "Every demonstration is CONDITIONAL on the assumptions listed with the gate. It is a statistical statement about the tested conditions, not a guarantee of field behaviour.",
+ "general_assumptions": [
+  "the evaluated software (decoder, thresholds, interaction configuration) is frozen before the first registered block or period, identified by interaction_config_id",
+  "observation blocks and periods are registered (observation plan, schema gesture-os/e1-observation-plan@1) before they start, and the plan file's SHA256 is recorded in the results",
+  "ground truth (intended activation attempt, intended vs unintended action) is assigned by the pre-registered protocol and annotation rules, not by the decoder output",
+  "E1a/E1b participants are developers only (directive §7); results describe them, not a population"
+ ],
+ "dispatcher_rule": "Actual external actions can only exist with ActionDispatcher mode 'enabled', which requires a reviewed E1b gate record. Any executed external action while the dispatcher is 'disabled' or 'dry_run' is an integrity error that invalidates the results file. Shadow (predicted) actions are always reported separately and are never substituted for actual actions.",
+ "stopping_rule": "Blocks and periods run to their registered size (attempts / hours). Exposure is counted only from registered blocks and periods that started after registration and were completed as planned. If any registered block or period is incomplete, the affected gate is NOT DEMONSTRATED for that plan, whatever the data show; events observed anywhere (including incomplete or unregistered periods) are still counted against the gate. A new plan may be registered for a new attempt; plans are never edited after registration.",
+ "gates": {
+  "A1-activation": {
+   "target": 0.99,
+   "comparator": ">=",
+   "unit_of_analysis": "deliberate activation attempt within a registered activation block",
+   "method": "Clopper-Pearson exact binomial interval",
+   "assumptions": [
+    "attempts are independent Bernoulli trials with a common success probability (pooled analysis)",
+    "attempts are representative of intended use: every registered gesture x condition stratum is covered as planned",
+    "a detection counts only inside the pre-registered detection window after the cue"
+   ],
+   "demonstration_rule": "pooled lower bound >= target AND every registered block completed AND no participant and no gesture x condition stratum has a point estimate below target",
+   "strata_reported": ["pooled", "participant", "gesture", "condition", "gesture x condition", "participant x gesture x condition"],
+   "zero_miss_attempts_needed": 368,
+   "if_failures": "the number of attempts needed for the lower bound to reach the target given the observed misses is reported (trials_needed_given_failures)",
+   "heterogeneity_check": "with any miss and more than one stratum, a chi-square homogeneity test across participants and across strata is reported; p < 0.05 flags that the common-probability assumption is doubtful and the pooled bound should not be relied upon"
+  },
+  "A2-accidental-actions": {
+   "target": 0.125,
+   "comparator": "<=",
+   "unit": "unintended EXECUTED external actions per monitored hour",
+   "method": "exact Poisson (Garwood) interval on events / exposure",
+   "assumptions": [
+    "unintended actions follow a stationary Poisson process (constant rate across and within periods)",
+    "events are independent",
+    "registered periods are representative of continuous wear including background activity (conditions listed in the observation plan)",
+    "exposure = monitored wear hours with the system armed-capable and the dispatcher enabled under the E1b gate"
+   ],
+   "demonstration_rule": "dispatcher mode 'enabled' with an E1b gate reference AND all registered periods completed AND upper bound <= target",
+   "event_free_hours_needed": 29.5,
+   "if_events": "the exposure needed for the upper bound to reach the target given the observed events is reported",
+   "shadow_mode": "with the dispatcher disabled or in dry run, unintended SHADOW actions per hour are reported with the same interval as an engineering estimate; this is never reported as A2 demonstrated",
+   "heterogeneity_check": "with any event and more than one period, a Poisson dispersion test across periods is reported; p < 0.05 flags non-stationarity"
+  },
+  "A3-core-gestures": {"target": [6, 8], "comparator": "in_range", "assumptions": ["the vocabulary is the one actually evaluated"]},
+  "A4-action-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": ["latencies are measured on the host monotonic clock from recognition decision to local action executed", "values are exchangeable across the session"],
+   "demonstration_rule": "dispatcher mode 'enabled' AND upper bound of the p95 <= target (in shadow mode the dispatch path is reported but not demonstrated)",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A5-feedback-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": ["feedback is rendered in every dispatcher mode, so A5 is measurable in shadow mode", "measured from recognition decision to feedback rendered (host monotonic clock); display latency beyond the render call must be measured separately (camera/photodiode)"],
+   "demonstration_rule": "upper bound of the p95 <= target",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A6-safe-stop": {
+   "target": 0.1,
+   "comparator": "every<=",
+   "unit": "s, receiver side",
+   "method": "census: every detected clutch release must be followed by a receiver-side stop within the target",
+   "assumptions": ["time is measured from the detected clutch release to the stop confirmed on the RECEIVER (the device that executes continuous actions)", "a release without a recorded stop is a failure, not missing data"],
+   "demonstration_rule": "measured_at == 'receiver' AND at least one release AND zero failures (late or missing); every failure is listed"
+  },
+  "P1-within-session": {"target": 0.95, "comparator": ">=", "method": "Clopper-Pearson per participant", "assumptions": ["trials independent within a participant"], "demonstration_rule": "every participant's lower bound >= target (point estimates reported separately)"},
+  "P2-after-redonning": {"target": 0.9, "comparator": ">=", "method": "Clopper-Pearson per participant", "assumptions": ["trials independent within a participant", "re-donning and calibration follow the registered procedure"], "demonstration_rule": "every participant's lower bound >= target"},
+  "P3-recalibration-time": {"target": 60.0, "comparator": "max<=", "assumptions": ["measured start of guided procedure -> model ready"], "demonstration_rule": "no measured duration above target"}
+ },
+ "observation_plan_template": {
+  "schema": "gesture-os/e1-observation-plan@1",
+  "plan_id": "E1B-PLAN-001",
+  "registered_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "registered_by": "project owner (human)",
+  "interaction_config_id": "frozen decoder + thresholds + interaction configuration id",
+  "activation_blocks": [{"block_id": "AB01", "participant": "DEV01", "gesture": "hand_open", "condition": "seated_desk", "planned_attempts": 50}],
+  "monitoring_periods": [{"period_id": "MP01", "participant": "DEV01", "condition": "desk_work_typing", "planned_hours": 4.0}]
+ }
+}

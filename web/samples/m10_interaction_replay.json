@@ -1,0 +1,1279 @@
+{
+ "schema": "gesture-os/m10-interaction-replay@1",
+ "provenance": {
+  "kind": "replay of public data",
+  "dataset": "GRABMyo v1.1.0 (CC BY 4.0)",
+  "evidence": "software verification of rejection/activation logic on spliced wet-electrode static holds; NOT E1 evidence and NOT an estimate of real-world accidental actions (no daily activity, no transitions, rest EMG reused)"
+ },
+ "dispatcher_mode": "disabled",
+ "method": "M10 interaction-safeguard replay on GRABMyo (software verification only; NOT E1 evidence; dispatcher stays DISABLED).\n\n  python tools/m10_interaction_replay.py --root <GRABMyo P1-10 dir> --heldout-root <P11-20 dir> --nonvocab-root <dir>       [--cache-dir <dir>] [--reselect]\n\nPer participant (day 8 = session 2): decoder (12 monopolar wrist channels, causal 20-450 Hz filter, 200 ms windows / 50 ms\nhop, TD features + shrinkage LDA, 8 classes incl. rest) and open-set model trained on runs 1-3. A stream is composed from runs\n4-7 and replayed in 10 ms blocks through Pipeline:\n  * command episodes (6 per run): rest 1.5 s | hand_open activation slice 0.8 s | rest 1.0 s | gesture 5 s | rest 2.0 s for\n    each discrete gesture (lateral_prehension -> next_slide, thumb_index_opposition -> media_play_pause, index_extension ->\n    scroll_down, wrist_extension -> volume_up, wrist_flexion -> volume_down) and the clutch (hand_close -> continuous);\n    the six activation slices are disjoint parts of that run's hand_open trial;\n  * non-vocabulary movements (5 per run, never in training): rest 2 s | gesture 5 s | rest 2 s for thumb adduction (2),\n    thumb + index extension (5), index + middle extension (7), forearm supination (13), forearm pronation (14);\n  * rest segments are cut cyclically from that run's single 5 s rest trial (rest EMG is therefore reused within a run).\nWindow decisions (posterior, open-set distance) are computed ONCE per participant; each safeguard configuration is then\napplied to the stored decisions (gate_decision) and an InteractionManager; commands go to ActionDispatcher('disabled') and\nare counted as SHADOW actions only.\n\nSelection (declared before any evaluation; frozen to web/samples/m10_interaction_selection.json before the held-out test):\namong configurations whose DEVELOPMENT (participants 1-10) intended-episode success is >= 0.8 x the naive configuration's\ndevelopment success, choose the fewest development unintended commands per replayed hour; ties -> fewer unintended\nactivations per hour, then higher success, then grid order. TEST = held-out participants 11-20 (never used for any choice).\n",
+ "grid": {
+  "min_posterior": [
+   0.0,
+   0.8,
+   0.9,
+   0.95,
+   0.98
+  ],
+  "min_margin": [
+   0.0,
+   0.6
+  ],
+  "open_set_quantile": [
+   null,
+   0.99,
+   0.95,
+   0.9
+  ],
+  "activation_requires_quiet_s": [
+   0.0,
+   0.5
+  ],
+  "one_shot": [
+   false,
+   true
+  ],
+  "confirm_windows": [
+   3,
+   5
+  ]
+ },
+ "n_configs": 320,
+ "selection": {
+  "frozen_at": "2026-12-04T10:41:22Z",
+  "rule": "declared before any evaluation; frozen to web/samples/m10_interaction_selection.json before the held-out test):\namong configurations whose DEVELOPMENT (participants 1-10) intended-episode success is >= 0.8 x the naive configuration's\ndevelopment success, choose the fewest development unintended commands per replayed hour; ties -> fewer unintended\nactivations per hour, then higher success, then grid order.",
+  "selected": "min_posterior=0.9,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+  "naive": "min_posterior=0.0,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=3",
+  "dev_selected": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.6458333333333334,
+   "activation_attempts": 217,
+   "activation_detected_fraction": 0.7511520737327189,
+   "unintended_commands": 101,
+   "unintended_commands_per_h": 85.11212607497016,
+   "unintended_nonvocab_per_h": 25.28082952721886,
+   "unintended_activations_per_h": 26.966218162366783,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.400390625,
+   "onset_to_command_s_p95": 1.907324218749998,
+   "rejected_fraction_mean": 0.15274084441334265,
+   "executed_external_actions": 0,
+   "shadow_actions": 256
+  },
+  "dev_naive": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.8,
+   "activation_attempts": 91,
+   "activation_detected_fraction": 0.8241758241758241,
+   "unintended_commands": 996,
+   "unintended_commands_per_h": 839.3235403036662,
+   "unintended_nonvocab_per_h": 382.58322017857876,
+   "unintended_activations_per_h": 12.64041476360943,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.25341796875,
+   "onset_to_command_s_p95": 3.3445312499999993,
+   "rejected_fraction_mean": 0.0,
+   "executed_external_actions": 0,
+   "shadow_actions": 1188
+  },
+  "reselected": false
+ },
+ "dev_reference_configs": {
+  "naive (M9 interaction)": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.8,
+   "activation_attempts": 91,
+   "activation_detected_fraction": 0.8241758241758241,
+   "unintended_commands": 996,
+   "unintended_commands_per_h": 839.3235403036662,
+   "unintended_nonvocab_per_h": 382.58322017857876,
+   "unintended_activations_per_h": 12.64041476360943,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.25341796875,
+   "onset_to_command_s_p95": 3.3445312499999993,
+   "rejected_fraction_mean": 0.0,
+   "executed_external_actions": 0,
+   "shadow_actions": 1188
+  },
+  "selected on dev": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.6458333333333334,
+   "activation_attempts": 217,
+   "activation_detected_fraction": 0.7511520737327189,
+   "unintended_commands": 101,
+   "unintended_commands_per_h": 85.11212607497016,
+   "unintended_nonvocab_per_h": 25.28082952721886,
+   "unintended_activations_per_h": 26.966218162366783,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.400390625,
+   "onset_to_command_s_p95": 1.907324218749998,
+   "rejected_fraction_mean": 0.15274084441334265,
+   "executed_external_actions": 0,
+   "shadow_actions": 256
+  },
+  "posterior 0.9 only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.7458333333333333,
+   "activation_attempts": 97,
+   "activation_detected_fraction": 0.7216494845360825,
+   "unintended_commands": 817,
+   "unintended_commands_per_h": 688.481257457927,
+   "unintended_nonvocab_per_h": 329.49347817141916,
+   "unintended_activations_per_h": 15.168497716331316,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.30078125,
+   "onset_to_command_s_p95": 3.318603515624999,
+   "rejected_fraction_mean": 0.15274084441334265,
+   "executed_external_actions": 0,
+   "shadow_actions": 996
+  },
+  "open-set q0.95 only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.6041666666666666,
+   "activation_attempts": 129,
+   "activation_detected_fraction": 0.4496124031007752,
+   "unintended_commands": 634,
+   "unintended_commands_per_h": 534.2681973418919,
+   "unintended_nonvocab_per_h": 194.6623873595852,
+   "unintended_activations_per_h": 4.21347158786981,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.48779296875,
+   "onset_to_command_s_p95": 2.8365234374999977,
+   "rejected_fraction_mean": 0.5492768836015862,
+   "executed_external_actions": 0,
+   "shadow_actions": 779
+  },
+  "quiet 0.5 s + one-shot only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.15833333333333333,
+   "activation_attempts": 236,
+   "activation_detected_fraction": 0.2245762711864407,
+   "unintended_commands": 34,
+   "unintended_commands_per_h": 28.65160679751471,
+   "unintended_nonvocab_per_h": 7.584248858165658,
+   "unintended_activations_per_h": 2.528082952721886,
+   "participants_with_zero_unintended": 4,
+   "onset_to_command_s_median": 0.238037109375,
+   "onset_to_command_s_p95": 0.39782714843749994,
+   "rejected_fraction_mean": 0.0,
+   "executed_external_actions": 0,
+   "shadow_actions": 72
+  }
+ },
+ "test_heldout": {
+  "naive (M9 interaction)": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.8583333333333333,
+   "activation_attempts": 114,
+   "activation_detected_fraction": 0.9122807017543859,
+   "unintended_commands": 764,
+   "unintended_commands_per_h": 643.818458626507,
+   "unintended_nonvocab_per_h": 294.1003168333127,
+   "unintended_activations_per_h": 18.539274986627163,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.2080078125,
+   "onset_to_command_s_p95": 1.584228515625,
+   "rejected_fraction_mean": 0.0,
+   "executed_external_actions": 0,
+   "shadow_actions": 970
+  },
+  "selected on dev": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.8166666666666667,
+   "activation_attempts": 214,
+   "activation_detected_fraction": 0.9205607476635514,
+   "unintended_commands": 124,
+   "unintended_commands_per_h": 104.49409537917128,
+   "unintended_nonvocab_per_h": 35.3931613381064,
+   "unintended_activations_per_h": 37.078549973254326,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.321533203125,
+   "onset_to_command_s_p95": 1.4267578125,
+   "rejected_fraction_mean": 0.10191275950548169,
+   "executed_external_actions": 0,
+   "shadow_actions": 320
+  },
+  "posterior 0.9 only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.8333333333333334,
+   "activation_attempts": 106,
+   "activation_detected_fraction": 0.8962264150943396,
+   "unintended_commands": 738,
+   "unintended_commands_per_h": 621.908406369584,
+   "unintended_nonvocab_per_h": 302.5272600090524,
+   "unintended_activations_per_h": 17.6965806690532,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.219970703125,
+   "onset_to_command_s_p95": 1.876000976562499,
+   "rejected_fraction_mean": 0.10191275950548169,
+   "executed_external_actions": 0,
+   "shadow_actions": 938
+  },
+  "open-set q0.95 only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.45416666666666666,
+   "activation_attempts": 170,
+   "activation_detected_fraction": 0.38235294117647056,
+   "unintended_commands": 369,
+   "unintended_commands_per_h": 310.954203184792,
+   "unintended_nonvocab_per_h": 91.0109862979879,
+   "unintended_activations_per_h": 5.898860223017734,
+   "participants_with_zero_unintended": 0,
+   "onset_to_command_s_median": 0.52783203125,
+   "onset_to_command_s_p95": 2.31884765625,
+   "rejected_fraction_mean": 0.6429671098670399,
+   "executed_external_actions": 0,
+   "shadow_actions": 478
+  },
+  "quiet 0.5 s + one-shot only": {
+   "participants": 10,
+   "hours": 1.186669921875,
+   "episodes": 240,
+   "success_fraction": 0.2916666666666667,
+   "activation_attempts": 237,
+   "activation_detected_fraction": 0.3755274261603376,
+   "unintended_commands": 53,
+   "unintended_commands_per_h": 44.662798831419984,
+   "unintended_nonvocab_per_h": 9.269637493313581,
+   "unintended_activations_per_h": 6.741554540591696,
+   "participants_with_zero_unintended": 2,
+   "onset_to_command_s_median": 0.216064453125,
+   "onset_to_command_s_p95": 0.866674804687499,
+   "rejected_fraction_mean": 0.0,
+   "executed_external_actions": 0,
+   "shadow_actions": 123
+  }
+ },
+ "test_per_participant": {
+  "naive (M9 interaction)": {
+   "P11": {
+    "episodes": 24,
+    "success": 23,
+    "activation_attempts": 13,
+    "activations_detected": 13,
+    "commands": 118,
+    "unintended_commands": 95,
+    "unintended_by_segment": {
+     "nonvocab": 26,
+     "rest": 4,
+     "other": 65
+    },
+    "unintended_activations": 3,
+    "hours": 0.1186669921875,
+    "shadow_actions": 118,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P12": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 10,
+    "activations_detected": 9,
+    "commands": 128,
+    "unintended_commands": 107,
+    "unintended_by_segment": {
+     "nonvocab": 51,
+     "rest": 20,
+     "other": 36
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 128,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P13": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 9,
+    "activations_detected": 6,
+    "commands": 102,
+    "unintended_commands": 81,
+    "unintended_by_segment": {
+     "nonvocab": 41,
+     "rest": 15,
+     "other": 25
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 102,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P14": {
+    "episodes": 24,
+    "success": 17,
+    "activation_attempts": 11,
+    "activations_detected": 10,
+    "commands": 81,
+    "unintended_commands": 64,
+    "unintended_by_segment": {
+     "nonvocab": 30,
+     "rest": 3,
+     "other": 31
+    },
+    "unintended_activations": 4,
+    "hours": 0.1186669921875,
+    "shadow_actions": 81,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P15": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 12,
+    "activations_detected": 12,
+    "commands": 96,
+    "unintended_commands": 75,
+    "unintended_by_segment": {
+     "nonvocab": 39,
+     "rest": 2,
+     "other": 34
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 96,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P16": {
+    "episodes": 24,
+    "success": 20,
+    "activation_attempts": 14,
+    "activations_detected": 13,
+    "commands": 57,
+    "unintended_commands": 37,
+    "unintended_by_segment": {
+     "nonvocab": 22,
+     "rest": 2,
+     "other": 13
+    },
+    "unintended_activations": 6,
+    "hours": 0.1186669921875,
+    "shadow_actions": 57,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P17": {
+    "episodes": 24,
+    "success": 16,
+    "activation_attempts": 14,
+    "activations_detected": 11,
+    "commands": 70,
+    "unintended_commands": 54,
+    "unintended_by_segment": {
+     "nonvocab": 25,
+     "rest": 0,
+     "other": 29
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 70,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P18": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 12,
+    "activations_detected": 12,
+    "commands": 139,
+    "unintended_commands": 118,
+    "unintended_by_segment": {
+     "nonvocab": 39,
+     "rest": 6,
+     "other": 73
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 139,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P19": {
+    "episodes": 24,
+    "success": 22,
+    "activation_attempts": 12,
+    "activations_detected": 11,
+    "commands": 80,
+    "unintended_commands": 58,
+    "unintended_by_segment": {
+     "nonvocab": 41,
+     "rest": 1,
+     "other": 16
+    },
+    "unintended_activations": 3,
+    "hours": 0.1186669921875,
+    "shadow_actions": 80,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P20": {
+    "episodes": 24,
+    "success": 24,
+    "activation_attempts": 7,
+    "activations_detected": 7,
+    "commands": 99,
+    "unintended_commands": 75,
+    "unintended_by_segment": {
+     "nonvocab": 35,
+     "rest": 11,
+     "other": 29
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 99,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   }
+  },
+  "selected on dev": {
+   "P11": {
+    "episodes": 24,
+    "success": 19,
+    "activation_attempts": 22,
+    "activations_detected": 22,
+    "commands": 31,
+    "unintended_commands": 12,
+    "unintended_by_segment": {
+     "nonvocab": 3,
+     "rest": 0,
+     "other": 9
+    },
+    "unintended_activations": 4,
+    "hours": 0.1186669921875,
+    "shadow_actions": 31,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.125728947982272
+   },
+   "P12": {
+    "episodes": 24,
+    "success": 22,
+    "activation_attempts": 24,
+    "activations_detected": 22,
+    "commands": 34,
+    "unintended_commands": 12,
+    "unintended_by_segment": {
+     "nonvocab": 1,
+     "rest": 2,
+     "other": 9
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 34,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.10520177280149288
+   },
+   "P13": {
+    "episodes": 24,
+    "success": 17,
+    "activation_attempts": 24,
+    "activations_detected": 20,
+    "commands": 23,
+    "unintended_commands": 6,
+    "unintended_by_segment": {
+     "nonvocab": 3,
+     "rest": 2,
+     "other": 1
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 23,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.21098670398880337
+   },
+   "P14": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 20,
+    "activations_detected": 19,
+    "commands": 39,
+    "unintended_commands": 18,
+    "unintended_by_segment": {
+     "nonvocab": 5,
+     "rest": 0,
+     "other": 13
+    },
+    "unintended_activations": 6,
+    "hours": 0.1186669921875,
+    "shadow_actions": 39,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.07756006531373921
+   },
+   "P15": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 18,
+    "activations_detected": 18,
+    "commands": 31,
+    "unintended_commands": 10,
+    "unintended_by_segment": {
+     "nonvocab": 2,
+     "rest": 0,
+     "other": 8
+    },
+    "unintended_activations": 5,
+    "hours": 0.1186669921875,
+    "shadow_actions": 31,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.1198973641240961
+   },
+   "P16": {
+    "episodes": 24,
+    "success": 19,
+    "activation_attempts": 20,
+    "activations_detected": 19,
+    "commands": 26,
+    "unintended_commands": 7,
+    "unintended_by_segment": {
+     "nonvocab": 4,
+     "rest": 0,
+     "other": 3
+    },
+    "unintended_activations": 8,
+    "hours": 0.1186669921875,
+    "shadow_actions": 26,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.07312806158152554
+   },
+   "P17": {
+    "episodes": 24,
+    "success": 15,
+    "activation_attempts": 23,
+    "activations_detected": 17,
+    "commands": 30,
+    "unintended_commands": 15,
+    "unintended_by_segment": {
+     "nonvocab": 5,
+     "rest": 0,
+     "other": 10
+    },
+    "unintended_activations": 3,
+    "hours": 0.1186669921875,
+    "shadow_actions": 30,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.09587123862841147
+   },
+   "P18": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 21,
+    "activations_detected": 21,
+    "commands": 39,
+    "unintended_commands": 18,
+    "unintended_by_segment": {
+     "nonvocab": 6,
+     "rest": 0,
+     "other": 12
+    },
+    "unintended_activations": 6,
+    "hours": 0.1186669921875,
+    "shadow_actions": 39,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0914392348961978
+   },
+   "P19": {
+    "episodes": 24,
+    "success": 18,
+    "activation_attempts": 21,
+    "activations_detected": 18,
+    "commands": 33,
+    "unintended_commands": 15,
+    "unintended_by_segment": {
+     "nonvocab": 8,
+     "rest": 0,
+     "other": 7
+    },
+    "unintended_activations": 6,
+    "hours": 0.1186669921875,
+    "shadow_actions": 33,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.06601352927455097
+   },
+   "P20": {
+    "episodes": 24,
+    "success": 23,
+    "activation_attempts": 21,
+    "activations_detected": 21,
+    "commands": 34,
+    "unintended_commands": 11,
+    "unintended_by_segment": {
+     "nonvocab": 5,
+     "rest": 0,
+     "other": 6
+    },
+    "unintended_activations": 5,
+    "hours": 0.1186669921875,
+    "shadow_actions": 34,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.05330067646372755
+   }
+  },
+  "posterior 0.9 only": {
+   "P11": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 12,
+    "activations_detected": 12,
+    "commands": 114,
+    "unintended_commands": 93,
+    "unintended_by_segment": {
+     "nonvocab": 28,
+     "rest": 6,
+     "other": 59
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 114,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.125728947982272
+   },
+   "P12": {
+    "episodes": 24,
+    "success": 22,
+    "activation_attempts": 9,
+    "activations_detected": 8,
+    "commands": 126,
+    "unintended_commands": 104,
+    "unintended_by_segment": {
+     "nonvocab": 51,
+     "rest": 16,
+     "other": 37
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 126,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.10520177280149288
+   },
+   "P13": {
+    "episodes": 24,
+    "success": 20,
+    "activation_attempts": 11,
+    "activations_detected": 8,
+    "commands": 87,
+    "unintended_commands": 67,
+    "unintended_by_segment": {
+     "nonvocab": 30,
+     "rest": 7,
+     "other": 30
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 87,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.21098670398880337
+   },
+   "P14": {
+    "episodes": 24,
+    "success": 16,
+    "activation_attempts": 11,
+    "activations_detected": 10,
+    "commands": 78,
+    "unintended_commands": 62,
+    "unintended_by_segment": {
+     "nonvocab": 27,
+     "rest": 2,
+     "other": 33
+    },
+    "unintended_activations": 4,
+    "hours": 0.1186669921875,
+    "shadow_actions": 78,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.07756006531373921
+   },
+   "P15": {
+    "episodes": 24,
+    "success": 19,
+    "activation_attempts": 10,
+    "activations_detected": 10,
+    "commands": 84,
+    "unintended_commands": 65,
+    "unintended_by_segment": {
+     "nonvocab": 37,
+     "rest": 2,
+     "other": 26
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 84,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.1198973641240961
+   },
+   "P16": {
+    "episodes": 24,
+    "success": 20,
+    "activation_attempts": 12,
+    "activations_detected": 11,
+    "commands": 69,
+    "unintended_commands": 49,
+    "unintended_by_segment": {
+     "nonvocab": 29,
+     "rest": 2,
+     "other": 18
+    },
+    "unintended_activations": 6,
+    "hours": 0.1186669921875,
+    "shadow_actions": 69,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.07312806158152554
+   },
+   "P17": {
+    "episodes": 24,
+    "success": 16,
+    "activation_attempts": 13,
+    "activations_detected": 10,
+    "commands": 78,
+    "unintended_commands": 62,
+    "unintended_by_segment": {
+     "nonvocab": 34,
+     "rest": 0,
+     "other": 28
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 78,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.09587123862841147
+   },
+   "P18": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 11,
+    "activations_detected": 11,
+    "commands": 107,
+    "unintended_commands": 86,
+    "unintended_by_segment": {
+     "nonvocab": 37,
+     "rest": 4,
+     "other": 45
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 107,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0914392348961978
+   },
+   "P19": {
+    "episodes": 24,
+    "success": 21,
+    "activation_attempts": 10,
+    "activations_detected": 8,
+    "commands": 94,
+    "unintended_commands": 73,
+    "unintended_by_segment": {
+     "nonvocab": 51,
+     "rest": 2,
+     "other": 20
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 94,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.06601352927455097
+   },
+   "P20": {
+    "episodes": 24,
+    "success": 24,
+    "activation_attempts": 7,
+    "activations_detected": 7,
+    "commands": 101,
+    "unintended_commands": 77,
+    "unintended_by_segment": {
+     "nonvocab": 35,
+     "rest": 9,
+     "other": 33
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 101,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.05330067646372755
+   }
+  },
+  "open-set q0.95 only": {
+   "P11": {
+    "episodes": 24,
+    "success": 5,
+    "activation_attempts": 22,
+    "activations_detected": 4,
+    "commands": 15,
+    "unintended_commands": 10,
+    "unintended_by_segment": {
+     "nonvocab": 0,
+     "rest": 0,
+     "other": 10
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 15,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.6421740144623279
+   },
+   "P12": {
+    "episodes": 24,
+    "success": 8,
+    "activation_attempts": 20,
+    "activations_detected": 6,
+    "commands": 41,
+    "unintended_commands": 33,
+    "unintended_by_segment": {
+     "nonvocab": 10,
+     "rest": 1,
+     "other": 22
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 41,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.7058549101936086
+   },
+   "P13": {
+    "episodes": 24,
+    "success": 14,
+    "activation_attempts": 15,
+    "activations_detected": 5,
+    "commands": 79,
+    "unintended_commands": 65,
+    "unintended_by_segment": {
+     "nonvocab": 23,
+     "rest": 1,
+     "other": 41
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 79,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.6159318871005365
+   },
+   "P14": {
+    "episodes": 24,
+    "success": 12,
+    "activation_attempts": 12,
+    "activations_detected": 6,
+    "commands": 55,
+    "unintended_commands": 43,
+    "unintended_by_segment": {
+     "nonvocab": 12,
+     "rest": 1,
+     "other": 30
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 55,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.48915325402379284
+   },
+   "P15": {
+    "episodes": 24,
+    "success": 4,
+    "activation_attempts": 19,
+    "activations_detected": 2,
+    "commands": 28,
+    "unintended_commands": 24,
+    "unintended_by_segment": {
+     "nonvocab": 13,
+     "rest": 1,
+     "other": 10
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 28,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.9041287613715885
+   },
+   "P16": {
+    "episodes": 24,
+    "success": 14,
+    "activation_attempts": 16,
+    "activations_detected": 11,
+    "commands": 44,
+    "unintended_commands": 30,
+    "unintended_by_segment": {
+     "nonvocab": 14,
+     "rest": 1,
+     "other": 15
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 44,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.5619314205738278
+   },
+   "P17": {
+    "episodes": 24,
+    "success": 15,
+    "activation_attempts": 16,
+    "activations_detected": 8,
+    "commands": 40,
+    "unintended_commands": 25,
+    "unintended_by_segment": {
+     "nonvocab": 1,
+     "rest": 0,
+     "other": 24
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 40,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.6642174014462328
+   },
+   "P18": {
+    "episodes": 24,
+    "success": 9,
+    "activation_attempts": 20,
+    "activations_detected": 5,
+    "commands": 57,
+    "unintended_commands": 48,
+    "unintended_by_segment": {
+     "nonvocab": 9,
+     "rest": 1,
+     "other": 38
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 57,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.7421273617914625
+   },
+   "P19": {
+    "episodes": 24,
+    "success": 13,
+    "activation_attempts": 16,
+    "activations_detected": 9,
+    "commands": 55,
+    "unintended_commands": 42,
+    "unintended_by_segment": {
+     "nonvocab": 21,
+     "rest": 0,
+     "other": 21
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 55,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.5422206671331934
+   },
+   "P20": {
+    "episodes": 24,
+    "success": 15,
+    "activation_attempts": 14,
+    "activations_detected": 9,
+    "commands": 64,
+    "unintended_commands": 49,
+    "unintended_by_segment": {
+     "nonvocab": 5,
+     "rest": 0,
+     "other": 44
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 64,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.5619314205738278
+   }
+  },
+  "quiet 0.5 s + one-shot only": {
+   "P11": {
+    "episodes": 24,
+    "success": 2,
+    "activation_attempts": 24,
+    "activations_detected": 5,
+    "commands": 7,
+    "unintended_commands": 5,
+    "unintended_by_segment": {
+     "nonvocab": 2,
+     "rest": 0,
+     "other": 3
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 7,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P12": {
+    "episodes": 24,
+    "success": 2,
+    "activation_attempts": 24,
+    "activations_detected": 2,
+    "commands": 4,
+    "unintended_commands": 2,
+    "unintended_by_segment": {
+     "nonvocab": 0,
+     "rest": 0,
+     "other": 2
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 4,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P13": {
+    "episodes": 24,
+    "success": 2,
+    "activation_attempts": 24,
+    "activations_detected": 4,
+    "commands": 4,
+    "unintended_commands": 2,
+    "unintended_by_segment": {
+     "nonvocab": 0,
+     "rest": 1,
+     "other": 1
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 4,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P14": {
+    "episodes": 24,
+    "success": 15,
+    "activation_attempts": 23,
+    "activations_detected": 17,
+    "commands": 26,
+    "unintended_commands": 11,
+    "unintended_by_segment": {
+     "nonvocab": 2,
+     "rest": 0,
+     "other": 9
+    },
+    "unintended_activations": 2,
+    "hours": 0.1186669921875,
+    "shadow_actions": 26,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P15": {
+    "episodes": 24,
+    "success": 17,
+    "activation_attempts": 22,
+    "activations_detected": 21,
+    "commands": 28,
+    "unintended_commands": 11,
+    "unintended_by_segment": {
+     "nonvocab": 1,
+     "rest": 0,
+     "other": 10
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 28,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P16": {
+    "episodes": 24,
+    "success": 2,
+    "activation_attempts": 24,
+    "activations_detected": 2,
+    "commands": 2,
+    "unintended_commands": 0,
+    "unintended_by_segment": {
+     "nonvocab": 0,
+     "rest": 0,
+     "other": 0
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 2,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P17": {
+    "episodes": 24,
+    "success": 10,
+    "activation_attempts": 24,
+    "activations_detected": 14,
+    "commands": 20,
+    "unintended_commands": 10,
+    "unintended_by_segment": {
+     "nonvocab": 2,
+     "rest": 0,
+     "other": 8
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 20,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P18": {
+    "episodes": 24,
+    "success": 15,
+    "activation_attempts": 24,
+    "activations_detected": 19,
+    "commands": 24,
+    "unintended_commands": 9,
+    "unintended_by_segment": {
+     "nonvocab": 1,
+     "rest": 0,
+     "other": 8
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 24,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P19": {
+    "episodes": 24,
+    "success": 5,
+    "activation_attempts": 24,
+    "activations_detected": 5,
+    "commands": 8,
+    "unintended_commands": 3,
+    "unintended_by_segment": {
+     "nonvocab": 3,
+     "rest": 0,
+     "other": 0
+    },
+    "unintended_activations": 1,
+    "hours": 0.1186669921875,
+    "shadow_actions": 8,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   },
+   "P20": {
+    "episodes": 24,
+    "success": 0,
+    "activation_attempts": 24,
+    "activations_detected": 0,
+    "commands": 0,
+    "unintended_commands": 0,
+    "unintended_by_segment": {
+     "nonvocab": 0,
+     "rest": 0,
+     "other": 0
+    },
+    "unintended_activations": 0,
+    "hours": 0.1186669921875,
+    "shadow_actions": 0,
+    "executed_external_actions": 0,
+    "rejected_fraction": 0.0
+   }
+  }
+ },
+ "dev_pareto_front": [
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=0.99,activation_requires_quiet_s=0.5,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 11.797720446035468,
+   "success_fraction": 0.15833333333333333
+  },
+  {
+   "config": "min_posterior=0.98,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.5,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 16.011192033905278,
+   "success_fraction": 0.2375
+  },
+  {
+   "config": "min_posterior=0.95,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.5,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 18.539274986627163,
+   "success_fraction": 0.25
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=0.95,activation_requires_quiet_s=0.5,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 19.381969304201125,
+   "success_fraction": 0.2708333333333333
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.5,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 21.06735793934905,
+   "success_fraction": 0.275
+  },
+  {
+   "config": "min_posterior=0.98,min_margin=0.0,open_set_quantile=0.9,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 21.910052256923013,
+   "success_fraction": 0.2791666666666667
+  },
+  {
+   "config": "min_posterior=0.98,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 26.12352384479282,
+   "success_fraction": 0.38333333333333336
+  },
+  {
+   "config": "min_posterior=0.9,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 37.078549973254326,
+   "success_fraction": 0.42916666666666664
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=0.95,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 38.76393860840225,
+   "success_fraction": 0.4583333333333333
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.0,open_set_quantile=0.95,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 43.820104513846026,
+   "success_fraction": 0.4666666666666667
+  },
+  {
+   "config": "min_posterior=0.98,min_margin=0.0,open_set_quantile=0.99,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 49.71896473686376,
+   "success_fraction": 0.5083333333333333
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=0.99,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 57.30321359502942,
+   "success_fraction": 0.5958333333333333
+  },
+  {
+   "config": "min_posterior=0.9,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 85.11212607497016,
+   "success_fraction": 0.6458333333333334
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 94.38176356828374,
+   "success_fraction": 0.6625
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+   "unintended_commands_per_h": 102.80870674402337,
+   "success_fraction": 0.6666666666666666
+  },
+  {
+   "config": "min_posterior=0.9,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=5",
+   "unintended_commands_per_h": 408.7067440233716,
+   "success_fraction": 0.725
+  },
+  {
+   "config": "min_posterior=0.8,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=5",
+   "unintended_commands_per_h": 537.6389746121878,
+   "success_fraction": 0.7875
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.6,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=5",
+   "unintended_commands_per_h": 538.4816689297617,
+   "success_fraction": 0.7916666666666666
+  },
+  {
+   "config": "min_posterior=0.0,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=5",
+   "unintended_commands_per_h": 579.7736904908859,
+   "success_fraction": 0.8166666666666667
+  }
+ ],
+ "runtime_s": 125.2
+}

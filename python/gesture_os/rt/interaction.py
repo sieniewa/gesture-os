@@ -4,6 +4,11 @@ States: DISARMED (default; nothing reaches the action layer except feedback) -> 
 the activation label held for >= activation_hold_s with confidence >= activation_conf) -> ENGAGED (clutch label held:
 continuous control running). Clutch release detected -> a STOP command is emitted in the SAME update call (no queueing),
 so stop latency = decision-to-dispatch time, measured by the dispatcher. Inactivity -> DISARMED. 'rest' never triggers.
+
+M10 safeguards (defaults reproduce the M9 behaviour): `reject_label` (open-set/margin/motion rejections from
+safeguards.py) is treated like rest and counts as a clutch miss while ENGAGED; `activation_requires_quiet_s` accepts an
+activation hold only if it directly follows >= that much rest/reject; `auto_disarm_after_actions` returns to DISARMED after
+N discrete actions (1 = one-shot: one deliberate activation per command).
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -26,6 +31,9 @@ class InteractionConfig:
     refractory_s: float = 0.8
     arm_timeout_s: float = 8.0
     clutch_release_windows: int = 1                           # windows without the clutch label that count as release
+    reject_label: object = "reject"                           # M10: rejected windows (treated like rest)
+    activation_requires_quiet_s: float = 0.0                  # M10: rest/reject run required right before the activation hold
+    auto_disarm_after_actions: int | None = None              # M10: 1 = one-shot
 
 
 @dataclass
@@ -43,6 +51,7 @@ class InteractionManager:
         self.cfg, self.state = cfg, "DISARMED"
         self._act_start = None; self._run_label = None; self._run_n = 0
         self._last_action_dev = None; self._last_activity_dev = None; self._clutch_miss = 0
+        self._quiet_start = None; self._pre_quiet_s = 0.0; self._n_actions = 0
         self.log: list[dict] = []
 
     def _transition(self, new, d, why, out):
@@ -53,11 +62,15 @@ class InteractionManager:
     def update(self, d: WindowDecision) -> list[Command]:
         c, out = self.cfg, []
         conf_ok = d.confidence >= c.min_conf
-        # run length of the current label (confirmation)
+        quiet = d.label in (c.rest_label, c.reject_label)
+        # run length of the current label (confirmation) and the quiet period that preceded it
         if d.label == self._run_label:
             self._run_n += 1
         else:
+            prev_quiet = self._run_label in (c.rest_label, c.reject_label)
+            self._pre_quiet_s = (d.t_window_end_device_ns - self._quiet_start) / 1e9 if (prev_quiet and self._quiet_start is not None) else 0.0
             self._run_label, self._run_n = d.label, 1
+            self._quiet_start = d.t_window_end_device_ns if quiet else None
         if self.state == "ENGAGED":
             if d.label == c.clutch_label and conf_ok:
                 self._clutch_miss = 0
@@ -69,11 +82,12 @@ class InteractionManager:
                     self._last_activity_dev = d.t_window_end_device_ns
             return out
         if self.state == "DISARMED":
-            if d.label == c.activation_label and d.confidence >= c.activation_conf:
+            if d.label == c.activation_label and d.confidence >= c.activation_conf and (
+                    self._act_start is not None or self._pre_quiet_s >= c.activation_requires_quiet_s):
                 self._act_start = self._act_start if self._act_start is not None else d.t_window_end_device_ns
                 if (d.t_window_end_device_ns - self._act_start) / 1e9 >= c.activation_hold_s:
                     self._transition("ARMED", d, "deliberate activation", out)
-                    self._act_start = None; self._last_activity_dev = d.t_window_end_device_ns
+                    self._act_start = None; self._last_activity_dev = d.t_window_end_device_ns; self._n_actions = 0
                     self._last_action_dev = d.t_window_end_device_ns          # refractory after activation
             else:
                 self._act_start = None
@@ -82,7 +96,7 @@ class InteractionManager:
         if self._last_activity_dev is not None and (d.t_window_end_device_ns - self._last_activity_dev) / 1e9 > c.arm_timeout_s:
             self._transition("DISARMED", d, "inactivity timeout", out)
             return out
-        if d.label == c.rest_label or not conf_ok:
+        if quiet or not conf_ok:
             return out
         if c.clutch_label is not None and d.label == c.clutch_label and self._run_n >= c.confirm_windows:
             out.append(Command("start_continuous", c.continuous_action, now_ns(), d.t_window_end_device_ns, d.label, d.confidence))
@@ -93,4 +107,7 @@ class InteractionManager:
         if d.label in c.gesture_actions and self._run_n == c.confirm_windows and not refractory:
             out.append(Command("action", c.gesture_actions[d.label], now_ns(), d.t_window_end_device_ns, d.label, d.confidence))
             self._last_action_dev = self._last_activity_dev = d.t_window_end_device_ns
+            self._n_actions += 1
+            if c.auto_disarm_after_actions and self._n_actions >= c.auto_disarm_after_actions:
+                self._transition("DISARMED", d, "auto-disarm after actions", out)
         return out
