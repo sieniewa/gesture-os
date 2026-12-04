@@ -18,6 +18,18 @@ Inputs
         "safe_stop": {"measured_at": "receiver", "events_s": [float | null, ...]}}}}   # null = release without a stop
 
 A verdict never appears without its assumptions; 'demonstrated' is False whenever an integrity error exists.
+
+Plan revision 2 (M11, research/m11/e1_statistical_plan.json; two-sided 95 % APPROVED) changes five gates. Revision-1 plans
+keep the M10 behaviour, so historical reports are reproducible.
+  A1  the strata and the consistency rule must be PRE-REGISTERED in the observation plan (`a1_consistency`):
+      {"strata": [...], "min_point_estimate": x, "min_lower_bound": y | null}. A pooled pass never hides a failing stratum.
+  A2  the primary denominator is valid, complete, pre-registered periods. Events are counted wherever they occur. Incomplete
+      periods are reported separately and no longer void the gate. A partial-exposure sensitivity adds their hours. Missing
+      (never started) periods still block. Independence and stationarity are assumed for the interval, never inferred.
+  A4  never demonstrable unless the dispatcher is 'enabled'. Inference, dispatch scheduling and simulated transport
+      (latency.action_components) are reported separately.
+  A5  p95 with its interval plus the full distribution (quantiles, 25 ms histogram) and every outlier.
+  A6  end-to-end receiver-side safe release. Failures are reported as 'missing confirmation' or 'deadline exceedance'.
 """
 from __future__ import annotations
 import hashlib
@@ -32,6 +44,22 @@ PLAN_SCHEMA = "gesture-os/e1-statistical-plan@1"
 OBS_SCHEMA = "gesture-os/e1-observation-plan@1"
 RESULTS_SCHEMA = "gesture-os/e1-results@2"
 REPORT_SCHEMA = "gesture-os/e1-gate-report@2"
+REPORT_SCHEMA_R2 = "gesture-os/e1-gate-report@3"
+
+
+def distribution(v, target: float | None = None, bin_s: float = 0.025) -> dict:
+    """Full distribution summary: quantiles, histogram (bin_s wide, from 0), count above target."""
+    a = np.asarray(v, float)
+    if not len(a):
+        return {"n": 0}
+    edges = np.arange(0.0, a.max() + bin_s, bin_s)
+    if len(edges) < 2:
+        edges = np.array([0.0, bin_s])
+    h, e = np.histogram(a, edges)
+    return {"n": int(len(a)), "min": float(a.min()), "p50": float(np.quantile(a, 0.5)), "p90": float(np.quantile(a, 0.9)),
+            "p95": float(np.quantile(a, 0.95)), "p99": float(np.quantile(a, 0.99)), "max": float(a.max()), "mean": float(a.mean()),
+            "histogram": {"bin_s": bin_s, "edges_s": [float(x) for x in e], "counts": [int(c) for c in h]},
+            "above_target": None if target is None else int(np.sum(a > target))}
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -92,6 +120,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     if plan.get("schema") != PLAN_SCHEMA or observation.get("schema") != OBS_SCHEMA or results.get("schema") != RESULTS_SCHEMA:
         raise ValueError("unexpected plan, observation-plan or results schema")
     conf, G = plan["confidence"], plan["gates"]
+    rev = int(plan.get("revision", 1))
     P = results.get("participants", {})
     integrity = []
     # ---- integrity: plan identity, frozen configuration, dispatcher
@@ -117,7 +146,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     ab_plan = {(b["participant"], b["block_id"]): b for b in observation.get("activation_blocks", [])}
     mp_plan = {(m["participant"], m["period_id"]): m for m in observation.get("monitoring_periods", [])}
 
-    out = {"schema": REPORT_SCHEMA, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
+    out = {"schema": REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
            "integrity_errors": integrity, "general_assumptions": plan.get("general_assumptions", []),
            "interpretation": plan.get("interpretation"), "gates": []}
 
@@ -167,11 +196,26 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         reasons.append("observation plan not completed (missing or incomplete activation blocks)")
     if not pooled["demonstrated"]:
         reasons.append("pooled lower bound below target")
-    if below["participant"] or below["gesture x condition"]:
+    consistency = None
+    if rev >= 2:
+        reg = observation.get("a1_consistency")
+        if not reg or not reg.get("strata"):
+            reasons.append("A1 strata and consistency rule not pre-registered in the observation plan (a1_consistency)")
+        else:
+            mp_, mlb = float(reg.get("min_point_estimate", t1)), reg.get("min_lower_bound")
+            failing = {sn: [k for k, v in strat.get(sn, {}).items() if v["n"] and (v["value"] < mp_ or (mlb is not None and v["ci"][0] < float(mlb)))]
+                       for sn in reg["strata"]}
+            unknown = [sn for sn in reg["strata"] if sn not in strat]
+            consistency = {"registered": reg, "failing_strata": failing, "unknown_strata": unknown}
+            if unknown:
+                reasons.append(f"registered strata not available: {unknown}")
+            if any(failing.values()):
+                reasons.append("a pre-registered stratum fails the consistency rule (a pooled pass does not hide it)")
+    elif below["participant"] or below["gesture x condition"]:
         reasons.append("a participant or gesture x condition stratum has a point estimate below target")
     het = {"participant": _homogeneity([tuple(v) for v in strata["participant"].values()]),
            "gesture x condition": _homogeneity([tuple(v) for v in strata["gesture x condition"].values()])}
-    gate("A1-activation", pooled=pooled, strata=strat, strata_below_target=below, heterogeneity=het,
+    gate("A1-activation", pooled=pooled, strata=strat, strata_below_target=below, heterogeneity=het, consistency=consistency,
          misses=N - K, trials_needed_given_failures=trials_needed_given_failures(t1, N - K, conf) if N else trials_needed_given_failures(t1, 0, conf),
          excluded_blocks=excluded, incomplete_blocks=incomplete, missing_blocks=missing,
          demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
@@ -211,13 +255,17 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
                 "point_pass": h > 0 and e / h <= t2, "upper_bound_pass": h > 0 and hi <= t2,
                 "hours_needed_given_events": exposure_needed(t2, int(e), conf)}
     actual, shadow = rate(ev_exec_all, hours_ok), rate(ev_shadow_all, hours_ok)
+    hours_incomplete = sum(float(r["hours"]) for r in incomplete)
     for pp in per_part.values():
         pp["executed_ci"] = list(poisson_rate_ci(pp["executed_unintended"], pp["hours"], conf))
         pp["shadow_ci"] = list(poisson_rate_ci(pp["shadow_unintended"], pp["hours"], conf))
     reasons = []
     if mode != "enabled":
         reasons.append(f"dispatcher {mode!r}: no external actions were possible; the shadow estimate is not an A2 demonstration")
-    if missing or incomplete:
+    if rev >= 2:
+        if missing:
+            reasons.append("observation plan not completed (registered monitoring periods never started)")
+    elif missing or incomplete:
         reasons.append("observation plan not completed (missing or incomplete monitoring periods)")
     if not actual["upper_bound_pass"]:
         reasons.append("upper bound above target (or no completed exposure)")
@@ -226,6 +274,14 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
          per_participant=per_part, per_period=per_period, dispersion_actual=_dispersion([r["executed_unintended"] for r in per_period], [r["hours"] for r in per_period]),
          dispersion_shadow=_dispersion([r["shadow_unintended"] for r in per_period], [r["hours"] for r in per_period]),
          excluded_periods=excluded, incomplete_periods=incomplete, missing_periods=missing,
+         **({"primary_denominator": "valid complete pre-registered periods only; events from every period counted",
+             "sensitivity_partial_exposure": {"actual": rate(ev_exec_all, hours_ok + hours_incomplete),
+                                              "shadow": rate(ev_shadow_all, hours_ok + hours_incomplete),
+                                              "incomplete_hours_added": hours_incomplete,
+                                              "label": "sensitivity only: incomplete periods' hours added to the denominator"},
+             "inference_note": "the Poisson interval ASSUMES independent events at a constant rate; neither is inferred from the data. The "
+                               "dispersion statistic is a check that can reveal clustering, never a proof of independence or stationarity"}
+            if rev >= 2 else {}),
          demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
 
     # ---- A3
@@ -248,7 +304,22 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         if gid.startswith("A4") and mode != "enabled":
             reasons.append(f"dispatcher {mode!r}: dispatch path only, no local action executed")
         top = sorted(vals, key=lambda t: -t[2])[:5]
-        gate(gid, n=int(len(allv)), p95=pt, ci=[lo, hi], per_participant=per, outliers_above_target=outl,
+        extra = {}
+        if rev >= 2:
+            extra["distribution"] = distribution(allv, g["target"])
+            if gid.startswith("A4"):
+                comps = {}
+                for cname in ("inference_s", "dispatch_scheduling_s", "simulated_transport_s"):
+                    cv = [float(x) for d in P.values() for x in (d.get("latency", {}).get("action_components", {}) or {}).get(cname, [])]
+                    cp, clo, chi = quantile_ci(np.array(cv), g["quantile"], conf) if cv else (math.nan, math.nan, math.nan)
+                    comps[cname] = {"p95": cp, "ci": [clo, chi], "distribution": distribution(cv)}
+                extra["components"] = comps
+                extra["components_note"] = ("reported separately; 'simulated_transport_s' is simulated, never a measured transport; A4 is NOT "
+                                            "DEMONSTRABLE in shadow mode (disabled or dry_run)")
+                if mode != "enabled":
+                    reasons = [r for r in reasons if not r.startswith("dispatcher")] + [
+                        f"NOT DEMONSTRABLE in shadow mode (dispatcher {mode!r}): no local action is executed"]
+        gate(gid, n=int(len(allv)), p95=pt, ci=[lo, hi], per_participant=per, outliers_above_target=outl, **extra,
              largest_values=[{"participant": p, "index": i, "value_s": v} for p, i, v in top],
              demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
 
@@ -262,11 +333,12 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         for i, v in enumerate(s.get("events_s", [])):
             n6 += 1
             if v is None:
-                fails.append({"participant": pid, "index": i, "value_s": None, "failure": "missing stop event"})
+                fails.append({"participant": pid, "index": i, "value_s": None,
+                              "failure": "missing confirmation" if rev >= 2 else "missing stop event"})
             else:
                 worst = max(worst or 0.0, float(v))
                 if v > t6:
-                    fails.append({"participant": pid, "index": i, "value_s": float(v), "failure": "late"})
+                    fails.append({"participant": pid, "index": i, "value_s": float(v), "failure": "deadline exceedance" if rev >= 2 else "late"})
     reasons = []
     if wrong_site:
         reasons.append(f"not measured at the receiver for participants {wrong_site}")
@@ -274,7 +346,13 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         reasons.append("no clutch releases recorded")
     if fails:
         reasons.append(f"{len(fails)} safe-stop failures")
-    gate("A6-safe-stop", n=n6, max_s=worst, failures=fails, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+    a6x = {}
+    if rev >= 2:
+        allv6 = [float(v) for d in P.values() for v in (d.get("safe_stop") or {}).get("events_s", []) if v is not None]
+        a6x = {"missing_confirmations": sum(f["failure"] == "missing confirmation" for f in fails),
+               "deadline_exceedances": sum(f["failure"] == "deadline exceedance" for f in fails),
+               "distribution": distribution(allv6, t6), "measured": "end-to-end, receiver side (release decision -> stop confirmed on the receiver)"}
+    gate("A6-safe-stop", n=n6, max_s=worst, failures=fails, **a6x, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
 
     # ---- P1 / P2 per participant; P3 maxima
     for gid, key in (("P1-within-session", "within_session"), ("P2-after-redonning", "after_recalibration")):

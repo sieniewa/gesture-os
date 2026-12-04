@@ -13,8 +13,8 @@
   "electrode1_landmark": "volar midline",
   "index_direction": "indices increase from the volar midline toward the ULNAR border (handedness-independent)",
   "ring_axial_position": "record the measured distance of each ring centre from the ulnar styloid every session",
-  "reference": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "record_in_metadata": true},
-  "bias": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "record_in_metadata": true},
+  "reference": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "placement_status": "M11: candidates only, not approved; decided by the reviewer (S11.4)", "record_in_metadata": true},
+  "bias": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "placement_status": "M11: UNDECIDED; decided by the reviewer (S11.4)", "record_in_metadata": true},
   "derivations": ["monopolar", "car_ring", "car_all", "bipolar_longitudinal", "bipolar_transverse"],
   "sources": ["docs/m9/hardware-requirements.md (H1)"],
   "equivalence_warning": "Experimental: 8 electrodes per ring at wrist circumferences of ~15-18 cm gives ~19-23 mm arc spacing; check electrode size and band fit on the bench."
