@@ -1,0 +1,44 @@
+{
+ "frozen_at": "2026-12-04T10:26:10Z",
+ "rule": "max dev (participants 1-10, day 8) participant-mean trial accuracy per montage and calibration budget k; ties -> simpler family",
+ "dev_summary_sha256": "510ca9d1c2b98b0dfb656f7c210e5394740111e6bdb090d9cbe2e9e1e9de7382",
+ "selection": {
+  "mono12": {
+   "0": {
+    "config": "stale|k=0|",
+    "dev_mean_trial_acc": 0.746875
+   },
+   "1": {
+    "config": "weighted|k=1|w=0.5",
+    "dev_mean_trial_acc": 0.90625
+   },
+   "2": {
+    "config": "adapt_stale|k=2|beta=0.5,lam=0.5",
+    "dev_mean_trial_acc": 0.903125
+   },
+   "3": {
+    "config": "weighted|k=3|w=0.05",
+    "dev_mean_trial_acc": 0.95
+   }
+  },
+  "bip6": {
+   "0": {
+    "config": "popinit|k=0|",
+    "dev_mean_trial_acc": 0.575
+   },
+   "1": {
+    "config": "adapt_stale|k=1|beta=0.5,lam=1.0",
+    "dev_mean_trial_acc": 0.79375
+   },
+   "2": {
+    "config": "cal_only|k=2|",
+    "dev_mean_trial_acc": 0.83125
+   },
+   "3": {
+    "config": "weighted|k=3|w=0.05",
+    "dev_mean_trial_acc": 0.91875
+   }
+  }
+ },
+ "reselected": false
+}
