@@ -1,0 +1,200 @@
+{
+ "provenance": {
+  "kind": "synthetic",
+  "evidence_level": "R0",
+  "note": "tests the analysis software only; no hardware measured"
+ },
+ "gates_status": "PROPOSED (M10): engineering targets for E1a bench verification with test signals and phantoms. Not approved requirements; the architect and the safety reviewer may change them. No hardware has been tested.",
+ "cases": {
+  "clean": {
+   "injected": {},
+   "continuity": {
+    "sequence": {
+     "n": 240000,
+     "gaps": 0,
+     "lost": 0,
+     "duplicates": 0,
+     "out_of_order": 0,
+     "longest_gap": 0,
+     "loss_fraction": 0.0
+    },
+    "rate": {
+     "rate_hz": 2000.0,
+     "rate_error_ppm": 0.0,
+     "dt_jitter_us_p95": 0.0
+    },
+    "phase": {
+     "windows": 218,
+     "discontinuities": 0,
+     "missing_samples_est": -0.0,
+     "max_abs_jump_samples": 0.01735057202315728,
+     "unambiguous_limit_samples": 136.986301369863
+    },
+    "clock": {
+     "offset_ns": 5012056818.459341,
+     "slope": 1.000000144787759,
+     "drift_ppm": 0.14478775889337214,
+     "transport_delay_ns_median": 1933992.8490047455,
+     "transport_delay_ns_p95": 3738783.349196243,
+     "n_pairs": 12000
+    }
+   },
+   "sine": {
+    "max_abs_skew_us": 0.810707293794071,
+    "max_abs_gain_error_pct": 0.002470375909835454
+   },
+   "noise_uv_rms_max": 0.6661387540177909,
+   "gates": [
+    {
+     "gate": "BG1a-visible-loss",
+     "value": 0.0,
+     "limit": 1e-05,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG2-rate",
+     "value": 0.0,
+     "limit": 1000,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG1b-silent-loss",
+     "value": -0.0,
+     "limit": 0,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG3-transport",
+     "value": 3738783.349196243,
+     "limit": 50000000.0,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG5-gain",
+     "value": 0.002470375909835454,
+     "limit": 5.0,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG7-skew",
+     "value": 0.810707293794071,
+     "limit": 50.0,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG4-noise",
+     "value": 0.6661387540177909,
+     "limit": 5.0,
+     "op": "<=",
+     "pass": true
+    }
+   ]
+  },
+  "impaired": {
+   "injected": {
+    "visible_lost": 25,
+    "silent_missing": 9,
+    "skew_us_chip2": 180,
+    "noise_uv": 8.0,
+    "clock_ppm": 60.0,
+    "transport_delay_ms": [
+     20,
+     90
+    ]
+   },
+   "continuity": {
+    "sequence": {
+     "n": 239966,
+     "gaps": 1,
+     "lost": 25,
+     "duplicates": 0,
+     "out_of_order": 0,
+     "longest_gap": 25,
+     "loss_fraction": 0.00010417057306315654
+    },
+    "rate": {
+     "rate_hz": 2000.0,
+     "rate_error_ppm": 0.0,
+     "dt_jitter_us_p95": 0.0
+    },
+    "phase": {
+     "windows": 218,
+     "discontinuities": 2,
+     "missing_samples_est": 9.0,
+     "max_abs_jump_samples": 7.444783293829798,
+     "unambiguous_limit_samples": 136.986301369863
+    },
+    "clock": {
+     "offset_ns": 5029992220.668527,
+     "slope": 1.0001140708480178,
+     "drift_ppm": 114.07084801784428,
+     "transport_delay_ns_median": 33348921.199920654,
+     "transport_delay_ns_p95": 64891428.841237836,
+     "n_pairs": 11999
+    }
+   },
+   "sine": {
+    "max_abs_skew_us": 182.70031078608156,
+    "max_abs_gain_error_pct": 3.6324100281196814
+   },
+   "noise_uv_rms_max": 5.329110032142327,
+   "gates": [
+    {
+     "gate": "BG1a-visible-loss",
+     "value": 0.00010417057306315654,
+     "limit": 1e-05,
+     "op": "<=",
+     "pass": false
+    },
+    {
+     "gate": "BG2-rate",
+     "value": 0.0,
+     "limit": 1000,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG1b-silent-loss",
+     "value": 9.0,
+     "limit": 0,
+     "op": "<=",
+     "pass": false
+    },
+    {
+     "gate": "BG3-transport",
+     "value": 64891428.841237836,
+     "limit": 50000000.0,
+     "op": "<=",
+     "pass": false
+    },
+    {
+     "gate": "BG5-gain",
+     "value": 3.6324100281196814,
+     "limit": 5.0,
+     "op": "<=",
+     "pass": true
+    },
+    {
+     "gate": "BG7-skew",
+     "value": 182.70031078608156,
+     "limit": 50.0,
+     "op": "<=",
+     "pass": false
+    },
+    {
+     "gate": "BG4-noise",
+     "value": 5.329110032142327,
+     "limit": 5.0,
+     "op": "<=",
+     "pass": false
+    }
+   ]
+  }
+ }
+}
