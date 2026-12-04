@@ -1,0 +1,21 @@
+{
+  "schema": "gesture-os/emg-layout@1",
+  "id": "two-ring16-exp-v1",
+  "status": "EXPERIMENTAL extension (M10): not a faithful GRABMyo replication",
+  "recorded_as": "monopolar",
+  "description": "16 monopolar electrodes in two rings of 8, equally spaced, ring centre-to-centre 20 mm, one common reference and one bias electrode. Same principle as grabmyo-wrist12-v1 with denser angular sampling; results are compared with the 12-channel layout, not pooled with GRABMyo.",
+  "rings": [
+    {"name": "ring_1", "electrodes": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]},
+    {"name": "ring_2", "electrodes": ["E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16"]}
+  ],
+  "ring_spacing_mm": 20.0,
+  "angular_spacing": "equal (360/8 = 45 deg)",
+  "electrode1_landmark": "volar midline",
+  "index_direction": "indices increase from the volar midline toward the ULNAR border (handedness-independent)",
+  "ring_axial_position": "record the measured distance of each ring centre from the ulnar styloid every session",
+  "reference": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "record_in_metadata": true},
+  "bias": {"count": 1, "site": "UNDECIDED (as grabmyo-wrist12-v1)", "record_in_metadata": true},
+  "derivations": ["monopolar", "car_ring", "car_all", "bipolar_longitudinal", "bipolar_transverse"],
+  "sources": ["docs/m9/hardware-requirements.md (H1)"],
+  "equivalence_warning": "Experimental: 8 electrodes per ring at wrist circumferences of ~15-18 cm gives ~19-23 mm arc spacing; check electrode size and band fit on the bench."
+}

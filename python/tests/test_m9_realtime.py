@@ -61,9 +61,15 @@ def test_ring_buffer_and_gap_detection():
     assert rb.last(5)[:, 0].tolist() == [4, 5, 6, 7, 8] and rb.gaps == 1 and rb.total == 9
 
 
+PLACEMENT = {"layout_id": "grabmyo-wrist12-v1", "recorded_as": "monopolar", "arm": "right", "electrode_type": "gel_AgAgCl",
+             "skin_prep": "synthetic", "circumference_mm": 160.0, "ring_axial_from_ulnar_styloid_mm": [30.0, 50.0],
+             "electrode1_landmark": "volar_midline", "index_direction": "toward_ulnar", "reference": {"site": "olecranon", "electrode_type": "gel_AgAgCl"},
+             "bias": {"site": "lateral_epicondyle", "electrode_type": "gel_AgAgCl"}, "donning_index": 1}
+
+
 def test_recorder_roundtrip_and_refuses_repo(tmp_path):
     meta = {"session_id": "E1a-dev-001", "participant_code": "P-DEV-01", "consent_form_version": "dev-self", "data_environment": "product",
-            "device": {"class": "synthetic"}, "montage": {"rings": [list(range(6)), list(range(6, 12))]}, "protocol": "E1a"}
+            "contact": "none", "device": {"class": "synthetic"}, "montage": PLACEMENT, "protocol": "E1a"}
     info = [StreamInfo("emg", "emg", 12, FS, "uV"), StreamInfo("markers", "marker", 1, 0.0, "label")]
     with pytest.raises(ValueError):
         SessionRecorder(ROOT / "tmp_rec", meta, info, repo_root=ROOT)
@@ -136,7 +142,11 @@ def test_dispatcher_defaults_and_allowlist():
                 d.dispatch(c)
             t += 0.05
     assert d.external_actions == 0 and not calls and any(e.get("outcome") == "suppressed" for e in d.log)
-    d2 = ActionDispatcher("enabled"); d2.register("next_slide", lambda c: calls.append(c))
+    with pytest.raises(PermissionError):                               # M10: 'enabled' needs a reviewed E1b gate record
+        ActionDispatcher("enabled")
+    from test_m10_safeguards import e1b_fixture
+    d2 = ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")
+    d2.register("next_slide", lambda c: calls.append(c))
     from gesture_os.rt.interaction import Command
     d2.dispatch(Command("action", "next_slide", 0, 0)); d2.dispatch(Command("stop", "pointer_move", 0, 0))
     assert d2.external_actions == 1 and len(calls) == 1 and len(d2.latency["safe_stop_s"]) == 1

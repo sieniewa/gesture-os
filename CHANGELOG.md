@@ -2,6 +2,31 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M10] — 2026-12-04 — acquisition verification, safety-review preparation, E1a readiness (research only; model unchanged; nothing purchased)
+### Added
+- Transport-capability table with path-level evidence rule (`research/m10/transport_options.json`, `gesture_os/sensing/transport.py`):
+  Cyton + Daisy NO-GO (125 Hz); PiEEG-16 native 2 kHz capture CANDIDATE; research-grade systems for borrow/RFQ.
+- Cost comparison and staged alternatives (`research/m10/e1a_costs.json`, `tools/m10_costs.py`); vendor RFQ templates.
+- Safety-review package: reviewer requirements, 10 areas / 22-item checklist, pre-wear verification plan; software wear gate
+  (`gesture_os/sensing/safety_gate.py`) enforced by the recorder for `contact="body"`.
+- Electrode layouts (`spec/emg_layouts/`, `gesture_os/rt/layout.py`): GRABMyo-comparable 12-ch primary, 16-ch experimental;
+  software derivations (bipolar, CAR); placement validation.
+- E1a bench protocol, PROPOSED bench gates and analysis (`gesture_os/rt/bench.py`, `tools/m10_bench_analysis.py`), validated on
+  synthetic impaired sessions.
+- Calibration study (`gesture_os/sensing/calibration.py`, `tools/m10_calibration_study.py`): dev-frozen selection, locked day-29
+  and held-out-participant tests, negative transfer.
+- E1 evaluator v2 (`gesture_os/sensing/gates_v2.py`, `research/m10/e1_statistical_plan.json`): explicit assumptions, A1 strata,
+  registered observation plans, shadow vs actual actions, receiver-side safe-stop census.
+- Interaction safeguards (`gesture_os/rt/safeguards.py`): posterior/margin/open-set rejection, IMU motion gate, quiet-before-
+  activation, one-shot auto-disarm; held-out replay (`tools/m10_interaction_replay.py`).
+### Changed
+- Recorder `emg-session@2` (int32 raw counts + scale, per-sample sequence numbers, rx triples, `contact` field, placement
+  validation, wear gate, validation before any write); reads `@1`.
+- `ActionDispatcher(mode="enabled")` requires a human-signed, reviewed E1b gate record; shadow actions counted separately.
+- `InteractionConfig` options `reject_label`, `activation_requires_quiet_s`, `auto_disarm_after_actions` (defaults = M9 behaviour).
+### Unchanged
+- Hand model, fixtures, M8/M9 outputs; M9 gate targets.
+
 ## [M9] — 2026-12-03 — sEMG + IMU rig design, gates, real-time core (research only; model unchanged; nothing purchased)
 ### Added
 - GRABMyo benchmark audit (`tools/m9_grabmyo_audit.py`); E1 acceptance gates + evaluator (`gesture_os/sensing/gates.py`);

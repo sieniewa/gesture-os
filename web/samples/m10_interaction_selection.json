@@ -1,0 +1,43 @@
+{
+ "frozen_at": "2026-12-04T10:41:22Z",
+ "rule": "declared before any evaluation; frozen to web/samples/m10_interaction_selection.json before the held-out test):\namong configurations whose DEVELOPMENT (participants 1-10) intended-episode success is >= 0.8 x the naive configuration's\ndevelopment success, choose the fewest development unintended commands per replayed hour; ties -> fewer unintended\nactivations per hour, then higher success, then grid order.",
+ "selected": "min_posterior=0.9,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=True,confirm_windows=5",
+ "naive": "min_posterior=0.0,min_margin=0.0,open_set_quantile=None,activation_requires_quiet_s=0.0,one_shot=False,confirm_windows=3",
+ "dev_selected": {
+  "participants": 10,
+  "hours": 1.186669921875,
+  "episodes": 240,
+  "success_fraction": 0.6458333333333334,
+  "activation_attempts": 217,
+  "activation_detected_fraction": 0.7511520737327189,
+  "unintended_commands": 101,
+  "unintended_commands_per_h": 85.11212607497016,
+  "unintended_nonvocab_per_h": 25.28082952721886,
+  "unintended_activations_per_h": 26.966218162366783,
+  "participants_with_zero_unintended": 0,
+  "onset_to_command_s_median": 0.400390625,
+  "onset_to_command_s_p95": 1.907324218749998,
+  "rejected_fraction_mean": 0.15274084441334265,
+  "executed_external_actions": 0,
+  "shadow_actions": 256
+ },
+ "dev_naive": {
+  "participants": 10,
+  "hours": 1.186669921875,
+  "episodes": 240,
+  "success_fraction": 0.8,
+  "activation_attempts": 91,
+  "activation_detected_fraction": 0.8241758241758241,
+  "unintended_commands": 996,
+  "unintended_commands_per_h": 839.3235403036662,
+  "unintended_nonvocab_per_h": 382.58322017857876,
+  "unintended_activations_per_h": 12.64041476360943,
+  "participants_with_zero_unintended": 0,
+  "onset_to_command_s_median": 0.25341796875,
+  "onset_to_command_s_p95": 3.3445312499999993,
+  "rejected_fraction_mean": 0.0,
+  "executed_external_actions": 0,
+  "shadow_actions": 1188
+ },
+ "reselected": false
+}

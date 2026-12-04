@@ -1,0 +1,60 @@
+{
+  "schema": "gesture-os/safety-checklist@1",
+  "status": "PREPARATION ONLY. Nothing here is a certification. Every item is OPEN until an independent, qualified human reviewer records a result and signs a written report. AI-generated documentation is not certification.",
+  "scope_note": "Applies to any body-contact configuration that is not an already-approved medical/research device used within its instructions (e.g. PiEEG-16 + Raspberry Pi + battery + band). A borrowed research-grade system is reviewed against its own documentation and the host lab's procedures.",
+  "reviewer_requirements": [
+    "Qualified biomedical, clinical or electrical instrumentation engineer (degree or equivalent professional standing) with documented experience in electrical safety of patient/participant-connected equipment.",
+    "Practical experience measuring leakage and patient auxiliary currents with a calibrated electrical safety analyser implementing the IEC 60601-1 measuring device, or equivalent accredited test-lab capability.",
+    "Independent of the design and of the project's development work (not the developer, not an AI system).",
+    "Accountable in their professional role (e.g. institutional clinical engineering, university technical safety office, accredited test laboratory) and able to issue a signed written report with conditions and scope.",
+    "Willing to state the standards, classification assumptions and measurement conditions used, and the limits of the review (a selected-measurement review is not a compliance claim)."
+  ],
+  "where_to_find": ["university biomedical/clinical engineering department or technical safety office", "hospital clinical engineering department", "accredited electrical-safety test laboratory", "a university EMG/biomechanics laboratory that operates its own equipment-safety procedure"],
+  "areas": {
+    "S1": "Isolation and potential connection to mains-powered systems",
+    "S2": "Normal and credible single-fault electrical hazards",
+    "S3": "Leakage and auxiliary currents under applicable measurement conditions",
+    "S4": "Reference/bias electrode safety",
+    "S5": "Electrode and cable failure modes",
+    "S6": "Battery and charging restrictions",
+    "S7": "Surface temperature and skin irritation",
+    "S8": "Emergency removal and shutdown",
+    "S9": "Instrumentation and verification procedures",
+    "S10": "Applicable standards and classification assumptions"
+  },
+  "items": [
+    {"id": "S1.1", "area": "S1", "check": "Complete inventory of every conductive path from the electrodes to anything else (host computer, chargers, displays, USB, HDMI, Ethernet, instruments) in every operating mode, including data offload and firmware update.", "method": "schematic + wiring review; physical inspection of the assembled rig", "evidence": "annotated block diagram with all ports and cables"},
+    {"id": "S1.2", "area": "S1", "check": "Body-side electronics are battery-only during wear, with no galvanic connection to mains-referenced equipment; any data link to a mains-powered host is wireless or crosses a reviewed isolation barrier.", "method": "inspection; procedure review", "evidence": "operating procedure; isolation barrier rating if used"},
+    {"id": "S1.3", "area": "S1", "check": "Physical/procedural interlocks preventing connection of a charger, HDMI monitor, USB to a mains PC or bench instrument while electrodes are connected.", "method": "inspection; procedure review", "evidence": "labels, connector blocking, checklist"},
+    {"id": "S2.1", "area": "S2", "check": "Hazard analysis of normal condition and credible single faults: component short/open in the analogue front end and bias drive, power-supply fault, firmware fault driving outputs, reversed or wrong cable, liquid ingress.", "method": "FMEA-style review", "evidence": "hazard table with causes, effects, controls"},
+    {"id": "S2.2", "area": "S2", "check": "Maximum current that any electrode line (signal, reference, bias) can source/sink into the body in normal condition and under single fault, considering supply rails and series impedances.", "method": "analysis + measurement on a phantom", "evidence": "calculation and measured values"},
+    {"id": "S3.1", "area": "S3", "check": "Patient (participant) leakage current and patient auxiliary current measured in normal condition and in the reviewer-selected single-fault conditions, with the measuring device and configuration the reviewer considers applicable (AC and DC).", "method": "calibrated electrical safety analyser by the reviewer", "evidence": "measurement report with conditions, equipment, calibration"},
+    {"id": "S3.2", "area": "S3", "check": "Acceptance values chosen by the reviewer with the classification assumption stated (e.g. applied-part type). IEC 60601-1 figures may inform this; checking selected numbers is not a compliance claim.", "method": "reviewer decision", "evidence": "stated limits and rationale"},
+    {"id": "S4.1", "area": "S4", "check": "Bias/DRL drive: series current limiting, maximum output current and voltage, behaviour on lead-off and saturation, and fault cases.", "method": "schematic review + phantom measurement", "evidence": "values and fault behaviour"},
+    {"id": "S4.2", "area": "S4", "check": "Reference electrode and SRB/common-reference wiring across both ADC chips; no unintended DC path; behaviour when reference or bias electrode detaches.", "method": "schematic review + phantom test", "evidence": "test record"},
+    {"id": "S4.3", "area": "S4", "check": "Lead-off/impedance-check excitation currents (AC/DC) and their magnitude at the electrodes.", "method": "datasheet + measurement", "evidence": "measured excitation current"},
+    {"id": "S5.1", "area": "S5", "check": "Electrode, snap, lead and connector failure modes: broken shield, exposed conductor, short between leads, lead caught/pulled, dry-electrode sharp edges, corrosion.", "method": "inspection + fault insertion on phantom", "evidence": "test record"},
+    {"id": "S5.2", "area": "S5", "check": "Strain relief and break-away so that a snagged cable releases before injuring the participant or exposing conductors.", "method": "inspection; pull test", "evidence": "test record"},
+    {"id": "S6.1", "area": "S6", "check": "Battery type, protection (over-current, over/under-voltage, temperature), enclosure and mechanical protection; power-bank pass-through charging disabled or prohibited.", "method": "documentation + inspection", "evidence": "battery datasheet; procedure"},
+    {"id": "S6.2", "area": "S6", "check": "No charging while worn: procedure and, where possible, hardware prevention.", "method": "procedure review; inspection", "evidence": "procedure; interlock"},
+    {"id": "S7.1", "area": "S7", "check": "Maximum accessible surface temperature of body-worn parts during a worst-case run (full rate, maximum duration, warm ambient).", "method": "thermocouple/IR measurement on bench (no human)", "evidence": "temperature log"},
+    {"id": "S7.2", "area": "S7", "check": "Skin contact materials (electrodes, gel, band, adhesives): biocompatibility information, cleaning/disinfection, single-use rules, and stop criteria for redness or irritation.", "method": "documentation review", "evidence": "material list and procedure"},
+    {"id": "S8.1", "area": "S8", "check": "Emergency removal: band and leads removable one-handed within seconds; power-off without tools; documented stop procedure.", "method": "drill on a mannequin/forearm phantom", "evidence": "timed drill record"},
+    {"id": "S8.2", "area": "S8", "check": "Software safe state: ActionDispatcher disabled; no external actions; stop on clutch release and on any acquisition fault.", "method": "software review + replay test", "evidence": "test output"},
+    {"id": "S9.1", "area": "S9", "check": "Bench instruments are used only in phantom sessions without a person attached; no mains-referenced instrument is ever connected to circuits that will contact the body during wear.", "method": "procedure review", "evidence": "pre-wear plan (docs/m10/pre-wear-verification.md)"},
+    {"id": "S9.2", "area": "S9", "check": "Verification sequence and hold points (test signals, electrical phantoms, leakage measurement, thermal, fault insertion) completed and recorded before any wear.", "method": "record review", "evidence": "bench reports"},
+    {"id": "S10.1", "area": "S10", "check": "Standards and classification assumptions used for the review stated explicitly (e.g. IEC 60601-1 as informative reference, applied-part type assumption), with gaps and limitations listed.", "method": "reviewer statement", "evidence": "report section"},
+    {"id": "S10.2", "area": "S10", "check": "Scope of the sign-off: exact configuration (hardware revision, firmware, power source, cables, electrodes, band), permitted use (developer-only E1a/E1b), conditions and expiry; any change voids the sign-off.", "method": "reviewer statement", "evidence": "signed report"}
+  ],
+  "signoff_template": {
+    "reviewer": {"name": null, "organisation": null, "qualification": null, "independence_statement": null},
+    "signed_by_human": false,
+    "report_ref": {"file": null, "sha256": null},
+    "date": null,
+    "valid_until": null,
+    "scope": {"device_config_id": null, "description": null},
+    "conditions": [],
+    "items": {},
+    "body_contact_authorization": {"by": null, "date": null, "ref": null}
+  }
+}

@@ -1,5 +1,9 @@
 # Data acquisition and synchronisation specification (gesture-os/emg-session@1)
 
+> M10 update: the recorder now writes `gesture-os/emg-session@2` (int32 raw counts + `scale_to_units`, per-sample sequence
+> numbers, rx triples, `contact` field, placement validation, wear gate); `@1` sessions remain readable. See
+> `docs/m10/electrode-layout-spec.md` and `python/gesture_os/rt/recorder.py`.
+
 Implemented by `python/gesture_os/rt/recorder.py` (writer/reader) and `python/gesture_os/rt/streams.py` (blocks, clock sync).
 Recordings are stored **outside the repository**; the recorder refuses repository paths.
 

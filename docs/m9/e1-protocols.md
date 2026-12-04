@@ -1,7 +1,7 @@
 # E1 experimental protocols (M9) — staged
 
 All stages:
-- record with `gesture-os/emg-session@1`;
+- record with `gesture-os/emg-session@2` (M10; `@1` files remain readable);
 - evaluate with `gesture_os/sensing/gates.py` against `research/m9/acceptance_gates.json`;
 - report per participant, never pooled only.
 

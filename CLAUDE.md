@@ -37,6 +37,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `python/tools/m6_splay_calibration.py`, `m6_bham_bootstrap.py` | Neutral-splay calibration study (S0–S3); trial-level bootstrap for BHaM thumb axes and CMC k. |
 | `research/m8/`, `gesture_os/sensing/`, `python/tools/m8_*.py` | M8 sensing feasibility: evidence registry (verification level + claim type per claim), assessment/scoring with sensitivity, GRABMyo baseline, ring observability. Research only — no component selection. |
 | `docs/m9/`, `gesture_os/rt/`, `gesture_os/sensing/gates.py`, `gesture_os/data_provenance.py`, `spec/data_manifests/`, `research/m9/` | M9 E1 rig design package (nothing purchased), real-time core (dispatcher DISABLED by default; recordings never in the repo), acceptance-gate evaluator (interval-based), research/product data manifests. |
+| `docs/m10/`, `research/m10/`, `spec/emg_layouts/`, `gesture_os/rt/{layout,bench,safeguards}.py`, `gesture_os/sensing/{transport,safety_gate,calibration,gates_v2}.py`, `python/tools/m10_*.py` | M10 acquisition verification (transport evidence table, costs/RFQs), safety-review package + software wear gate, layouts + recorder `emg-session@2`, bench protocol/analysis, calibration study, E1 evaluator v2, interaction safeguards. Nothing purchased; dispatcher `enabled` needs a reviewed E1b gate. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -54,6 +55,10 @@ python tools/gen_legacy_fixtures.py      # re-capture archived v0.2 outputs (--c
 python tools/m4_contact_migration.py     # sphere-v0 -> contact-v1 migration (~10 min, 4 cores)
 python tools/m4_axis_identifiability.py  # effective-axis identifiability report
 python tools/import_rgbhjk.py --root <RGB-HJK dataset dir>   # needs openpyxl + the Kaggle files (not in repo)
+python tools/m10_transport.py && python tools/m10_costs.py   # M10 transport table + cost comparison
+python tools/m10_bench_analysis.py --synthetic               # bench analysis self-test (or --session <emg-session@2 dir>)
+python tools/m10_calibration_study.py --root <GRABMyo P1-10> --heldout-root <P11-20> [--cache-dir D]   # frozen dev selection
+python tools/m10_interaction_replay.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <gestures 2,5,7,13,14> [--cache-dir D]
 
 # Browser Hand Lab
 cd web && npm install
@@ -103,6 +108,8 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - External data: register it in `spec/datasets.json` (source, DOI, version, licence, lineage, dependent outputs) before use;
   observed estimator angles go to `derived_angles`, never `joint_angles`; unobserved joints stay null; assumptions are labelled.
   Non-commercial datasets never feed product assets. Raw dataset files are never committed (attributed test subsets only).
+- Body-contact recordings (`contact="body"`) require `safety_gate.wear_permitted` (human-signed independent review + owner authorization);
+  never fabricate or pre-fill a sign-off. External actions require a reviewed E1b gate record (`safeguards.e1b_permitted`).
 - Product-track data and checkpoints must pass `gesture_os.data_provenance.check_manifests`. Never connect improvised,
   unisolated electronics to the body; body-side rig electronics are battery-only until a safety review signs off (docs/m9/safety-power.md).
 
