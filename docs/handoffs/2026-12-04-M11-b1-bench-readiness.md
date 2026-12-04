@@ -92,7 +92,7 @@ Run locally on the final branch state (cloud container, 2026-12-04):
 | typecheck | `cd web && npm run typecheck` | pass (exit 0) |
 | browser tests | `npm test` | **276 passed** (7 files) |
 | build | `npm run build` | pass |
-| CI (GitHub Actions) | `.github/workflows/ci.yml` on the PR | see the PR; reported in the reply as observed |
+| CI (GitHub Actions) | `.github/workflows/ci.yml` on commit 7c50c36 | **success**: push run 47418026194 and pull-request run 47418072556 (python + web jobs) |
 
 The study numbers above come from the tools' own runs on GRABMyo v1.1.0 (raw data not in the repository).
 
