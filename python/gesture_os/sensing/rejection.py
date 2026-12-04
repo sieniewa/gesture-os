@@ -84,3 +84,107 @@ def rest_energy(X: np.ndarray, n_channels: int) -> np.ndarray:
 
 def calibrate_rest_gate(X_rest: np.ndarray, n_channels: int, q: float) -> float:
     return float(np.quantile(rest_energy(X_rest, n_channels), q))
+
+
+# ----------------------------------------------------------------------------- M11b: background class and open-set scorers
+# M11b additions.
+#
+# B  explicit background ("unknown") class. The decoder is trained on the vocabulary classes PLUS one sub-class per
+#    representative non-vocabulary movement category ("unk:<name>"); several sub-classes are used because one Gaussian cannot
+#    model heterogeneous movements. Background score = log max P(unk:*) - log max P(vocabulary class). A window is labelled
+#    with the best VOCABULARY class and rejected when the background score exceeds tau_b, calibrated out-of-fold to a nominal
+#    known-gesture FRR. An explicit class only covers movements like those it was trained on: it is NOT a guarantee against
+#    genuinely novel movements.
+# C  open-set scorers that use no unknown data at all, so they can in principle reject entirely unseen categories:
+#      pooled  nearest-class Mahalanobis distance with the pooled shrunk covariance (= the M10/M11 OpenSetModel)
+#      class   nearest-class Mahalanobis distance with a class-specific shrunk covariance (Gaussian class-conditional)
+#      knn     distance to the k-th nearest training window in the pooled-whitened space (non-parametric)
+#    Thresholds: (1 - alpha)-quantile of out-of-fold distances of known non-rest windows.
+UNK_PREFIX = "unk:"
+
+
+def _whitener(Z: np.ndarray, y: np.ndarray, shrink: float) -> tuple[np.ndarray, np.ndarray]:
+    classes = np.unique(y)
+    M = np.stack([Z[y == c].mean(0) for c in classes])
+    R = Z - M[np.searchsorted(classes, y)]
+    S = R.T @ R / max(len(Z) - len(classes), 1)
+    S = (1 - shrink) * S + shrink * np.trace(S) / S.shape[0] * np.eye(S.shape[0])
+    w, V = np.linalg.eigh(S)
+    return classes, V / np.sqrt(np.maximum(w, 1e-12))
+
+
+class OpenSetScorer:
+    """Distance of a window to the known (vocabulary) training data; larger = more unlike anything known."""
+
+    def __init__(self, kind: str = "pooled", shrink: float = 0.1, class_shrink: float = 0.5, k: int = 5, max_ref: int = 4000):
+        if kind not in ("pooled", "class", "knn"):
+            raise ValueError(f"unknown open-set kind {kind!r}")
+        self.kind, self.shrink, self.class_shrink, self.k, self.max_ref = kind, shrink, class_shrink, k, max_ref
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -> "OpenSetScorer":
+        X = np.asarray(X, float)
+        self.mu_, self.sd_ = X.mean(0), X.std(0) + 1e-12
+        Z = (X - self.mu_) / self.sd_
+        self.classes_, self.W_ = _whitener(Z, y, self.shrink)
+        if self.kind == "pooled":
+            self.M_ = np.stack([Z[y == c].mean(0) for c in self.classes_]) @ self.W_
+        elif self.kind == "class":
+            self.cls_ = []
+            for c in self.classes_:
+                Zc = Z[y == c]
+                m = Zc.mean(0)
+                S = np.cov(Zc, rowvar=False) if len(Zc) > 1 else np.eye(Z.shape[1])
+                S = (1 - self.class_shrink) * S + self.class_shrink * np.trace(S) / S.shape[0] * np.eye(S.shape[0])
+                w, V = np.linalg.eigh(S)
+                self.cls_.append((m, V / np.sqrt(np.maximum(w, 1e-12))))
+        else:
+            ref = Z @ self.W_
+            if len(ref) > self.max_ref:                       # deterministic thinning keeps every class
+                ref = ref[np.linspace(0, len(ref) - 1, self.max_ref).astype(int)]
+            self.ref_ = ref
+        return self
+
+    def distance(self, X: np.ndarray) -> np.ndarray:
+        Z = (np.atleast_2d(np.asarray(X, float)) - self.mu_) / self.sd_
+        if self.kind == "pooled":
+            U = Z @ self.W_
+            return np.sqrt(((U[:, None, :] - self.M_[None]) ** 2).sum(-1).min(1))
+        if self.kind == "class":
+            return np.sqrt(np.stack([(((Z - m) @ W) ** 2).sum(1) for m, W in self.cls_], 1).min(1))
+        U = Z @ self.W_
+        out = np.empty(len(U))
+        rr = (self.ref_ ** 2).sum(1)
+        for i in range(0, len(U), 2000):
+            u = U[i:i + 2000]
+            d2 = np.maximum((u ** 2).sum(1)[:, None] + rr[None] - 2 * u @ self.ref_.T, 0.0)
+            out[i:i + 2000] = np.sqrt(np.partition(d2, self.k - 1, axis=1)[:, self.k - 1])
+        return out
+
+
+class BackgroundModel:
+    """CalLDA over vocabulary classes plus 'unk:<category>' sub-classes (B)."""
+
+    def __init__(self, shrink: float = 0.1):
+        self.shrink = shrink
+
+    def fit(self, X: np.ndarray, y: np.ndarray, w: np.ndarray | None = None) -> "BackgroundModel":
+        self.lda_ = CalLDA(self.shrink).fit(X, y, w)
+        self.unk_ = np.array([str(c).startswith(UNK_PREFIX) for c in self.lda_.classes_])
+        if not self.unk_.any() or self.unk_.all():
+            raise ValueError("BackgroundModel needs both vocabulary and 'unk:' classes")
+        self.vocab_ = self.lda_.classes_[~self.unk_]
+        return self
+
+    def scores(self, X: np.ndarray) -> dict:
+        d = self.lda_.decision(X)
+        L = d - d.max(1, keepdims=True)
+        L = L - np.log(np.exp(L).sum(1, keepdims=True))            # log posteriors (uniform priors)
+        Lv, Lu = L[:, ~self.unk_], L[:, self.unk_]
+        iv = Lv.argmax(1)
+        top1 = np.exp(Lv[np.arange(len(L)), iv]) / np.exp(Lv).sum(1)  # posterior renormalised over vocabulary classes
+        return {"label": self.vocab_[iv], "top1": top1, "background": Lu.max(1) - Lv.max(1)}
+
+
+def calibrate_upper(oof_score: np.ndarray, y: np.ndarray, alpha: float, rest_label="rest") -> float:
+    """Threshold on a 'reject if score > tau' score: the (1 - alpha)-quantile over known NON-REST out-of-fold windows."""
+    return float(np.quantile(np.asarray(oof_score)[np.asarray(y) != rest_label], 1 - alpha))

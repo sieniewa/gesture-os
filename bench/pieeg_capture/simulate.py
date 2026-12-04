@@ -6,6 +6,7 @@ says nothing about real hardware.
 
 Scenario keys (all optional): seconds, f0, amp_uv (input amplitude at the ADC input, uV), ladder (input k gets (k+1)/16),
 noise_uv, true_uv_per_count ("ads1299_gain1" | "pieeg_decode" | number), ring_overflow [[seq, n]], kernel_overflow [[seq, n]],
+f1 + amp1_uv (optional second test tone, M11b timing protocol; absent = unchanged output),
 late_reads [[seq, n]], chip2_ppm, chip2_offset_us, bad_chip1 [seq], bad_chip2 [seq], rt_granted, seed.
 """
 from __future__ import annotations
@@ -94,6 +95,8 @@ class SimulatedNativeAcquisition:
         tt = np.where(np.arange(n) < 8, 0, 1)
         T = np.where(tt[None, :] == 0, t1[:, None], t2[:, None])
         v = amp * ratio[None, :] * np.sin(2 * np.pi * f0 * T) + rng.normal(0, noise, (len(e), n))
+        if sc.get("amp1_uv"):                                         # second tone (no extra random draws: same noise)
+            v = v + sc["amp1_uv"] * ratio[None, :] * np.sin(2 * np.pi * sc["f1"] * T)
         counts = np.clip(np.round(v / lsb), -2 ** 23, 2 ** 23 - 1).astype(np.int64)
         for s, k in sc.get("late_reads", []):                         # late service: chip 1 re-read for queued edges (C6);
             counts[s - 1:s - 1 + k, :8] = counts[s - 2, :8]           # chip 2 is read on its own next DRDY edge

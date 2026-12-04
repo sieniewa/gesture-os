@@ -1,0 +1,58 @@
+{
+ "c_star": "knn",
+ "candidates": {
+  "pooled": {
+   "unknown_accept": 0.8509897828863346,
+   "known_frr": 0.035303776683087026,
+   "eligible": true
+  },
+  "class": {
+   "unknown_accept": 0.8804278416347382,
+   "known_frr": 0.03078817733990148,
+   "eligible": true
+  },
+  "knn": {
+   "unknown_accept": 0.8455300127713921,
+   "known_frr": 0.02894088669950739,
+   "eligible": true
+  }
+ },
+ "rule": "lowest mean unknown-window acceptance at alpha = 0.05 among kinds with realized known FRR <= 2 alpha (development, same_day)",
+ "frozen_utc": "2026-12-04T21:10:35Z",
+ "participants": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "folds_unseen": [
+  [
+   2,
+   6,
+   10
+  ],
+  [
+   3,
+   7,
+   13
+  ],
+  [
+   5,
+   8,
+   14
+  ]
+ ],
+ "alpha": 0.05,
+ "combined_systems": {
+  "D1": "strategy A (M11 frozen) + BC:knn + release confirmation",
+  "D2": "strategy A (M11 frozen) + BC:knn + explicit confirmation gesture (open hand)",
+  "note": "fixed by design (directive \u00a73D); both reported, neither selected"
+ },
+ "status": "PROVISIONAL replay selection; not E1 thresholds"
+}
