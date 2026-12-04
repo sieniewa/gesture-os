@@ -24,6 +24,6 @@
     "placement_marks": "no skin marks between sessions (intentional placement variability)",
     "sessions": "day 1, day 8, day 29"
   },
-  "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9712490/", "https://physionet.org/content/grabmyo/1.0.0/"],
+  "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9712490/", "https://physionet.org/content/grabmyo/1.1.0/"],
   "equivalence_warning": "Gel and dry electrodes are not assumed equivalent; GRABMyo results do not transfer to dry bands without E1a/E1b measurement."
 }
