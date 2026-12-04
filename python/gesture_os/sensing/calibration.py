@@ -64,3 +64,21 @@ def adapt(model: CalLDA, Xc: np.ndarray, yc: np.ndarray, lam: float, beta: float
         R = Z - m.M_[idx]
         m.S_ = (1 - beta) * m.S_ + beta * (R.T @ R / max(len(R) - len(present), 1))
     return m._finish()
+
+
+# ---------------------------------------------------------------- M11: calibration timing and labelling
+QUICK_TARGET_S = 60.0          # guided re-calibration target (P3, PROVISIONAL)
+
+
+def calibration_time_s(n_classes: int, k: int, hold_s: float, lead_s: float, rest_s: float, instruction_s: float,
+                       processing_s: float) -> float:
+    """Total guided calibration time, from the first instruction to a ready model. One prompt per class and example
+    (rest is a prompted class). Each prompt = lead-in/countdown + hold + rest/transition; plus one instruction screen and the
+    measured processing time (features + fit)."""
+    return instruction_s + n_classes * k * (lead_s + hold_s + rest_s) + processing_s
+
+
+def label_calibration(total_s: float, target_s: float = QUICK_TARGET_S) -> str:
+    """'quick' when total_s <= target_s. Otherwise 'extended': allowed for E1a first-day setup, but it must be labelled as such
+    and never reported as meeting the quick re-calibration target."""
+    return "quick" if total_s <= target_s else "extended"

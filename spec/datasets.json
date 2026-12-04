@@ -122,7 +122,7 @@
    "host": "PhysioNet (physionet.org/content/grabmyo/1.1.0/)",
    "licence": "Creative Commons Attribution 4.0 International (PhysioNet page); bundled readme states Open Data Commons Attribution License v1.0 — both permit commercial use with attribution; discrepancy recorded",
    "commercial_use": "permitted with attribution",
-   "downloaded": "2026-11-24: participants 1-10, sessions 1-3, gestures 1,4,9,11,12,15,16,17, all 7 trials (scratch only, never committed); 2026-12-04 (M10): participants 11-20, same sessions/gestures/trials (3,360 files, SHA256-verified; byte-identical to the v1.1.0 manifest; scratch only, never committed); 2026-12-04 (M10): non-vocabulary gestures 2, 5, 7, 13, 14, session 2, trials 4-7, participants 1-20 (800 files, SHA256-verified against the v1.1.0 manifest; scratch only, never committed)",
+   "downloaded": "2026-11-24: participants 1-10, sessions 1-3, gestures 1,4,9,11,12,15,16,17, all 7 trials (scratch only, never committed); 2026-12-04 (M10): participants 11-20, same sessions/gestures/trials (3,360 files, SHA256-verified; byte-identical to the v1.1.0 manifest; scratch only, never committed); 2026-12-04 (M10): non-vocabulary gestures 2, 5, 7, 13, 14, session 2, trials 4-7, participants 1-20 (800 files, SHA256-verified against the v1.1.0 manifest; scratch only, never committed); 2026-12-04 (M11): non-vocabulary gestures 2, 5, 7, 13, 14, session 3 (day 29), trials 4-7, participants 1-20 (800 files, SHA256-verified against the v1.1.0 manifest; scratch only, never committed)",
    "evidence_level": "R2-signal for gesture classification (no kinematics)",
    "adapter": "python/tools/m8_grabmyo_baseline.py (WFDB format-16 reader, no wfdb dependency)",
    "dependent_outputs": [
@@ -137,9 +137,16 @@
     "web/samples/m10_calibration_selection.json",
     "docs/reports/m10-interaction-replay.md",
     "web/samples/m10_interaction_replay.json",
-    "web/samples/m10_interaction_selection.json"
+    "web/samples/m10_interaction_selection.json",
+    "docs/reports/m11-activation-study.md",
+    "web/samples/m11_activation_study.json",
+    "web/samples/m11_activation_selection.json",
+    "docs/reports/m11-rejection-study.md",
+    "web/samples/m11_rejection_study.json",
+    "docs/reports/m11-calibration-feasibility.md",
+    "web/samples/m11_calibration_feasibility.json"
    ],
-   "status": "used (M8 baseline, M9 audit/replay, M10 calibration study and interaction replay incl. held-out participants 11-20)",
+   "status": "used (M8 baseline, M9 audit/replay, M10 calibration study and interaction replay incl. held-out participants 11-20; M11 activation-strategy comparison and calibrated rejection study incl. day-29 re-donning, calibration feasibility update)",
    "registered": "M8 (2026-11-24)",
    "audit": "M9: monopolar recording (28 ch; wrist two rings of 6, W1-W6 ring 1, W7-W12 ring 2), pre-gelled Ambu AM-N00S/E electrodes on shaved/abraded skin, experimenter placement, days 1/8/29; bipolar pairs = ring1_i - ring2_i (derived). docs/reports/m9-grabmyo-audit.md"
   },

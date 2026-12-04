@@ -45,6 +45,8 @@ class SessionRecorder:
             errs = L.validate_placement(meta["montage"])
             if errs:
                 raise ValueError(f"invalid electrode placement record: {errs}")
+            if meta["contact"] == "body" and L.is_phantom(meta["montage"]["layout_id"]):
+                raise PermissionError("phantom layouts are bench-only and never valid with contact='body'")
             names = L.electrodes(L.load_layout(meta["montage"]["layout_id"]))
             for s in emg:
                 if s.n_channels != len(names) or (s.channel_labels and list(s.channel_labels) != names):

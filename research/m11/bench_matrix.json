@@ -1,0 +1,359 @@
+{
+ "schema": "gesture-os/m11-bench-matrix@1",
+ "status": "PROTOCOL READY; HARDWARE TESTS BLOCKED (no purchase or loan authorized). No result exists for any configuration. Gates are PROPOSED.",
+ "device_config_id": "b1-bench-draft-b69699d087 (draft; recomputed on delivery)",
+ "configurations": [
+  {
+   "id": "12x1000",
+   "channels": 12,
+   "rate_hz": 1000,
+   "acquire_channels": 16,
+   "layout": "pieeg12-phantom-v1"
+  },
+  {
+   "id": "12x2000",
+   "channels": 12,
+   "rate_hz": 2000,
+   "acquire_channels": 16,
+   "layout": "pieeg12-phantom-v1"
+  },
+  {
+   "id": "16x1000",
+   "channels": 16,
+   "rate_hz": 1000,
+   "acquire_channels": 16,
+   "layout": "pieeg16-phantom-v1"
+  },
+  {
+   "id": "16x2000",
+   "channels": 16,
+   "rate_hz": 2000,
+   "acquire_channels": 16,
+   "layout": "pieeg16-phantom-v1"
+  }
+ ],
+ "configuration_rule": "Every run records configuration id, channels analysed, acquisition channels (always 16), rate, SPI speed, RT status, load. A failure at 2 kHz is reported; it is never hidden by quoting a lower rate. The 1 kHz rows are the stated minimum, run in their own right.",
+ "tests": [
+  {
+   "id": "T1",
+   "name": "noise floor and signal quality",
+   "configs": "all",
+   "signal": "inputs shorted to REF on the phantom (physical jumpers: the native path has no input-short, C11), then RC electrode models",
+   "duration": "5 min each",
+   "analysis": [
+    "band_rms"
+   ],
+   "gates": [
+    "BG4-noise"
+   ],
+   "note": "gain 1 is fixed (C10): decides whether the stock gain is adequate",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T2",
+   "name": "gain uniformity and inter-chip skew",
+   "configs": "all",
+   "signal": "same 100 Hz and 7.3 Hz sine on all inputs of both chips",
+   "duration": "2 min",
+   "analysis": [
+    "sine_response"
+   ],
+   "gates": [
+    "BG5-gain",
+    "BG7-skew"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T3",
+   "name": "sustained acquisition: continuity, silent drops, duplicates, chip slips, buffering, rate and clock drift",
+   "configs": "all",
+   "signal": "7.3 Hz sine on all inputs through the amplitude-coded ladder; capture tool with SCHED_FIFO verified",
+   "duration": ">= 30 min per configuration",
+   "analysis": [
+    "sequence_audit",
+    "phase_continuity",
+    "duplicate_frames",
+    "interchip_slip",
+    "effective_rate",
+    "clock_audit",
+    "capture counters"
+   ],
+   "gates": [
+    "BG1a-visible-loss",
+    "BG1b-silent-loss",
+    "BG2-rate",
+    "BG13-duplicates",
+    "BG14-chip-slip",
+    "BG16-bad-frames",
+    "BG17-realtime",
+    "BG7b-skew-stability"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T4",
+   "name": "frequency response",
+   "configs": "16x2000, 16x1000",
+   "signal": "stepped sine 10-600 Hz",
+   "duration": "10 s per step",
+   "analysis": [
+    "stepped_sine"
+   ],
+   "gates": [
+    "BG6-flatness"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T5",
+   "name": "crosstalk",
+   "configs": "16x2000",
+   "signal": "drive one input, others shorted to REF; rotate",
+   "duration": "10 s per input",
+   "analysis": [
+    "crosstalk_db"
+   ],
+   "gates": [
+    "BG8-crosstalk"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T6",
+   "name": "common-mode rejection",
+   "configs": "16x2000",
+   "signal": "mains-frequency sine on all inputs + REF vs BIAS, balanced then +-20 % imbalance; BIAS connected and open recorded separately (C19)",
+   "duration": "1 min each",
+   "analysis": [
+    "cmrr_db"
+   ],
+   "gates": [
+    "BG9-cmrr"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T7",
+   "name": "lead-off",
+   "configs": "16x2000",
+   "signal": "electrode disconnects on the RC phantom",
+   "duration": "20 events",
+   "analysis": [
+    "lead_off_detection"
+   ],
+   "gates": [
+    "BG11-lead-off"
+   ],
+   "note": "NOT TESTABLE on the stock native path (lead-off disabled, C11): reported as such",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T8",
+   "name": "transport / loopback latency",
+   "configs": "16x2000, 12x2000",
+   "signal": "200 GPIO pulses into one phantom input at random intervals; local decoding",
+   "duration": "5 min",
+   "analysis": [
+    "edge_times",
+    "loopback_latency"
+   ],
+   "gates": [
+    "BG10-loopback"
+   ],
+   "note": "the live WiFi path is tested separately (UNVERIFIED option)",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T9",
+   "name": "fault behaviour on the phantom",
+   "configs": "16x2000",
+   "signal": "faults of pre-wear-verification V5",
+   "duration": "-",
+   "analysis": [
+    "logs"
+   ],
+   "gates": [
+    "reviewer"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T10",
+   "name": "thermal",
+   "configs": "16x2000",
+   "signal": "worst-case run, thermocouple on board/Pi",
+   "duration": ">= 2 h",
+   "analysis": [
+    "temperature log"
+   ],
+   "gates": [
+    "BG12-thermal"
+   ],
+   "note": "bench measurement informs the reviewer; body-side thermal is a wear-stage test",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T11",
+   "name": "IMU synchronisation",
+   "configs": "16x2000",
+   "signal": "tap/drop test, IMU on the Pi I2C + accelerometer-coupled phantom channel",
+   "duration": "20 events",
+   "analysis": [
+    "event alignment"
+   ],
+   "gates": [
+    "report"
+   ],
+   "note": "needs the optional IMU breakout",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T12",
+   "name": "channel ordering",
+   "configs": "all",
+   "signal": "amplitude-coded divider ladder: input k receives ratio (k+1)/16 of one sine",
+   "duration": "1 min",
+   "analysis": [
+    "channel_order_check"
+   ],
+   "gates": [
+    "BG15-channel-order"
+   ],
+   "note": "also verifies the 12-ch channel map",
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T13",
+   "name": "data integrity under processing load",
+   "configs": "all",
+   "signal": "repeat T3 (10 min) while the Pi runs the real-time decoder and N busy processes (--cpu-load)",
+   "duration": ">= 10 min loaded + 10 min unloaded",
+   "analysis": [
+    "T3 analyses, loaded vs unloaded"
+   ],
+   "gates": [
+    "BG19-under-load"
+   ],
+   "note": null,
+   "status": "BLOCKED: no hardware"
+  },
+  {
+   "id": "T14",
+   "name": "absolute scale and decode",
+   "configs": "16x1000, 16x2000",
+   "signal": "sine of calibrated amplitude through the 1000:1 attenuator; noisy near-zero input for the decode signature",
+   "duration": "2 min",
+   "analysis": [
+    "absolute_scale",
+    "decode_signature"
+   ],
+   "gates": [
+    "BG18-scale"
+   ],
+   "note": "settles the factor-2 question (C12) and the negative-code offset (C13)",
+   "status": "BLOCKED: no hardware"
+  }
+ ],
+ "added_gates_proposed": [
+  {
+   "id": "BG7b-skew-stability",
+   "test": "T3",
+   "metric": "interchip_slip.offset_us_span (1st-99th percentile of the window offsets over the run)",
+   "op": "<=",
+   "limit": 20.0,
+   "unit": "us",
+   "note": "pieeg-core reads chip 2 after chip 1 (C5), so raw inter-chip skew is never below the chip-1 read time and is likely exactly one sample with synchronous chips; BG7 (<= 50 us raw) is then expected to fail. A constant, slip-free skew can be compensated (integer realignment or fractional delay): architect to decide whether BG7 applies to raw or compensated data."
+  },
+  {
+   "id": "BG13-duplicates",
+   "test": "T3",
+   "metric": "duplicate_frames.duplicates",
+   "op": "<=",
+   "limit": 0,
+   "unit": "frames"
+  },
+  {
+   "id": "BG14-chip-slip",
+   "test": "T3",
+   "metric": "interchip_slip.slips (and |drift_ppm| reported)",
+   "op": "<=",
+   "limit": 0,
+   "unit": "events"
+  },
+  {
+   "id": "BG15-channel-order",
+   "test": "T12",
+   "metric": "channel_order_check.order_ok",
+   "op": "==",
+   "limit": true,
+   "unit": "bool"
+  },
+  {
+   "id": "BG16-bad-frames",
+   "test": "T3",
+   "metric": "capture bad_frames (chip 1 and chip 2)",
+   "op": "<=",
+   "limit": 0,
+   "unit": "frames"
+  },
+  {
+   "id": "BG17-realtime",
+   "test": "T3",
+   "metric": "read thread runs SCHED_FIFO (capture preflight)",
+   "op": "==",
+   "limit": true,
+   "unit": "bool"
+  },
+  {
+   "id": "BG18-scale",
+   "test": "T14",
+   "metric": "|relative error| of implied uV/count vs the scale used for recording",
+   "op": "<=",
+   "limit": 0.02,
+   "unit": "fraction"
+  },
+  {
+   "id": "BG19-under-load",
+   "test": "T13",
+   "metric": "BG1a, BG1b, BG13, BG14, BG16 all pass with the processing load",
+   "op": "==",
+   "limit": true,
+   "unit": "bool"
+  }
+ ],
+ "stop_rule": "If 12 ch x 1 kHz fails BG1a/BG1b/BG13/BG14 with SCHED_FIFO verified, stop B1 and evaluate a revised configuration (SPI speed, Pi model, modified reader) or a borrowed research-grade device (directive section 2).",
+ "proposed_wear_channel_map": {
+  "status": "PROPOSED (not used before body contact is authorized)",
+  "layout": "grabmyo-wrist12-v1",
+  "chip_1": {
+   "IN1": "W1",
+   "IN2": "W7",
+   "IN3": "W2",
+   "IN4": "W8",
+   "IN5": "W3",
+   "IN6": "W9"
+  },
+  "chip_2": {
+   "IN9": "W4",
+   "IN10": "W10",
+   "IN11": "W5",
+   "IN12": "W11",
+   "IN13": "W6",
+   "IN14": "W12"
+  },
+  "rationale": "every GRABMyo-comparable longitudinal bipolar pair (W_i - W_i+6) is on ONE chip, so inter-chip skew or slips (C5) cannot corrupt the derived bipolar montage"
+ },
+ "phantoms": {
+  "ladder": "one sine source -> resistor ladder; input k receives (k+1)/16 of the source after the 1000:1 attenuator; REF to the ladder common",
+  "short": "every input jumpered to REF (noise floor)",
+  "rc_model": "electrode-skin RC network per input (values from M10 e1a-bench-protocol.md)",
+  "attenuator": "precision 1000:1, resistor tolerance <= 0.1 % for T14"
+ }
+}

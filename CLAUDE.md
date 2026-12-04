@@ -38,6 +38,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `research/m8/`, `gesture_os/sensing/`, `python/tools/m8_*.py` | M8 sensing feasibility: evidence registry (verification level + claim type per claim), assessment/scoring with sensitivity, GRABMyo baseline, ring observability. Research only — no component selection. |
 | `docs/m9/`, `gesture_os/rt/`, `gesture_os/sensing/gates.py`, `gesture_os/data_provenance.py`, `spec/data_manifests/`, `research/m9/` | M9 E1 rig design package (nothing purchased), real-time core (dispatcher DISABLED by default; recordings never in the repo), acceptance-gate evaluator (interval-based), research/product data manifests. |
 | `docs/m10/`, `research/m10/`, `spec/emg_layouts/`, `gesture_os/rt/{layout,bench,safeguards}.py`, `gesture_os/sensing/{transport,safety_gate,calibration,gates_v2}.py`, `python/tools/m10_*.py` | M10 acquisition verification (transport evidence table, costs/RFQs), safety-review package + software wear gate, layouts + recorder `emg-session@2`, bench protocol/analysis, calibration study, E1 evaluator v2, interaction safeguards. Nothing purchased; dispatcher `enabled` needs a reviewed E1b gate. |
+| `docs/m11/`, `research/m11/`, `bench/pieeg_capture/`, `gesture_os/rt/{activation,pieeg_import}.py`, `gesture_os/sensing/rejection.py`, `python/tools/m11_*.py` | M11 B1 bench readiness (B1-bench vs B1-wear package, PiEEG native-path caveats, licence registry, phantom-bench protocol v2 + capture tool, simulated self-test), activation strategies A–D, out-of-fold rejection + rest gate, calibration timing/feasibility, E1 statistics revision 2, go/no-go. Nothing purchased; B1 CANDIDATE; body contact and external commands NO-GO; REF/BIAS UNDECIDED. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -59,6 +60,10 @@ python tools/m10_transport.py && python tools/m10_costs.py   # M10 transport tab
 python tools/m10_bench_analysis.py --synthetic               # bench analysis self-test (or --session <emg-session@2 dir>)
 python tools/m10_calibration_study.py --root <GRABMyo P1-10> --heldout-root <P11-20> [--cache-dir D]   # frozen dev selection
 python tools/m10_interaction_replay.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <gestures 2,5,7,13,14> [--cache-dir D]
+python tools/m11_bench_run.py selftest                       # R0 phantom-bench self-test (plan / import / import-csv / analyze for real captures)
+python tools/m11_activation_study.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <non-vocab> [--cache-dir D]   # frozen selection; --report-only
+python tools/m11_rejection_study.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <non-vocab> [--cache-dir D]
+python tools/m11_calibration_feasibility.py --root <P1-10> --heldout-root <P11-20> [--cache-dir D]
 
 # Browser Hand Lab
 cd web && npm install

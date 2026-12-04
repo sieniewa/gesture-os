@@ -22,6 +22,7 @@ LAYOUT_DIR = ROOT / "spec" / "emg_layouts"
 DERIVATIONS = ("monopolar", "car_ring", "car_all", "bipolar_longitudinal", "bipolar_transverse")
 PLACEMENT_REQUIRED = ("layout_id", "recorded_as", "arm", "electrode_type", "skin_prep", "circumference_mm",
                       "ring_axial_from_ulnar_styloid_mm", "electrode1_landmark", "index_direction", "reference", "bias", "donning_index")
+PHANTOM_REQUIRED = ("layout_id", "recorded_as", "phantom_id", "phantom_description", "reference", "bias", "channel_index")
 
 
 def load_layout(layout_id: str) -> dict:
@@ -106,10 +107,14 @@ def geometry(lay: dict, circumference_mm: float) -> dict:
 
 def validate_placement(meta: dict, lay: dict | None = None) -> list[str]:
     """Problems with a per-session placement record (empty list = valid). The record is stored as session meta['montage']."""
+    if "layout_id" not in meta:
+        return ["missing placement field: layout_id"]
+    lay = lay or load_layout(meta["layout_id"])
+    if lay.get("kind") == "phantom":
+        return _validate_phantom_wiring(meta, lay)
     errs = [f"missing placement field: {k}" for k in PLACEMENT_REQUIRED if k not in meta]
     if errs:
         return errs
-    lay = lay or load_layout(meta["layout_id"])
     if meta["recorded_as"] != "monopolar":
         errs.append("recorded_as must be 'monopolar' (derive bipolar/CAR in software)")
     if meta["arm"] not in ("left", "right"):
@@ -131,4 +136,23 @@ def validate_placement(meta: dict, lay: dict | None = None) -> list[str]:
     imp = meta.get("impedance_kohm")
     if imp is not None and (len(imp) != len(electrodes(lay))):
         errs.append("impedance_kohm must have one value (or null) per electrode")
+    return errs
+
+
+def is_phantom(layout_id: str) -> bool:
+    return load_layout(layout_id).get("kind") == "phantom"
+
+
+def _validate_phantom_wiring(meta: dict, lay: dict) -> list[str]:
+    """Bench wiring record for phantom layouts (M11). Phantom layouts are never valid for body contact (checked by the recorder)."""
+    errs = [f"missing phantom wiring field: {k}" for k in PHANTOM_REQUIRED if k not in meta]
+    if errs:
+        return errs
+    if meta["recorded_as"] != "monopolar":
+        errs.append("recorded_as must be 'monopolar'")
+    if list(meta["channel_index"]) != list(lay["acquisition"]["channel_index"]):
+        errs.append("channel_index differs from the phantom layout")
+    for k in ("reference", "bias"):
+        if not isinstance(meta[k], dict) or not meta[k].get("connection"):
+            errs.append(f"{k} must record its phantom connection")
     return errs

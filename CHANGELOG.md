@@ -2,6 +2,26 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M11] — 2026-12-04 — B1 bench readiness, activation safety, calibrated rejection (research only; model unchanged; nothing purchased)
+### Added
+- B1-min package with bench-only (B1-bench) vs wear (B1-wear) separation and pre-payment checklist (`research/m11/b1min_package.json`).
+- PiEEG native-path record from source (pieeg-core 0.5.1) with 20 caveats tied to bench tests; software-licence registry and
+  audit (`research/m11/software_licenses.json`, `test_m11_licenses.py`).
+- Phantom-bench protocol v2 (4 configurations, T1–T14, BG13–BG18), battery-side capture tool (`bench/pieeg_capture/`), importer
+  (`gesture_os/rt/pieeg_import.py`), runner (`tools/m11_bench_run.py`), simulated self-test (R0).
+- Safety checklist addendum S11.1–S11.6; borrowing and reviewer pathways (no contacts named).
+- Activation strategies A (sustained confirmation), B (two-stage), C (gesture + IMU) and D (hold control) in
+  `gesture_os/rt/activation.py`; `InteractionManager(activation=...)`, `post_activation_quiet`; replay study
+  (`tools/m11_activation_study.py`).
+- Out-of-fold rejection calibration (`gesture_os/sensing/rejection.py`) and `RestEnergyGate`; study `tools/m11_rejection_study.py`.
+- Calibration timing model (`calibration_time_s`, `label_calibration`) and feasibility study `tools/m11_calibration_feasibility.py`.
+- E1 statistical plan revision 2 (`research/m11/e1_statistical_plan.json`); `gates_v2` revision-2 procedures (report `@3`).
+- E1b activation protocol, go/no-go, M11 index (`docs/m11/`).
+### Changed
+- Layout JSONs: reference/bias `placement_status` (candidates only; reviewer decides, S11.4).
+### Unchanged
+- Hand model, fixtures, M8–M10 outputs and the M10 statistical plan (revision 1); M9 gate targets; dispatcher disabled.
+
 ## [M10] — 2026-12-04 — acquisition verification, safety-review preparation, E1a readiness (research only; model unchanged; nothing purchased)
 ### Added
 - Transport-capability table with path-level evidence rule (`research/m10/transport_options.json`, `gesture_os/sensing/transport.py`):

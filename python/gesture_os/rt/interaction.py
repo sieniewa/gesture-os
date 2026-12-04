@@ -9,6 +9,11 @@ M10 safeguards (defaults reproduce the M9 behaviour): `reject_label` (open-set/m
 safeguards.py) is treated like rest and counts as a clutch miss while ENGAGED; `activation_requires_quiet_s` accepts an
 activation hold only if it directly follows >= that much rest/reject; `auto_disarm_after_actions` returns to DISARMED after
 N discrete actions (1 = one-shot: one deliberate activation per command).
+
+M11: an optional activation strategy (activation.py: A sustained confirmation, B two-stage, C gesture + IMU confirmation)
+replaces the built-in DISARMED -> ARMED rule (D, the control). `post_activation_quiet` makes the ARMED state ignore everything
+until a rest/reject window, so the gesture that completed the activation cannot also start a command or the clutch.
+`update(d, imu_event)` forwards IMU confirmation events to the strategy.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -34,6 +39,7 @@ class InteractionConfig:
     reject_label: object = "reject"                           # M10: rejected windows (treated like rest)
     activation_requires_quiet_s: float = 0.0                  # M10: rest/reject run required right before the activation hold
     auto_disarm_after_actions: int | None = None              # M10: 1 = one-shot
+    post_activation_quiet: bool = False                       # M11: ignore all windows after arming until rest/reject
 
 
 @dataclass
@@ -47,8 +53,9 @@ class Command:
 
 
 class InteractionManager:
-    def __init__(self, cfg: InteractionConfig):
-        self.cfg, self.state = cfg, "DISARMED"
+    def __init__(self, cfg: InteractionConfig, activation=None):
+        self.cfg, self.state, self.activation = cfg, "DISARMED", activation
+        self._await_quiet = False
         self._act_start = None; self._run_label = None; self._run_n = 0
         self._last_action_dev = None; self._last_activity_dev = None; self._clutch_miss = 0
         self._quiet_start = None; self._pre_quiet_s = 0.0; self._n_actions = 0
@@ -59,7 +66,7 @@ class InteractionManager:
         out.append(Command("state", new, now_ns(), d.t_window_end_device_ns))
         self.state = new
 
-    def update(self, d: WindowDecision) -> list[Command]:
+    def update(self, d: WindowDecision, imu_event: bool = False) -> list[Command]:
         c, out = self.cfg, []
         conf_ok = d.confidence >= c.min_conf
         quiet = d.label in (c.rest_label, c.reject_label)
@@ -82,6 +89,12 @@ class InteractionManager:
                     self._last_activity_dev = d.t_window_end_device_ns
             return out
         if self.state == "DISARMED":
+            if self.activation is not None:                                       # M11 strategies A/B/C
+                if self.activation.update(d, quiet, imu_event):
+                    self._transition("ARMED", d, "deliberate activation", out)
+                    self._last_activity_dev = self._last_action_dev = d.t_window_end_device_ns
+                    self._n_actions, self._await_quiet = 0, c.post_activation_quiet
+                return out
             if d.label == c.activation_label and d.confidence >= c.activation_conf and (
                     self._act_start is not None or self._pre_quiet_s >= c.activation_requires_quiet_s):
                 self._act_start = self._act_start if self._act_start is not None else d.t_window_end_device_ns
@@ -95,6 +108,10 @@ class InteractionManager:
         # ARMED
         if self._last_activity_dev is not None and (d.t_window_end_device_ns - self._last_activity_dev) / 1e9 > c.arm_timeout_s:
             self._transition("DISARMED", d, "inactivity timeout", out)
+            return out
+        if self._await_quiet:
+            if quiet:
+                self._await_quiet = False
             return out
         if quiet or not conf_ok:
             return out

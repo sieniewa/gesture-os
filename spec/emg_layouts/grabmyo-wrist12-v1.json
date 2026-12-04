@@ -13,8 +13,8 @@
   "electrode1_landmark": "first electrode of each ring on the volar midline (GRABMyo: centre-line of the elbow crease projected to the ring)",
   "index_direction": "UNDECIDED for GRABMyo (not stated in the paper); Gesture OS protocol: indices increase from the volar midline toward the ULNAR border (handedness-independent)",
   "ring_axial_position": "UNDECIDED in the GRABMyo text (wrist circumference measured 2 cm proximal to the ulnar styloid); record the measured distance of each ring centre from the ulnar styloid every session",
-  "reference": {"count": 1, "site": "UNDECIDED: electrically quiet bony site away from the rings (candidates: olecranon, lateral epicondyle, ulnar styloid if clear of ring_2); GRABMyo reference site not stated in the paper text", "record_in_metadata": true},
-  "bias": {"count": 1, "site": "UNDECIDED: separate site from the reference; series current limiting reviewed by the safety reviewer", "record_in_metadata": true},
+  "reference": {"count": 1, "site": "UNDECIDED: electrically quiet bony site away from the rings (candidates only, NOT approved: olecranon, lateral epicondyle, ulnar styloid if clear of ring_2); GRABMyo reference site not stated in the paper text", "placement_status": "M11: candidates documented only; not approved as fixed locations; decided by the independent safety and signal-reference review (checklist S11.4); no contact is placed on a body before safety_gate.wear_permitted and owner authorization", "record_in_metadata": true},
+  "bias": {"count": 1, "site": "UNDECIDED: separate site from the reference; series current limiting reviewed by the safety reviewer", "placement_status": "M11: UNDECIDED; topology, site and current limiting decided by the reviewer (S11.4)", "record_in_metadata": true},
   "derivations": ["monopolar", "car_ring", "car_all", "bipolar_longitudinal", "bipolar_transverse"],
   "grabmyo_reference_conditions": {
     "amplifier": "OT Bioelettronica EMGUSB2+, gain 500, 2048 Hz",

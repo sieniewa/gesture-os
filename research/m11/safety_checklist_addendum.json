@@ -1,0 +1,52 @@
+{
+ "schema": "gesture-os/safety-checklist-addendum@1",
+ "extends": "research/m10/safety_checklist.json",
+ "status": "PREPARATION ONLY (M11, directive section 3). Adds configuration-specific items the independent reviewer must close before any body contact. Every item is OPEN; nothing here is a certification.",
+ "areas": {
+  "S11": "M11 configuration-specific pre-wear requirements (B1: PiEEG-16 + Raspberry Pi)"
+ },
+ "items": [
+  {
+   "id": "S11.1",
+   "area": "S11",
+   "check": "Exact acquisition, power, cabling and communication configuration recorded and physically verified by the reviewer: board revision (silkscreen photo), Pi model and serial, OS/kernel, pieeg-core version and wheel hash (unmodified or the modified source), ADC register configuration, SPI speed, power bank model, every cable, electrodes and leads, band. The record hashes to the device_config_id the sign-off names.",
+   "method": "inspection against the configuration record",
+   "evidence": "signed configuration record + photos"
+  },
+  {
+   "id": "S11.2",
+   "area": "S11",
+   "check": "Electrical test results reviewed for that device_config_id: phantom bench results (T1-T14 gates) and pre-wear verification V0-V9, referenced by file and SHA256; failures resolved or accepted in writing.",
+   "method": "review of results files; reviewer may repeat measurements",
+   "evidence": "results references in the report"
+  },
+  {
+   "id": "S11.3",
+   "area": "S11",
+   "check": "Fault conditions reviewed for this configuration, including: software crash with the bias drive still powered (ADC keeps its configuration until power-off), power bank fault or overheating, accidental mains connection via HDMI/USB/Ethernet, short between a lead and BIAS, gel bridging between electrodes, broken lead with exposed conductor, ESD.",
+   "method": "hazard analysis, fault insertion on the phantom",
+   "evidence": "fault table with outcomes"
+  },
+  {
+   "id": "S11.4",
+   "area": "S11",
+   "check": "Electrode connections and reference/bias topology decided by the reviewer (currently UNDECIDED): REF (SRB1) and BIAS sites, whether the bias drive is used, keeping all current paths on one limb, and the current-limiting values on electrode, REF and BIAS lines verified by schematic or measurement.",
+   "method": "schematic review / measurement; review of candidate configurations in docs/m11/safety-review-pathway.md",
+   "evidence": "decision record with values"
+  },
+  {
+   "id": "S11.5",
+   "area": "S11",
+   "check": "Safe operating procedure approved (pre-session checks, operator present, session duration limit, no charging, stop criteria) and the emergency removal and shutdown procedure rehearsed with the time recorded.",
+   "method": "procedure review + rehearsal",
+   "evidence": "approved procedure, rehearsal log"
+  },
+  {
+   "id": "S11.6",
+   "area": "S11",
+   "check": "Manufacturer limitations stated in the sign-off: no patient isolation circuitry, not a medical device, not certified for use with the human body; battery-only operation is a vendor instruction, not proof of electrical safety.",
+   "method": "statement in the report",
+   "evidence": "report section"
+  }
+ ]
+}

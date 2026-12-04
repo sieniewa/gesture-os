@@ -106,7 +106,7 @@ def full_signoff(config="B1-r0"):
 def test_wear_gate_blocks_body_contact_without_complete_human_signoff(tmp_path):
     ck = SG.load_checklist()
     assert "not a certification" in ck["status"].lower() or "nothing here is a certification" in ck["status"].lower()
-    assert set(ck["areas"]) == {f"S{i}" for i in range(1, 11)} and all(i["area"] in ck["areas"] for i in ck["items"])
+    assert set(ck["areas"]) == {f"S{i}" for i in range(1, 12)} and all(i["area"] in ck["areas"] for i in ck["items"])
     assert ck["signoff_template"]["signed_by_human"] is False                         # template never pre-signed
     assert SG.wear_permitted(None, "B1-r0")[0] is False
     assert SG.wear_permitted(ck["signoff_template"], "B1-r0")[0] is False

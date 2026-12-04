@@ -60,11 +60,18 @@ Transport-capability table (Cyton + Daisy NO-GO; PiEEG-16 native capture CANDIDA
 wear gate, layouts + emg-session@2, bench protocol + analysis, calibration study, E1 evaluator v2, interaction safeguards,
 go/no-go (`docs/m10/go-no-go.md`). Handoff: `docs/handoffs/2026-12-04-M10-acquisition-verification.md`.
 
-## M11 — Proposed (needs owner authorization)
-E1a bench verification of B1-min (PiEEG-16 + Raspberry Pi) on test signals and phantoms (T1–T11), in parallel with university
-lab access / loan of a research-grade monopolar reference; quotations; independent pre-wear safety review of the bench-verified
-configuration; then E1b in shadow mode with registered observation periods. Activation safeguard and open-set calibration
-experiments (IS1–IS4, RC1–RC6).
+## M11 — B1 bench readiness and activation safety ✅ software part (branch `m11-b1-bench-readiness`; nothing purchased)
+B1-min package (bench vs wear separated), compatibility from source, PiEEG licence audit, borrowing and reviewer pathways,
+phantom-bench protocol v2 with capture tool and simulated self-test, activation strategies A–D, calibrated rejection,
+calibration feasibility, E1 statistics revision 2, go/no-go (`docs/m11/go-no-go.md`). Hardware tests (T1–T14) BLOCKED:
+no purchase or loan authorized. Handoff: `docs/handoffs/2026-12-04-M11-b1-bench-readiness.md`.
+
+## M12 — Proposed (needs owner decisions)
+1. E1a bench of the exact purchased or loaned configuration at 12/16 ch × 1/2 kHz (T1–T14), every gate reported.
+2. Independent pre-wear review of the bench-verified configuration (M10 checklist + S11.1–S11.6; reviewer decides REF/BIAS).
+3. Only after the sign-off and a separate owner authorization: E1b continuous shadow recordings
+   (`docs/m11/e1b-activation-protocol.md`) to set activation, rejection and IMU parameters and to time real k = 1 calibration.
+4. Software meanwhile: unknown-gesture handling beyond thresholds (the M11 replay shows thresholds do not solve it).
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
