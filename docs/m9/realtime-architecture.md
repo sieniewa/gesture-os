@@ -6,7 +6,7 @@ Implemented as a research core in `python/gesture_os/rt/`. It is tested with syn
 ```
 [Device adapter] --Blocks(seq, device t0, samples)--> [Acquisition: RingBuffer, ClockSync, SessionRecorder]
         |                                                         |
-        |                                              (raw monopolar EMG + IMU + events -> emg-session@1)
+        |                                              (raw monopolar EMG + IMU + events -> emg-session@2)
         v
 [Causal processing: StreamingFilter 20-450 Hz -> Montage (mono/CAR/bipolar) -> Windower 200 ms / 50 ms hop]
         v
@@ -25,7 +25,7 @@ Implemented as a research core in `python/gesture_os/rt/`. It is tested with syn
 |---|---|---|
 | `rt.streams` | `StreamInfo`, `Block`, `RingBuffer`, `ClockSync`, `now_ns` | sequence-gap counting; monotonic host clock; lower-envelope device→host fit (offset, drift, transport delay) |
 | `rt.sources` | `ReplaySource`, `synthetic_emg` (labelled synthetic), `DeviceAdapter` protocol, optional LSL inlet | adapters never energise the body; replay can run as fast as possible or in real time |
-| `rt.recorder` | `emg-session@1` writer/reader | raw monopolar data preserved; refuses repository paths; required consent/environment metadata |
+| `rt.recorder` | `emg-session@2` writer (M10) / `@1` and `@2` reader | raw monopolar data preserved; refuses repository paths; required consent/environment metadata |
 | `rt.pipeline` | `StreamingFilter`, `Montage`, `Windower`, `EmgDecoder`, `Pipeline` | causal (equal to offline forward filtering; block-size independent windowing), compute time per block recorded |
 | `rt.interaction` | `InteractionManager`, `InteractionConfig`, `Command` | no command before deliberate activation; rest/low confidence never act; stop on release in the same call |
 | `rt.actions` | `ActionDispatcher` | default `disabled`; allow-list of non-destructive commands; no built-in OS input injection; latency logging |

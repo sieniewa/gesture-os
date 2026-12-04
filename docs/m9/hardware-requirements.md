@@ -49,7 +49,7 @@ Requirements marked **verify** must be confirmed against the primary document be
 | H25 | Repositioning: the band carries an alignment mark referenced to an anatomical landmark (ulnar styloid / dorsal midline); the rotation and longitudinal offset are photographed and logged per donning |
 
 ## 5. Software readiness (implemented in M9)
-- `gesture_os/rt/`: streams, clock sync, sources (replay/synthetic, device adapter interface), the `emg-session@1` recorder, the causal pipeline, the interaction manager and the action dispatcher (disabled by default).
+- `gesture_os/rt/`: streams, clock sync, sources (replay/synthetic, device adapter interface), the `emg-session@2` recorder (M10; was `@1`), the causal pipeline, the interaction manager and the action dispatcher (disabled by default).
 - `tools/m9_live_view.py`: live viewer.
 - `tools/m9_rt_replay.py`: end-to-end replay.
 - `gesture_os/sensing/gates.py`: acceptance-gate evaluator.

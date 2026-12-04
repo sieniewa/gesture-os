@@ -55,9 +55,16 @@ GRABMyo audit (M8 reproduced; bipolar fragility, negative transfer), E1 gates + 
 real-time core (`gesture_os/rt`), live viewer, replay harness, requirements, three rig designs, safety/power, sync spec,
 protocols, BOM with sourced price indications. Handoff: `docs/handoffs/2026-12-03-M9-semg-rig-design.md`.
 
-## M10 — Proposed
-Verify Design B streaming link and quotes; electrical-safety review and leakage test; E1a developer bench validation;
-then E1b interaction prototype (G1/G2 decision gates from M8 remain).
+## M10 — Acquisition verification and E1a readiness ✅ (branch `m10-acquisition-verification`; nothing purchased)
+Transport-capability table (Cyton + Daisy NO-GO; PiEEG-16 native capture CANDIDATE), costs and RFQs, safety-review package +
+wear gate, layouts + emg-session@2, bench protocol + analysis, calibration study, E1 evaluator v2, interaction safeguards,
+go/no-go (`docs/m10/go-no-go.md`). Handoff: `docs/handoffs/2026-12-04-M10-acquisition-verification.md`.
+
+## M11 — Proposed (needs owner authorization)
+E1a bench verification of B1-min (PiEEG-16 + Raspberry Pi) on test signals and phantoms (T1–T11), in parallel with university
+lab access / loan of a research-grade monopolar reference; quotations; independent pre-wear safety review of the bench-verified
+configuration; then E1b in shadow mode with registered observation periods. Activation safeguard and open-set calibration
+experiments (IS1–IS4, RC1–RC6).
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
