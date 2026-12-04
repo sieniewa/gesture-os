@@ -1,0 +1,330 @@
+{
+ "frozen_at": "2026-12-04T20:05:10Z",
+ "rule": "declared before any evaluation; frozen to web/samples/m11_activation_selection.json before the held-out test):\nfor each family (A, B-double, B-close, C), on DEVELOPMENT participants 1-10 in the same_day condition, keep configurations\nwhose episode success is >= 0.9 x D's development success. For C the success used is the oracle-IMU success x 0.95, the\nASSUMED detection probability. Among them, choose the fewest background unintended activations per replayed hour. For C this\nis EMG candidates per hour, i.e. the activations if every candidate met a false IMU event. Ties go to higher success, then\nthe shorter designed contraction, then grid order.\nRule revision 2 was made after the first development pass, before any held-out data were touched. That pass used hold\ntolerance 1 and cancelled on any other gesture during release or gap, and no A or B configuration met the success\nconstraint: most failures were the 3 transition windows that straddle a release. Revision 2 changes three things: A and B\ntolerate 3 transition windows (window/hop - 1), hold tolerance {1, 2} joins the grid, and a family with no configuration\nmeeting the constraint takes its highest-success configuration, flagged success_constraint_met = false.\nThe selected parameters are PROVISIONAL starting points for E1b shadow mode, NOT final thresholds.",
+ "selected": {
+  "D": "D|",
+  "A": "A|confirm_s=0.2,hold_s=0.8,tol=2",
+  "B-double": "B-double|hold_s=0.3,second=hand_open,tol=1,window_s=1.5",
+  "B-close": "B-close|hold_s=0.3,second=hand_close,tol=2,window_s=1.5",
+  "C": "C|hold_s=0.6,tol=2"
+ },
+ "success_constraint_met": {
+  "A": true,
+  "B-double": true,
+  "B-close": false,
+  "C": true
+ },
+ "status": "PROVISIONAL: replay-selected starting points for E1b shadow mode; not final thresholds",
+ "dev_same_day": {
+  "D": {
+   "participants": 10,
+   "episodes": 240,
+   "success_fraction": 0.6458333333333334,
+   "success_fraction_min_participant": 0.2916666666666667,
+   "success_fraction_max_participant": 0.875,
+   "activation_attempts": 213,
+   "activation_fraction": 0.7276995305164319,
+   "activation_latency_s_median": 0.53173828125,
+   "activation_latency_s_p95": 0.7771484374999996,
+   "command_latency_s_median": 0.37451171875,
+   "total_latency_s_median": 2.193359375,
+   "total_latency_s_p95": 3.604101562499999,
+   "episode_stream_unintended_commands_per_h": 106.31269555323789,
+   "clutch_episodes": 40,
+   "clutch_engaged": 23,
+   "clutch_interruptions": 31,
+   "clutch_engaged_at_release": 19,
+   "release_missing_within_1s": 0,
+   "release_latency_s_median": 0.15380859375,
+   "release_latency_s_p95": 0.21914062499999995,
+   "release_latency_s_max": 0.23583984375,
+   "background_hours": 1.3511121961805554,
+   "background_disarmed_hours": 1.12205810546875,
+   "unintended_activations": 129,
+   "unintended_activations_per_h": 95.47689700727202,
+   "unintended_activations_per_disarmed_h": 114.96730817350058,
+   "unintended_activations_by_category": {
+    "arm_movement:forearm_pronation": 2,
+    "arm_movement:forearm_supination": 14,
+    "nonvocab_hand:thumb_adduction": 7,
+    "nonvocab_hand:thumb_index_extension": 8,
+    "open_brief_0.6": 30,
+    "open_brief_0.8": 26,
+    "open_prolonged": 40,
+    "vocab:thumb_index_opposition": 2
+   },
+   "unintended_commands_background": 81,
+   "unintended_commands_background_per_h": 59.9506097487522,
+   "participants_with_zero_background_activations": 0,
+   "armed_after_aborted_or_incidental_opening": {
+    "open_brief_0.2": {
+     "segments": 30,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.6": {
+     "segments": 34,
+     "armed": 30,
+     "fraction": 0.8823529411764706
+    },
+    "open_brief_0.8": {
+     "segments": 36,
+     "armed": 26,
+     "fraction": 0.7222222222222222
+    },
+    "open_prolonged": {
+     "segments": 35,
+     "armed": 35,
+     "fraction": 1.0
+    }
+   },
+   "executed_external_actions": 0
+  },
+  "A": {
+   "participants": 10,
+   "episodes": 240,
+   "success_fraction": 0.6208333333333333,
+   "success_fraction_min_participant": 0.08333333333333333,
+   "success_fraction_max_participant": 0.8333333333333334,
+   "activation_attempts": 212,
+   "activation_fraction": 0.7311320754716981,
+   "activation_latency_s_median": 2.31396484375,
+   "activation_latency_s_p95": 2.34521484375,
+   "command_latency_s_median": 0.38916015625,
+   "total_latency_s_median": 3.41943359375,
+   "total_latency_s_p95": 4.59853515625,
+   "episode_stream_unintended_commands_per_h": 100.43478260869566,
+   "clutch_episodes": 40,
+   "clutch_engaged": 25,
+   "clutch_interruptions": 35,
+   "clutch_engaged_at_release": 21,
+   "release_missing_within_1s": 0,
+   "release_latency_s_median": 0.16162109375,
+   "release_latency_s_p95": 0.21630859375,
+   "release_latency_s_max": 0.22119140625,
+   "background_hours": 1.3511121961805554,
+   "background_disarmed_hours": 1.3268107096354167,
+   "unintended_activations": 18,
+   "unintended_activations_per_h": 13.322357721944933,
+   "unintended_activations_per_disarmed_h": 13.566366226382112,
+   "unintended_activations_by_category": {
+    "arm_movement:forearm_supination": 8,
+    "nonvocab_hand:thumb_adduction": 2,
+    "nonvocab_hand:thumb_index_extension": 1,
+    "open_prolonged": 7
+   },
+   "unintended_commands_background": 16,
+   "unintended_commands_background_per_h": 11.84209575283994,
+   "participants_with_zero_background_activations": 2,
+   "armed_after_aborted_or_incidental_opening": {
+    "open_brief_0.2": {
+     "segments": 39,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.6": {
+     "segments": 39,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.8": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_prolonged": {
+     "segments": 40,
+     "armed": 7,
+     "fraction": 0.175
+    }
+   },
+   "executed_external_actions": 0
+  },
+  "B-double": {
+   "participants": 10,
+   "episodes": 240,
+   "success_fraction": 0.6,
+   "success_fraction_min_participant": 0.125,
+   "success_fraction_max_participant": 0.8333333333333334,
+   "activation_attempts": 211,
+   "activation_fraction": 0.7109004739336493,
+   "activation_latency_s_median": 1.84033203125,
+   "activation_latency_s_p95": 1.9474121093749999,
+   "command_latency_s_median": 0.381591796875,
+   "total_latency_s_median": 3.61865234375,
+   "total_latency_s_p95": 5.032226562499999,
+   "episode_stream_unintended_commands_per_h": 98.72042068361087,
+   "clutch_episodes": 40,
+   "clutch_engaged": 27,
+   "clutch_interruptions": 33,
+   "clutch_engaged_at_release": 23,
+   "release_missing_within_1s": 0,
+   "release_latency_s_median": 0.16064453125,
+   "release_latency_s_p95": 0.21455078125,
+   "release_latency_s_max": 0.21484375,
+   "background_hours": 1.3511121961805554,
+   "background_disarmed_hours": 1.3413370768229167,
+   "unintended_activations": 7,
+   "unintended_activations_per_h": 5.180916891867474,
+   "unintended_activations_per_disarmed_h": 5.218673308114438,
+   "unintended_activations_by_category": {
+    "arm_movement:forearm_supination": 3,
+    "nonvocab_hand:thumb_index_extension": 1,
+    "open_prolonged": 3
+   },
+   "unintended_commands_background": 5,
+   "unintended_commands_background_per_h": 3.700654922762481,
+   "participants_with_zero_background_activations": 5,
+   "armed_after_aborted_or_incidental_opening": {
+    "open_brief_0.2": {
+     "segments": 39,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.6": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.8": {
+     "segments": 39,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_prolonged": {
+     "segments": 40,
+     "armed": 3,
+     "fraction": 0.075
+    }
+   },
+   "executed_external_actions": 0
+  },
+  "B-close": {
+   "participants": 10,
+   "episodes": 240,
+   "success_fraction": 0.5541666666666667,
+   "success_fraction_min_participant": 0.3333333333333333,
+   "success_fraction_max_participant": 0.7916666666666666,
+   "activation_attempts": 215,
+   "activation_fraction": 0.6232558139534884,
+   "activation_latency_s_median": 1.836669921875,
+   "activation_latency_s_p95": 1.97275390625,
+   "command_latency_s_median": 0.37060546875,
+   "total_latency_s_median": 3.57763671875,
+   "total_latency_s_p95": 4.843994140625,
+   "episode_stream_unintended_commands_per_h": 111.54125453862525,
+   "clutch_episodes": 40,
+   "clutch_engaged": 23,
+   "clutch_interruptions": 24,
+   "clutch_engaged_at_release": 21,
+   "release_missing_within_1s": 0,
+   "release_latency_s_median": 0.16064453125,
+   "release_latency_s_p95": 0.21484375,
+   "release_latency_s_max": 0.21484375,
+   "background_hours": 1.3511121961805554,
+   "background_disarmed_hours": 1.3506754557291667,
+   "unintended_activations": 0,
+   "unintended_activations_per_h": 0.0,
+   "unintended_activations_per_disarmed_h": 0.0,
+   "unintended_activations_by_category": {},
+   "unintended_commands_background": 0,
+   "unintended_commands_background_per_h": 0.0,
+   "participants_with_zero_background_activations": 10,
+   "armed_after_aborted_or_incidental_opening": {
+    "open_brief_0.2": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.6": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.8": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_prolonged": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    }
+   },
+   "executed_external_actions": 0
+  },
+  "C": {
+   "participants": 10,
+   "episodes": 240,
+   "success_fraction": 0.6166666666666667,
+   "success_fraction_min_participant": 0.16666666666666666,
+   "success_fraction_max_participant": 0.8333333333333334,
+   "activation_attempts": 214,
+   "activation_fraction": 0.6915887850467289,
+   "activation_latency_s_median": 0.72900390625,
+   "activation_latency_s_p95": 0.81982421875,
+   "command_latency_s_median": 0.37939453125,
+   "total_latency_s_median": 2.19384765625,
+   "total_latency_s_p95": 3.6307617187499996,
+   "episode_stream_unintended_commands_per_h": 110.6817104389874,
+   "clutch_episodes": 40,
+   "clutch_engaged": 23,
+   "clutch_interruptions": 35,
+   "clutch_engaged_at_release": 19,
+   "release_missing_within_1s": 0,
+   "release_latency_s_median": 0.14697265625,
+   "release_latency_s_p95": 0.22617187499999997,
+   "release_latency_s_max": 0.23583984375,
+   "background_hours": 1.3511121961805554,
+   "background_disarmed_hours": 1.3506754557291667,
+   "unintended_activations": 0,
+   "unintended_activations_per_h": 0.0,
+   "unintended_activations_per_disarmed_h": 0.0,
+   "unintended_activations_by_category": {},
+   "unintended_commands_background": 0,
+   "unintended_commands_background_per_h": 0.0,
+   "participants_with_zero_background_activations": 10,
+   "armed_after_aborted_or_incidental_opening": {
+    "open_brief_0.2": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.6": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_brief_0.8": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    },
+    "open_prolonged": {
+     "segments": 40,
+     "armed": 0,
+     "fraction": 0.0
+    }
+   },
+   "executed_external_actions": 0,
+   "c_candidates": 133,
+   "c_candidates_per_h": 98.437420945482,
+   "c_candidates_by_category": {
+    "arm_movement:forearm_pronation": 4,
+    "arm_movement:forearm_supination": 17,
+    "nonvocab_hand:thumb_adduction": 7,
+    "nonvocab_hand:thumb_index_extension": 11,
+    "open_brief_0.6": 17,
+    "open_brief_0.8": 28,
+    "open_prolonged": 46,
+    "vocab:thumb_index_opposition": 2,
+    "vocab:wrist_flexion": 1
+   },
+   "c_worst_case_activations_per_h": 83.63480125443208,
+   "c_worst_case_commands_per_h": 59.2104787641997,
+   "c_commands_per_activation_worst_case": 0.7079646017699115
+  }
+ },
+ "reselected": false
+}

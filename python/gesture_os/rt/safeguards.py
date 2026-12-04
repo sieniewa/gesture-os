@@ -7,6 +7,9 @@
                                  distances (calibrated on training data only)
   IMU motion gate                decisions are rejected while gyro magnitude or |accel| - g exceeds a threshold, and for
                                  hold_s afterwards (interface + synthetic test; GRABMyo has no IMU)
+  rest-energy gate (M11)         windows with mean log-RMS below a threshold calibrated on the session's rest prompt are
+                                 forced to rest (RestEnergyGate; thresholds from sensing/rejection.py, which also calibrates
+                                 posterior/open-set thresholds to a nominal known-gesture FRR with out-of-fold scores)
   interaction (InteractionConfig) reject label treated like rest; activation only after a quiet (rest/reject) period;
                                  one-shot / auto-disarm after N discrete actions (see interaction.py)
   E1b gate                       ActionDispatcher(mode='enabled') is refused unless a human-signed, reviewed E1b gate record
@@ -85,6 +88,27 @@ class MotionGate:
 
     def blocked(self, t_ns: int) -> bool:
         return any(a <= t_ns <= b for a, b in self.intervals)
+
+
+class RestEnergyGate:
+    """M11 rest gate: a window whose energy (mean over channels of log RMS) is below `threshold` is forced to rest, whatever
+    the classifier says. Calibrate with sensing.rejection.calibrate_rest_gate on the rest prompt of the CURRENT session's
+    calibration: the q-quantile of rest-window energy, so q is the nominal fraction of rest windows the gate catches. Energy
+    shifts after re-donning, so a threshold from an earlier session is stale."""
+
+    def __init__(self, threshold: float, rest_label: object = "rest"):
+        self.threshold, self.rest_label = float(threshold), rest_label
+        self.gated = 0
+
+    @staticmethod
+    def energy(window: np.ndarray) -> float:
+        return float(np.mean(np.log(np.sqrt(np.mean(np.asarray(window, float) ** 2, axis=0)) + 1e-12)))
+
+    def apply(self, d: WindowDecision, window: np.ndarray) -> WindowDecision:
+        if d.label != self.rest_label and self.energy(window) < self.threshold:
+            self.gated += 1
+            return WindowDecision(self.rest_label, d.confidence, d.t_window_end_device_ns, d.t_decided_host_ns, d.probabilities)
+        return d
 
 
 def gate_decision(label, probs: dict, distance: float | None, cfg: RejectionConfig, open_set_thr: float | None,
