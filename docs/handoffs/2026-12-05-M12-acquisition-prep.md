@@ -148,7 +148,7 @@ Plan: `research/m12/e1_statistical_plan.json`. Evaluator: `gates_v2` rev ≥ 4, 
   - `test_m12_gates_procurement.py` (8)
   - `test_m12_stats_r4.py` (14, incl. revision-3 reports unchanged)
   - `test_m12_release_gate.py` (5, incl. freshness of the stored-evaluation output)
-- **CI:** see the PR.
+- **CI** (GitHub Actions `CI`) for 2afbc3f: push run **success**, pull_request run **success** (PR sieniewa/gesture-os#17).
 
 ### 9. Budget and alternatives
 
