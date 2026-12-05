@@ -75,7 +75,7 @@ enabled on the basis of offline GRABMyo results. Index: `docs/m11b/README.md`.
   - `test_m11b_procurement.py` (3)
 - Studies re-runnable from the GRABMyo files (scratch, never committed). Stored reports are reproduced byte-for-byte from
   the stored JSON by tests. The re-donning analysis reproduces all 28 M11 pooled counts.
-- CI on the pushed branch: CI_RESULT
+- CI (GitHub Actions `CI`) for 57bf579: push run **success**, pull_request run **success** (PR sieniewa/gesture-os#16)
 
 **Demonstration:**
 
