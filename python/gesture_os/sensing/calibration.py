@@ -151,3 +151,23 @@ def interaction_mode_after_calibration(recognition: dict | None, calibration_s: 
         reasons.append("calibration-quality warning")
     return {"mode": "shadow" if reasons else "eligible_for_e1b_gate", "calibration_class": cls, "reasons": reasons,
             "note": "never enables external actions; the dispatcher additionally needs a reviewed E1b gate record"}
+
+
+def p2_planning_row(trials: int, true_accuracy: float, target: float = RECOGNITION_TARGET, conf: float = 0.95) -> dict:
+    """M12 §4 planning: for `trials` trials, the maximum number of failures that still demonstrates `target` through the
+    two-sided Clopper-Pearson lower bound, and the probability of demonstrating it at a true accuracy (independent trials
+    ASSUMED). trials = 36 is the zero-failure minimum at 90 %, not a practical default."""
+    from scipy.stats import beta, binom
+    a = 1 - conf
+    lo_k, hi_k = 0, trials + 1                                     # smallest k with lower bound >= target (binary search)
+    while lo_k < hi_k:
+        mid = (lo_k + hi_k) // 2
+        lb = 0.0 if mid == 0 else float(beta.ppf(a / 2, mid, trials - mid + 1))
+        if lb >= target:
+            hi_k = mid
+        else:
+            lo_k = mid + 1
+    if lo_k > trials:
+        return {"trials": trials, "max_failures": None, "p_demonstrate": 0.0, "true_accuracy": true_accuracy}
+    return {"trials": trials, "max_failures": trials - lo_k, "p_demonstrate": float(binom.sf(lo_k - 1, trials, true_accuracy)),
+            "true_accuracy": true_accuracy, "assumes": "independent trials"}

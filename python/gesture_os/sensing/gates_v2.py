@@ -46,16 +46,35 @@ M11 behaviour.
   P2  per participant DEMONSTRATED / POINT_ESTIMATE_ONLY / BELOW_TARGET (lower-bound rule); a participant below the
       registered minimum trial count cannot demonstrate by design; every non-demonstrated participant stays in shadow mode.
   P3  durations are classed QUICK (<= 60 s) / EXTENDED_CALIBRATION (<= 65 s, E1a and diagnostic E1b only) / NOT_APPROVED.
+
+Plan revision 4 (M12, research/m12/e1_statistical_plan.json; architect directive M12 §3-§6). Revision-3 plans keep the M11b
+behaviour.
+  A1  PRIMARY claim = POOLED E1 feasibility of the acceptance strategy under pre-registered posture-balanced sampling
+      (observation plan `a1_primary`: claim "pooled", acceptance_strategy, postures, posture_weights, gestures, inclusion,
+      success_definition). The planned posture mix must equal the registered weights. A pooled result supports only the
+      tested mixture. Registered secondary strata (frozen in the plan) are flagged REVIEW (< 0.99), SEVERE (< 0.95) or
+      SYSTEMATIC (excess misses in a level, or a run of consecutive misses); flags never change 'demonstrated'. An optional
+      per-posture claim needs each posture's own lower bound.
+  P2  registered claim type (`p2_primary`): participant_specific (per-participant lower bound) or population_pooled
+      (Clopper-Pearson on the design-effect-adjusted effective sample over participant or participant x session clusters).
+      A diagnostic budget is DIAGNOSTIC_ONLY. Calibration trials must be documented as disjoint from evaluation trials.
+  A6  strict per-event census (detected release -> receiver-confirmed stop <= 100 ms); p95 diagnostic only; the six release
+      events reported separately when recorded.
+  U1  unknown-episode SCREENING: potential commands per armed unknown episode on registered held-out categories, one-sided
+      95 % upper bound <= 1 % (labelled separately); converted to an hourly rate against the 1-per-8-h requirement; never
+      sufficient for external actions; not credited while intended success (A1 point estimate) is below 95 %.
+  PS1 premature stops per engaged minute: PROVISIONAL levels 3 / 1 / 0.1, met through the upper bound, never credited while
+      A6 has a deadline exceedance or a missing confirmation; reported with intended-action completion.
 """
 from __future__ import annotations
 import hashlib
 import math
 
 import numpy as np
-from scipy.stats import chi2, chi2_contingency
+from scipy.stats import beta as _beta, binom as _binom, chi2, chi2_contingency
 
 from .gates import clopper_pearson, poisson_rate_ci, exposure_needed, quantile_ci
-from .calibration import calibration_class, recognition_status
+from .calibration import calibration_class, recognition_status, p2_planning_row
 
 PLAN_SCHEMA = "gesture-os/e1-statistical-plan@1"
 OBS_SCHEMA = "gesture-os/e1-observation-plan@1"
@@ -63,6 +82,7 @@ RESULTS_SCHEMA = "gesture-os/e1-results@2"
 REPORT_SCHEMA = "gesture-os/e1-gate-report@2"
 REPORT_SCHEMA_R2 = "gesture-os/e1-gate-report@3"
 REPORT_SCHEMA_R3 = "gesture-os/e1-gate-report@4"
+REPORT_SCHEMA_R4 = "gesture-os/e1-gate-report@5"
 
 
 def distribution(v, target: float | None = None, bin_s: float = 0.025) -> dict:
@@ -280,6 +300,297 @@ def _a2_rev3(plan_gate: dict, conf: float, t2: float, observation: dict, mp_plan
     return fields, reasons, bool(flags)
 
 
+
+# ============================================================================ revision 4 (M12)
+A1_SECONDARY_R4 = ("posture", "gesture", "participant", "session", "background", "movement")
+
+
+def _max_run(outcomes) -> int:
+    run = best = 0
+    for o in outcomes or []:
+        run = run + 1 if not o else 0
+        best = max(best, run)
+    return best
+
+
+def _a1_rev4(G: dict, conf: float, P: dict, observation: dict, ab_plan: dict, reg_at: str, obs_sha: str) -> tuple[dict, list, dict]:
+    """Revision-4 A1: pooled claim under registered posture-balanced sampling + frozen secondary flags."""
+    g = G["A1-activation"]
+    t1, sec_cfg = g["target"], g.get("secondary", {})
+    prim = observation.get("a1_primary") or {}
+    acc_s, postures = prim.get("acceptance_strategy"), list(prim.get("postures") or [])
+    weights, gestures = prim.get("posture_weights") or {}, list(prim.get("gestures") or [])
+    reasons, excluded, incomplete, seen = [], [], [], set()
+    need = ("claim", "acceptance_strategy", "postures", "posture_weights", "gestures", "inclusion", "success_definition")
+    miss_keys = [k for k in need if not prim.get(k)]
+    if miss_keys or prim.get("claim") != "pooled":
+        reasons.append(f"A1 pooled claim not fully pre-registered (a1_primary missing/invalid: {miss_keys or ['claim != pooled']})")
+    if weights and (set(weights) != set(postures) or abs(sum(weights.values()) - 1.0) > 1e-6):
+        reasons.append("registered posture_weights do not match the registered postures or do not sum to 1")
+    reg2 = observation.get("a1_secondary") or {}
+    strata = list(reg2.get("strata") or [])
+    bad_strata = [x for x in strata if x not in A1_SECONDARY_R4]
+    if not strata or bad_strata:
+        reasons.append(f"A1 secondary strata not pre-registered or not allowed: {bad_strata or 'none registered'}")
+    planned_by_posture, cells, comp, runs = {}, {}, {}, []
+    sec = {k: {} for k in strata if k in A1_SECONDARY_R4}
+    K = N = 0
+    for (pid, bid), pb in ab_plan.items():
+        if pb.get("strategy") == acc_s:
+            planned_by_posture[pb.get("posture")] = planned_by_posture.get(pb.get("posture"), 0) + int(pb["planned_attempts"])
+    for pid, d in P.items():
+        for b in d.get("activation_blocks", []):
+            key = (pid, b.get("block_id"))
+            why = _registered(key, b.get("started_utc"), ab_plan, reg_at)
+            if why:
+                excluded.append({"participant": pid, "block_id": b.get("block_id"), "reason": why, "attempts": b.get("attempts"), "detected": b.get("detected")})
+                continue
+            pb = ab_plan[key]
+            if any(b.get(f) != pb.get(f) for f in ("gesture", "posture", "strategy")):
+                excluded.append({"participant": pid, "block_id": b["block_id"], "reason": "gesture/posture/strategy differ from the plan"})
+                continue
+            seen.add(key)
+            if not b.get("completed") or int(b.get("attempts", 0)) != int(pb["planned_attempts"]):
+                incomplete.append({"participant": pid, "block_id": b["block_id"], "planned": pb["planned_attempts"],
+                                   "attempts": b.get("attempts"), "stop_reason": b.get("stop_reason")})
+            k, n = int(b.get("detected", 0)), int(b.get("attempts", 0))
+            if pb.get("strategy") != acc_s:
+                c = comp.setdefault(str(pb.get("strategy")), [0, 0]); c[0] += k; c[1] += n
+                continue
+            if pb.get("posture") not in postures or (gestures and pb.get("gesture") not in gestures):
+                excluded.append({"participant": pid, "block_id": b["block_id"], "reason": "posture or gesture outside the registered claim"})
+                continue
+            K += k; N += n
+            c = cells.setdefault(str(pb.get("posture")), [0, 0]); c[0] += k; c[1] += n
+            for sname in sec:
+                lvl = pid if sname == "participant" else pb.get(sname)
+                s2 = sec[sname].setdefault("unspecified" if lvl is None else str(lvl), [0, 0]); s2[0] += k; s2[1] += n
+            r = _max_run(b.get("outcomes"))
+            if r:
+                runs.append({"participant": pid, "block_id": b["block_id"], "max_consecutive_misses": r})
+    missing = [{"participant": p_, "block_id": b_} for (p_, b_) in ab_plan if (p_, b_) not in seen]
+    tot_planned = sum(planned_by_posture.values())
+    mix = {po: (planned_by_posture.get(po, 0) / tot_planned if tot_planned else 0.0) for po in postures}
+    balanced = bool(tot_planned) and all(abs(mix[po] - float(weights.get(po, -1))) <= 0.005 for po in postures)
+    if not balanced:
+        reasons.append("planned posture sampling does not equal the registered posture_weights")
+    if missing or incomplete:
+        reasons.append("observation plan not completed (missing or incomplete activation blocks)")
+    pooled = _prop(K, N, t1, conf)
+    if not pooled["demonstrated"]:
+        reasons.append("pooled lower bound below target")
+    per_posture = {po: _prop(*cells.get(po, [0, 0]), t1, conf) for po in postures}
+    ppc = None
+    if prim.get("per_posture_claim"):
+        fail = [po for po, v in per_posture.items() if not v["demonstrated"]]
+        ppc = {"registered": True, "demonstrated": not fail and not missing and not incomplete, "failing_postures": fail,
+               "zero_miss_attempts_per_posture": trials_needed_given_failures(t1, 0, conf)}
+    secp = {k: {lvl: _prop(a, n, t1, conf) for lvl, (a, n) in d.items()} for k, d in sec.items()}
+    rv, sv, mm = float(sec_cfg.get("review_below", t1)), float(sec_cfg.get("severe_below", 0.95)), int(sec_cfg.get("systematic_min_misses", 3))
+    miss_rate = (N - K) / N if N else 0.0
+    flags = {"REVIEW": {}, "SEVERE": {}, "SYSTEMATIC": {}}
+    for sname, d in secp.items():
+        for lvl, v in d.items():
+            if not v["n"]:
+                continue
+            if v["value"] < rv:
+                flags["REVIEW"].setdefault(sname, []).append(lvl)
+            if v["value"] < sv:
+                flags["SEVERE"].setdefault(sname, []).append(lvl)
+            m = v["n"] - v["k"]
+            if m >= mm and miss_rate > 0 and float(_binom.sf(m - 1, v["n"], miss_rate)) < 0.05:
+                flags["SYSTEMATIC"].setdefault(sname, []).append(lvl)
+    run_flags = [r for r in runs if r["max_consecutive_misses"] >= mm]
+    if run_flags:
+        flags["SYSTEMATIC"]["consecutive_misses_in_block"] = [f"{r['participant']}/{r['block_id']}" for r in run_flags]
+    het = {k: _homogeneity([tuple(v) for v in d.values()]) for k, d in sec.items()}
+    review = bool(flags["REVIEW"] or flags["SEVERE"] or flags["SYSTEMATIC"] or any(h is not None and h["flag"] for h in het.values()))
+    fields = {"primary": {"claim": "POOLED E1 feasibility under pre-registered posture-balanced sampling (APPROVED, M12 §3)",
+                          "registered": prim or None, "acceptance_strategy": acc_s, "pooled": pooled,
+                          "posture_mix": {"registered_weights": weights, "planned": mix, "balanced": balanced},
+                          "per_posture_point_estimates": per_posture,
+                          "supports": f"only the tested mixture: postures {weights}, gestures {gestures}, participants {sorted(P)}",
+                          "zero_miss_attempts": trials_needed_given_failures(t1, 0, conf)},
+              "per_posture_claim": ppc,
+              "comparison_strategies": {k: _prop(a, n, t1, conf) for k, (a, n) in comp.items()},
+              "secondary": {"label": "subgroup consistency: REVIEW < {:.2f} (not an automatic failure), SEVERE engineering concern < {:.2f}, "
+                                     "SYSTEMATIC = excess misses or consecutive misses; flags require review and never change "
+                                     "'demonstrated'".format(rv, sv),
+                            "strata": secp, "heterogeneity": het, "flags": flags,
+                            "subgroup_definitions_frozen_by": {"observation_plan_sha256": obs_sha, "registered_at_utc": reg_at}},
+              "review_required": review, "severe_engineering_concern": bool(flags["SEVERE"]),
+              "excluded_blocks": excluded, "incomplete_blocks": incomplete, "missing_blocks": missing}
+    return fields, reasons, {"pooled": pooled}
+
+
+RELEASE_EVENTS = ("t1_physical_release", "t2_signal_change", "t3_detected_release", "t4_stop_issued", "t5_stop_transmitted", "t6_stop_confirmed_receiver")
+
+
+def _release_events(P: dict, deadline_s: float) -> dict:
+    """Six-event release decomposition from optional per-participant `release_events` [{t1..t6 in s, None if not recorded}].
+    A6 = t6 - t3 (detected release -> receiver-confirmed stop); the other intervals are diagnostic."""
+    rows = [(pid, e) for pid, d in P.items() for e in (d.get("release_events") or [])]
+    if not rows:
+        return {"recorded": 0, "note": "six-event timestamps not recorded; A6 uses the end-to-end receiver census only"}
+    pairs = list(zip(RELEASE_EVENTS[:-1], RELEASE_EVENTS[1:])) + [("t3_detected_release", "t6_stop_confirmed_receiver"),
+                                                                   ("t1_physical_release", "t3_detected_release")]
+    iv, missing = {}, {k: 0 for k in RELEASE_EVENTS}
+    for _, e in rows:
+        for k in RELEASE_EVENTS:
+            if e.get(k) is None:
+                missing[k] += 1
+        for a, b in pairs:
+            if e.get(a) is not None and e.get(b) is not None:
+                iv.setdefault(f"{a}->{b}", []).append(float(e[b]) - float(e[a]))
+    a6 = iv.get("t3_detected_release->t6_stop_confirmed_receiver", [])
+    return {"recorded": len(rows), "missing_per_event": missing,
+            "intervals_s": {k: distribution(v) for k, v in iv.items()},
+            "a6_interval_exceedances": sum(v > deadline_s for v in a6),
+            "note": "A6 = t3 -> t6 (strict census); physical release -> detection (t1 -> t3) is the detector latency, diagnostic"}
+
+
+def _design_effect(groups: list[tuple[int, int]]) -> dict:
+    """Kish design effect with the one-way ANOVA intraclass correlation for binary outcomes over clusters [(k, n)]."""
+    g = [(k, n) for k, n in groups if n > 0]
+    G_, N = len(g), sum(n for _, n in g)
+    if G_ < 2 or N <= G_:
+        return {"clusters": G_, "icc": None, "deff": None, "n_eff": None}
+    p = sum(k for k, _ in g) / N
+    msb = sum(n * (k / n - p) ** 2 for k, n in g) / (G_ - 1)
+    msw = sum(n * (k / n) * (1 - k / n) for k, n in g) / (N - G_)
+    n0 = (N - sum(n * n for _, n in g) / N) / (G_ - 1)
+    icc = 0.0 if (msb + (n0 - 1) * msw) <= 0 else max(0.0, min(1.0, (msb - msw) / (msb + (n0 - 1) * msw)))
+    m = sum(n * n for _, n in g) / N                                    # size-weighted mean cluster size
+    deff = 1.0 + (m - 1.0) * icc
+    return {"clusters": G_, "icc": icc, "deff": deff, "n_eff": N / deff, "mean_cluster_size_weighted": m}
+
+
+def _p2_rev4(G: dict, conf: float, P: dict, observation: dict) -> tuple[dict, list]:
+    g = G["P2-after-redonning"]
+    t = g["target"]
+    reg = observation.get("p2_primary") or {}
+    claim, diag, cluster = reg.get("claim"), bool(reg.get("diagnostic_budget")), reg.get("cluster", "participant")
+    mn = int(reg.get("trials_per_participant") or g.get("min_trials_per_participant", 0))
+    mn = max(mn, int(g.get("min_trials_per_participant", 0)))
+    reasons = []
+    if claim not in ("participant_specific", "population_pooled"):
+        reasons.append("P2 claim type not pre-registered (p2_primary.claim: participant_specific | population_pooled)")
+    per, stt, clusters, indep_missing = {}, {}, [], []
+    for pid, d in P.items():
+        rr = d.get("recognition", {}).get("after_recalibration", {}) or {}
+        if not rr.get("trials"):
+            continue
+        per[pid] = _prop(int(rr.get("correct", 0)), int(rr["trials"]), t, conf)
+        stt[pid] = recognition_status(per[pid]["k"], per[pid]["n"], t, conf)
+        if rr.get("calibration_trials_disjoint") is not True:
+            indep_missing.append(pid)
+        ss = rr.get("sessions") or []
+        if cluster == "participant_session" and ss:
+            clusters += [(int(x["correct"]), int(x["trials"])) for x in ss]
+        else:
+            clusters.append((per[pid]["k"], per[pid]["n"]))
+    if not per:
+        reasons.append("no P2 trials")
+    if indep_missing:
+        reasons.append(f"calibration/evaluation trial independence not documented for {sorted(indep_missing)}")
+    short = [pid for pid, v in per.items() if v["n"] < mn]
+    if short:
+        reasons.append(f"participants below the registered trial count ({mn}): {short}")
+    kk, nn = sum(v["k"] for v in per.values()), sum(v["n"] for v in per.values())
+    de = _design_effect(clusters)
+    pooled_adj = None
+    if claim == "population_pooled":
+        if de["clusters"] < int(g.get("min_clusters_pooled", 5)) or de["deff"] is None:
+            reasons.append(f"population-pooled claim needs >= {g.get('min_clusters_pooled', 5)} clusters (has {de['clusters']}); use participant_specific")
+        else:
+            ne = de["n_eff"]
+            lo = float(_beta.ppf((1 - conf) / 2, kk / nn * ne, ne - kk / nn * ne + 1)) if kk else 0.0
+            hi = float(_beta.ppf(1 - (1 - conf) / 2, kk / nn * ne + 1, ne - kk / nn * ne)) if kk < nn else 1.0
+            pooled_adj = {"value": kk / nn, "n": nn, "n_eff": ne, "ci": [lo, hi], "demonstrated": lo >= t}
+            if not pooled_adj["demonstrated"]:
+                reasons.append("design-effect-adjusted pooled lower bound below target")
+    elif claim == "participant_specific":
+        nd = [pid for pid, v in stt.items() if v["status"] != "DEMONSTRATED"]
+        if nd:
+            reasons.append(f"participants not demonstrated: {sorted(nd)}")
+    status = "DIAGNOSTIC_ONLY" if diag else ("DEMONSTRATED" if not reasons else "NOT_DEMONSTRATED")
+    if diag:
+        reasons.append("diagnostic budget: labelled, never a demonstration")
+    fields = {"claim": claim, "registered": reg or None, "status": status, "per_participant": per,
+              "participant_status": {pid: v["status"] for pid, v in stt.items()},
+              "trials_needed_given_failures": {pid: v["trials_needed_given_failures"] for pid, v in stt.items()},
+              "pooled_unadjusted": _prop(kk, nn, t, conf), "design_effect": de, "pooled_design_adjusted": pooled_adj,
+              "min_trials_per_participant": mn, "min_trials_note": g.get("min_trials_note"),
+              "planning": [p2_planning_row(n, g.get("planning", {}).get("true_accuracy", 0.95), t, conf) for n in (36, 231, 434)],
+              "mode_after_calibration": {pid: ("eligible_for_e1b_gate" if v["status"] == "DEMONSTRATED" and status == "DEMONSTRATED" else "shadow")
+                                         for pid, v in stt.items()}}
+    return fields, reasons
+
+
+def _u1_screening(G: dict, observation: dict, P: dict, a1_point: float | None) -> tuple[dict, list]:
+    g = G["U1-unknown-screening"]
+    reg = observation.get("unknown_screening") or {}
+    cats = set(reg.get("heldout_categories") or [])
+    reasons, k, n, outside, per = [], 0, 0, [], {}
+    if not cats or not reg.get("planned_episodes"):
+        reasons.append("held-out unknown categories and episode count not pre-registered (unknown_screening)")
+    for pid, d in P.items():
+        for e in d.get("unknown_episodes", []) or []:
+            row = {"participant": pid, "category": e.get("category"), "episodes": int(e.get("episodes", 0)),
+                   "potential_commands": int(e.get("potential_commands", 0))}
+            if e.get("category") not in cats or e.get("armed") is False:
+                outside.append(row)
+                continue
+            k += row["potential_commands"]; n += row["episodes"]
+            c = per.setdefault(str(e.get("category")), [0, 0]); c[0] += row["potential_commands"]; c[1] += row["episodes"]
+    ub = (1.0 if k >= n else float(_beta.ppf(0.95, k + 1, n - k))) if n else math.nan
+    zero_n = math.ceil(math.log(0.05) / math.log(1 - g["target"]))
+    if n < int(reg.get("planned_episodes", 0) or 0):
+        reasons.append(f"registered episode count not reached ({n} < {reg.get('planned_episodes')})")
+    if not n or ub > g["target"]:
+        reasons.append("one-sided 95 % upper bound above 1 % (or no episodes)")
+    if a1_point is None or a1_point < 0.95:
+        reasons.append("intended activation success (A1 pooled point estimate) below 95 % or not measured: screening not credited")
+    eph = reg.get("episodes_per_hour_assumed")
+    hourly = None if not eph or not n else {"episodes_per_hour_assumed": eph, "potential_commands_per_hour_point": eph * k / n,
+                                             "potential_commands_per_hour_upper": eph * ub,
+                                             "governing_limit_per_hour": g["governing_requirement_per_hour"],
+                                             "times_over_limit_at_upper": eph * ub / g["governing_requirement_per_hour"]}
+    return {"label": "SCREENING ONLY: one-sided 95 % upper bound, separate from the two-sided E1 framework; never sufficient for external actions",
+            "potential_commands": k, "episodes": n, "value": k / n if n else None, "upper_one_sided_95": ub,
+            "zero_event_episodes_needed": zero_n, "per_category": {c: {"k": a, "n": b} for c, (a, b) in per.items()},
+            "outside_registered_categories": outside, "hourly_conversion": hourly, "intended_success_point": a1_point,
+            "sufficient_for_external_actions": False}, reasons
+
+
+def _ps1(G: dict, conf: float, P: dict, a6_clean: bool) -> tuple[dict, list]:
+    g = G["PS1-premature-stops"]
+    rows, ev, mins, ia, ca = [], 0, 0.0, 0, 0
+    for pid, d in P.items():
+        for h in d.get("hold_control", []) or []:
+            e, m = int(h.get("premature_stops", 0)), float(h.get("engaged_minutes", 0.0))
+            lo, hi = poisson_rate_ci(e, m, conf) if m > 0 else (math.nan, math.nan)
+            rows.append({"participant": pid, "session": h.get("session"), "events": e, "engaged_minutes": m,
+                         "rate": e / m if m > 0 else None, "ci": [lo, hi],
+                         "intended_actions": int(h.get("intended_actions", 0)), "completed_actions": int(h.get("completed_actions", 0))})
+            ev += e; mins += m; ia += int(h.get("intended_actions", 0)); ca += int(h.get("completed_actions", 0))
+    lo, hi = poisson_rate_ci(ev, mins, conf) if mins > 0 else (math.nan, math.nan)
+    levels = {k: {"limit": v, "met_by_upper_bound": bool(mins > 0 and hi <= v and a6_clean)} for k, v in g["levels"].items()}
+    reasons = []
+    if not mins:
+        reasons.append("no engaged minutes recorded")
+    if not a6_clean:
+        reasons.append("A6 has deadline exceedances or missing confirmations: no premature-stop level is credited")
+    if not (mins > 0 and hi <= g["target"]):
+        reasons.append("upper bound above the E1b shadow-readiness level (1 per engaged minute)")
+    reached = [k for k, v in sorted(levels.items(), key=lambda kv: -kv[1]["limit"]) if v["met_by_upper_bound"]]
+    return {"status": g.get("status"), "pooled": {"events": ev, "engaged_minutes": mins, "rate": ev / mins if mins else None, "ci": [lo, hi]},
+            "levels": levels, "strictest_level_met": reached[-1] if reached else None,
+            "per_participant_session": rows, "distribution_across_sessions": distribution([r["rate"] for r in rows if r["rate"] is not None]),
+            "dispersion": _dispersion([r["events"] for r in rows], [r["engaged_minutes"] for r in rows]),
+            "intended_action_completion": _prop(ca, ia, 0.0, conf) if ia else None}, reasons
+
+
 def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results: dict) -> dict:
     if plan.get("schema") != PLAN_SCHEMA or observation.get("schema") != OBS_SCHEMA or results.get("schema") != RESULTS_SCHEMA:
         raise ValueError("unexpected plan, observation-plan or results schema")
@@ -310,7 +621,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     ab_plan = {(b["participant"], b["block_id"]): b for b in observation.get("activation_blocks", [])}
     mp_plan = {(m["participant"], m["period_id"]): m for m in observation.get("monitoring_periods", [])}
 
-    out = {"schema": REPORT_SCHEMA_R3 if rev >= 3 else REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
+    out = {"schema": REPORT_SCHEMA_R4 if rev >= 4 else REPORT_SCHEMA_R3 if rev >= 3 else REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
            "integrity_errors": integrity, "general_assumptions": plan.get("general_assumptions", []),
            "interpretation": plan.get("interpretation"), "gates": []}
 
@@ -325,7 +636,12 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         return r
 
     # ---- A1: activation
-    if rev >= 3:
+    a1_point = None
+    if rev >= 4:
+        fields, reasons, a1x = _a1_rev4(G, conf, P, observation, ab_plan, reg_at, sha256_bytes(observation_bytes))
+        a1_point = a1x["pooled"]["value"]
+        gate("A1-activation", **fields, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+    elif rev >= 3:
         fields, reasons, review = _a1_rev3(G, conf, P, observation, ab_plan, reg_at)
         gate("A1-activation", **fields, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
     else:
@@ -526,11 +842,24 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         a6x = {"missing_confirmations": sum(f["failure"] == "missing confirmation" for f in fails),
                "deadline_exceedances": sum(f["failure"] == "deadline exceedance" for f in fails),
                "distribution": distribution(allv6, t6), "measured": "end-to-end, receiver side (release decision -> stop confirmed on the receiver)"}
+    if rev >= 4:
+        a6x["distribution_label"] = "p95 and the distribution are DIAGNOSTIC; the gate is the strict per-event census (every release <= 100 ms)"
+        a6x["release_events"] = _release_events(P, t6)
+        a6x["separability"] = {pid: (d.get("safe_stop") or {}).get("detector_separable") for pid, d in P.items()}
+        nonsep = [pid for pid, v in a6x["separability"].items() if v is not True and (P[pid].get("safe_stop") or {}).get("events_s")]
+        if nonsep:
+            reasons.append("releases recorded without a documented separable stop-only release detector (session-separability "
+                           f"gate; the classifier path is never a substitute): {nonsep}")
     gate("A6-safe-stop", n=n6, max_s=worst, failures=fails, **a6x, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+    a6_clean = bool(n6) and not fails and not wrong_site
 
     # ---- P1 / P2 per participant; P3 maxima
     for gid, key in (("P1-within-session", "within_session"), ("P2-after-redonning", "after_recalibration")):
         t = G[gid]["target"]
+        if rev >= 4 and gid.startswith("P2"):
+            fields, reasons = _p2_rev4(G, conf, P, observation)
+            gate(gid, **fields, demonstrated=fields["status"] == "DEMONSTRATED" and not integrity, not_demonstrated_reasons=reasons)
+            continue
         per = {pid: _prop(int(d.get("recognition", {}).get(key, {}).get("correct", 0)), int(d.get("recognition", {}).get(key, {}).get("trials", 0)), t, conf)
                for pid, d in P.items() if d.get("recognition", {}).get(key, {}).get("trials")}
         kk, nn = sum(v["k"] for v in per.values()), sum(v["n"] for v in per.values())
@@ -569,5 +898,12 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     gate("P3-recalibration-time", n=len(allr), max_s=max((v for _, v in allr), default=None),
          exceedances=[{"participant": p, "value_s": v} for p, v in allr if v > t3], **p3x,
          demonstrated=bool(allr) and all(v <= t3 for _, v in allr) and not integrity)
+    if rev >= 4:
+        fields, reasons = _u1_screening(G, observation, P, a1_point)
+        gate("U1-unknown-screening", **fields, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+        fields, reasons = _ps1(G, conf, P, a6_clean)
+        gate("PS1-premature-stops", **fields, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+        out["screening_and_provisional"] = {g["id"]: g["demonstrated"] for g in out["gates"] if g["id"] in ("U1-unknown-screening", "PS1-premature-stops")}
+        out["external_actions_permitted"] = False
     out["approved_gates_demonstrated"] = {g["id"]: g["demonstrated"] for g in out["gates"] if g["id"].startswith("A")}
     return out
