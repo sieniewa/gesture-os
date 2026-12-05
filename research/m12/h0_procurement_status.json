@@ -2,6 +2,7 @@
  "schema": "gesture-os/h0-procurement-status@1",
  "status": "H0 procurement readiness (architect directive M12 §1, §8). PREPARATION ONLY: nothing purchased, borrowed or quoted; no supplier, laboratory or reviewer contacted by the engineering side. Purchases are NOT authorized. Only the owner sends requests and records them here (sent_on, channel); the engineering side never marks a request as sent.",
  "as_of": "2026-12-05",
+ "superseded_by": "research/m13/outreach_status.json (M13; DRAFT/SENT/REPLIED/VERIFIED states)",
  "candidate": {"id": "B1-min", "status": "PREFERRED CANDIDATE, subject to owner approval", "not_to_exceed_usd": 1600,
                "nte_includes": "shipping and taxes", "source": "research/m11b/b1min_purchase_request_final.json"},
  "requests": [

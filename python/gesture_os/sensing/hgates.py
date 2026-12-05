@@ -14,6 +14,11 @@ The gates are ordered; each needs every earlier gate. Nothing here authorizes an
                              (`safeguards.e1b_permitted`), which is not part of H4
 
 A bench pass (H1) never opens H2: the wear gate does not read bench results at all.
+
+M13 outreach record (`research/m13/outreach_status.json`, schema h0-procurement-status@2): every request moves
+DRAFT -> SENT -> REPLIED -> VERIFIED, and each state needs its own evidence (`validate_outreach`). An entry whose evidence
+is incomplete is reported as an error and counted at the last state its evidence supports, so a request is never counted
+as sent without a recorded sending. Final cost exists only from VERIFIED written quotes (`confirmed_cost`).
 """
 from __future__ import annotations
 
@@ -24,7 +29,10 @@ from pathlib import Path
 from . import safety_gate as SG
 
 ROOT = Path(__file__).resolve().parents[3]
-H0_STATUS = ROOT / "research/m12/h0_procurement_status.json"
+H0_STATUS = ROOT / "research/m12/h0_procurement_status.json"          # M12 record (history; schema @1)
+OUTREACH_STATUS = ROOT / "research/m13/outreach_status.json"          # current record (schema @2)
+OUTREACH_STATES = ("DRAFT", "SENT", "REPLIED", "VERIFIED")
+EVIDENCE_KINDS = ("saved_copy_sha256", "owner_statement")
 GATES = ROOT / "research/m12/hardware_gates.json"
 PURCHASE = ROOT / "research/m11b/b1min_purchase_request_final.json"
 CLOSED_H0 = ("CLOSED", "DOCUMENTED_FROM_SOURCE")
@@ -34,10 +42,85 @@ def load(path: Path) -> dict:
     return json.loads(Path(path).read_text())
 
 
+def _evidence_ok(ev) -> str | None:
+    if not isinstance(ev, dict) or ev.get("kind") not in EVIDENCE_KINDS:
+        return f"evidence kind must be one of {EVIDENCE_KINDS}"
+    if ev["kind"] == "saved_copy_sha256" and not (isinstance(ev.get("sha256"), str) and len(ev["sha256"]) == 64 and ev.get("ref")):
+        return "saved_copy_sha256 evidence needs a private ref and a 64-hex sha256"
+    if ev["kind"] == "owner_statement" and not (ev.get("statement_on") and ev.get("ref")):
+        return "owner_statement evidence needs statement_on and ref (where the statement was made)"
+    return None
+
+
+def validate_outreach(r: dict) -> tuple[str, list[str]]:
+    """-> (supported_state, errors). The supported state is the furthest state whose evidence is complete; a claimed state
+    beyond it is an error and is NOT counted."""
+    errs, claimed = [], r.get("state")
+    if claimed not in OUTREACH_STATES:
+        return "DRAFT", [f"{r.get('id')}: unknown state {claimed!r}"]
+    supported = "DRAFT"
+    sent, reply, ver = r.get("sent"), r.get("reply"), r.get("verified")
+    if claimed == "DRAFT":
+        if sent or reply or ver:
+            errs.append(f"{r['id']}: DRAFT must not carry sent/reply/verified records")
+        return "DRAFT", errs
+    ok = isinstance(sent, dict) and sent.get("on") and sent.get("channel") and sent.get("by")
+    why = None if ok else "sent.on, sent.channel and sent.by required"
+    why = why or _evidence_ok(sent.get("evidence"))
+    if sent and sent.get("by") not in ("owner", "authorized_by_owner"):
+        why = why or "sent.by must be 'owner' or 'authorized_by_owner'"
+    if sent and sent.get("by") == "authorized_by_owner" and not sent.get("authorization_ref"):
+        why = why or "sending on the owner's behalf needs authorization_ref"
+    if why:
+        return supported, errs + [f"{r['id']}: claimed {claimed} but SENT evidence incomplete ({why})"]
+    supported = "SENT"
+    if claimed in ("REPLIED", "VERIFIED"):
+        ok = isinstance(reply, dict) and reply.get("on") and reply.get("summary")
+        why = None if ok else "reply.on and reply.summary required"
+        why = why or _evidence_ok(reply.get("evidence"))
+        if not why and str(reply["on"]) < str(sent["on"]):
+            why = "reply.on is before sent.on"
+        if why:
+            return supported, errs + [f"{r['id']}: claimed {claimed} but REPLIED evidence incomplete ({why})"]
+        supported = "REPLIED"
+    if claimed == "VERIFIED":
+        ok = isinstance(ver, dict) and ver.get("on") and ver.get("by") and ver.get("items")
+        if not ok:
+            return supported, errs + [f"{r['id']}: claimed VERIFIED but verified.on/by/items missing"]
+        supported = "VERIFIED"
+    return supported, errs
+
+
+def confirmed_cost(status: dict) -> dict:
+    """Itemized total from VERIFIED written quotes only; listings and estimates never count."""
+    q = [x for x in status.get("quotes", []) if x.get("state") == "VERIFIED" and x.get("written") is True]
+    if not q:
+        return {"confirmed": False, "total_usd": None, "why": "no verified written quote"}
+    tot = sum(float(x["total_usd_incl_shipping_taxes"]) for x in q)
+    cap = status.get("candidate", {}).get("proposed_ceiling_usd")
+    return {"confirmed": True, "total_usd": tot, "quotes": [x.get("id") for x in q], "within_proposed_ceiling": cap is None or tot <= cap,
+            "note": "a confirmed total is not an authorization to pay"}
+
+
 def h0_status(status: dict | None = None) -> dict:
     """H0 passes only when every checklist item is CLOSED (or documented from source where the bench is the verifier) AND
     the owner has approved the cost; requests still in DRAFT keep their items open."""
-    s = status or load(H0_STATUS)
+    s = status or load(OUTREACH_STATUS)
+    if s.get("schema", "").endswith("@2"):
+        per, errors = {}, []
+        for r in s["requests"]:
+            st, e = validate_outreach(r)
+            per[r["id"]] = st; errors += e
+        open_items = [c["id"] for c in s["checklist"] if c["state"] not in CLOSED_H0]
+        for c in s["checklist"]:
+            if c["state"] in CLOSED_H0 and any(dep in open_items for dep in c.get("depends_on", [])):
+                errors.append(f"{c['id']} closed while its prerequisite {c['depends_on']} is open")
+        return {"pass": not open_items and not errors, "open": open_items, "record_errors": errors, "states": per,
+                "requests_draft": [k for k, v in per.items() if v == "DRAFT"],
+                "requests_sent": [k for k, v in per.items() if v in ("SENT", "REPLIED", "VERIFIED")],
+                "requests_answered": [k for k, v in per.items() if v in ("REPLIED", "VERIFIED")],
+                "requests_verified": [k for k, v in per.items() if v == "VERIFIED"],
+                "confirmed_cost": confirmed_cost(s)}
     open_items = [c["id"] for c in s["checklist"] if c["state"] not in CLOSED_H0]
     drafts = [r["id"] for r in s["requests"] if r["state"] == "DRAFT"]
     sent = [r["id"] for r in s["requests"] if r["state"] == "SENT"]
