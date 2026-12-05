@@ -2,6 +2,25 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M11b] — 2026-12-05 — unknown-gesture rejection, safe release, timing verification, final procurement request (research only; model unchanged; nothing purchased)
+### Added
+- Inter-chip timing two-level protocol: `gesture_os/rt/skew.py` (two-tone phase offsets, per-rate calibration, sequence-aware
+  correction, DRDY/CS logic-analyser analysis, host-receive and timestamp checks, BG7/BG7b/BG14 evaluator),
+  `research/m11b/bench_timing_gates.json`, runner subcommands `timing` / `timing-selftest`, simulated self-test (R0).
+- Unknown-gesture study: background class and open-set scorers (`gesture_os/sensing/rejection.py`), command confirmation modes
+  in `InteractionManager`, `tools/m11b_unknown_study.py` (unseen categories, frozen dev selection, re-donning, episodes).
+- Release latency: `gesture_os/rt/release.py` (causal envelope, stop-only `EnvelopeReleaseDetector`, six release events),
+  `InteractionManager.external_release`, `tools/m11b_release_latency.py`.
+- Calibration: `EXTENDED_CALIBRATION` class, `recognition_status` (lower-bound rule), `interaction_mode_after_calibration`
+  (default-deny); `tools/m11b_redonning_calibration.py`.
+- E1 statistical plan revision 3 (`research/m11b/e1_statistical_plan.json`); `gates_v2` revision-3 procedures (report `@4`).
+- Final B1-bench purchase request with not-to-exceed amount (`research/m11b/b1min_purchase_request_final.json`); `docs/m11b/`.
+### Changed
+- Bench session analysis: BG7 raw offset is report-only; BG7b/BG14 listed as pending the timing protocol (`timing_rules="m11b"`).
+### Unchanged
+- Hand model, fixtures, M8–M11 outputs (the M11 self-test reproduces with `timing_rules="m11"`), statistical plan revisions 1–2,
+  gate targets; dispatcher disabled.
+
 ## [M11] — 2026-12-04 — B1 bench readiness, activation safety, calibrated rejection (research only; model unchanged; nothing purchased)
 ### Added
 - B1-min package with bench-only (B1-bench) vs wear (B1-wear) separation and pre-payment checklist (`research/m11/b1min_package.json`).

@@ -107,8 +107,8 @@ corrected by linear interpolation without failing BG14e. That case needs a decis
   connected only on the bench, with the phantom and no body contact.
 - Export a transitions CSV: first column time in s, one column per signal (Saleae Logic 2 or sigrok style). Name the
   columns in the run manifest (`drdy.<rate>.mapping`).
-- Low-cost 8-channel 24 MS/s USB analysers exist. Whether one is added to the purchase request is an owner decision (see
-  `docs/m11b/b1-min-purchase-request-final.md`). Until it is, BG14f fails as not measured.
+- Low-cost 8-channel 24 MS/s USB analysers exist (listings 10–45 USD). One is a line item in the final purchase request
+  (`docs/m11b/b1-min-purchase-request-final.md`), and the owner may strike it. Without one, BG14f fails as not measured.
 
 Run manifest (`gesture-os/bench-timing-runs@1`):
 

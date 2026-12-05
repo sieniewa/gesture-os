@@ -66,12 +66,21 @@ phantom-bench protocol v2 with capture tool and simulated self-test, activation 
 calibration feasibility, E1 statistics revision 2, go/no-go (`docs/m11/go-no-go.md`). Hardware tests (T1–T14) BLOCKED:
 no purchase or loan authorized. Handoff: `docs/handoffs/2026-12-04-M11-b1-bench-readiness.md`.
 
+## M11b — Unknown-gesture rejection, safe release, timing verification ✅ software part (branch `m11b-unknown-rejection`; nothing purchased)
+Two-level inter-chip timing protocol (BG7/BG7b/BG14) with logic-analyser analysis; unknown-gesture study A–D on unseen
+categories (not solved); release-latency decomposition and stop-only fast release detector (A6 NOT DEMONSTRATED);
+post-re-donning lower-bound analysis (P2 NOT DEMONSTRATED); E1 statistics revision 3; final purchase request (NTE 1,600 USD);
+go/no-go (`docs/m11b/go-no-go.md`). Handoff: `docs/handoffs/2026-12-05-M11b-unknown-rejection-timing.md`.
+
 ## M12 — Proposed (needs owner decisions)
-1. E1a bench of the exact purchased or loaned configuration at 12/16 ch × 1/2 kHz (T1–T14), every gate reported.
-2. Independent pre-wear review of the bench-verified configuration (M10 checklist + S11.1–S11.6; reviewer decides REF/BIAS).
-3. Only after the sign-off and a separate owner authorization: E1b continuous shadow recordings
-   (`docs/m11/e1b-activation-protocol.md`) to set activation, rejection and IMU parameters and to time real k = 1 calibration.
-4. Software meanwhile: unknown-gesture handling beyond thresholds (the M11 replay shows thresholds do not solve it).
+1. Owner: loan request, written quotes, decision on the 1,600 USD not-to-exceed; candidate reviewers.
+2. E1a bench of the exact purchased or loaned configuration: T1–T14 at 12/16 ch × 1/2 kHz plus the timing protocol
+   (calibration restarts, logic-analyser capture, independent evaluation, ≥ 1,800 s sustained, loopback); every gate reported.
+3. Independent pre-wear review of the bench-verified configuration (M10 checklist + S11.1–S11.6; reviewer decides REF/BIAS).
+4. Only after the sign-off and a separate owner authorization: E1b shadow recordings with an observation plan registered under
+   statistics revision 3 (real background categories, physical release reference).
+5. Software meanwhile: premature-stop reduction for the hold clutch; unknown-movement handling with real background data once
+   it exists.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
