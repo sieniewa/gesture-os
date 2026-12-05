@@ -93,12 +93,14 @@ every report):
 
 ## 3. A6 safe stop (§6)
 
-- **Strict census.** Every detected release (event 3) must be followed by a receiver-confirmed stop (event 6) within
+- **Strict census.** Every detected release (event 3, software_detection) must be followed by a receiver-confirmed stop (event 6) within
   100 ms. A missing confirmation is a failure.
 - **p95 and the distribution are diagnostic only.** They are labelled in `distribution_label` and never rescue the census
   (tested).
-- **Six events.** When `release_events` records t1…t6, each interval is reported separately, with missing counts per event.
-  A6 = t3 → t6. Detector latency (t1 → t3) is diagnostic.
+- **Six events.** When `release_events` records the six events of `rt/release.py` (physical_release, first_indication,
+  software_detection, release_decision, receiver_stop_command, receiver_confirmed_stop), each interval is reported
+  separately, with missing counts per event. A6 = software_detection → receiver_confirmed_stop. Detector latency
+  (physical_release → software_detection) is diagnostic.
 - **Session-separability gate (APPROVED).** Releases count only from sessions that record `detector_separable: true` in
   `safe_stop`. A session without a separable stop-only detector runs without continuous control. The slower classifier path
   is never a substitute (runtime side: `InteractionConfig.require_release_detector`).

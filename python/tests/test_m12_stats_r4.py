@@ -239,15 +239,15 @@ def test_a6_strict_census_six_events_and_separability_gate():
     assert not g["A6-safe-stop"]["demonstrated"] and any("separable" in r for r in g["A6-safe-stop"]["not_demonstrated_reasons"])
     res = results4(o)
     res["participants"]["DEV01"]["release_events"] = [
-        {"t1_physical_release": 0.0, "t2_signal_change": 0.02, "t3_detected_release": 0.09, "t4_stop_issued": 0.092,
-         "t5_stop_transmitted": 0.1, "t6_stop_confirmed_receiver": 0.13},
-        {"t1_physical_release": None, "t2_signal_change": None, "t3_detected_release": 0.0, "t4_stop_issued": 0.001,
-         "t5_stop_transmitted": 0.02, "t6_stop_confirmed_receiver": 0.15}]
+        {"physical_release": 0.0, "first_indication": 0.02, "software_detection": 0.09, "release_decision": 0.092,
+         "receiver_stop_command": 0.1, "receiver_confirmed_stop": 0.13},
+        {"physical_release": None, "first_indication": None, "software_detection": 0.0, "release_decision": 0.001,
+         "receiver_stop_command": 0.02, "receiver_confirmed_stop": 0.15}]
     _, g = run(o, res)
     ev = g["A6-safe-stop"]["release_events"]
-    assert ev["recorded"] == 2 and ev["missing_per_event"]["t1_physical_release"] == 1
-    assert ev["intervals_s"]["t3_detected_release->t6_stop_confirmed_receiver"]["n"] == 2 and ev["a6_interval_exceedances"] == 1
-    assert ev["intervals_s"]["t1_physical_release->t3_detected_release"]["n"] == 1
+    assert ev["recorded"] == 2 and ev["missing_per_event"]["physical_release"] == 1
+    assert ev["intervals_s"]["software_detection->receiver_confirmed_stop"]["n"] == 2 and ev["a6_interval_exceedances"] == 1
+    assert ev["intervals_s"]["physical_release->software_detection"]["n"] == 1
 
 
 def test_u1_one_sided_bound_episode_count_categories_and_intended_success():

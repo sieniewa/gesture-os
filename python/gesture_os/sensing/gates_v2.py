@@ -423,17 +423,17 @@ def _a1_rev4(G: dict, conf: float, P: dict, observation: dict, ab_plan: dict, re
     return fields, reasons, {"pooled": pooled}
 
 
-RELEASE_EVENTS = ("t1_physical_release", "t2_signal_change", "t3_detected_release", "t4_stop_issued", "t5_stop_transmitted", "t6_stop_confirmed_receiver")
+RELEASE_EVENTS = ("physical_release", "first_indication", "software_detection", "release_decision", "receiver_stop_command", "receiver_confirmed_stop")
 
 
 def _release_events(P: dict, deadline_s: float) -> dict:
-    """Six-event release decomposition from optional per-participant `release_events` [{t1..t6 in s, None if not recorded}].
-    A6 = t6 - t3 (detected release -> receiver-confirmed stop); the other intervals are diagnostic."""
+    """Six-event release decomposition (event names as in rt/release.py) from optional per-participant `release_events`
+    [{event: time in s, None if not recorded}]. A6 = software_detection -> receiver_confirmed_stop; the rest is diagnostic."""
     rows = [(pid, e) for pid, d in P.items() for e in (d.get("release_events") or [])]
     if not rows:
         return {"recorded": 0, "note": "six-event timestamps not recorded; A6 uses the end-to-end receiver census only"}
-    pairs = list(zip(RELEASE_EVENTS[:-1], RELEASE_EVENTS[1:])) + [("t3_detected_release", "t6_stop_confirmed_receiver"),
-                                                                   ("t1_physical_release", "t3_detected_release")]
+    pairs = list(zip(RELEASE_EVENTS[:-1], RELEASE_EVENTS[1:])) + [("software_detection", "receiver_confirmed_stop"),
+                                                                   ("physical_release", "software_detection")]
     iv, missing = {}, {k: 0 for k in RELEASE_EVENTS}
     for _, e in rows:
         for k in RELEASE_EVENTS:
@@ -442,11 +442,12 @@ def _release_events(P: dict, deadline_s: float) -> dict:
         for a, b in pairs:
             if e.get(a) is not None and e.get(b) is not None:
                 iv.setdefault(f"{a}->{b}", []).append(float(e[b]) - float(e[a]))
-    a6 = iv.get("t3_detected_release->t6_stop_confirmed_receiver", [])
+    a6 = iv.get("software_detection->receiver_confirmed_stop", [])
     return {"recorded": len(rows), "missing_per_event": missing,
             "intervals_s": {k: distribution(v) for k, v in iv.items()},
             "a6_interval_exceedances": sum(v > deadline_s for v in a6),
-            "note": "A6 = t3 -> t6 (strict census); physical release -> detection (t1 -> t3) is the detector latency, diagnostic"}
+            "note": "A6 = software_detection -> receiver_confirmed_stop (strict census); physical_release -> software_detection "
+                    "is the detector latency (diagnostic)"}
 
 
 def _design_effect(groups: list[tuple[int, int]]) -> dict:

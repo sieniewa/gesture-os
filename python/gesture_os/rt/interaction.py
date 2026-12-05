@@ -26,6 +26,14 @@ movements (e.g. unknown gestures misread as a command), at the cost of brief com
 `command_confirm_within_s` of the release. The command is issued at the confirmation. One more movement per command.
 The clutch is never confirmed: continuous control starts and stops as before. Events are logged in `events`.
 `external_release(t)` lets an independent fast release detector stop continuous control at its own time (M11b §5).
+
+M12 session-separability gate (architect directive M12 §6, APPROVED): with `require_release_detector=True`, continuous
+control is available only while a SEPARABLE stop-only release detector is installed for the session
+(`set_release_detector(calibration)`, the dict from `EnvelopeReleaseDetector.calibrate`). Without one, the clutch is refused
+(event "clutch_refused:...") and the session runs without continuous control: the slower classifier release path is never a
+substitute. If the detector is withdrawn or becomes non-separable while ENGAGED, control is stopped at once and the clutch
+needs a quiet window and a separable detector before it can engage again. Discrete gestures and every stop path are
+unaffected. The default (False) reproduces M11b.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -58,6 +66,7 @@ class InteractionConfig:
     command_confirm_within_s: float = 2.0                     # M11b: from the release to the completed confirmation
     command_max_hold_s: float = 1.5                           # M11b: max hold after confirmation (release mode)
     command_transition_windows: int = 3                       # M11b: other-label windows tolerated before the release
+    require_release_detector: bool = False                    # M12: continuous control only with a separable release detector
 
 
 @dataclass
@@ -78,6 +87,7 @@ class InteractionManager:
         self._last_action_dev = None; self._last_activity_dev = None; self._clutch_miss = 0
         self._quiet_start = None; self._pre_quiet_s = 0.0; self._n_actions = 0
         self._pending = None
+        self._release_cal = None
         self.log: list[dict] = []
         self.events: list[tuple[int, str]] = []
         if cfg.command_confirmation not in ("none", "release", "gesture"):
@@ -141,6 +151,10 @@ class InteractionManager:
         if quiet or not conf_ok:
             return out
         if c.clutch_label is not None and d.label == c.clutch_label and self._run_n >= c.confirm_windows:
+            if not self.continuous_control_available:                          # M12 session-separability gate
+                if self._run_n == c.confirm_windows:
+                    self.events.append((d.t_window_end_device_ns, "clutch_refused:no separable release detector"))
+                return out
             out.append(Command("start_continuous", c.continuous_action, now_ns(), d.t_window_end_device_ns, d.label, d.confidence))
             self._transition("ENGAGED", d, "clutch engaged", out)
             self._clutch_miss = 0
@@ -211,6 +225,30 @@ class InteractionManager:
         self._transition("ARMED", d, f"clutch released ({why})", out)
         self._last_activity_dev = t_device_ns
         self._clutch_miss, self._await_quiet = 0, True
+        return out
+
+    @property
+    def release_detector_separable(self) -> bool:
+        return bool(self._release_cal) and self._release_cal.get("separable") is True
+
+    @property
+    def continuous_control_available(self) -> bool:
+        """False when the M12 session-separability gate is on and no separable release detector is installed."""
+        return self.cfg.clutch_label is not None and (not self.cfg.require_release_detector or self.release_detector_separable)
+
+    def set_release_detector(self, calibration: dict | None, t_device_ns: int | None = None) -> list[Command]:
+        """M12: install (or withdraw, with None) the session's release-detector calibration. If the gate is on and the
+        detector is not separable while ENGAGED, continuous control stops immediately; re-engaging needs a quiet window."""
+        self._release_cal = dict(calibration) if calibration else None
+        t = 0 if t_device_ns is None else t_device_ns
+        self.events.append((t, "release_detector:" + ("separable" if self.release_detector_separable else "not separable")))
+        out: list[Command] = []
+        if self.state == "ENGAGED" and not self.continuous_control_available:
+            d = WindowDecision(None, 0.0, t, 0, {})
+            out.append(Command("stop", self.cfg.continuous_action, now_ns(), t, None, 0.0))
+            self._transition("ARMED", d, "release detector not separable (session-separability gate)", out)
+            self._last_activity_dev = t
+            self._clutch_miss, self._await_quiet = 0, True
         return out
 
     def _cancel_pending(self, t_ns: int, why: str) -> None:

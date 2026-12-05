@@ -8,8 +8,8 @@ still dominated by pre-release data (typically 100-200 ms). A STOP must not wait
 Release = the envelope stays below a per-session threshold for `n_below` consecutive evaluations while the clutch is engaged.
 The threshold is calibrated from the session's own labelled clutch-hold and rest data, which the calibration already
 prompts: no extra calibration time. Geometric midpoint between a low quantile of the clutch-hold envelope and a high
-quantile of the rest envelope; if they overlap, the detector is NOT separable and stays disabled (the classifier path
-remains). It may only STOP: a detector that can stop but never start is fail-safe in direction; its cost is premature
+quantile of the rest envelope; if they overlap, the detector is NOT separable and stays disabled (M11b: the classifier path
+remains; M12 with InteractionConfig.require_release_detector: the session runs without continuous control). It may only STOP: a detector that can stop but never start is fail-safe in direction; its cost is premature
 stops (false stops) during a hold, which are counted.
 
 The six release events (what is measurable where):
