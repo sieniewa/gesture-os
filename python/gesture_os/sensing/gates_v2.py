@@ -30,6 +30,22 @@ keep the M10 behaviour, so historical reports are reproducible.
       (latency.action_components) are reported separately.
   A5  p95 with its interval plus the full distribution (quantiles, 25 ms histogram) and every outlier.
   A6  end-to-end receiver-side safe release. Failures are reported as 'missing confirmation' or 'deadline exceedance'.
+
+Plan revision 3 (M11b, research/m11b/e1_statistical_plan.json; architect directive M11b §2 and §6). Revision-2 plans keep the
+M11 behaviour.
+  A1  the PRIMARY registered acceptance claim is stratified posture x strategy (observation plan `a1_primary`:
+      acceptance_strategy, postures, strategies, rule). Rule 'each_cell': every posture cell of the acceptance strategy
+      demonstrates the target through its lower bound. Rule 'pooled_with_cell_point_estimates': the strategy's pooled lower
+      bound demonstrates AND every posture cell's point estimate >= min_cell_point_estimate. Comparison strategies get the
+      same table. SECONDARY subgroup consistency (participant, gesture, session/donning, rest vs background, arm/wrist
+      movement; detection latency distribution) is reported with intervals and heterogeneity tests; it never demands a
+      per-stratum sample size and never changes 'demonstrated', but a flag sets review_required.
+  A2  background activity categories are PRE-REGISTERED (`a2_background_categories`; the plan lists the required ones) and
+      every monitoring period carries one. Actual and shadow rates are reported per category and per participant x
+      category with full exposure (complete, incomplete, outside completed exposure). The primary claim is unchanged.
+  P2  per participant DEMONSTRATED / POINT_ESTIMATE_ONLY / BELOW_TARGET (lower-bound rule); a participant below the
+      registered minimum trial count cannot demonstrate by design; every non-demonstrated participant stays in shadow mode.
+  P3  durations are classed QUICK (<= 60 s) / EXTENDED_CALIBRATION (<= 65 s, E1a and diagnostic E1b only) / NOT_APPROVED.
 """
 from __future__ import annotations
 import hashlib
@@ -39,12 +55,14 @@ import numpy as np
 from scipy.stats import chi2, chi2_contingency
 
 from .gates import clopper_pearson, poisson_rate_ci, exposure_needed, quantile_ci
+from .calibration import calibration_class, recognition_status
 
 PLAN_SCHEMA = "gesture-os/e1-statistical-plan@1"
 OBS_SCHEMA = "gesture-os/e1-observation-plan@1"
 RESULTS_SCHEMA = "gesture-os/e1-results@2"
 REPORT_SCHEMA = "gesture-os/e1-gate-report@2"
 REPORT_SCHEMA_R2 = "gesture-os/e1-gate-report@3"
+REPORT_SCHEMA_R3 = "gesture-os/e1-gate-report@4"
 
 
 def distribution(v, target: float | None = None, bin_s: float = 0.025) -> dict:
@@ -116,6 +134,152 @@ def _registered(item_id, started, plan_index, registered_at):
     return None
 
 
+A1_SECONDARY = ("participant", "gesture", "session", "background", "movement")
+
+
+def _a1_rev3(G: dict, conf: float, P: dict, observation: dict, ab_plan: dict, reg_at: str) -> tuple[dict, list, bool]:
+    """Revision-3 A1: primary posture x strategy claim + secondary subgroup consistency. Returns (fields, reasons, review)."""
+    t1 = G["A1-activation"]["target"]
+    prim = observation.get("a1_primary") or {}
+    rule, acc_s = prim.get("rule"), prim.get("acceptance_strategy")
+    postures, strategies = list(prim.get("postures") or []), list(prim.get("strategies") or [])
+    reasons, excluded, incomplete, seen = [], [], [], set()
+    if rule not in ("each_cell", "pooled_with_cell_point_estimates") or not acc_s or not postures or not strategies:
+        reasons.append("A1 primary claim not pre-registered (a1_primary: acceptance_strategy, postures, strategies, rule)")
+    elif acc_s not in strategies:
+        reasons.append(f"acceptance strategy {acc_s!r} is not among the registered strategies")
+    cells, sec, lat_s, lat_c = {}, {k: {} for k in A1_SECONDARY}, {}, {}
+    for pid, d in P.items():
+        for b in d.get("activation_blocks", []):
+            key = (pid, b.get("block_id"))
+            why = _registered(key, b.get("started_utc"), ab_plan, reg_at)
+            if why:
+                excluded.append({"participant": pid, "block_id": b.get("block_id"), "reason": why,
+                                 "attempts": b.get("attempts"), "detected": b.get("detected")})
+                continue
+            pb = ab_plan[key]
+            if any(b.get(f) != pb.get(f) for f in ("gesture", "posture", "strategy")):
+                excluded.append({"participant": pid, "block_id": b["block_id"], "reason": "gesture/posture/strategy differ from the plan"})
+                continue
+            seen.add(key)
+            if not b.get("completed") or int(b.get("attempts", 0)) != int(pb["planned_attempts"]):
+                incomplete.append({"participant": pid, "block_id": b["block_id"], "planned": pb["planned_attempts"],
+                                   "attempts": b.get("attempts"), "stop_reason": b.get("stop_reason")})
+            k, n = int(b.get("detected", 0)), int(b.get("attempts", 0))
+            ck = f"{pb.get('posture')} | {pb.get('strategy')}"
+            c = cells.setdefault(ck, [0, 0]); c[0] += k; c[1] += n
+            for sname in A1_SECONDARY:
+                lvl = pid if sname == "participant" else pb.get(sname)
+                s2 = sec[sname].setdefault("unspecified" if lvl is None else str(lvl), [0, 0]); s2[0] += k; s2[1] += n
+            lv = [float(x) for x in b.get("detection_latency_s", []) or []]
+            lat_s.setdefault(str(pb.get("strategy")), []).extend(lv)
+            lat_c.setdefault(ck, []).extend(lv)
+    missing = [{"participant": p_, "block_id": b_} for (p_, b_) in ab_plan if (p_, b_) not in seen]
+    cellp = {c: _prop(k, n, t1, conf) for c, (k, n) in cells.items()}
+    reg_cells = [f"{po} | {st}" for po in postures for st in strategies]
+    unregistered = sorted(c for c in cells if c not in reg_cells)
+    per_strategy = {}
+    for st in strategies:
+        cs = [f"{po} | {st}" for po in postures]
+        kk, nn = sum(cells.get(c, [0, 0])[0] for c in cs), sum(cells.get(c, [0, 0])[1] for c in cs)
+        pooled_s = _prop(kk, nn, t1, conf)
+        if rule == "each_cell":
+            failing = [c for c in cs if not cellp.get(c, {}).get("demonstrated")]
+            ok = not failing
+        else:
+            mp_ = float(prim.get("min_cell_point_estimate", t1))
+            failing = [c for c in cs if c not in cellp or not cellp[c]["n"] or cellp[c]["value"] < mp_]
+            ok = pooled_s["demonstrated"] and not failing
+        per_strategy[st] = {"pooled": pooled_s, "failing_cells": failing, "demonstrated": bool(ok),
+                            "role": "acceptance" if st == acc_s else "comparison"}
+    if missing or incomplete:
+        reasons.append("observation plan not completed (missing or incomplete activation blocks)")
+    if unregistered:
+        reasons.append(f"blocks in posture x strategy cells outside a1_primary: {unregistered}")
+    if acc_s in per_strategy and not per_strategy[acc_s]["demonstrated"]:
+        reasons.append(f"acceptance strategy {acc_s!r} fails the primary rule ({rule}) in cells {per_strategy[acc_s]['failing_cells']}")
+    secp = {k: {lvl: _prop(a, n, t1, conf) for lvl, (a, n) in d.items()} for k, d in sec.items()}
+    reg2 = observation.get("a1_secondary") or {}
+    flag_at = float(reg2.get("flag_point_estimate", t1))
+    flags = {k: [lvl for lvl, v in d.items() if v["n"] and v["value"] < flag_at] for k, d in secp.items()}
+    het = {k: _homogeneity([tuple(v) for v in d.values()]) for k, d in sec.items()}
+    review = any(flags.values()) or any(h is not None and h["flag"] for h in het.values())
+    fields = {"primary": {"claim": "posture x strategy (APPROVED primary stratification, M11b §2)", "registered": prim or None,
+                          "rule": rule, "acceptance_strategy": acc_s, "cells": cellp, "registered_cells": reg_cells,
+                          "per_strategy": per_strategy,
+                          "zero_miss_attempts_per_cell": trials_needed_given_failures(t1, 0, conf)},
+              "secondary": {"label": "subgroup consistency analysis: reported, never an acceptance claim; no per-stratum sample size "
+                                     "is required; a flag requires review before the primary claim is accepted",
+                            "strata": secp, "heterogeneity": het, "flag_point_estimate": flag_at, "flags": flags,
+                            "detection_latency_s": {"per_strategy": {k: distribution(v) for k, v in lat_s.items()},
+                                                    "per_posture_x_strategy": {k: distribution(v) for k, v in lat_c.items()}}},
+              "review_required": bool(review), "excluded_blocks": excluded, "incomplete_blocks": incomplete, "missing_blocks": missing}
+    return fields, reasons, bool(review)
+
+
+def _a2_rev3(plan_gate: dict, conf: float, t2: float, observation: dict, mp_plan: dict, per_period: list, incomplete: list,
+             excluded: list) -> tuple[dict, list, bool]:
+    """Revision-3 A2: pre-registered background categories; per-category and participant x category exposure tables."""
+    required = list(plan_gate.get("required_background_categories", []))
+    reg = list(observation.get("a2_background_categories") or [])
+    reasons = []
+    if not reg:
+        reasons.append("A2 background categories not pre-registered (a2_background_categories)")
+    miss_req = [c for c in required if c not in reg]
+    if reg and miss_req:
+        reasons.append(f"required background categories not pre-registered: {miss_req}")
+    bad = [{"participant": p_, "period_id": i, "category": m.get("category")} for (p_, i), m in mp_plan.items() if m.get("category") not in reg]
+    if bad:
+        reasons.append(f"registered monitoring periods without a registered background category: {bad}")
+    planned = {}
+    for (p_, i), m in mp_plan.items():
+        planned.setdefault(m.get("category"), []).append(float(m.get("planned_hours", 0.0)))
+    no_period = [c for c in reg if c not in planned]
+    if no_period:
+        reasons.append(f"registered background categories without any registered monitoring period: {no_period}")
+
+    def cat(r):
+        return (mp_plan.get((r["participant"], r["period_id"])) or {}).get("category") or r.get("category") or "unregistered"
+
+    T = {}
+
+    def row(c):
+        return T.setdefault(c, {"hours": 0.0, "executed_unintended": 0, "shadow_unintended": 0, "incomplete_hours": 0.0,
+                                "excluded_hours": 0.0, "events_outside_completed": {"executed": 0, "shadow": 0}, "participants": {}})
+    for r in per_period:
+        t = row(cat(r))
+        t["hours"] += r["hours"]; t["executed_unintended"] += r["executed_unintended"]; t["shadow_unintended"] += r["shadow_unintended"]
+        pp = t["participants"].setdefault(r["participant"], {"hours": 0.0, "executed_unintended": 0, "shadow_unintended": 0})
+        pp["hours"] += r["hours"]; pp["executed_unintended"] += r["executed_unintended"]; pp["shadow_unintended"] += r["shadow_unintended"]
+    for lst, field in ((incomplete, "incomplete_hours"), (excluded, "excluded_hours")):
+        for r in lst:
+            t = row(cat(r))
+            t[field] += float(r.get("hours", 0.0))
+            t["events_outside_completed"]["executed"] += int(r.get("executed_unintended", 0))
+            t["events_outside_completed"]["shadow"] += int(r.get("shadow_unintended", 0))
+
+    def rate(e, h):
+        lo, hi = poisson_rate_ci(e, h, conf) if h > 0 else (math.nan, math.nan)
+        return {"events": int(e), "hours": h, "value": e / h if h > 0 else None, "ci": [lo, hi]}
+    for c, t in T.items():
+        e_act = t["executed_unintended"] + t["events_outside_completed"]["executed"]
+        e_sh = t["shadow_unintended"] + t["events_outside_completed"]["shadow"]
+        t["planned_hours"] = sum(planned.get(c, []))
+        t["actual"] = rate(e_act, t["hours"])
+        t["shadow"] = {**rate(e_sh, t["hours"]), "label": "engineering estimate (shadow mode), NOT A2"}
+        for pp in t["participants"].values():
+            pp["executed_ci"] = list(poisson_rate_ci(pp["executed_unintended"], pp["hours"], conf))
+            pp["shadow_ci"] = list(poisson_rate_ci(pp["shadow_unintended"], pp["hours"], conf))
+    flags = sorted(c for c, t in T.items() if t["actual"]["value"] is not None and t["actual"]["value"] > t2)
+    shadow_flags = sorted(c for c, t in T.items() if t["shadow"]["value"] is not None and t["shadow"]["value"] > t2)
+    fields = {"background_categories": {"registered": reg, "required": required, "per_category": T,
+                                        "categories_with_actual_point_estimate_above_target": flags,
+                                        "categories_with_shadow_point_estimate_above_target": shadow_flags,
+                                        "label": "per-category results are secondary (no per-category exposure is required); a category "
+                                                 "whose actual point estimate exceeds the target requires review"}}
+    return fields, reasons, bool(flags)
+
+
 def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results: dict) -> dict:
     if plan.get("schema") != PLAN_SCHEMA or observation.get("schema") != OBS_SCHEMA or results.get("schema") != RESULTS_SCHEMA:
         raise ValueError("unexpected plan, observation-plan or results schema")
@@ -146,7 +310,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     ab_plan = {(b["participant"], b["block_id"]): b for b in observation.get("activation_blocks", [])}
     mp_plan = {(m["participant"], m["period_id"]): m for m in observation.get("monitoring_periods", [])}
 
-    out = {"schema": REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
+    out = {"schema": REPORT_SCHEMA_R3 if rev >= 3 else REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
            "integrity_errors": integrity, "general_assumptions": plan.get("general_assumptions", []),
            "interpretation": plan.get("interpretation"), "gates": []}
 
@@ -160,65 +324,70 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         out["gates"].append(r)
         return r
 
-    # ---- A1: activation, stratified, registered blocks only
-    t1 = G["A1-activation"]["target"]
-    seen, excluded, incomplete = set(), [], []
-    strata = {"participant": {}, "gesture": {}, "condition": {}, "gesture x condition": {}, "participant x gesture x condition": {}}
-    K = N = 0
-    for pid, d in P.items():
-        for b in d.get("activation_blocks", []):
-            key = (pid, b.get("block_id"))
-            why = _registered(key, b.get("started_utc"), ab_plan, reg_at)
-            if why:
-                excluded.append({"participant": pid, "block_id": b.get("block_id"), "reason": why,
-                                 "attempts": b.get("attempts"), "detected": b.get("detected")})
-                continue
-            pb = ab_plan[key]
-            if b.get("gesture") != pb["gesture"] or b.get("condition") != pb["condition"]:
-                excluded.append({"participant": pid, "block_id": b["block_id"], "reason": "gesture/condition differ from the plan"})
-                continue
-            seen.add(key)
-            if not b.get("completed") or int(b.get("attempts", 0)) != int(pb["planned_attempts"]):
-                incomplete.append({"participant": pid, "block_id": b["block_id"], "planned": pb["planned_attempts"],
-                                   "attempts": b.get("attempts"), "stop_reason": b.get("stop_reason")})
-            k, n = int(b.get("detected", 0)), int(b.get("attempts", 0))
-            K += k; N += n
-            for sname, skey in (("participant", pid), ("gesture", pb["gesture"]), ("condition", pb["condition"]),
-                                ("gesture x condition", f"{pb['gesture']} | {pb['condition']}"),
-                                ("participant x gesture x condition", f"{pid} | {pb['gesture']} | {pb['condition']}")):
-                s = strata[sname].setdefault(skey, [0, 0]); s[0] += k; s[1] += n
-    missing = [{"participant": p, "block_id": b} for (p, b) in ab_plan if (p, b) not in seen]
-    pooled = _prop(K, N, t1, conf)
-    strat = {s: {k: _prop(v[0], v[1], t1, conf) for k, v in d.items()} for s, d in strata.items()}
-    below = {s: [k for k, v in d.items() if not v["point_pass"]] for s, d in strat.items()}
-    reasons = []
-    if missing or incomplete:
-        reasons.append("observation plan not completed (missing or incomplete activation blocks)")
-    if not pooled["demonstrated"]:
-        reasons.append("pooled lower bound below target")
-    consistency = None
-    if rev >= 2:
-        reg = observation.get("a1_consistency")
-        if not reg or not reg.get("strata"):
-            reasons.append("A1 strata and consistency rule not pre-registered in the observation plan (a1_consistency)")
-        else:
-            mp_, mlb = float(reg.get("min_point_estimate", t1)), reg.get("min_lower_bound")
-            failing = {sn: [k for k, v in strat.get(sn, {}).items() if v["n"] and (v["value"] < mp_ or (mlb is not None and v["ci"][0] < float(mlb)))]
-                       for sn in reg["strata"]}
-            unknown = [sn for sn in reg["strata"] if sn not in strat]
-            consistency = {"registered": reg, "failing_strata": failing, "unknown_strata": unknown}
-            if unknown:
-                reasons.append(f"registered strata not available: {unknown}")
-            if any(failing.values()):
-                reasons.append("a pre-registered stratum fails the consistency rule (a pooled pass does not hide it)")
-    elif below["participant"] or below["gesture x condition"]:
-        reasons.append("a participant or gesture x condition stratum has a point estimate below target")
-    het = {"participant": _homogeneity([tuple(v) for v in strata["participant"].values()]),
-           "gesture x condition": _homogeneity([tuple(v) for v in strata["gesture x condition"].values()])}
-    gate("A1-activation", pooled=pooled, strata=strat, strata_below_target=below, heterogeneity=het, consistency=consistency,
-         misses=N - K, trials_needed_given_failures=trials_needed_given_failures(t1, N - K, conf) if N else trials_needed_given_failures(t1, 0, conf),
-         excluded_blocks=excluded, incomplete_blocks=incomplete, missing_blocks=missing,
-         demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+    # ---- A1: activation
+    if rev >= 3:
+        fields, reasons, review = _a1_rev3(G, conf, P, observation, ab_plan, reg_at)
+        gate("A1-activation", **fields, demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
+    else:
+        # ---- A1: activation, stratified, registered blocks only
+        t1 = G["A1-activation"]["target"]
+        seen, excluded, incomplete = set(), [], []
+        strata = {"participant": {}, "gesture": {}, "condition": {}, "gesture x condition": {}, "participant x gesture x condition": {}}
+        K = N = 0
+        for pid, d in P.items():
+            for b in d.get("activation_blocks", []):
+                key = (pid, b.get("block_id"))
+                why = _registered(key, b.get("started_utc"), ab_plan, reg_at)
+                if why:
+                    excluded.append({"participant": pid, "block_id": b.get("block_id"), "reason": why,
+                                     "attempts": b.get("attempts"), "detected": b.get("detected")})
+                    continue
+                pb = ab_plan[key]
+                if b.get("gesture") != pb["gesture"] or b.get("condition") != pb["condition"]:
+                    excluded.append({"participant": pid, "block_id": b["block_id"], "reason": "gesture/condition differ from the plan"})
+                    continue
+                seen.add(key)
+                if not b.get("completed") or int(b.get("attempts", 0)) != int(pb["planned_attempts"]):
+                    incomplete.append({"participant": pid, "block_id": b["block_id"], "planned": pb["planned_attempts"],
+                                       "attempts": b.get("attempts"), "stop_reason": b.get("stop_reason")})
+                k, n = int(b.get("detected", 0)), int(b.get("attempts", 0))
+                K += k; N += n
+                for sname, skey in (("participant", pid), ("gesture", pb["gesture"]), ("condition", pb["condition"]),
+                                    ("gesture x condition", f"{pb['gesture']} | {pb['condition']}"),
+                                    ("participant x gesture x condition", f"{pid} | {pb['gesture']} | {pb['condition']}")):
+                    s = strata[sname].setdefault(skey, [0, 0]); s[0] += k; s[1] += n
+        missing = [{"participant": p, "block_id": b} for (p, b) in ab_plan if (p, b) not in seen]
+        pooled = _prop(K, N, t1, conf)
+        strat = {s: {k: _prop(v[0], v[1], t1, conf) for k, v in d.items()} for s, d in strata.items()}
+        below = {s: [k for k, v in d.items() if not v["point_pass"]] for s, d in strat.items()}
+        reasons = []
+        if missing or incomplete:
+            reasons.append("observation plan not completed (missing or incomplete activation blocks)")
+        if not pooled["demonstrated"]:
+            reasons.append("pooled lower bound below target")
+        consistency = None
+        if rev >= 2:
+            reg = observation.get("a1_consistency")
+            if not reg or not reg.get("strata"):
+                reasons.append("A1 strata and consistency rule not pre-registered in the observation plan (a1_consistency)")
+            else:
+                mp_, mlb = float(reg.get("min_point_estimate", t1)), reg.get("min_lower_bound")
+                failing = {sn: [k for k, v in strat.get(sn, {}).items() if v["n"] and (v["value"] < mp_ or (mlb is not None and v["ci"][0] < float(mlb)))]
+                           for sn in reg["strata"]}
+                unknown = [sn for sn in reg["strata"] if sn not in strat]
+                consistency = {"registered": reg, "failing_strata": failing, "unknown_strata": unknown}
+                if unknown:
+                    reasons.append(f"registered strata not available: {unknown}")
+                if any(failing.values()):
+                    reasons.append("a pre-registered stratum fails the consistency rule (a pooled pass does not hide it)")
+        elif below["participant"] or below["gesture x condition"]:
+            reasons.append("a participant or gesture x condition stratum has a point estimate below target")
+        het = {"participant": _homogeneity([tuple(v) for v in strata["participant"].values()]),
+               "gesture x condition": _homogeneity([tuple(v) for v in strata["gesture x condition"].values()])}
+        gate("A1-activation", pooled=pooled, strata=strat, strata_below_target=below, heterogeneity=het, consistency=consistency,
+             misses=N - K, trials_needed_given_failures=trials_needed_given_failures(t1, N - K, conf) if N else trials_needed_given_failures(t1, 0, conf),
+             excluded_blocks=excluded, incomplete_blocks=incomplete, missing_blocks=missing,
+             demonstrated=not reasons and not integrity, not_demonstrated_reasons=reasons)
 
     # ---- A2: actual vs shadow, registered completed periods
     t2 = G["A2-accidental-actions"]["target"]
@@ -234,7 +403,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
             ev_exec_all += ee; ev_shadow_all += es
             why = _registered(key, m.get("started_utc"), mp_plan, reg_at)
             row = {"participant": pid, "period_id": m.get("period_id"), "condition": m.get("condition"), "hours": h,
-                   "executed_unintended": ee, "shadow_unintended": es}
+                   "executed_unintended": ee, "shadow_unintended": es, **({"category": m.get("category")} if rev >= 3 else {})}
             if why:
                 excluded.append({**row, "reason": why})
                 continue
@@ -269,11 +438,16 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         reasons.append("observation plan not completed (missing or incomplete monitoring periods)")
     if not actual["upper_bound_pass"]:
         reasons.append("upper bound above target (or no completed exposure)")
+    a2x = {}
+    if rev >= 3:
+        a2x, r3, rv3 = _a2_rev3(G["A2-accidental-actions"], conf, t2, observation, mp_plan, per_period, incomplete, excluded)
+        reasons += r3
+        a2x["review_required"] = rv3
     gate("A2-accidental-actions", actual_external=actual, shadow_estimate={**shadow, "label": "engineering estimate (shadow mode), NOT A2"},
          events_outside_completed_exposure={"executed": ev_exec_all - ev_exec_ok, "shadow": ev_shadow_all - ev_shadow_ok},
          per_participant=per_part, per_period=per_period, dispersion_actual=_dispersion([r["executed_unintended"] for r in per_period], [r["hours"] for r in per_period]),
          dispersion_shadow=_dispersion([r["shadow_unintended"] for r in per_period], [r["hours"] for r in per_period]),
-         excluded_periods=excluded, incomplete_periods=incomplete, missing_periods=missing,
+         excluded_periods=excluded, incomplete_periods=incomplete, missing_periods=missing, **a2x,
          **({"primary_denominator": "valid complete pre-registered periods only; events from every period counted",
              "sensitivity_partial_exposure": {"actual": rate(ev_exec_all, hours_ok + hours_incomplete),
                                               "shadow": rate(ev_shadow_all, hours_ok + hours_incomplete),
@@ -360,13 +534,40 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
         per = {pid: _prop(int(d.get("recognition", {}).get(key, {}).get("correct", 0)), int(d.get("recognition", {}).get(key, {}).get("trials", 0)), t, conf)
                for pid, d in P.items() if d.get("recognition", {}).get(key, {}).get("trials")}
         kk, nn = sum(v["k"] for v in per.values()), sum(v["n"] for v in per.values())
+        px = {}
+        if rev >= 3 and gid.startswith("P2"):
+            mn = int(G[gid].get("min_trials_per_participant", 0))
+            stt = {pid: recognition_status(v["k"], v["n"], t, conf) for pid, v in per.items()}
+            px = {"status": {pid: v["status"] for pid, v in stt.items()},
+                  "point_estimate_only": [pid for pid, v in stt.items() if v["status"] == "POINT_ESTIMATE_ONLY"],
+                  "trials_needed_given_failures": {pid: v["trials_needed_given_failures"] for pid, v in stt.items()},
+                  "insufficient_trials_by_design": [pid for pid, v in per.items() if v["n"] < mn],
+                  "min_trials_per_participant": mn,
+                  "mode_after_calibration": {pid: ("eligible_for_e1b_gate" if v["status"] == "DEMONSTRATED" else "shadow") for pid, v in stt.items()},
+                  "rule": "a point estimate >= target without a lower bound >= target is NOT a demonstrated pass; such participants stay in shadow mode"}
         gate(gid, per_participant=per, pooled=_prop(kk, nn, t, conf), participants_below_target=[p for p, v in per.items() if not v["point_pass"]],
-             point_pass=bool(per) and all(v["point_pass"] for v in per.values()),
+             point_pass=bool(per) and all(v["point_pass"] for v in per.values()), **px,
              demonstrated=bool(per) and all(v["demonstrated"] for v in per.values()) and not integrity)
     t3 = G["P3-recalibration-time"]["target"]
     allr = [(pid, float(v)) for pid, d in P.items() for v in d.get("recalibration", {}).get("duration_s", [])]
+    p3x = {}
+    if rev >= 3:
+        allowed = set(G["P3-recalibration-time"].get("extended_allowed_for", []))
+        ev = []
+        for pid, d in P.items():
+            rc = d.get("recalibration", {})
+            types = list(rc.get("session_type") or [])            # optional, parallel to duration_s
+            ev += [(pid, float(v), types[i] if i < len(types) else None) for i, v in enumerate(rc.get("duration_s", []))]
+        cls = [(pid, v, st, calibration_class(v)) for pid, v, st in ev]
+        p3x = {"class_counts": {c: sum(x[3] == c for x in cls) for c in ("QUICK", "EXTENDED_CALIBRATION", "NOT_APPROVED")},
+               "extended_calibration": [{"participant": p_, "value_s": v, "session_type": st} for p_, v, st, c in cls if c == "EXTENDED_CALIBRATION"],
+               "extended_outside_permitted_sessions": [{"participant": p_, "value_s": v, "session_type": st} for p_, v, st, c in cls
+                                                       if c == "EXTENDED_CALIBRATION" and st not in allowed],
+               "not_approved": [{"participant": p_, "value_s": v, "session_type": st} for p_, v, st, c in cls if c == "NOT_APPROVED"],
+               "rule": "QUICK <= 60 s demonstrates P3; EXTENDED_CALIBRATION (<= 65 s) is approved only for "
+                       f"{sorted(allowed)} sessions and is always labelled; NOT_APPROVED > 65 s"}
     gate("P3-recalibration-time", n=len(allr), max_s=max((v for _, v in allr), default=None),
-         exceedances=[{"participant": p, "value_s": v} for p, v in allr if v > t3],
+         exceedances=[{"participant": p, "value_s": v} for p, v in allr if v > t3], **p3x,
          demonstrated=bool(allr) and all(v <= t3 for _, v in allr) and not integrity)
     out["approved_gates_demonstrated"] = {g["id"]: g["demonstrated"] for g in out["gates"] if g["id"].startswith("A")}
     return out

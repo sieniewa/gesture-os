@@ -102,3 +102,52 @@ def calibration_class(total_s: float, quick_s: float = QUICK_TARGET_S, extended_
     if t <= quick_s:
         return "QUICK"
     return "EXTENDED_CALIBRATION" if t <= extended_s else "NOT_APPROVED"
+
+
+# ---------------------------------------------------------------- M11b (directive §6): post-re-donning recognition rule
+RECOGNITION_TARGET = 0.90      # P2 post-re-donning recognition target (approved target; retained by the M11b directive)
+
+
+def recognition_status(correct: int, trials: int, target: float = RECOGNITION_TARGET, conf: float = 0.95) -> dict:
+    """Post-re-donning recognition against the target with a two-sided Clopper-Pearson interval.
+
+    status: 'DEMONSTRATED' only when the LOWER bound >= target; 'POINT_ESTIMATE_ONLY' when the point estimate reaches the
+    target but the lower bound does not (NOT a pass: "a point estimate of 90 % without a sufficient confidence lower bound is
+    not a demonstrated pass"); 'BELOW_TARGET'; 'NO_DATA'. Trials are assumed independent with a common success probability;
+    that assumption is stated, never inferred."""
+    from .gates import clopper_pearson
+    from .gates_v2 import trials_needed_given_failures
+    correct, trials = int(correct), int(trials)
+    if trials <= 0:
+        return {"correct": correct, "trials": trials, "value": None, "ci": [math.nan, math.nan], "status": "NO_DATA",
+                "trials_needed_given_failures": trials_needed_given_failures(target, 0, conf)}
+    lo, hi = clopper_pearson(correct, trials, conf)
+    v = correct / trials
+    status = "DEMONSTRATED" if lo >= target else ("POINT_ESTIMATE_ONLY" if v >= target else "BELOW_TARGET")
+    return {"correct": correct, "trials": trials, "value": v, "ci": [lo, hi], "status": status,
+            "trials_needed_given_failures": trials_needed_given_failures(target, trials - correct, conf)}
+
+
+def interaction_mode_after_calibration(recognition: dict | None, calibration_s: float | None,
+                                       quality_warning: bool | None) -> dict:
+    """Default-deny decision after a (re-)calibration. It never enables external actions by itself.
+
+    'shadow' unless recognition is DEMONSTRATED (lower bound), the calibration time is recorded and approved (QUICK or
+    EXTENDED_CALIBRATION), and a calibration-quality check ran without a warning. 'eligible_for_e1b_gate' only means the
+    calibration does not block; the dispatcher still requires a reviewed E1b gate record (safeguards.e1b_permitted).
+    Uncertain quality (missing data, POINT_ESTIMATE_ONLY, no quality check) stays in shadow mode."""
+    reasons = []
+    if not recognition or recognition.get("status") != "DEMONSTRATED":
+        st = (recognition or {}).get("status", "NO_DATA")
+        reasons.append(f"post-re-donning recognition {st}: lower confidence bound not >= target")
+    cls = None if calibration_s is None else calibration_class(calibration_s)
+    if cls is None:
+        reasons.append("calibration time not recorded")
+    elif cls == "NOT_APPROVED":
+        reasons.append(f"calibration time {calibration_s:.1f} s exceeds the approved {EXTENDED_CALIBRATION_MAX_S:.0f} s")
+    if quality_warning is None:
+        reasons.append("calibration quality not assessed")
+    elif quality_warning:
+        reasons.append("calibration-quality warning")
+    return {"mode": "shadow" if reasons else "eligible_for_e1b_gate", "calibration_class": cls, "reasons": reasons,
+            "note": "never enables external actions; the dispatcher additionally needs a reviewed E1b gate record"}

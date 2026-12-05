@@ -1,0 +1,255 @@
+{
+ "schema": "gesture-os/e1-statistical-plan@1",
+ "milestone": "M11b",
+ "status": "Two-sided 95 % intervals APPROVED (M11 §6). Revision 3 per architect directive M11b §2 and §6: posture x strategy APPROVED as the primary A1 stratification; secondary subgroup consistency analysis; pre-registered A2 background categories; EXTENDED_CALIBRATION (65 s) approved for E1a and diagnostic E1b; lower-bound rule for post-re-donning recognition. The A1 cell rule ('each_cell' recommended) and the P2 minimum trial count are PROPOSED. Gate targets and their status (APPROVED / PROVISIONAL) are unchanged from research/m9/acceptance_gates.json",
+ "confidence": 0.95,
+ "sidedness": "two-sided 95 % intervals throughout (APPROVED, M11 §6); a gate is 'demonstrated' only through the relevant interval bound, never through a point estimate",
+ "interpretation": "Every demonstration is CONDITIONAL on the assumptions listed with the gate. It is a statistical statement about the tested conditions, not a guarantee of field behaviour.",
+ "general_assumptions": [
+  "the evaluated software (decoder, thresholds, interaction configuration) is frozen before the first registered block or period, identified by interaction_config_id",
+  "observation blocks and periods are registered (observation plan, schema gesture-os/e1-observation-plan@1) before they start, and the plan file's SHA256 is recorded in the results",
+  "ground truth (intended activation attempt, intended vs unintended action) is assigned by the pre-registered protocol and annotation rules, not by the decoder output",
+  "E1a/E1b participants are developers only (directive §7); results describe them, not a population"
+ ],
+ "dispatcher_rule": "Actual external actions can only exist with ActionDispatcher mode 'enabled', which requires a reviewed E1b gate record. Any executed external action while the dispatcher is 'disabled' or 'dry_run' is an integrity error that invalidates the results file. Shadow (predicted) actions are always reported separately and are never substituted for actual actions.",
+ "stopping_rule": "Blocks and periods run to their registered size. A1: an incomplete registered block means NOT DEMONSTRATED for that plan. A2: exposure (the primary denominator) comes only from valid, complete, pre-registered periods. Incomplete periods are reported separately with their stop reasons, and a partial-exposure sensitivity adds their hours. Registered periods that never started block the demonstration. Events observed anywhere (incomplete or unregistered periods included) are always counted against the gate. Plans are never edited after registration; a new attempt needs a new plan.",
+ "gates": {
+  "A1-activation": {
+   "target": 0.99,
+   "comparator": ">=",
+   "unit_of_analysis": "deliberate activation attempt within a registered activation block (block = participant x gesture x posture x strategy x session x background x movement)",
+   "method": "Clopper-Pearson exact binomial interval (two-sided 95 %) per primary posture x strategy cell and per strategy; the same intervals for every secondary level",
+   "assumptions": [
+    "attempts are independent Bernoulli trials with a common success probability within a primary cell",
+    "attempts are representative of intended use within each registered posture x strategy cell",
+    "a detection counts only inside the pre-registered detection window after the cue"
+   ],
+   "demonstration_rule": "registered primary rule holds for the acceptance strategy AND every registered block completed AND no block outside the registered posture x strategy cells; secondary flags require review before the claim is accepted",
+   "strata_reported": [
+    "posture x strategy (primary)",
+    "strategy pooled",
+    "participant",
+    "gesture",
+    "session",
+    "background",
+    "movement"
+   ],
+   "zero_miss_attempts_needed": 368,
+   "if_failures": "the number of attempts needed for the lower bound to reach the target given the observed misses is reported (trials_needed_given_failures)",
+   "heterogeneity_check": "with any miss and more than one stratum, a chi-square homogeneity test across participants and across strata is reported; p < 0.05 flags that the common-probability assumption is doubtful and the pooled bound should not be relied upon",
+   "primary_claim": {
+    "stratification": "posture x strategy (APPROVED, M11b §2)",
+    "pre_registration": {
+     "field": "a1_primary",
+     "example": {
+      "acceptance_strategy": "A",
+      "postures": [
+       "seated_desk",
+       "standing",
+       "arm_raised"
+      ],
+      "strategies": [
+       "A",
+       "B"
+      ],
+      "rule": "each_cell",
+      "min_cell_point_estimate": null
+     }
+    },
+    "rules": {
+     "each_cell": "every posture cell of the acceptance strategy: lower bound >= target (RECOMMENDED, PROPOSED)",
+     "pooled_with_cell_point_estimates": "the acceptance strategy pooled over its posture cells: lower bound >= target, AND every posture cell's point estimate >= min_cell_point_estimate (PROPOSED alternative)"
+    },
+    "attempts_needed": "each_cell: 368 zero-miss attempts per posture cell of the acceptance strategy; comparison strategies are reported with the same table but carry no acceptance claim"
+   },
+   "secondary_consistency": {
+    "strata": [
+     "participant",
+     "gesture",
+     "session (donning)",
+     "background (rest vs background activity)",
+     "movement (arm and wrist)"
+    ],
+    "also_reported": "detection latency distribution per strategy and per posture x strategy cell",
+    "pre_registration": {
+     "field": "a1_secondary",
+     "example": {
+      "flag_point_estimate": 0.99
+     },
+     "default": "flag_point_estimate = target"
+    },
+    "rule": "reported with Clopper-Pearson intervals and chi-square homogeneity tests; NO per-stratum sample size is required (M11b §2: do not demand 368 attempts in every exploratory stratum); a level below the flag point estimate, or p < 0.05 heterogeneity, sets review_required; it never changes 'demonstrated' by itself"
+   }
+  },
+  "A2-accidental-actions": {
+   "target": 0.125,
+   "comparator": "<=",
+   "unit": "unintended EXECUTED external actions per monitored hour",
+   "method": "exact Poisson (Garwood) interval, two-sided 95 %, on events / exposure",
+   "assumptions": [
+    "the interval ASSUMES independent events at a constant rate within and across periods; independence and stationarity are NOT inferred from the data",
+    "registered periods are representative of continuous wear including background activity (conditions listed in the observation plan)",
+    "exposure = monitored wear hours with the dispatcher enabled under the E1b gate, from valid complete pre-registered periods",
+    "every unintended event is counted, including events in incomplete or unregistered periods"
+   ],
+   "demonstration_rule": "dispatcher 'enabled' with an E1b gate reference AND no registered period left unstarted AND upper bound <= target with the primary denominator; incomplete periods and the partial-exposure sensitivity are reported beside it; actual and shadow results are never mixed; categories pre-registered as above (revision 3)",
+   "event_free_hours_needed": 29.5,
+   "if_events": "the exposure needed for the upper bound to reach the target given the observed events is reported",
+   "shadow_mode": "with the dispatcher disabled or in dry run, unintended SHADOW actions per hour are reported with the same interval as an engineering estimate; this is never reported as A2 demonstrated",
+   "heterogeneity_check": "with any event and more than one period, a Poisson dispersion test across periods is reported; p < 0.05 flags non-stationarity",
+   "required_background_categories": [
+    "rest",
+    "walking",
+    "typing",
+    "carrying_objects",
+    "deliberate_unrelated_gestures",
+    "transitions"
+   ],
+   "background_categories": {
+    "pre_registration": "observation plan a2_background_categories must contain every required category; every registered monitoring period carries one registered category; every registered category has at least one registered period",
+    "reporting": "actual and shadow rates (separately) per category and per participant x category, with complete, incomplete and excluded hours and events outside completed exposure",
+    "rule": "per-category results are secondary: no per-category exposure is required; a category whose actual point estimate exceeds the target requires review"
+   }
+  },
+  "A3-core-gestures": {
+   "target": [
+    6,
+    8
+   ],
+   "comparator": "in_range",
+   "assumptions": [
+    "the vocabulary is the one actually evaluated"
+   ]
+  },
+  "A4-action-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": [
+    "latencies are measured on the host monotonic clock from recognition decision to local action executed",
+    "values are exchangeable across the session"
+   ],
+   "demonstration_rule": "dispatcher 'enabled' AND upper bound of the p95 <= target. NOT DEMONSTRABLE in shadow mode. Inference, dispatch scheduling and simulated transport are reported as separate components",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A5-feedback-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": [
+    "feedback is rendered in every dispatcher mode, so A5 is measurable in shadow mode",
+    "measured from recognition decision to feedback rendered (host monotonic clock); display latency beyond the render call must be measured separately (camera/photodiode)"
+   ],
+   "demonstration_rule": "upper bound of the p95 <= target; the full distribution (quantiles, histogram) and every outlier are reported",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A6-safe-stop": {
+   "target": 0.1,
+   "comparator": "every<=",
+   "unit": "s, receiver side",
+   "method": "census, end-to-end receiver side: every detected clutch release must be followed by a stop CONFIRMED on the receiver within the target",
+   "assumptions": [
+    "time is measured from the detected clutch release to the stop confirmed on the RECEIVER (the device that executes continuous actions)",
+    "a release without a recorded stop is a failure, not missing data"
+   ],
+   "demonstration_rule": "measured_at == 'receiver' AND at least one release AND zero missing confirmations AND zero deadline exceedances; every failure is listed"
+  },
+  "P1-within-session": {
+   "target": 0.95,
+   "comparator": ">=",
+   "method": "Clopper-Pearson per participant",
+   "assumptions": [
+    "trials independent within a participant"
+   ],
+   "demonstration_rule": "every participant's lower bound >= target (point estimates reported separately)"
+  },
+  "P2-after-redonning": {
+   "target": 0.9,
+   "comparator": ">=",
+   "method": "Clopper-Pearson (two-sided 95 %) per participant; status DEMONSTRATED / POINT_ESTIMATE_ONLY / BELOW_TARGET",
+   "assumptions": [
+    "trials independent within a participant",
+    "re-donning and calibration follow the registered procedure"
+   ],
+   "demonstration_rule": "every participant's lower bound >= target; a point estimate >= target without that lower bound is NOT a demonstrated pass (M11b §6); every non-demonstrated participant stays in shadow mode",
+   "min_trials_per_participant": 36,
+   "min_trials_note": "36 = the smallest trial count whose error-free result gives a lower bound >= 0.90 (PROPOSED minimum; with 32 trials, as in GRABMyo, demonstration is impossible). Planning (docs/reports/m11b-redonning-calibration.md): at a true 95 % accuracy 231 trials give one participant an 80 % chance of demonstrating, 434 give an 80 % chance that all 10 do."
+  },
+  "P3-recalibration-time": {
+   "target": 60.0,
+   "comparator": "max<=",
+   "assumptions": [
+    "measured start of guided procedure -> model ready"
+   ],
+   "demonstration_rule": "no measured duration above 60 s; EXTENDED_CALIBRATION durations are reported with their session type and never count as meeting the quick target",
+   "extended_calibration_max_s": 65.0,
+   "extended_allowed_for": [
+    "E1a",
+    "E1b_diagnostic"
+   ],
+   "classes": {
+    "QUICK": "<= 60 s (proposed quick re-calibration target)",
+    "EXTENDED_CALIBRATION": "<= 65 s, APPROVED for E1a and diagnostic E1b only, always labelled",
+    "NOT_APPROVED": "> 65 s"
+   }
+  }
+ },
+ "observation_plan_template": {
+  "schema": "gesture-os/e1-observation-plan@1",
+  "plan_id": "E1B-PLAN-001",
+  "registered_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "registered_by": "project owner (human)",
+  "interaction_config_id": "frozen decoder + thresholds + interaction configuration id",
+  "activation_blocks": [
+   {
+    "block_id": "AB01",
+    "participant": "DEV01",
+    "gesture": "hand_open",
+    "posture": "seated_desk",
+    "strategy": "A",
+    "session": "S1-donning1",
+    "background": "rest",
+    "movement": "static",
+    "planned_attempts": 368
+   }
+  ],
+  "monitoring_periods": [
+   {
+    "period_id": "MP01",
+    "participant": "DEV01",
+    "category": "typing",
+    "condition": "desk_work_typing",
+    "planned_hours": 4.0
+   }
+  ],
+  "a1_primary": {
+   "acceptance_strategy": "A",
+   "postures": [
+    "seated_desk",
+    "standing",
+    "arm_raised"
+   ],
+   "strategies": [
+    "A",
+    "B"
+   ],
+   "rule": "each_cell",
+   "min_cell_point_estimate": null
+  },
+  "a1_secondary": {
+   "flag_point_estimate": 0.99
+  },
+  "a2_background_categories": [
+   "rest",
+   "walking",
+   "typing",
+   "carrying_objects",
+   "deliberate_unrelated_gestures",
+   "transitions"
+  ]
+ },
+ "revision": 3,
+ "revises": "research/m11/e1_statistical_plan.json (revision 2; kept unchanged so M11 reports stay reproducible)"
+}

@@ -1,0 +1,6197 @@
+{
+ "schema": "gesture-os/m11b-redonning-calibration@1",
+ "generated_utc": "2026-12-05T09:39:44Z",
+ "provenance": {
+  "kind": "replay",
+  "dataset": "GRABMyo v1.1.0 (PhysioNet, CC BY 4.0)",
+  "evidence_level": "R2-signal replay",
+  "evidence": "software research on wet-electrode GRABMyo recordings; NOT E1 evidence; P2 NOT DEMONSTRATED"
+ },
+ "method": {
+  "evaluation": "m11_calibration_feasibility.evaluate_unit (unchanged)",
+  "test_trials_per_participant": 32,
+  "primary": "mono12 k=1 H=3.0 weighted_0.5 (frozen in M11)",
+  "quality_estimator": "split-half accuracy; warning below the M11 development threshold",
+  "timing": "M11 calibration totals (central ASSUMED prompt overheads + container-measured processing)"
+ },
+ "results": {
+  "dev_P1-10_day8|k=1|H=2.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=1|H=2.0|weighted_0.5",
+   "label": "k = 1, 2 s holds (short-hold)",
+   "calibration_s_central": 41.0243663199999,
+   "calibration_s_range": [
+    31.0243663199999,
+    58.0243663199999
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "QUICK"
+   },
+   "participants": {
+    "1": {
+     "correct": 21,
+     "trials": 32,
+     "ci": [
+      0.46806896371973133,
+      0.8142809082834338
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 193,
+     "split_half": 0.8199404761904762,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.8794642857142857,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.7113095238095238,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.6205357142857143,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7708333333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.9047619047619048,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8973214285714286,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.5744047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8824404761904762,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9136904761904762,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 4,
+   "n_below_target": 6,
+   "n_point_ge_target": 4,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 267,
+    "trials": 320,
+    "value": 0.834375,
+    "ci": [
+     0.7890235758434789,
+     0.8734060218739763
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 16.304148116740866,
+     "dof": 9,
+     "p": 0.0607954958848104,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=1|H=2.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=1|H=2.0|weighted_0.5",
+   "label": "k = 1, 2 s holds (short-hold)",
+   "calibration_s_central": 41.0243663199999,
+   "calibration_s_range": [
+    31.0243663199999,
+    58.0243663199999
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "QUICK"
+   },
+   "participants": {
+    "1": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.8154761904761905,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.7723214285714286,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.6175595238095238,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.90625,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.17410714285714285,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7619047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.7678571428571428,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.7559523809523809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.7276785714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.5386904761904762,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 3,
+   "n_below_target": 7,
+   "n_point_ge_target": 3,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 269,
+    "trials": 320,
+    "value": 0.840625,
+    "ci": [
+     0.7958327896175101,
+     0.8789740562411051
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 15.604635906407175,
+     "dof": 9,
+     "p": 0.0756111155183113,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=1|H=2.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=1|H=2.0|weighted_0.5",
+   "label": "k = 1, 2 s holds (short-hold)",
+   "calibration_s_central": 41.0243663199999,
+   "calibration_s_range": [
+    31.0243663199999,
+    58.0243663199999
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "QUICK"
+   },
+   "participants": {
+    "11": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8839285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9345238095238095,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9226190476190477,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9226190476190477,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 22,
+     "trials": 32,
+     "ci": [
+      0.4999224183678304,
+      0.8388152759117995
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 180,
+     "split_half": 0.8928571428571428,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9211309523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.8943452380952381,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9791666666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8854166666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9166666666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 7,
+   "n_below_target": 3,
+   "n_point_ge_target": 7,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 285,
+    "trials": 320,
+    "value": 0.890625,
+    "ci": [
+     0.8511776870930605,
+     0.9226243455337875
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 30.31578947368421,
+     "dof": 9,
+     "p": 0.0003876033550367639,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=1|H=2.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=1|H=2.0|weighted_0.5",
+   "label": "k = 1, 2 s holds (short-hold)",
+   "calibration_s_central": 41.0243663199999,
+   "calibration_s_range": [
+    31.0243663199999,
+    58.0243663199999
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "QUICK"
+   },
+   "participants": {
+    "11": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.8898809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.3869047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8273809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8125,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.7901785714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9508928571428572,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.9717261904761905,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.7633928571428572,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.7723214285714286,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 3,
+   "n_below_target": 7,
+   "n_point_ge_target": 3,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 274,
+    "trials": 320,
+    "value": 0.85625,
+    "ci": [
+     0.8129513414774199,
+     0.8927963933198315
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 10.76483655982228,
+     "dof": 9,
+     "p": 0.29217329019880417,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=1|H=3.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=1|H=3.0|weighted_0.5",
+   "label": "k = 1, 3 s holds (PRIMARY, M11-frozen)",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.8702651515151515,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "2": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9076704545454546,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "3": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.8020833333333333,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.7121212121212122,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "5": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8295454545454546,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "6": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9346590909090908,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "7": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8958333333333333,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "8": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7410037878787878,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "9": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.921875,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "10": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9375,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 4,
+   "n_below_target": 6,
+   "n_point_ge_target": 4,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 274,
+    "trials": 320,
+    "value": 0.85625,
+    "ci": [
+     0.8129513414774199,
+     0.8927963933198315
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 16.85814027292923,
+     "dof": 9,
+     "p": 0.0509843871686201,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=1|H=3.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=1|H=3.0|weighted_0.5",
+   "label": "k = 1, 3 s holds (PRIMARY, M11-frozen)",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8821022727272727,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "2": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.7514204545454546,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "3": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.6676136363636364,
+     "quality_warning": true,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration-quality warning"
+     ]
+    },
+    "4": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9308712121212122,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "5": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.23958333333333334,
+     "quality_warning": true,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration-quality warning"
+     ]
+    },
+    "6": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8243371212121212,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "7": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.7840909090909092,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "8": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8257575757575758,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "9": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.7367424242424242,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.7173295454545454,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 4,
+   "n_below_target": 6,
+   "n_point_ge_target": 4,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 281,
+    "trials": 320,
+    "value": 0.878125,
+    "ci": [
+     0.8371763078253299,
+     0.9118818094572831
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 17.198649511816768,
+     "dof": 9,
+     "p": 0.04569451396994589,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=1|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=1|H=3.0|weighted_0.5",
+   "label": "k = 1, 3 s holds (PRIMARY, M11-frozen)",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.934185606060606,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9474431818181819,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "13": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9356060606060606,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "14": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9327651515151515,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "15": {
+     "correct": 22,
+     "trials": 32,
+     "ci": [
+      0.4999224183678304,
+      0.8388152759117995
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 180,
+     "split_half": 0.9034090909090908,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9237689393939394,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.9393939393939394,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "18": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9668560606060606,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "19": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8972537878787878,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9512310606060606,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 7,
+   "n_below_target": 3,
+   "n_point_ge_target": 7,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 288,
+    "trials": 320,
+    "value": 0.9,
+    "ci": [
+     0.8617670833811694,
+     0.930589765003389
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 36.666666666666664,
+     "dof": 9,
+     "p": 3.0177609843901004e-05,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=1|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=1|H=3.0|weighted_0.5",
+   "label": "k = 1, 3 s holds (PRIMARY, M11-frozen)",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9232954545454546,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.6160037878787878,
+     "quality_warning": true,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration-quality warning"
+     ]
+    },
+    "13": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.7864583333333333,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "14": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.859375,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "15": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.8598484848484849,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9569128787878788,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.946969696969697,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "18": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.824810606060606,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    },
+    "19": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9289772727272727,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target"
+     ]
+    },
+    "20": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8565340909090908,
+     "quality_warning": false,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 4,
+   "n_below_target": 6,
+   "n_point_ge_target": 4,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 278,
+    "trials": 320,
+    "value": 0.86875,
+    "ci": [
+     0.8267540259459117,
+     0.9037436477928065
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 9.208633093525178,
+     "dof": 9,
+     "p": 0.41824283325095646,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=1|H=5.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=1|H=5.0|weighted_0.5",
+   "label": "k = 1, 5 s holds (the 65 s EXTENDED_CALIBRATION case)",
+   "calibration_s_central": 65.05935401199986,
+   "calibration_s_range": [
+    55.05935401199986,
+    82.05935401199986
+   ],
+   "calibration_class": {
+    "central": "EXTENDED_CALIBRATION",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9107142857142857,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8779761904761905,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.8273809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8125,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8511904761904763,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9285714285714286,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9077380952380952,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8065476190476191,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9047619047619048,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9464285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 6,
+   "n_below_target": 4,
+   "n_point_ge_target": 6,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 290,
+    "trials": 320,
+    "value": 0.90625,
+    "ci": [
+     0.8688738078376768,
+     0.9358510817659589
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 22.804597701149422,
+     "dof": 9,
+     "p": 0.006650399993472991,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=1|H=5.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=1|H=5.0|weighted_0.5",
+   "label": "k = 1, 5 s holds (the 65 s EXTENDED_CALIBRATION case)",
+   "calibration_s_central": 65.05935401199986,
+   "calibration_s_range": [
+    55.05935401199986,
+    82.05935401199986
+   ],
+   "calibration_class": {
+    "central": "EXTENDED_CALIBRATION",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9345238095238095,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.7976190476190477,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.6994047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9255952380952381,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.4375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8333333333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8630952380952381,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9017857142857143,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8392857142857143,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8511904761904762,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 8,
+   "n_below_target": 2,
+   "n_point_ge_target": 8,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 291,
+    "trials": 320,
+    "value": 0.909375,
+    "ci": [
+     0.8724425180441797,
+     0.9384657513619806
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 22.33439981040408,
+     "dof": 9,
+     "p": 0.007877477799757686,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=1|H=5.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=1|H=5.0|weighted_0.5",
+   "label": "k = 1, 5 s holds (the 65 s EXTENDED_CALIBRATION case)",
+   "calibration_s_central": 65.05935401199986,
+   "calibration_s_range": [
+    55.05935401199986,
+    82.05935401199986
+   ],
+   "calibration_class": {
+    "central": "EXTENDED_CALIBRATION",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9613095238095237,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9464285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9523809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9434523809523809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 22,
+     "trials": 32,
+     "ci": [
+      0.4999224183678304,
+      0.8388152759117995
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 180,
+     "split_half": 0.9226190476190477,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9196428571428571,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9494047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9107142857142858,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9464285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 8,
+   "n_below_target": 2,
+   "n_point_ge_target": 8,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 291,
+    "trials": 320,
+    "value": 0.909375,
+    "ci": [
+     0.8724425180441797,
+     0.9384657513619806
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 31.43500414741083,
+     "dof": 9,
+     "p": 0.0002492243285990137,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=1|H=5.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=1|H=5.0|weighted_0.5",
+   "label": "k = 1, 5 s holds (the 65 s EXTENDED_CALIBRATION case)",
+   "calibration_s_central": 65.05935401199986,
+   "calibration_s_range": [
+    55.05935401199986,
+    82.05935401199986
+   ],
+   "calibration_class": {
+    "central": "EXTENDED_CALIBRATION",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9464285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7857142857142857,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8244047619047619,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9017857142857142,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8839285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9583333333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9642857142857142,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9017857142857143,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9434523809523809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9047619047619048,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 7,
+   "n_below_target": 3,
+   "n_point_ge_target": 7,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 291,
+    "trials": 320,
+    "value": 0.909375,
+    "ci": [
+     0.8724425180441797,
+     0.9384657513619806
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 10.958644389145633,
+     "dof": 9,
+     "p": 0.27855431600300534,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=1|H=3.0|cal_only": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=1|H=3.0|cal_only",
+   "label": "k = 1, 3 s, calibration data only",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 18,
+     "trials": 32,
+     "ci": [
+      0.37662573159009394,
+      0.7363618755890153
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 231,
+     "split_half": 0.9356060606060606,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8678977272727273,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 19,
+     "trials": 32,
+     "ci": [
+      0.4064492465764764,
+      0.7630158994482569
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 218,
+     "split_half": 0.8792613636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8399621212121212,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.9791666666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9621212121212122,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.9947916666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.5714962121212122,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9730113636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9895833333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 1,
+   "n_below_target": 9,
+   "n_point_ge_target": 1,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 250,
+    "trials": 320,
+    "value": 0.78125,
+    "ci": [
+     0.7318903593020043,
+     0.8253180783273277
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 26.697142857142854,
+     "dof": 9,
+     "p": 0.0015694970390128544,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=1|H=3.0|cal_only": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=1|H=3.0|cal_only",
+   "label": "k = 1, 3 s, calibration data only",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.956439393939394,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.7410037878787878,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 20,
+     "trials": 32,
+     "ci": [
+      0.43692245509692657,
+      0.7889996835760071
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 206,
+     "split_half": 0.7992424242424242,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9659090909090908,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 20,
+     "trials": 32,
+     "ci": [
+      0.43692245509692657,
+      0.7889996835760071
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 206,
+     "split_half": 0.18323863636363635,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 21,
+     "trials": 32,
+     "ci": [
+      0.46806896371973133,
+      0.8142809082834338
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 193,
+     "split_half": 0.9285037878787878,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8802083333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.7713068181818181,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.7836174242424242,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.625,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 2,
+   "n_below_target": 8,
+   "n_point_ge_target": 2,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 247,
+    "trials": 320,
+    "value": 0.771875,
+    "ci": [
+     0.7219290143983388,
+     0.8167089767455327
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 19.89462592202318,
+     "dof": 9,
+     "p": 0.01857395865339193,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=1|H=3.0|cal_only": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=1|H=3.0|cal_only",
+   "label": "k = 1, 3 s, calibration data only",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 20,
+     "trials": 32,
+     "ci": [
+      0.43692245509692657,
+      0.7889996835760071
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 206,
+     "split_half": 1.0,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9895833333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9734848484848485,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.984375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 12,
+     "trials": 32,
+     "ci": [
+      0.21100031642399283,
+      0.5630775449030734
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 304,
+     "split_half": 1.0,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9895833333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.9673295454545454,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9839015151515151,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.9678030303030303,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9886363636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 3,
+   "n_below_target": 7,
+   "n_point_ge_target": 3,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 254,
+    "trials": 320,
+    "value": 0.79375,
+    "ci": [
+     0.7452245094181893,
+     0.8367437421125131
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 56.19661178716297,
+     "dof": 9,
+     "p": 7.198962854500936e-09,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=1|H=3.0|cal_only": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=1|H=3.0|cal_only",
+   "label": "k = 1, 3 s, calibration data only",
+   "calibration_s_central": 49.03185981800016,
+   "calibration_s_range": [
+    39.03185981800016,
+    66.03185981800016
+   ],
+   "calibration_class": {
+    "central": "QUICK",
+    "best": "QUICK",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.9455492424242424,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 19,
+     "trials": 32,
+     "ci": [
+      0.4064492465764764,
+      0.7630158994482569
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 218,
+     "split_half": 0.4583333333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 24,
+     "trials": 32,
+     "ci": [
+      0.5659506250777573,
+      0.8853839948974118
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 154,
+     "split_half": 0.859375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.9299242424242424,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 23,
+     "trials": 32,
+     "ci": [
+      0.5325289003570655,
+      0.8625430967044982
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 167,
+     "split_half": 0.946969696969697,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9190340909090908,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 1.0,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8754734848484849,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9839015151515151,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9895833333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 2,
+   "n_below_target": 8,
+   "n_point_ge_target": 2,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 254,
+    "trials": 320,
+    "value": 0.79375,
+    "ci": [
+     0.7452245094181893,
+     0.8367437421125131
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 22.600811262228586,
+     "dof": 9,
+     "p": 0.007157884471685971,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=2|H=3.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=2|H=3.0|weighted_0.5",
+   "label": "k = 2, 3 s holds (comparison)",
+   "calibration_s_central": 93.03185981800016,
+   "calibration_s_range": [
+    75.03185981800016,
+    122.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8257575757575758,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9180871212121212,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.8101325757575758,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.7930871212121212,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8802083333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9249526515151515,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8941761363636364,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.6595643939393939,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9150094696969697,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9261363636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 5,
+   "n_below_target": 5,
+   "n_point_ge_target": 5,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 286,
+    "trials": 320,
+    "value": 0.89375,
+    "ci": [
+     0.8546985493024818,
+     0.9252887541219348
+    ],
+    "status": "BELOW_TARGET",
+    "heterogeneity": {
+     "chi2": 11.97860962566845,
+     "dof": 9,
+     "p": 0.21451788077077447,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=2|H=3.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=2|H=3.0|weighted_0.5",
+   "label": "k = 2, 3 s holds (comparison)",
+   "calibration_s_central": 93.03185981800016,
+   "calibration_s_range": [
+    75.03185981800016,
+    122.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.878314393939394,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7587594696969697,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 25,
+     "trials": 32,
+     "ci": [
+      0.6002717362878924,
+      0.9072284677152807
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 141,
+     "split_half": 0.6609848484848485,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9708806818181819,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.26822916666666663,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8536931818181819,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8664772727272727,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8828125,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.7736742424242424,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.6517518939393939,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 8,
+   "n_below_target": 2,
+   "n_point_ge_target": 8,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 293,
+    "trials": 320,
+    "value": 0.915625,
+    "ci": [
+     0.8796129934644833,
+     0.9436605669892939
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 14.60245228163317,
+     "dof": 9,
+     "p": 0.10245085675315277,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=2|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=2|H=3.0|weighted_0.5",
+   "label": "k = 2, 3 s holds (comparison)",
+   "calibration_s_central": 93.03185981800016,
+   "calibration_s_range": [
+    75.03185981800016,
+    122.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9417613636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9266098484848485,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9545454545454546,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9372632575757576,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 22,
+     "trials": 32,
+     "ci": [
+      0.4999224183678304,
+      0.8388152759117995
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 180,
+     "split_half": 0.933001893939394,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9519412878787878,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.8941761363636364,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9805871212121212,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9043560606060606,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.964251893939394,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 7,
+   "n_below_target": 3,
+   "n_point_ge_target": 7,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 296,
+    "trials": 320,
+    "value": 0.925,
+    "ci": [
+     0.8904597465574133,
+     0.9513573643225313
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 42.522522522522515,
+     "dof": 9,
+     "p": 2.6370822152760668e-06,
+     "flag": true
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=2|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=2|H=3.0|weighted_0.5",
+   "label": "k = 2, 3 s holds (comparison)",
+   "calibration_s_central": 93.03185981800016,
+   "calibration_s_range": [
+    75.03185981800016,
+    122.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9261363636363636,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.6202651515151515,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.7346117424242424,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9211647727272727,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8383049242424242,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9517045454545454,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.9706439393939394,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9074337121212122,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9479166666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8544034090909092,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 93.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 9,
+   "n_below_target": 1,
+   "n_point_ge_target": 9,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 299,
+    "trials": 320,
+    "value": 0.934375,
+    "ci": [
+     0.9014323512241788,
+     0.9589215036327939
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 5.555024685459467,
+     "dof": 9,
+     "p": 0.7834938936566901,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=3|H=3.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=3|H=3.0|weighted_0.5",
+   "label": "k = 3, 3 s holds (comparison)",
+   "calibration_s_central": 137.03185981800016,
+   "calibration_s_range": [
+    111.03185981800016,
+    178.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8494318181818181,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8841540404040404,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8082386363636365,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.859375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9111426767676768,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8746843434343434,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8786300505050505,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.7451073232323233,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8885732323232323,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8933080808080809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 9,
+   "n_below_target": 1,
+   "n_point_ge_target": 9,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 299,
+    "trials": 320,
+    "value": 0.934375,
+    "ci": [
+     0.9014323512241788,
+     0.9589215036327939
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 13.709189361363274,
+     "dof": 9,
+     "p": 0.13305247224136152,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=3|H=3.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=3|H=3.0|weighted_0.5",
+   "label": "k = 3, 3 s holds (comparison)",
+   "calibration_s_central": 137.03185981800016,
+   "calibration_s_range": [
+    111.03185981800016,
+    178.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9024621212121212,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7916666666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.7630997474747474,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.954229797979798,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.4717487373737374,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8945707070707071,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8424873737373737,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.905145202020202,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8511679292929293,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.7695707070707071,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 8,
+   "n_below_target": 2,
+   "n_point_ge_target": 8,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 302,
+    "trials": 320,
+    "value": 0.94375,
+    "ci": [
+     0.9125555820035968,
+     0.9663256198064135
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 11.537895511405445,
+     "dof": 9,
+     "p": 0.24063108831270583,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=3|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=3|H=3.0|weighted_0.5",
+   "label": "k = 3, 3 s holds (comparison)",
+   "calibration_s_central": 137.03185981800016,
+   "calibration_s_range": [
+    111.03185981800016,
+    178.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9373421717171717,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9021464646464646,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9172979797979798,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9442866161616161,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9624368686868687,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8846275252525253,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9632260101010102,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9283459595959596,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9797979797979799,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 9,
+   "n_below_target": 1,
+   "n_point_ge_target": 9,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 306,
+    "trials": 320,
+    "value": 0.95625,
+    "ci": [
+     0.9276837734618657,
+     0.9758781959360334
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 12.250233426704016,
+     "dof": 9,
+     "p": 0.1995671506433032,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=3|H=3.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=3|H=3.0|weighted_0.5",
+   "label": "k = 3, 3 s holds (comparison)",
+   "calibration_s_central": 137.03185981800016,
+   "calibration_s_range": [
+    111.03185981800016,
+    178.03185981800016
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9094065656565656,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7381628787878788,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.7604166666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8847853535353536,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.8027146464646464,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9551767676767677,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 27,
+     "trials": 32,
+     "ci": [
+      0.6721212343179583,
+      0.9472494355978659
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 114,
+     "split_half": 0.9786931818181819,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8055555555555556,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.922979797979798,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9037247474747474,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 137.0 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 7,
+   "n_below_target": 3,
+   "n_point_ge_target": 7,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 295,
+    "trials": 320,
+    "value": 0.921875,
+    "ci": [
+     0.8868311895514325,
+     0.9488053968210691
+    ],
+    "status": "POINT_ESTIMATE_ONLY",
+    "heterogeneity": {
+     "chi2": 11.498305084745763,
+     "dof": 9,
+     "p": 0.2430915725483567,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "dev_P1-10_day8|k=3|H=5.0|weighted_0.5": {
+   "unit": "dev_P1-10_day8",
+   "config": "k=3|H=5.0|weighted_0.5",
+   "label": "k = 3, 5 s holds (longest comparison)",
+   "calibration_s_central": 185.05935401199986,
+   "calibration_s_range": [
+    159.05935401199986,
+    226.05935401199986
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.875,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8809523809523809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 26,
+     "trials": 32,
+     "ci": [
+      0.6356076901359099,
+      0.9279238345415024
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 127,
+     "split_half": 0.8273809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8898809523809523,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9216269841269842,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8958333333333333,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8908730158730158,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8343253968253967,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8839285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9236111111111112,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 9,
+   "n_below_target": 1,
+   "n_point_ge_target": 9,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 299,
+    "trials": 320,
+    "value": 0.934375,
+    "ci": [
+     0.9014323512241788,
+     0.9589215036327939
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 14.72845994585125,
+     "dof": 9,
+     "p": 0.09866988132682321,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testA_P1-10_day29|k=3|H=5.0|weighted_0.5": {
+   "unit": "testA_P1-10_day29",
+   "config": "k=3|H=5.0|weighted_0.5",
+   "label": "k = 3, 5 s holds (longest comparison)",
+   "calibration_s_central": 185.05935401199986,
+   "calibration_s_range": [
+    159.05935401199986,
+    226.05935401199986
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "1": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9156746031746031,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "2": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8214285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "3": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.7876984126984128,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "4": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9156746031746033,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "5": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.6388888888888888,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "6": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9265873015873016,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "7": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.8878968253968254,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "8": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9275793650793651,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "9": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.876984126984127,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "10": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8680555555555556,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 10,
+   "n_below_target": 0,
+   "n_point_ge_target": 10,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 310,
+    "trials": 320,
+    "value": 0.96875,
+    "ci": [
+     0.9432824346346906,
+     0.984914705640805
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 8.258064516129032,
+     "dof": 9,
+     "p": 0.5083634172034208,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day8|k=3|H=5.0|weighted_0.5": {
+   "unit": "testB_P11-20_day8",
+   "config": "k=3|H=5.0|weighted_0.5",
+   "label": "k = 3, 5 s holds (longest comparison)",
+   "calibration_s_central": 185.05935401199986,
+   "calibration_s_range": [
+    159.05935401199986,
+    226.05935401199986
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9573412698412698,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9047619047619048,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9513888888888888,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9434523809523809,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9563492063492064,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9454365079365079,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9365079365079365,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9384920634920635,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9464285714285714,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9751984126984127,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 10,
+   "n_below_target": 0,
+   "n_point_ge_target": 10,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 309,
+    "trials": 320,
+    "value": 0.965625,
+    "ci": [
+     0.9393271307206695,
+     0.9827175491292871
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 4.613121506325389,
+     "dof": 9,
+     "p": 0.866646419489543,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  },
+  "testB_P11-20_day29|k=3|H=5.0|weighted_0.5": {
+   "unit": "testB_P11-20_day29",
+   "config": "k=3|H=5.0|weighted_0.5",
+   "label": "k = 3, 5 s holds (longest comparison)",
+   "calibration_s_central": 185.05935401199986,
+   "calibration_s_range": [
+    159.05935401199986,
+    226.05935401199986
+   ],
+   "calibration_class": {
+    "central": "NOT_APPROVED",
+    "best": "NOT_APPROVED",
+    "worst": "NOT_APPROVED"
+   },
+   "participants": {
+    "11": {
+     "correct": 28,
+     "trials": 32,
+     "ci": [
+      0.7100515798092444,
+      0.9648693468966886
+     ],
+     "status": "BELOW_TARGET",
+     "trials_needed_given_failures": 100,
+     "split_half": 0.9375,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition BELOW_TARGET: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "12": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.8412698412698413,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "13": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8551587301587302,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "14": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9166666666666667,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "15": {
+     "correct": 29,
+     "trials": 32,
+     "ci": [
+      0.7497730493162054,
+      0.9802328198267152
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 85,
+     "split_half": 0.8412698412698413,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "16": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9791666666666666,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "17": {
+     "correct": 30,
+     "trials": 32,
+     "ci": [
+      0.7919305701049926,
+      0.9923392636535436
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 70,
+     "split_half": 0.9851190476190477,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "18": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.8700396825396826,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "19": {
+     "correct": 31,
+     "trials": 32,
+     "ci": [
+      0.8378290058184885,
+      0.9992091314020475
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 54,
+     "split_half": 0.9186507936507937,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    },
+    "20": {
+     "correct": 32,
+     "trials": 32,
+     "ci": [
+      0.8911188393206472,
+      1.0
+     ],
+     "status": "POINT_ESTIMATE_ONLY",
+     "trials_needed_given_failures": 36,
+     "split_half": 0.9315476190476191,
+     "quality_warning": null,
+     "mode": "shadow",
+     "mode_reasons": [
+      "post-re-donning recognition POINT_ESTIMATE_ONLY: lower confidence bound not >= target",
+      "calibration time 185.1 s exceeds the approved 65 s",
+      "calibration quality not assessed"
+     ]
+    }
+   },
+   "n_demonstrated": 0,
+   "n_point_estimate_only": 9,
+   "n_below_target": 1,
+   "n_point_ge_target": 9,
+   "n_eligible": 0,
+   "pooled": {
+    "correct": 305,
+    "trials": 320,
+    "value": 0.953125,
+    "ci": [
+     0.923864504022986,
+     0.9735304097448406
+    ],
+    "status": "DEMONSTRATED",
+    "heterogeneity": {
+     "chi2": 11.540983606557377,
+     "dof": 9,
+     "p": 0.2404399707981954,
+     "flag": false
+    },
+    "note": "pooled over participants: assumes a common accuracy, which the heterogeneity test checks; the target applies per participant"
+   }
+  }
+ },
+ "m11_reproduction": [
+  {
+   "key": "dev_P1-10_day8|k=1|H=2.0|weighted_0.5",
+   "m11_pooled_correct": 267,
+   "here": 267,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=1|H=2.0|weighted_0.5",
+   "m11_pooled_correct": 269,
+   "here": 269,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=1|H=2.0|weighted_0.5",
+   "m11_pooled_correct": 285,
+   "here": 285,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=1|H=2.0|weighted_0.5",
+   "m11_pooled_correct": 274,
+   "here": 274,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=1|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 274,
+   "here": 274,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=1|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 281,
+   "here": 281,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=1|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 288,
+   "here": 288,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=1|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 278,
+   "here": 278,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=1|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 290,
+   "here": 290,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=1|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 291,
+   "here": 291,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=1|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 291,
+   "here": 291,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=1|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 291,
+   "here": 291,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=1|H=3.0|cal_only",
+   "m11_pooled_correct": 250,
+   "here": 250,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=1|H=3.0|cal_only",
+   "m11_pooled_correct": 247,
+   "here": 247,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=1|H=3.0|cal_only",
+   "m11_pooled_correct": 254,
+   "here": 254,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=1|H=3.0|cal_only",
+   "m11_pooled_correct": 254,
+   "here": 254,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=2|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 286,
+   "here": 286,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=2|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 293,
+   "here": 293,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=2|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 296,
+   "here": 296,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=2|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 299,
+   "here": 299,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=3|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 299,
+   "here": 299,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=3|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 302,
+   "here": 302,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=3|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 306,
+   "here": 306,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=3|H=3.0|weighted_0.5",
+   "m11_pooled_correct": 295,
+   "here": 295,
+   "match": true
+  },
+  {
+   "key": "dev_P1-10_day8|k=3|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 299,
+   "here": 299,
+   "match": true
+  },
+  {
+   "key": "testA_P1-10_day29|k=3|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 310,
+   "here": 310,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day8|k=3|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 309,
+   "here": 309,
+   "match": true
+  },
+  {
+   "key": "testB_P11-20_day29|k=3|H=5.0|weighted_0.5",
+   "m11_pooled_correct": 305,
+   "here": 305,
+   "match": true
+  }
+ ],
+ "split_half_threshold": 0.7121212121212122,
+ "design": {
+  "target": 0.9,
+  "confidence": 0.95,
+  "sidedness": "two-sided Clopper-Pearson",
+  "min_trials_zero_errors": 36,
+  "p_demonstrate": {
+   "0.93": {
+    "32": 0.0,
+    "36": 0.07334764054002034,
+    "48": 0.030703050758900324,
+    "64": 0.05592719319051689,
+    "80": 0.07503368820706353,
+    "96": 0.08954301307042037,
+    "128": 0.20058027165793652,
+    "160": 0.20499017995936503
+   },
+   "0.95": {
+    "32": 0.0,
+    "36": 0.1577792147882268,
+    "48": 0.08525759033430823,
+    "64": 0.1639212397117175,
+    "80": 0.23062050491649194,
+    "96": 0.28723058438400484,
+    "128": 0.5407144718389529,
+    "160": 0.5925779474440769
+   },
+   "0.97": {
+    "32": 0.0,
+    "36": 0.3340276618750947,
+    "48": 0.2317625415532015,
+    "64": 0.424147685553836,
+    "80": 0.568123251641087,
+    "96": 0.6745245766870711,
+    "128": 0.9084813262165943,
+    "160": 0.9469735517112554
+   },
+   "0.99": {
+    "32": 0.0,
+    "36": 0.6964132180495735,
+    "48": 0.617290140942288,
+    "64": 0.8653760350168348,
+    "80": 0.9534468142640684,
+    "96": 0.9839433722159062,
+    "128": 0.9996704949564403,
+    "160": 0.9999611552745921
+   }
+  },
+  "n_for_80pct_power": {
+   "0.93": 697,
+   "0.95": 231,
+   "0.97": 100,
+   "0.99": 54
+  },
+  "n_for_80pct_all_10": {
+   "0.93": 1358,
+   "0.95": 434,
+   "0.97": 180,
+   "0.99": 85
+  }
+ },
+ "summary": {
+  "primary_participant_sessions": 40,
+  "status_counts": {
+   "DEMONSTRATED": 0,
+   "POINT_ESTIMATE_ONLY": 19,
+   "BELOW_TARGET": 21
+  },
+  "quality_warnings": 3,
+  "shadow": 40,
+  "any_config_demonstrated": 0
+ },
+ "runtime_s": 14.9
+}

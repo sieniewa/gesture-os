@@ -150,9 +150,11 @@
     "web/samples/m11b_unknown_selection.json",
     "docs/reports/m11b-release-latency.md",
     "web/samples/m11b_release_latency.json",
-    "web/samples/m11b_release_selection.json"
+    "web/samples/m11b_release_selection.json",
+    "docs/reports/m11b-redonning-calibration.md",
+    "web/samples/m11b_redonning_calibration.json"
    ],
-   "status": "used (M8 baseline, M9 audit/replay, M10 calibration study and interaction replay incl. held-out participants 11-20; M11 activation-strategy comparison and calibrated rejection study incl. day-29 re-donning, calibration feasibility update; M11b unknown-gesture study: background class, open-set scorers, combined safeguards on held-out unknown categories; M11b release-latency decomposition and fast release detector)",
+   "status": "used (M8 baseline, M9 audit/replay, M10 calibration study and interaction replay incl. held-out participants 11-20; M11 activation-strategy comparison and calibrated rejection study incl. day-29 re-donning, calibration feasibility update; M11b unknown-gesture study: background class, open-set scorers, combined safeguards on held-out unknown categories; M11b release-latency decomposition and fast release detector; M11b post-re-donning lower-bound calibration analysis)",
    "registered": "M8 (2026-11-24)",
    "audit": "M9: monopolar recording (28 ch; wrist two rings of 6, W1-W6 ring 1, W7-W12 ring 2), pre-gelled Ambu AM-N00S/E electrodes on shaved/abraded skin, experimenter placement, days 1/8/29; bipolar pairs = ring1_i - ring2_i (derived). docs/reports/m9-grabmyo-audit.md"
   },
