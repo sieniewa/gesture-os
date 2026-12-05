@@ -1,0 +1,305 @@
+{
+ "provenance": {
+  "kind": "analysis",
+  "evidence_level": "R0 (paper requirements and idealised simulation)",
+  "note": "no analyser selected, borrowed or purchased; LA0 on the bench decides"
+ },
+ "requirements": {
+  "signals": {
+   "DRDY1": "GPIO 26 (header pin 37)",
+   "DRDY2": "GPIO 13 (header pin 33)",
+   "CS1": "SPI0 CE0, GPIO 8 (pin 24)",
+   "CS2": "GPIO 19 (pin 35, software chip select)",
+   "SCLK": "GPIO 11 (pin 23)",
+   "MOSI": "GPIO 10 (pin 19)",
+   "MISO": "GPIO 9 (pin 21)",
+   "START": "ADS1299 START pin: test point NOT documented; probe only at a documented point",
+   "GND": "Raspberry Pi ground (header pin 39 or another GND pin)"
+  },
+  "signal_source": "PiEEG-16 docs, Connection & specification pages (DRDY/CS GPIOs); Raspberry Pi SPI0 pins (SCLK/MOSI/MISO)",
+  "logic_level_v": 3.3,
+  "timing_capture": {
+   "channels": 5,
+   "channels_min": 4,
+   "max_quantization_us": 1.0,
+   "min_sample_rate_hz": 1000000.0,
+   "recommended_sample_rate_hz": 4000000.0,
+   "min_duration_s": 120.0,
+   "note": "relative DRDY frequency is independent of the analyser's crystal error"
+  },
+  "spi_decode": {
+   "channels": 8,
+   "channels_min": 6,
+   "f_sclk_hz": 4000000.0,
+   "samples_per_sclk": 4.0,
+   "min_sample_rate_hz": 16000000.0,
+   "min_duration_s": 10.0
+  },
+  "per_rate_period_us": {
+   "1000": 1000.0,
+   "2000": 500.0
+  },
+  "usb2_note": "an 8-channel analyser streaming 1 byte per sample at R MS/s needs R MB/s sustained over USB 2.0 (480 Mbit/s signalling): streaming without drops at the chosen rate is verified in LA0, never assumed",
+  "status": "PROPOSED; no analyser selected or purchased"
+ },
+ "decode_sweep": [
+  {
+   "samples_per_sclk": 2.0,
+   "la_rate_hz": 8000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 63,
+   "byte_error_rate": 0.057272727272727274,
+   "ambiguous_bits": 247
+  },
+  {
+   "samples_per_sclk": 2.5,
+   "la_rate_hz": 10000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 3.0,
+   "la_rate_hz": 12000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 4.0,
+   "la_rate_hz": 16000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 6.0,
+   "la_rate_hz": 24000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 8.0,
+   "la_rate_hz": 32000000.0,
+   "duty": 0.5,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 2.0,
+   "la_rate_hz": 8000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 257,
+   "byte_error_rate": 0.23363636363636364,
+   "ambiguous_bits": 416
+  },
+  {
+   "samples_per_sclk": 2.5,
+   "la_rate_hz": 10000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 140,
+   "byte_error_rate": 0.12727272727272726,
+   "ambiguous_bits": 326
+  },
+  {
+   "samples_per_sclk": 3.0,
+   "la_rate_hz": 12000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 1
+  },
+  {
+   "samples_per_sclk": 4.0,
+   "la_rate_hz": 16000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 6.0,
+   "la_rate_hz": 24000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  },
+  {
+   "samples_per_sclk": 8.0,
+   "la_rate_hz": 32000000.0,
+   "duty": 0.4,
+   "jitter_ns": 2.0,
+   "trials": 100,
+   "bytes": 1100,
+   "byte_errors": 0,
+   "byte_error_rate": 0.0,
+   "ambiguous_bits": 0
+  }
+ ],
+ "classes": {
+  "fx2_class_8ch_24MSps": {
+   "class": {
+    "channels": 8,
+    "max_sample_rate_hz": 24000000.0,
+    "logic_threshold_ok": true,
+    "note": "low-cost USB analysers (listings 10-45 USD, M11b); sustained streaming rate unverified"
+   },
+   "f_sclk_4MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 24.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "MARGINAL",
+     "sample_rate_ratio": 1.5,
+     "channels_ok": true,
+     "samples_per_sclk": 6.0,
+     "why": null
+    }
+   },
+   "f_sclk_2MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 24.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 3.0,
+     "channels_ok": true,
+     "samples_per_sclk": 12.0,
+     "why": null
+    }
+   }
+  },
+  "mid_range_16ch_100MSps": {
+   "class": {
+    "channels": 16,
+    "max_sample_rate_hz": 100000000.0,
+    "logic_threshold_ok": true,
+    "note": "class only; not priced; a loan candidate"
+   },
+   "f_sclk_4MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 100.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 6.25,
+     "channels_ok": true,
+     "samples_per_sclk": 25.0,
+     "why": null
+    }
+   },
+   "f_sclk_2MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 100.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 12.5,
+     "channels_ok": true,
+     "samples_per_sclk": 50.0,
+     "why": null
+    }
+   }
+  },
+  "lab_mso_4digital_1GSps": {
+   "class": {
+    "channels": 4,
+    "max_sample_rate_hz": 1000000000.0,
+    "logic_threshold_ok": true,
+    "note": "mixed-signal oscilloscope class with 4 digital/analog inputs; timing capture only (4 signals)"
+   },
+   "f_sclk_4MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 1000.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "FAIL",
+     "sample_rate_ratio": 62.5,
+     "channels_ok": false,
+     "samples_per_sclk": 250.0,
+     "why": [
+      "4 channels < 6"
+     ]
+    }
+   },
+   "f_sclk_2MHz": {
+    "timing_capture": {
+     "status": "PASS_ON_PAPER",
+     "sample_rate_ratio": 1000.0,
+     "channels_ok": true,
+     "samples_per_sclk": null,
+     "why": null
+    },
+    "spi_decode": {
+     "status": "FAIL",
+     "sample_rate_ratio": 125.0,
+     "channels_ok": false,
+     "samples_per_sclk": 500.0,
+     "why": [
+      "4 channels < 6"
+     ]
+    }
+   }
+  }
+ }
+}
