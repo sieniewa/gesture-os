@@ -2,6 +2,27 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M13] — 2026-12-05 — owner-mediated outreach readiness, C1 bounded steps, statistics revision 5 (research only; model unchanged; nothing sent, purchased or measured)
+### Added
+- Outreach record `research/m13/outreach_status.json` (`h0-procurement-status@2`: DRAFT/SENT/REPLIED/VERIFIED with evidence,
+  quotes/loans, H0 checklist incl. clock topology and test points); `hgates.validate_outreach`, `hgates.confirmed_cost`;
+  `tools/m13_outreach.py` (status / hash / record; evidence files refused inside the repo); send-ready `docs/m13/requests.md`.
+- C1 bounded discrete steps: `gesture_os/rt/bounded.py` (`C1_ALLOWED`, `C1Policy`, `check_c1_config`, `C1Guard`),
+  `InteractionConfig.pending_cancel_on_reject`, `InteractionManager.force_disarm`, `Command.params`,
+  `ActionDispatcher(require_bounded=True)` (refuses unbounded/over-cap actions and continuous starts; `pointer_step` added to
+  the non-destructive allowlist); `docs/m13/c1-bounded-interaction.md`.
+- E1 statistical plan revision 5 (`research/m13/e1_statistical_plan.json`); `gates_v2` revision-5 procedures (report `@6`);
+  DRAFT protocols `docs/m13/protocols.md`.
+- `sync.per_restart_assessment` (per-restart correction research evaluator; proposal only); `docs/m13/per-restart-correction.md`.
+- `docs/m13/` (README, go-no-go, requests, c1-bounded-interaction, per-restart-correction, protocols).
+### Changed
+- `post_activation_quiet` is also honoured by the built-in activation rule (no historical tool combined the two).
+- `research/m12/h0_procurement_status.json` gains only a `superseded_by` pointer; `hgates.h0_status` reads the M13 record by default
+  (the `@1` path is unchanged).
+### Unchanged
+- Hand model, fixtures, M8–M12 outputs, statistical plan revisions 1–4, gate targets (P2 90 %, ≤ 60 s, A1 99 %, U1 1 %);
+  dispatcher disabled; external actions NO-GO; no hardware evidence.
+
 ## [M12] — 2026-12-05 — physical acquisition preparation (research only; model unchanged; nothing purchased; no equipment used)
 ### Added
 - H0 procurement readiness record (requests R1–R4 all DRAFT, checklist, statements), request drafts, budget scenarios S0–S3 and
