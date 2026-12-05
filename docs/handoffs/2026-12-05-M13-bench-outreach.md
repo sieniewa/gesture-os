@@ -170,7 +170,7 @@ New H0 checklist items:
   - `test_m13_stats_r5.py` (10, incl. revision-4 reports unchanged)
   - `test_m13_per_restart.py` (3)
 - **Reproducibility:** no new generated outputs; M8–M12 outputs and fixtures unchanged.
-- **CI:** result recorded after push (see the PR).
+- **CI** (GitHub Actions `CI`) for f6f08f3: push run **success**, pull_request run **success** (PR sieniewa/gesture-os#18).
 
 ## Template sections
 
