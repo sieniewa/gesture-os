@@ -1,0 +1,27 @@
+{
+ "schema": "gesture-os/hardware-gates@1",
+ "status": "APPROVED SEQUENCE (architect directive M12 §8); individual tolerances inside each gate remain as defined in their own files. Evaluator: python/gesture_os/sensing/hgates.py:sequence_status. Each gate requires every earlier gate. Nothing in software authorizes a gate: the records are created by the owner, the reviewer and the registered plan.",
+ "gates": [
+  {"id": "H0", "name": "procurement readiness",
+   "requires": ["loan inquiry answered or declined (R1)", "written itemized quotes incl. shipping and taxes (R2, R3)", "exact PiEEG-16 revision confirmed in writing", "owner cost review against the 1,600 USD not-to-exceed", "safety-review pathway: candidate independent reviewer identified (R4)"],
+   "record": "research/m12/h0_procurement_status.json",
+   "not_authorized_by_passing": "purchase (needs the owner's separate decision)"},
+  {"id": "H1", "name": "phantom bench",
+   "requires": ["H0", "separate owner acquisition authorization", "T1-T14 (research/m11/bench_matrix.json) at 12/16 ch x 1/2 kHz", "timing steps 1-8 (research/m12/timing_sequence.json) incl. LA0", "scope label FULL_12CH or FULL_16CH (REDUCED_SCOPE_8CH never counts)", "raw timing and logs kept"],
+   "record": "bench reports per device_config_id",
+   "not_authorized_by_passing": "any body contact"},
+  {"id": "H2", "name": "electrical safety",
+   "requires": ["H1 at the configuration to be worn", "independent qualified reviewer sign-off on M10 + M11 + M12 checklists for that device_config_id, incl. S12.1 independent patient-isolation assessment", "pre-wear verification V0-V9", "REF/BIAS decided by the reviewer", "signed configuration record", "separate owner body-contact authorization"],
+   "record": "safety sign-off (gesture_os.sensing.safety_gate.wear_permitted)",
+   "not_authorized_by_passing": "external actions"},
+  {"id": "H3", "name": "human E1a",
+   "requires": ["H2", "commands disabled"],
+   "record": "E1a session records (contact='body' only with wear_permitted)",
+   "not_authorized_by_passing": "external actions"},
+  {"id": "H4", "name": "E1b shadow",
+   "requires": ["H3", "observation plan (statistics revision 4) registered before data collection", "registered continuous periods", "default-deny after every calibration", "dispatcher disabled or dry_run"],
+   "record": "registered plan + E1b gate report",
+   "not_authorized_by_passing": "external actions: a further reviewed gate (safeguards.e1b_permitted) is required"}
+ ],
+ "current": {"H0": "OPEN (all requests DRAFT)", "H1": "BLOCKED (H0; no acquisition authorization; no equipment)", "H2": "BLOCKED", "H3": "BLOCKED", "H4": "BLOCKED", "external_actions": "NO-GO"}
+}

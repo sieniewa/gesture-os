@@ -11,7 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECKLIST = ROOT / "research" / "m10" / "safety_checklist.json"
-ADDENDA = (ROOT / "research" / "m11" / "safety_checklist_addendum.json",)   # M11 section 3: configuration-specific items
+ADDENDA = (ROOT / "research" / "m11" / "safety_checklist_addendum.json",   # M11 section 3: configuration-specific items
+           ROOT / "research" / "m12" / "safety_checklist_addendum.json")   # M12: independent patient-isolation assessment
 PASSING = ("pass", "not_applicable")
 
 
