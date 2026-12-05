@@ -532,3 +532,99 @@ def sample_waveform(sig: dict, la_rate_hz: float, t_end_s: float, phase_s: float
         idx = np.searchsorted(k, allk, side="right") - 1          # last transition at or before each row (same tick: last wins)
         out[name] = np.where(idx >= 0, lv[np.clip(idx, 0, None)], lv[0]).astype(np.int8)
     return out
+
+
+# ============================================================================ M13 §2: per-restart correction research
+PER_RESTART_LIMITS = {"residual_p99_us": 50.0, "min_restarts": 3, "sustained_min_s": 600.0}   # 600 s: PROPOSED sustained length
+
+
+def _circ_diff_us(a_us, b_us, T_us: float) -> np.ndarray:
+    """Signed circular difference a - b in (-T/2, T/2]."""
+    d = (np.asarray(a_us, float) - np.asarray(b_us, float)) % T_us
+    return np.where(d > T_us / 2, d - T_us, d)
+
+
+def per_restart_assessment(fs: float, sync_rate: dict, clock_verification: dict | None, restarts: list[dict],
+                           spec: dict | None = None, limits: dict | None = None) -> dict:
+    """Research evaluator for a PER-RESTART inter-chip offset correction (architect directive M13 §2: research authorized,
+    not automatic acceptance). It never applies a correction: the most it returns is PROPOSE_FOR_APPROVAL, which needs a
+    separate reviewed decision. Evidence level = that of the inputs (real logic-analyser records -> hardware evidence;
+    anything simulated -> R0 software check only). It assumes no change to the board clock wiring.
+
+    sync_rate: `sync_assessment(...)["per_rate"][rate]` for this rate.
+    clock_verification: {"verified": bool, "method": "schematic" | "probe" | "supplier_written", "evidence_ref": str}, i.e.
+        the shared conversion clock established INDEPENDENTLY of the DRDY frequency comparison (criterion 1).
+    restarts: one entry per independent restart: {restart, duration_s, drdy_a_ns, drdy_b_ns, read_b_ns (SPI CS-low of each
+        chip-B read, optional), sample_index (optional), validation_delay_us ([inter-chip delays measured from a common test
+        signal on segments NOT used for the estimate]), validation_method, raw_preserved: {uncorrected_timestamps, raw_values}}.
+
+    Criteria (directive §2 items 1-8): 1 shared clock verified independently; 2 phase measured across >= 3 restarts with
+    sustained recordings; 3 ADC sampling offset (DRDY) distinguished from SPI readout delay; 4 DRDY edges determine the offset
+    reliably (first vs second half agree); 5 offset uncertainty (p99 of per-sample deviation); 6 within-recording stability;
+    7 correction tested on independent data (p99 residual <= 50 us); 8 uncorrected timestamps and raw values preserved and no
+    dropouts concealed."""
+    S = (spec or load_sequence_spec())["tolerances"]
+    L = {**PER_RESTART_LIMITS, **(limits or {})}
+    T_us = 1e6 / fs
+    verdict = (sync_rate or {}).get("verdict")
+    base = {"rate_hz": fs, "sync_verdict": verdict, "applied": False,
+            "statement": "proposal only: a per-restart correction is never applied automatically; it needs a separate reviewed "
+                         "decision, keeps uncorrected timestamps and raw values, and assumes no change to the board clock wiring"}
+    if verdict == "SEPARATE_CLOCKS":
+        return {**base, "status": "FAIL_SYNC_GATE",
+                "why": "independently drifting clocks: the sync gate fails; investigate an alternative (F3 single chip reduced "
+                       "scope, F4 borrowed research system); no per-restart correction"}
+    if verdict == "SYNCHRONIZED":
+        return {**base, "status": "NOT_APPLICABLE", "why": "phase is reproducible across restarts: the constant-skew path applies"}
+    if verdict != "COMMON_CLOCK_PHASE_VARIES":
+        return {**base, "status": "NOT_PROPOSABLE", "why": f"sync verdict {verdict!r}: the clock/phase relation is not established"}
+    rows, crit = [], {}
+    for r in restarts:
+        a, b = np.asarray(r["drdy_a_ns"], np.int64), np.asarray(r["drdy_b_ns"], np.int64)
+        p = np.clip(np.searchsorted(a, b, side="right") - 1, 0, len(a) - 1)
+        off = ((b - a[p]).astype(float) / 1e3) % T_us                      # per-sample conversion offset, us
+        phase = conversion_phase_us(a, b, fs)
+        dev = np.abs(_circ_diff_us(off, phase, T_us))
+        h = len(b) // 2
+        ph1, ph2 = conversion_phase_us(a, b[:h], fs), conversion_phase_us(a, b[h:], fs)
+        t_rel = (b - b[0]).astype(float) / 1e9
+        slope = float(np.polyfit(t_rel, _circ_diff_us(off, phase, T_us), 1)[0]) if len(b) > 2 else math.nan
+        drift = abs(slope) * float(r.get("duration_s", t_rel[-1] if len(t_rel) else 0.0))
+        read = None
+        if r.get("read_b_ns") is not None:
+            rb = np.asarray(r["read_b_ns"], np.int64)
+            q = np.clip(np.searchsorted(b, rb, side="right") - 1, 0, len(b) - 1)
+            read = (rb - b[q]).astype(float) / 1e3
+        val = np.asarray(r.get("validation_delay_us") or [], float)
+        resid = np.abs(_circ_diff_us(val, phase, T_us)) if len(val) else np.array([])
+        di = dropped_samples(r["sample_index"]) if r.get("sample_index") is not None else None
+        rp = r.get("raw_preserved") or {}
+        rows.append({"restart": r.get("restart"), "duration_s": float(r.get("duration_s", 0.0)), "phase_us": phase,
+                     "halves_us": [ph1, ph2], "halves_diff_us": float(abs(_circ_diff_us(ph1, ph2, T_us))),
+                     "offset_dev_p99_us": float(np.quantile(dev, 0.99)) if len(dev) else None,
+                     "drift_us": drift,
+                     "readout_delay_us": ({"p50": float(np.median(read)), "p99": float(np.quantile(read, 0.99)), "max": float(read.max())}
+                                          if read is not None and len(read) else None),
+                     "readout_minus_offset_note": "SPI readout delay is measured from chip-B DRDY to its read; it is not the ADC "
+                                                  "sampling offset and never enters the correction",
+                     "validation_n": int(len(val)), "validation_method": r.get("validation_method"),
+                     "validation_residual_p99_us": float(np.quantile(resid, 0.99)) if len(resid) else None,
+                     "dropouts": di, "raw_preserved": bool(rp.get("uncorrected_timestamps") and rp.get("raw_values"))})
+    cv = clock_verification or {}
+    tol = S["sustained_change_us"]
+    sustained = [x for x in rows if x["duration_s"] >= L["sustained_min_s"]]
+    crit["1_shared_clock_verified_independently"] = bool(cv.get("verified") and cv.get("method") in ("schematic", "probe", "supplier_written")
+                                                         and cv.get("evidence_ref"))
+    crit["2_restarts_and_sustained"] = len(rows) >= L["min_restarts"] and len(sustained) == len(rows)
+    crit["3_sampling_offset_vs_readout"] = bool(rows) and all(x["readout_delay_us"] is not None for x in rows)
+    crit["4_drdy_determines_offset"] = bool(rows) and all(x["halves_diff_us"] <= tol for x in rows)
+    crit["5_offset_uncertainty"] = bool(rows) and all(x["offset_dev_p99_us"] is not None and x["offset_dev_p99_us"] <= L["residual_p99_us"] for x in rows)
+    crit["6_within_recording_stability"] = bool(rows) and all(x["drift_us"] <= tol for x in rows)
+    allres = [x["validation_residual_p99_us"] for x in rows]
+    crit["7_independent_validation"] = bool(rows) and all(v is not None and v <= L["residual_p99_us"] for v in allres)
+    crit["8_raw_preserved_no_concealed_dropouts"] = bool(rows) and all(x["raw_preserved"] and x["dropouts"] is not None
+                                                                       and x["dropouts"]["pass"] for x in rows)
+    failed = [k for k, v in crit.items() if not v]
+    return {**base, "status": "NOT_PROPOSABLE" if failed else "PROPOSE_FOR_APPROVAL", "criteria": crit, "failed": failed,
+            "limits": {**L, "stability_and_halves_tolerance_us": tol}, "restarts": rows,
+            "phase_spread_us": (sync_rate.get("start_relation") or {}).get("spread_us")}
