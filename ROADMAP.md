@@ -79,14 +79,22 @@ addendum S12.1–S12.4 (independent patient-isolation assessment), E1 statistics
 U1 screening, PS1 provisional), session-separability gate in the runtime, stored-result re-reading, PROPOSED clutch redesign,
 go/no-go (`docs/m12/go-no-go.md`). Handoff: `docs/handoffs/2026-12-05-M12-acquisition-prep.md`.
 
-## M13 — Proposed (needs owner decisions)
-1. Owner: send R1–R4, record answers; cost review against the 1,600 USD not-to-exceed; separate acquisition authorization.
-2. H1 bench on the exact purchased or loaned configuration: LA0, then T1–T14 at 12/16 ch × 1/2 kHz and timing steps 1–8;
-   raw logs kept; scope label stated.
-3. H2: independent reviewer incl. S12.1; V0–V9; REF/BIAS decided by the reviewer; owner body-contact authorization.
-4. H3/H4 only after H2: E1a with commands disabled (measure PS1, the six release events, C0 vs C1), then E1b shadow under
-   statistics revision 4 with a registered plan.
-5. Architect decisions: clutch redesign (C1–C4), U1 held-out categories and episode budget, P2 claim type.
+## M13 — Owner-mediated outreach and bench readiness ✅ software part (branch `m13-bench-outreach`; nothing sent, purchased or measured)
+Outreach record with DRAFT/SENT/REPLIED/VERIFIED evidence states and send-ready R1–R4 (incl. clock topology and test points),
+C1 bounded discrete steps (APPROVED default E1b research strategy; R0 tests), E1 statistics revision 5 (U1 families +
+cluster-aware bound + background exposure, P2 population-pooled report, A1 equal thirds) with DRAFT protocols, per-restart
+correction research evaluator (proposal only), go/no-go (`docs/m13/go-no-go.md`). Not physical validation.
+Handoff: `docs/handoffs/2026-12-05-M13-bench-outreach.md`.
+
+## M14 — Proposed (needs owner actions)
+1. Owner: send R1–R4 and record SENT / REPLIED / VERIFIED with evidence; cost review of verified itemized quotes; separate
+   acquisition authorization.
+2. Depending on R2: clock topology and test points decide the analyser purchase and the sync path (constant skew, per-restart
+   research, or fallback F3/F4).
+3. H1 bench on the exact configuration: LA0, T1–T14 at 12/16 ch × 1/2 kHz, timing steps 1–8 (and the per-restart criteria if
+   the phase varies); raw data kept; configuration classified VERIFIED or failed.
+4. H2 with the qualified reviewer (S12.1, REF/BIAS, current paths, pre-wear verification); H3/H4 only afterwards, under a
+   registered revision-5 plan; external commands disabled until a separately reviewed E1b gate.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

@@ -1,0 +1,431 @@
+{
+ "schema": "gesture-os/e1-statistical-plan@1",
+ "milestone": "M13",
+ "status": "Two-sided 95 % intervals APPROVED (M11 §6). Revision 5 per architect directive M13 §3-§5: U1 one-sided 95 % <= 1 % screening target retained (not sufficient for external actions) with >= 3 registered held-out categories (deliberate unknown / near-miss, everyday activities, invalid while armed), >= 299 armed episodes, participant/session dependence, no category-specific pass claims without sufficient evidence, registered unarmed background exposure, sensitivity at 1/10/100 episodes/h replaced by measured frequencies, intended-command success co-primary; P2 population-pooled primary for initial E1b shadow with participant-aware intervals and full per-participant/per-session reporting (90 % and <= 60 s unchanged); A1 equal-thirds controlled-test mixture seated desk / standing neutral / arm raised, frozen before acceptance data, every posture reported. Everything else is unchanged from revision 4.",
+ "confidence": 0.95,
+ "sidedness": "two-sided 95 % intervals throughout (APPROVED, M11 §6); a gate is 'demonstrated' only through the relevant interval bound, never through a point estimate",
+ "interpretation": "Every demonstration is CONDITIONAL on the assumptions listed with the gate. It is a statistical statement about the tested conditions, not a guarantee of field behaviour.",
+ "general_assumptions": [
+  "the evaluated software (decoder, thresholds, interaction configuration) is frozen before the first registered block or period, identified by interaction_config_id",
+  "observation blocks and periods are registered (observation plan, schema gesture-os/e1-observation-plan@1) before they start, and the plan file's SHA256 is recorded in the results",
+  "ground truth (intended activation attempt, intended vs unintended action) is assigned by the pre-registered protocol and annotation rules, not by the decoder output",
+  "E1a/E1b participants are developers only (directive §7); results describe them, not a population"
+ ],
+ "dispatcher_rule": "Actual external actions can only exist with ActionDispatcher mode 'enabled', which requires a reviewed E1b gate record. Any executed external action while the dispatcher is 'disabled' or 'dry_run' is an integrity error that invalidates the results file. Shadow (predicted) actions are always reported separately and are never substituted for actual actions.",
+ "stopping_rule": "Blocks and periods run to their registered size. A1: an incomplete registered block means NOT DEMONSTRATED for that plan. A2: exposure (the primary denominator) comes only from valid, complete, pre-registered periods. Incomplete periods are reported separately with their stop reasons, and a partial-exposure sensitivity adds their hours. Registered periods that never started block the demonstration. Events observed anywhere (incomplete or unregistered periods included) are always counted against the gate. Plans are never edited after registration; a new attempt needs a new plan.",
+ "gates": {
+  "A1-activation": {
+   "target": 0.99,
+   "comparator": ">=",
+   "unit_of_analysis": "deliberate activation attempt within a registered activation block (block = participant x gesture x posture x strategy x session x background x movement)",
+   "method": "Clopper-Pearson exact binomial interval (two-sided 95 %) on the POOLED attempts of the acceptance strategy under the pre-registered posture-balanced sampling; the same intervals for every registered secondary stratum",
+   "assumptions": [
+    "attempts are independent Bernoulli trials with a common success probability under the registered posture mixture",
+    "the realised posture mix equals the registered sampling weights (blocks complete as registered)",
+    "a detection counts only inside the pre-registered detection window after the cue (registered success definition)"
+   ],
+   "demonstration_rule": "pooled lower bound >= target for the acceptance strategy AND planned posture sampling equals the registered weights AND every registered block completed AND no block outside the registered postures, gestures or strategy. Supports only the tested mixture. Secondary flags (REVIEW < 0.99, SEVERE < 0.95, SYSTEMATIC) require review and never change 'demonstrated'. A per-posture claim is separate and needs each posture's own lower bound >= target.",
+   "strata_reported": [
+    "acceptance strategy pooled over the registered posture mixture (primary)",
+    "posture (every posture reported separately)",
+    "gesture",
+    "participant",
+    "session",
+    "background",
+    "movement",
+    "comparison strategies"
+   ],
+   "zero_miss_attempts_needed": 368,
+   "if_failures": "the number of attempts needed for the lower bound to reach the target given the observed misses is reported (trials_needed_given_failures)",
+   "heterogeneity_check": "with any miss and more than one stratum, a chi-square homogeneity test across participants and across strata is reported; p < 0.05 flags that the common-probability assumption is doubtful and the pooled bound should not be relied upon",
+   "primary_claim": {
+    "claim": "POOLED E1 feasibility of the acceptance strategy under pre-registered posture-balanced sampling (APPROVED, M12 §3)",
+    "pre_registration": {
+     "field": "a1_primary",
+     "required": [
+      "claim",
+      "acceptance_strategy",
+      "postures",
+      "posture_weights",
+      "gestures",
+      "inclusion",
+      "success_definition"
+     ],
+     "optional": [
+      "per_posture_claim"
+     ]
+    },
+    "supports": "only the tested mixture (registered postures, weights, gestures, participants); never a claim for an untested posture or mixture",
+    "per_posture_claim": "separate and optional: each posture needs its own lower bound >= target (368 zero-miss attempts per posture)",
+    "replaces": "revision-3 posture x strategy cell rules (research/m11b/e1_statistical_plan.json, unchanged)",
+    "attempts_needed": "368 zero-miss attempts pooled over the registered mixture; comparison strategies are reported but carry no acceptance claim"
+   },
+   "secondary_consistency": {
+    "strata": [
+     "participant",
+     "gesture",
+     "session (donning)",
+     "background (rest vs background activity)",
+     "movement (arm and wrist)"
+    ],
+    "also_reported": "detection latency distribution per strategy and per posture x strategy cell",
+    "pre_registration": {
+     "field": "a1_secondary",
+     "example": {
+      "flag_point_estimate": 0.99
+     },
+     "default": "flag_point_estimate = target"
+    },
+    "rule": "reported with Clopper-Pearson intervals and chi-square homogeneity tests; NO per-stratum sample size is required (M11b §2: do not demand 368 attempts in every exploratory stratum); a level below the flag point estimate, or p < 0.05 heterogeneity, sets review_required; it never changes 'demonstrated' by itself"
+   },
+   "secondary": {
+    "review_below": 0.99,
+    "severe_below": 0.95,
+    "systematic_min_misses": 3,
+    "systematic_test": "one-sided binomial excess of misses in a level vs the pooled miss rate, p < 0.05, with >= systematic_min_misses misses; or a run of >= systematic_min_misses consecutive misses in a block",
+    "strata_allowed": [
+     "posture",
+     "gesture",
+     "participant",
+     "session",
+     "background",
+     "movement"
+    ],
+    "rule": "subgroup definitions are frozen in the registered observation plan (its SHA256 is in the results) and never revised after held-out results are seen"
+   },
+   "controlled_mixture_r5": {
+    "postures": [
+     "seated_desk",
+     "standing_neutral",
+     "arm_raised"
+    ],
+    "weights": "equal thirds",
+    "arm_raised_max_interval_s_limit": 120.0,
+    "arm_raised_note": "short comfortable intervals; the exact interval is registered in a1_primary.arm_raised_max_interval_s (limit 120 s is a PROPOSED engineering ceiling)",
+    "statement": "Controlled-test weights (M13 §5), frozen before acceptance data. A 99 % result under this mixture does not demonstrate a 99 % rate during natural daily use.",
+    "status": "APPROVED (M13 §5)"
+   }
+  },
+  "A2-accidental-actions": {
+   "target": 0.125,
+   "comparator": "<=",
+   "unit": "unintended EXECUTED external actions per monitored hour",
+   "method": "exact Poisson (Garwood) interval, two-sided 95 %, on events / exposure",
+   "assumptions": [
+    "the interval ASSUMES independent events at a constant rate within and across periods; independence and stationarity are NOT inferred from the data",
+    "registered periods are representative of continuous wear including background activity (conditions listed in the observation plan)",
+    "exposure = monitored wear hours with the dispatcher enabled under the E1b gate, from valid complete pre-registered periods",
+    "every unintended event is counted, including events in incomplete or unregistered periods"
+   ],
+   "demonstration_rule": "dispatcher 'enabled' with an E1b gate reference AND no registered period left unstarted AND upper bound <= target with the primary denominator; incomplete periods and the partial-exposure sensitivity are reported beside it; actual and shadow results are never mixed; categories pre-registered as above (revision 3)",
+   "event_free_hours_needed": 29.5,
+   "if_events": "the exposure needed for the upper bound to reach the target given the observed events is reported",
+   "shadow_mode": "with the dispatcher disabled or in dry run, unintended SHADOW actions per hour are reported with the same interval as an engineering estimate; this is never reported as A2 demonstrated",
+   "heterogeneity_check": "with any event and more than one period, a Poisson dispersion test across periods is reported; p < 0.05 flags non-stationarity",
+   "required_background_categories": [
+    "rest",
+    "walking",
+    "typing",
+    "carrying_objects",
+    "deliberate_unrelated_gestures",
+    "transitions"
+   ],
+   "background_categories": {
+    "pre_registration": "observation plan a2_background_categories must contain every required category; every registered monitoring period carries one registered category; every registered category has at least one registered period",
+    "reporting": "actual and shadow rates (separately) per category and per participant x category, with complete, incomplete and excluded hours and events outside completed exposure",
+    "rule": "per-category results are secondary: no per-category exposure is required; a category whose actual point estimate exceeds the target requires review"
+   }
+  },
+  "A3-core-gestures": {
+   "target": [
+    6,
+    8
+   ],
+   "comparator": "in_range",
+   "assumptions": [
+    "the vocabulary is the one actually evaluated"
+   ]
+  },
+  "A4-action-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": [
+    "latencies are measured on the host monotonic clock from recognition decision to local action executed",
+    "values are exchangeable across the session"
+   ],
+   "demonstration_rule": "dispatcher 'enabled' AND upper bound of the p95 <= target. NOT DEMONSTRABLE in shadow mode. Inference, dispatch scheduling and simulated transport are reported as separate components",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A5-feedback-latency": {
+   "target": 0.2,
+   "comparator": "<=",
+   "quantile": 0.95,
+   "method": "distribution-free order-statistic interval for the 95th percentile",
+   "assumptions": [
+    "feedback is rendered in every dispatcher mode, so A5 is measurable in shadow mode",
+    "measured from recognition decision to feedback rendered (host monotonic clock); display latency beyond the render call must be measured separately (camera/photodiode)"
+   ],
+   "demonstration_rule": "upper bound of the p95 <= target; the full distribution (quantiles, histogram) and every outlier are reported",
+   "outliers": "every value above the target is listed with participant and index"
+  },
+  "A6-safe-stop": {
+   "target": 0.1,
+   "comparator": "every<=",
+   "unit": "s, receiver side",
+   "method": "census, end-to-end receiver side: every detected clutch release (software detection, event 3) must be followed by a stop CONFIRMED on the receiver (event 6) within 100 ms; the p95 is diagnostic only",
+   "assumptions": [
+    "time is measured from the detected clutch release to the stop confirmed on the RECEIVER (the device that executes continuous actions)",
+    "a release without a recorded stop is a failure, not missing data"
+   ],
+   "demonstration_rule": "no missing confirmation and no deadline exceedance over every registered release; the six release events reported separately; a session without a separable stop-only release detector runs without continuous control (session-separability gate) and contributes no releases"
+  },
+  "P1-within-session": {
+   "target": 0.95,
+   "comparator": ">=",
+   "method": "Clopper-Pearson per participant",
+   "assumptions": [
+    "trials independent within a participant"
+   ],
+   "demonstration_rule": "every participant's lower bound >= target (point estimates reported separately)"
+  },
+  "P2-after-redonning": {
+   "target": 0.9,
+   "comparator": ">=",
+   "method": "registered claim type: 'participant_specific' = Clopper-Pearson (two-sided 95 %) per participant; 'population_pooled' = Clopper-Pearson on the design-effect-adjusted effective sample (Kish design effect with the ANOVA intraclass correlation over the registered clusters: participant or participant x session)",
+   "assumptions": [
+    "trials independent within a cluster after the design-effect adjustment (within-session dependence handled by clustering)",
+    "calibration trials are disjoint from evaluation trials (calibration selection never reuses evaluation trials)",
+    "re-donning and calibration follow the registered procedure"
+   ],
+   "demonstration_rule": "the registered claim's lower bound >= 0.90; a diagnostic budget is labelled DIAGNOSTIC_ONLY and never demonstrates; participants below the registered trial count cannot demonstrate; a population-pooled claim needs >= min_clusters clusters",
+   "min_trials_per_participant": 36,
+   "min_trials_note": "36 = the mathematical zero-failure minimum at 90 % (two-sided 95 %), NOT a practical default: at a true 95 % it demonstrates with probability 15.8 %",
+   "min_clusters_pooled": 5,
+   "planning": {
+    "true_accuracy": 0.95,
+    "rows": [
+     [
+      36,
+      0,
+      0.158
+     ],
+     [
+      231,
+      14,
+      0.816
+     ],
+     [
+      434,
+      31,
+      0.98
+     ]
+    ],
+    "note": "trials, maximum failures, probability of demonstrating; assumes independence"
+   },
+   "claim_r5": {
+    "primary": "population_pooled for initial E1b shadow; participant-specific acceptance later",
+    "interval": "participant-aware: Clopper-Pearson on the effective sample with the larger Kish design effect of participant and participant x session clustering",
+    "reported": [
+     "each participant",
+     "each donning/session",
+     "recalibration duration",
+     "session and participant variability",
+     "worst cases",
+     "below-target participants",
+     "dataset and calibration sample sizes"
+    ],
+    "status": "APPROVED (M13 §4)"
+   },
+   "statement_r5": "Population-pooled feasibility does not mean every user meets the 90% target."
+  },
+  "P3-recalibration-time": {
+   "target": 60.0,
+   "comparator": "max<=",
+   "assumptions": [
+    "measured start of guided procedure -> model ready"
+   ],
+   "demonstration_rule": "no measured duration above 60 s; EXTENDED_CALIBRATION durations are reported with their session type and never count as meeting the quick target",
+   "extended_calibration_max_s": 65.0,
+   "extended_allowed_for": [
+    "E1a",
+    "E1b_diagnostic"
+   ],
+   "classes": {
+    "QUICK": "<= 60 s (proposed quick re-calibration target)",
+    "EXTENDED_CALIBRATION": "<= 65 s, APPROVED for E1a and diagnostic E1b only, always labelled",
+    "NOT_APPROVED": "> 65 s"
+   }
+  },
+  "U1-unknown-screening": {
+   "target": 0.01,
+   "comparator": "<=",
+   "unit": "potential commands per ARMED unknown episode on pre-registered held-out unknown categories",
+   "method": "Clopper-Pearson ONE-SIDED 95 % upper bound on episodes with >= 1 potential command, on the design-effect-adjusted effective sample (revision 5); screening only, labelled separately from the two-sided E1 framework; zero events need >= 299 effective episodes",
+   "assumptions": [
+    "episodes independent within a participant x session cluster after the design-effect adjustment",
+    "held-out unknown categories registered before data collection and never used for training, calibration, tuning or selection",
+    "episodes are armed (the system could have issued a command); background exposure periods are unarmed",
+    "the registered ICC floor is at least as large as the true intraclass correlation when zero events make it unestimable"
+   ],
+   "demonstration_rule": "one-sided upper bound <= 1 % on the registered held-out categories with the registered episode count AND intended activation success (A1 pooled point estimate) >= 95 % in the same plan; a screening pass is NOT sufficient for external actions (governing requirement: <= 1 unintended external action per 8 h)",
+   "governing_requirement_per_hour": 0.125,
+   "status": "APPROVED screening target (M12 §5)",
+   "revision5": {
+    "families": [
+     "deliberate_unknown_and_near_miss",
+     "everyday_activities",
+     "invalid_while_armed"
+    ],
+    "family_definitions": {
+     "deliberate_unknown_and_near_miss": "deliberate gestures outside the vocabulary and near-miss variants of vocabulary movements",
+     "everyday_activities": "everyday hand, wrist and arm activities performed while the system is armed",
+     "invalid_while_armed": "invalid gestures performed while intentionally armed"
+    },
+    "min_categories": 3,
+    "min_episodes": 299,
+    "min_participants": 5,
+    "min_participants_note": "PROPOSED engineering minimum (same as the P2 pooled cluster minimum); not set by the directive",
+    "dependence": "cluster-aware bound over participant x session clusters: Kish design effect with max(observed ICC, registered icc_floor)",
+    "category_claims": "per-category results are reported; a category-specific pass is claimed only when that category's effective sample alone reaches the zero-event minimum and its bound <= 1 %",
+    "background_exposure": "continuous unarmed exposure periods registered in background_exposure_periods; Poisson one-sided 95 % upper bounds per hour",
+    "sensitivity_episodes_per_hour": [
+     1,
+     10,
+     100
+    ],
+    "sensitivity_note": "no single frequency is prescribed; assumed frequencies are replaced by measured frequencies when available",
+    "intended_success_min": 0.95,
+    "co_primary": "intended-command success (completed / attempted intended commands, end to end) is co-primary; screening is not credited below 95 %",
+    "status": "APPROVED (M13 §3)"
+   }
+  },
+  "PS1-premature-stops": {
+   "target": 1.0,
+   "comparator": "<=",
+   "unit": "premature stops per engaged minute during intended holds",
+   "levels": {
+    "early_diagnostic": 3.0,
+    "e1b_shadow_readiness": 1.0,
+    "long_term": 0.1
+   },
+   "method": "exact Poisson (Garwood) two-sided 95 % interval on events / engaged minutes, pooled and per participant x session; a level is met only through the upper bound",
+   "assumptions": [
+    "premature stops independent at a constant rate within a session (dispersion reported, not inferred)",
+    "engaged minutes counted from registered hold periods only"
+   ],
+   "demonstration_rule": "a level is credited only if the upper bound <= the level AND A6 has no deadline exceedance or missing confirmation (false stops are never reduced by delaying release) AND intended-action completion is reported",
+   "status": "PROVISIONAL development targets (M12 §6)"
+  }
+ },
+ "observation_plan_template": {
+  "schema": "gesture-os/e1-observation-plan@1",
+  "plan_id": "E1B-PLAN-R5-DRAFT",
+  "registered_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "registered_by": "project owner (human)",
+  "interaction_config_id": "frozen decoder + thresholds + interaction configuration id",
+  "activation_blocks": [
+   {
+    "block_id": "AB01",
+    "participant": "DEV01",
+    "gesture": "hand_open",
+    "posture": "seated_desk",
+    "strategy": "A",
+    "session": "S1-donning1",
+    "background": "rest",
+    "movement": "static",
+    "planned_attempts": 368
+   }
+  ],
+  "monitoring_periods": [
+   {
+    "period_id": "MP01",
+    "participant": "DEV01",
+    "category": "typing",
+    "condition": "desk_work_typing",
+    "planned_hours": 4.0
+   }
+  ],
+  "a1_primary": {
+   "claim": "pooled",
+   "acceptance_strategy": "A",
+   "postures": [
+    "seated_desk",
+    "standing_neutral",
+    "arm_raised"
+   ],
+   "posture_weights": {
+    "seated_desk": 0.3333333333333333,
+    "standing_neutral": 0.3333333333333333,
+    "arm_raised": 0.3333333333333333
+   },
+   "gestures": [
+    "hand_open"
+   ],
+   "inclusion": "developer participants DEV01..; sessions S1..; every registered block counted",
+   "success_definition": "detection inside the registered window after the cue",
+   "per_posture_claim": false,
+   "arm_raised_max_interval_s": 60.0
+  },
+  "a1_secondary": {
+   "strata": [
+    "posture",
+    "gesture",
+    "participant",
+    "session",
+    "background",
+    "movement"
+   ]
+  },
+  "a2_background_categories": [
+   "rest",
+   "walking",
+   "typing",
+   "carrying_objects",
+   "deliberate_unrelated_gestures",
+   "transitions"
+  ],
+  "p2_primary": {
+   "claim": "population_pooled",
+   "trials_per_participant": 231,
+   "diagnostic_budget": false,
+   "cluster": "participant_session"
+  },
+  "unknown_screening": {
+   "categories": [
+    {
+     "category": "<deliberate unknown gesture>",
+     "family": "deliberate_unknown_and_near_miss",
+     "planned_episodes": 100,
+     "excluded_from_training_tuning_selection": true
+    },
+    {
+     "category": "<everyday activity>",
+     "family": "everyday_activities",
+     "planned_episodes": 100,
+     "excluded_from_training_tuning_selection": true
+    },
+    {
+     "category": "<invalid gesture while armed>",
+     "family": "invalid_while_armed",
+     "planned_episodes": 100,
+     "excluded_from_training_tuning_selection": true
+    }
+   ],
+   "planned_episodes": 300,
+   "icc_floor": 0.05
+  },
+  "background_exposure_periods": [
+   {
+    "period_id": "BG01",
+    "participant": "DEV01",
+    "activity": "<registered unarmed activity>",
+    "planned_hours": 4.0,
+    "armed": false
+   }
+  ]
+ },
+ "revision": 5,
+ "revises": "research/m12/e1_statistical_plan.json (revision 4; kept unchanged so M12 reports stay reproducible)"
+}

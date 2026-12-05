@@ -34,6 +34,13 @@ control is available only while a SEPARABLE stop-only release detector is instal
 substitute. If the detector is withdrawn or becomes non-separable while ENGAGED, control is stopped at once and the clutch
 needs a quiet window and a separable detector before it can engage again. Discrete gestures and every stop path are
 unaffected. The default (False) reproduces M11b.
+
+M13 (C1 bounded discrete steps, rt/bounded.py): `pending_cancel_on_reject` makes an uncertain (rejected) window cancel a pending
+command instead of confirming it, so only a clean rest window confirms (default-deny after uncertainty). `force_disarm(t, why)`
+cancels any pending command, stops continuous control if running and returns to DISARMED (signal loss, operator cancel).
+`Command.params` carries the bound of a bounded step (None for every earlier command). `post_activation_quiet` now also applies
+to the built-in activation rule (D): no historical tool combined the two (they set it False for D), so earlier results are
+unchanged; C1 uses it so that the activation hold cannot run straight into a command.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -67,6 +74,7 @@ class InteractionConfig:
     command_max_hold_s: float = 1.5                           # M11b: max hold after confirmation (release mode)
     command_transition_windows: int = 3                       # M11b: other-label windows tolerated before the release
     require_release_detector: bool = False                    # M12: continuous control only with a separable release detector
+    pending_cancel_on_reject: bool = False                    # M13: a rejected (uncertain) window cancels a pending command
 
 
 @dataclass
@@ -77,6 +85,7 @@ class Command:
     t_window_end_device_ns: int
     label: object = None
     confidence: float = 0.0
+    params: dict | None = None    # M13: bounded-step parameters (magnitude, unit, bounded=True); None otherwise
 
 
 class InteractionManager:
@@ -134,6 +143,7 @@ class InteractionManager:
                     self._transition("ARMED", d, "deliberate activation", out)
                     self._act_start = None; self._last_activity_dev = d.t_window_end_device_ns; self._n_actions = 0
                     self._last_action_dev = d.t_window_end_device_ns          # refractory after activation
+                    self._await_quiet = c.post_activation_quiet                # M13: also for the built-in rule (C1)
             else:
                 self._act_start = None
             return out
@@ -180,6 +190,9 @@ class InteractionManager:
 
     def _pending_update(self, d: WindowDecision, quiet: bool, out: list) -> None:
         c, P, t = self.cfg, self._pending, d.t_window_end_device_ns
+        if c.pending_cancel_on_reject and d.label == c.reject_label:
+            self._cancel_pending(t, "uncertain window (rejected)")
+            return
         if P["phase"] == "hold":
             if quiet:
                 if c.command_confirmation == "release":
@@ -249,6 +262,20 @@ class InteractionManager:
             self._transition("ARMED", d, "release detector not separable (session-separability gate)", out)
             self._last_activity_dev = t
             self._clutch_miss, self._await_quiet = 0, True
+        return out
+
+    def force_disarm(self, t_device_ns: int, why: str) -> list[Command]:
+        """M13: default-deny. Cancel a pending command, stop continuous control if running, return to DISARMED."""
+        out: list[Command] = []
+        d = WindowDecision(None, 0.0, t_device_ns, 0, {})
+        if self._pending is not None:
+            self._cancel_pending(t_device_ns, why)
+        if self.state == "ENGAGED":
+            out.append(Command("stop", self.cfg.continuous_action, now_ns(), t_device_ns, None, 0.0))
+        if self.state != "DISARMED":
+            self._transition("DISARMED", d, why, out)
+        self._act_start, self._clutch_miss, self._await_quiet = None, 0, False
+        self.events.append((t_device_ns, f"force_disarm:{why}"))
         return out
 
     def _cancel_pending(self, t_ns: int, why: str) -> None:
