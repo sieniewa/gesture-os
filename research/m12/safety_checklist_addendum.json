@@ -1,0 +1,24 @@
+{
+ "schema": "gesture-os/safety-checklist-addendum-m12@1",
+ "extends": "gesture-os/safety-checklist@1 + gesture-os/safety-checklist-addendum-m11@1",
+ "status": "PREPARATION ONLY (M12, directive §1 and §8 H2). Adds items the independent reviewer must close before any body contact. Every item is OPEN; nothing here is a certification, and AI-prepared documentation is not a safety assessment.",
+ "areas": {"S12": "M12: independent assessment of the missing patient isolation; bench-to-wear separation"},
+ "items": [
+  {"id": "S12.1", "area": "S12",
+   "check": "Independent assessment of PiEEG-16's lack of patient isolation for the exact configuration (directive M12: 'PiEEG-16's lack of patient isolation must be independently assessed'). The reviewer decides whether battery-only operation with the specified cabling, enclosure, electrodes and procedures gives adequate protection, considering every conductive path from the body to other equipment, the absence of any mains-connected item during wear, and patient leakage and auxiliary currents measured on the device in its wear configuration (normal and single-fault conditions as the reviewer specifies).",
+   "method": "reviewer assessment + measurement on the device in its wear configuration",
+   "evidence": "assessment section and measurement records in the signed report"},
+  {"id": "S12.2", "area": "S12",
+   "check": "Bench instruments (logic analyser, oscilloscope, signal source, phantoms) and every USB, HDMI or Ethernet connection are physically disconnected and removed before body contact; only the battery-powered configuration assessed in S12.1 remains.",
+   "method": "procedure review + pre-session check list",
+   "evidence": "approved pre-session check list"},
+  {"id": "S12.3", "area": "S12",
+   "check": "The worn configuration is identical to the bench-tested device_config_id, including board revision, SPI clock, channel count and scope label (FULL_16CH / FULL_12CH / REDUCED_SCOPE_8CH) and any synchronization change. A modified or reduced-scope configuration needs its own bench record and its own review.",
+   "method": "configuration record comparison",
+   "evidence": "device_config_id in the bench reports and in the sign-off scope"},
+  {"id": "S12.4", "area": "S12",
+   "check": "The sign-off states that passing data-acquisition tests (H1: T1-T14, timing steps 1-8, LA0) is not human-use approval; the human-use decision rests on S12.1 and the rest of this checklist.",
+   "method": "statement in the report",
+   "evidence": "report section"}
+ ]
+}

@@ -2,6 +2,29 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M12] — 2026-12-05 — physical acquisition preparation (research only; model unchanged; nothing purchased; no equipment used)
+### Added
+- H0 procurement readiness record (requests R1–R4 all DRAFT, checklist, statements), request drafts, budget scenarios S0–S3 and
+  the H0–H4 gate sequence (`research/m12/h0_procurement_status.json`, `research/m12/hardware_gates.json`,
+  `gesture_os/sensing/hgates.py`, `docs/m12/procurement-status.md`, `docs/m12/requests.md`).
+- Inter-chip synchronization prerequisite: `gesture_os/rt/sync.py` (logic-analyser transitions, SPI decode, clock relation,
+  START phase, sync verdicts, LA0 acceptance, analyser requirements, channel-scope labels, 8-step evaluator),
+  `research/m12/timing_sequence.json`, `tools/m12_timing_sequence.py` (selftest / requirements / run), simulated self-test (R0).
+- Safety addendum S12.1–S12.4 (independent patient-isolation assessment; acquisition tests are not human-use approval).
+- E1 statistical plan revision 4 (`research/m12/e1_statistical_plan.json`); `gates_v2` revision-4 procedures (report `@5`):
+  A1 pooled claim with registered posture weights and frozen secondary flags, P2 claim types with design effect and disjoint
+  calibration, A6 strict census with six events and separability, U1 one-sided screening, PS1 provisional levels;
+  `calibration.p2_planning_row`.
+- Session-separability gate: `InteractionConfig.require_release_detector`, `InteractionManager.set_release_detector`.
+- `tools/m12_stored_evaluation.py`: stored M11b release/unknown outputs against the revision-4 gates (no new study).
+- `docs/m12/` (README, timing-sync, procurement-status, requests, e1-statistics-r4, release-and-unknown, go-no-go).
+### Changed
+- `skew.evaluate_timing` accepts `correction_permitted` (default True = M11b behaviour); `m11_bench_run.timing_runs_from_manifest`
+  factored out; safety checklist includes the M12 addendum.
+### Unchanged
+- Hand model, fixtures, M8–M11b outputs (M11b timing self-test reproduces byte-for-byte), statistical plan revisions 1–3,
+  gate targets (P2 90 %, A6 100 ms); dispatcher disabled; external actions NO-GO.
+
 ## [M11b] — 2026-12-05 — unknown-gesture rejection, safe release, timing verification, final procurement request (research only; model unchanged; nothing purchased)
 ### Added
 - Inter-chip timing two-level protocol: `gesture_os/rt/skew.py` (two-tone phase offsets, per-rate calibration, sequence-aware

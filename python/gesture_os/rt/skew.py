@@ -250,7 +250,7 @@ def _residual(run: TimingRun, cal: dict) -> dict:
     c = cal.get(run.rate_hz)
     if not c or not c["valid"]:
         m = run.measurement()
-        return {"corrected": False, "why": "no valid independent calibration for this rate: correction not permitted",
+        return {"corrected": False, "why": (c or {}).get("blocked_by") or "no valid independent calibration for this rate: correction not permitted",
                 "abs_us_p99": m["abs_offset_us_p99"], "abs_us_max": m["abs_offset_us_max"], "median_us": m["offset_us_median"]}
     xc, ok = apply_correction(run.x, run.chip_b_cols, c["correction"], run.sample_index)
     idx = np.arange(len(run.x)) if run.sample_index is None else np.asarray(run.sample_index)
@@ -334,14 +334,22 @@ def timestamp_reconstruction_check(t_device_ns, seq, fs: float, tol_ns: int = 1)
 
 
 def evaluate_timing(runs: list[TimingRun], G: dict | None = None, loopback_p95_s: float | None = None,
-                    drdy: dict | None = None, rates: list | None = None) -> dict:
+                    drdy: dict | None = None, rates: list | None = None, correction_permitted: bool = True,
+                    correction_block_reason: str | None = None) -> dict:
     """BG7 (report), BG7b and BG14 (composite) from calibration, evaluation and sustained runs of ONE device configuration.
 
-    drdy: {rate_hz: drdy_analysis(...) result} from a logic-analyser record (BG14f); loopback_p95_s: T8 result (BG10)."""
+    drdy: {rate_hz: drdy_analysis(...) result} from a logic-analyser record (BG14f); loopback_p95_s: T8 result (BG10).
+    correction_permitted=False (M12: synchronization architecture not verified, `sync.evaluate_sequence`) blocks every
+    correction: calibrations are still computed and reported (`valid_protocol`), but none is valid for correction, so BG7b is
+    evaluated on the raw offset and BG14b fails. The default (True) is the M11b behaviour, unchanged."""
     G = G or load_timing_gates()
     tol, P = G["tolerances"], G["protocol"]
     rates = sorted(rates or P["rates_hz"])
     cal = calibrate(runs, G)
+    if not correction_permitted:
+        for c in cal.values():
+            c["valid_protocol"], c["valid"], c["correction"] = c["valid"], False, None
+            c["blocked_by"] = correction_block_reason or "synchronization architecture not verified: correction not permitted"
     ev = [r for r in runs if r.role in ("evaluation", "sustained")]
     allr = runs
     rep = {"status": G["status"], "configs": sorted({r.config_id for r in allr}), "calibration": {}, "runs": {}}

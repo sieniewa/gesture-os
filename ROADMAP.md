@@ -72,15 +72,21 @@ categories (not solved); release-latency decomposition and stop-only fast releas
 post-re-donning lower-bound analysis (P2 NOT DEMONSTRATED); E1 statistics revision 3; final purchase request (NTE 1,600 USD);
 go/no-go (`docs/m11b/go-no-go.md`). Handoff: `docs/handoffs/2026-12-05-M11b-unknown-rejection-timing.md`.
 
-## M12 — Proposed (needs owner decisions)
-1. Owner: loan request, written quotes, decision on the 1,600 USD not-to-exceed; candidate reviewers.
-2. E1a bench of the exact purchased or loaned configuration: T1–T14 at 12/16 ch × 1/2 kHz plus the timing protocol
-   (calibration restarts, logic-analyser capture, independent evaluation, ≥ 1,800 s sustained, loopback); every gate reported.
-3. Independent pre-wear review of the bench-verified configuration (M10 checklist + S11.1–S11.6; reviewer decides REF/BIAS).
-4. Only after the sign-off and a separate owner authorization: E1b shadow recordings with an observation plan registered under
-   statistics revision 3 (real background categories, physical release reference).
-5. Software meanwhile: premature-stop reduction for the hold clutch; unknown-movement handling with real background data once
-   it exists.
+## M12 — Physical acquisition preparation ✅ software part (branch `m12-acquisition-prep`; nothing purchased, no equipment used)
+H0 procurement/loan/reviewer status (all requests DRAFT), H0–H4 gate sequence and evaluator, inter-chip sync prerequisite
+(8-step timing sequence, sync verdicts, fallbacks F1–F5, channel-scope labels), logic-analyser requirements + LA0, safety
+addendum S12.1–S12.4 (independent patient-isolation assessment), E1 statistics revision 4 (A1 pooled, P2 claim types, A6 strict,
+U1 screening, PS1 provisional), session-separability gate in the runtime, stored-result re-reading, PROPOSED clutch redesign,
+go/no-go (`docs/m12/go-no-go.md`). Handoff: `docs/handoffs/2026-12-05-M12-acquisition-prep.md`.
+
+## M13 — Proposed (needs owner decisions)
+1. Owner: send R1–R4, record answers; cost review against the 1,600 USD not-to-exceed; separate acquisition authorization.
+2. H1 bench on the exact purchased or loaned configuration: LA0, then T1–T14 at 12/16 ch × 1/2 kHz and timing steps 1–8;
+   raw logs kept; scope label stated.
+3. H2: independent reviewer incl. S12.1; V0–V9; REF/BIAS decided by the reviewer; owner body-contact authorization.
+4. H3/H4 only after H2: E1a with commands disabled (measure PS1, the six release events, C0 vs C1), then E1b shadow under
+   statistics revision 4 with a registered plan.
+5. Architect decisions: clutch redesign (C1–C4), U1 held-out categories and episode budget, P2 claim type.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

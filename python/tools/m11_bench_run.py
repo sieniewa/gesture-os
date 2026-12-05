@@ -282,6 +282,19 @@ def timing_from_manifest(manifest: str | Path) -> dict:
      "drdy": {"<rate>": {"csv": "<logic-analyser transitions CSV>", "mapping": {"DRDY1": col, "DRDY2": col, "CS1": col, "CS2": col}}}}"""
     mp = Path(manifest)
     M = json.loads(mp.read_text())
+    runs = timing_runs_from_manifest(mp, M)
+    drdy = {}
+    for rate, d in (M.get("drdy") or {}).items():
+        tr = K.parse_transitions_csv(mp.parent / d["csv"], d["mapping"])
+        drdy[float(rate)] = K.drdy_analysis(tr["drdy_a_ns"], tr["drdy_b_ns"], float(rate), tr["cs_a_ns"], tr["cs_b_ns"])
+    rep = K.evaluate_timing(runs, loopback_p95_s=M.get("loopback_p95_s"), drdy=drdy)
+    rep["manifest"] = str(mp)
+    rep["loopback_source"] = M.get("loopback_source")
+    return rep
+
+
+def timing_runs_from_manifest(mp: Path, M: dict) -> list:
+    """TimingRun list from a bench-timing manifest (phantom/none sessions with per-sample sequence numbers only)."""
     runs = []
     for d in M["runs"]:
         sp = (mp.parent / d["session"]).resolve()
@@ -299,14 +312,7 @@ def timing_from_manifest(manifest: str | Path) -> dict:
                                 M.get("f_coarse", 7.3), M.get("f_fine"), e["sample_seq"]))
         if m.get("device_config_id") not in (None, M["config_id"]):
             raise SystemExit(f"{sp}: device_config_id {m.get('device_config_id')} != manifest config_id {M['config_id']}")
-    drdy = {}
-    for rate, d in (M.get("drdy") or {}).items():
-        tr = K.parse_transitions_csv(mp.parent / d["csv"], d["mapping"])
-        drdy[float(rate)] = K.drdy_analysis(tr["drdy_a_ns"], tr["drdy_b_ns"], float(rate), tr["cs_a_ns"], tr["cs_b_ns"])
-    rep = K.evaluate_timing(runs, loopback_p95_s=M.get("loopback_p95_s"), drdy=drdy)
-    rep["manifest"] = str(mp)
-    rep["loopback_source"] = M.get("loopback_source")
-    return rep
+    return runs
 
 
 def _sim_timing_run(rate: int, seconds: float, seed: int, off_us: float = 0.0, ppm: float = 0.0, extra_lag: int = 0,

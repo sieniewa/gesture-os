@@ -1,0 +1,2480 @@
+{
+ "provenance": {
+  "kind": "synthetic",
+  "evidence_level": "R0",
+  "note": "simulated captures (M11b generator), simulated logic-analyser DRDY records quantized to a 24 MS/s analyser, simulated SPI START opcodes decoded by gesture_os.rt.sync.decode_spi, a SIMULATED LA0 record; loopback p95 0.012 s is an ASSUMED stand-in for T8. No hardware measured."
+ },
+ "spec": "research/m12/timing_sequence.json (PROPOSED)",
+ "gates": "research/m11b/bench_timing_gates.json",
+ "selftest_overrides": {
+  "sustained.min_duration_s": 300.0,
+  "durations_s": {
+   "calibration": 120.0,
+   "evaluation": 60.0,
+   "sustained": 300.0
+  },
+  "sync_record_s": 120.0
+ },
+ "cases": {
+  "synchronized_shared_clock": {
+   "injected": "common clock, START asserted on both chips at the same instant (shared START pin, probed), C5 read order",
+   "expected": "PASS (all eight steps)",
+   "result": {
+    "schema": "gesture-os/timing-sequence-report@1",
+    "status": "PROPOSED (architect directive M12 \u00a72). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+    "scope": {
+     "label": "FULL_16CH",
+     "channels_used": 16,
+     "chips": 2,
+     "acquired_channels": 16,
+     "counts_towards": {
+      "12ch": true,
+      "16ch": true
+     },
+     "inter_chip_timing_applicable": true,
+     "note": null
+    },
+    "steps": [
+     {
+      "step": 1,
+      "id": "S1-clock-relation",
+      "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+      "status": "PASS",
+      "evidence": {
+       "instrument_LA0": {
+        "pass": true,
+        "checks": {
+         "spi_decode": {
+          "value": 0,
+          "bytes": 1000000,
+          "pass": true
+         },
+         "continuous_capture": {
+          "value_s": 130.0,
+          "dropped": 0,
+          "pass": true
+         },
+         "channel_skew": {
+          "value_samples": 1,
+          "pass": true
+         },
+         "sample_rate": {
+          "value_hz": 24000000.0,
+          "spi_decode_min_hz": 16000000.0,
+          "pass": true
+         }
+        },
+        "why": null
+       },
+       "clock_class": {
+        "1000": {
+         "1000-C0": "COMMON_CLOCK",
+         "1000-C1": "COMMON_CLOCK",
+         "1000-C2": "COMMON_CLOCK"
+        },
+        "2000": {
+         "2000-C0": "COMMON_CLOCK",
+         "2000-C1": "COMMON_CLOCK",
+         "2000-C2": "COMMON_CLOCK"
+        }
+       },
+       "relative_ppm": {
+        "1000": {
+         "1000-C0": 0.0,
+         "1000-C1": 0.0,
+         "1000-C2": 0.0
+        },
+        "2000": {
+         "2000-C0": 0.0,
+         "2000-C1": 0.0,
+         "2000-C2": 0.0
+        }
+       }
+      }
+     },
+     {
+      "step": 2,
+      "id": "S2-start-drdy",
+      "title": "Determine how START and DRDY operate on both devices",
+      "status": "PASS",
+      "evidence": {
+       "start_relation": {
+        "1000": {
+         "class": "DETERMINISTIC",
+         "restarts": 3,
+         "phases_us": {
+          "1000-C0": 0.0,
+          "1000-C1": 0.0,
+          "1000-C2": 0.0
+         },
+         "spread_us": 0.0,
+         "limit_us": 20.0,
+         "circular_mean_us": 0.0
+        },
+        "2000": {
+         "class": "DETERMINISTIC",
+         "restarts": 3,
+         "phases_us": {
+          "2000-C0": 0.0,
+          "2000-C1": 0.0,
+          "2000-C2": 0.0
+         },
+         "spread_us": 0.0,
+         "limit_us": 20.0,
+         "circular_mean_us": 0.0
+        }
+       },
+       "start_opcodes": {
+        "1000": null,
+        "2000": null
+       },
+       "start_opcodes_follow_gap": {
+        "1000": null,
+        "2000": null
+       },
+       "start_pin": {
+        "1000": {
+         "1000-C0": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         },
+         "1000-C1": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         },
+         "1000-C2": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         }
+        },
+        "2000": {
+         "2000-C0": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         },
+         "2000-C1": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         },
+         "2000-C2": {
+          "transitions": 1,
+          "static": false,
+          "initial_level": 0,
+          "final_level": 1,
+          "rising_ns": [
+           20000000
+          ],
+          "falling_ns": [],
+          "note": "SIMULATED shared START line"
+         }
+        }
+       }
+      }
+     },
+     {
+      "step": 3,
+      "id": "S3-conversion-readout",
+      "title": "Independently measure conversion and readout timing",
+      "status": "PASS",
+      "evidence": {
+       "per_rate": {
+        "1000": {
+         "readout_overruns": 0,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 0.0
+        },
+        "2000": {
+         "readout_overruns": 0,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 0.0
+        }
+       }
+      }
+     },
+     {
+      "step": 4,
+      "id": "S4-fixed-skew",
+      "title": "Identify any fixed skew",
+      "status": "PASS",
+      "evidence": {
+       "constants": {
+        "1000": {
+         "constant_us": 1000.0299794794599,
+         "whole_samples": 1,
+         "subsample_us": 0.029979479459939284
+        },
+        "2000": {
+         "constant_us": 500.0414386136236,
+         "whole_samples": 1,
+         "subsample_us": 0.041438613623597575
+        }
+       },
+       "BG14a": true,
+       "phase_minus_drdy_us": {
+        "1000": 0.029979479459939284,
+        "2000": 0.041438613623597575
+       }
+      }
+     },
+     {
+      "step": 5,
+      "id": "S5-stability",
+      "title": "Verify correction stability across rates and restarts",
+      "status": "PASS",
+      "evidence": {
+       "calibration_valid_by_protocol": {
+        "1000": true,
+        "2000": true
+       },
+       "independence": {
+        "run_ids": true,
+        "restarts": true
+       },
+       "BG14b_as_reported": true,
+       "BG14c": true
+      }
+     },
+     {
+      "step": 6,
+      "id": "S6-documented-correction",
+      "title": "Apply a documented correction without obscuring raw timing",
+      "status": "PASS",
+      "evidence": {
+       "corrections": {
+        "1000": {
+         "constant_us": 1000.0299794794599,
+         "mode": "whole_samples",
+         "shift_samples": 1,
+         "fraction": 0.0,
+         "applied_shift_us": 1000.0,
+         "added_latency_s": 0.0
+        },
+        "2000": {
+         "constant_us": 500.0414386136236,
+         "mode": "whole_samples",
+         "shift_samples": 1,
+         "fraction": 0.0,
+         "applied_shift_us": 500.0,
+         "added_latency_s": 0.0
+        }
+       },
+       "raw_offset_reported_for_every_run": true
+      }
+     },
+     {
+      "step": 7,
+      "id": "S7-residual-gate",
+      "title": "Evaluate against the <= 50 us p99 gate",
+      "status": "PASS",
+      "evidence": {
+       "BG7b": {
+        "value_us": 2.8401428841820073,
+        "limit_us": 50.0,
+        "corrected": true,
+        "per_run": {
+         "1000-E0": 2.77478559393009,
+         "1000-E1": 2.145596597315198,
+         "1000-S0": 2.8401428841820073,
+         "2000-E0": 1.729006727125437,
+         "2000-E1": 1.7805001552576412,
+         "2000-S0": 2.124391848794251
+        }
+       },
+       "on_raw_offset": false
+      }
+     },
+     {
+      "step": 8,
+      "id": "S8-sustained",
+      "title": "Test sustained recording, dropped samples and drift",
+      "status": "PASS",
+      "evidence": {
+       "BG14d": true,
+       "dropped_samples": {
+        "1000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        }
+       },
+       "sustained_clock_relation": {
+        "1000-S0": "COMMON_CLOCK",
+        "2000-S0": "COMMON_CLOCK"
+       },
+       "drift_ppm_upper": {
+        "1000-S0": 0.001818606388134734,
+        "2000-S0": 0.0012397612788685335
+       }
+      }
+     }
+    ],
+    "correction_applied": true,
+    "bench_timing_pass": true,
+    "multi_chip_timing_demonstrated": true,
+    "summary": "FULL_16CH: all eight steps pass",
+    "sync": {
+     "per_rate": {
+      "1000": {
+       "verdict": "SYNCHRONIZED",
+       "clock_relation": {
+        "1000-C0": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 8.88198001979577e-07,
+         "projected_change_us_upper": 0.009592538421379429,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -9.47131262307721e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        },
+        "1000-C1": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 8.88198001979577e-07,
+         "projected_change_us_upper": 0.009592538421379429,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -9.47131262307721e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        },
+        "1000-C2": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 8.88198001979577e-07,
+         "projected_change_us_upper": 0.009592538421379429,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -9.47131262307721e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        }
+       },
+       "start_relation": {
+        "class": "DETERMINISTIC",
+        "restarts": 3,
+        "phases_us": {
+         "1000-C0": 0.0,
+         "1000-C1": 0.0,
+         "1000-C2": 0.0
+        },
+        "spread_us": 0.0,
+        "limit_us": 20.0,
+        "circular_mean_us": 0.0
+       },
+       "start_opcodes": null,
+       "start_pin": {
+        "1000-C0": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        },
+        "1000-C1": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        },
+        "1000-C2": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        }
+       },
+       "start_opcodes_follow_gap": null
+      },
+      "2000": {
+       "verdict": "SYNCHRONIZED",
+       "clock_relation": {
+        "2000-C0": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 6.280480750697429e-07,
+         "projected_change_us_upper": 0.006782919210753222,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -9.441336601412331e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        },
+        "2000-C1": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 6.280480750697429e-07,
+         "projected_change_us_upper": 0.006782919210753222,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -9.441336601412331e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        },
+        "2000-C2": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": 0.0,
+         "relative_ppm_se": 6.280480750697429e-07,
+         "projected_change_us_upper": 0.006782919210753222,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -9.441336601412331e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        }
+       },
+       "start_relation": {
+        "class": "DETERMINISTIC",
+        "restarts": 3,
+        "phases_us": {
+         "2000-C0": 0.0,
+         "2000-C1": 0.0,
+         "2000-C2": 0.0
+        },
+        "spread_us": 0.0,
+        "limit_us": 20.0,
+        "circular_mean_us": 0.0
+       },
+       "start_opcodes": null,
+       "start_pin": {
+        "2000-C0": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        },
+        "2000-C1": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        },
+        "2000-C2": {
+         "transitions": 1,
+         "static": false,
+         "initial_level": 0,
+         "final_level": 1,
+         "rising_ns": [
+          20000000
+         ],
+         "falling_ns": [],
+         "note": "SIMULATED shared START line"
+        }
+       },
+       "start_opcodes_follow_gap": null
+      }
+     },
+     "verdict": "SYNCHRONIZED",
+     "correction_permitted": true,
+     "meaning": "common clock on every record and reproducible conversion phase across restarts at every protocol rate: a constant per-rate correction may be calibrated (steps 4-5 still decide)"
+    },
+    "m11b_summary": {
+     "BG7_median_us": {
+      "1000-C0": 1000.0961537239335,
+      "1000-C1": 1000.026435398376,
+      "1000-C2": 1000.0299794794599,
+      "1000-E0": 1000.0808119110995,
+      "1000-E1": 1000.0831895000251,
+      "1000-S0": 999.9816538897295,
+      "2000-C0": 500.074853214685,
+      "2000-C1": 500.0414386136236,
+      "2000-C2": 500.00937078717334,
+      "2000-E0": 500.1348395524347,
+      "2000-E1": 499.9509024919327,
+      "2000-S0": 499.98583205511557
+     },
+     "BG7b": {
+      "value_us": 2.8401428841820073,
+      "limit_us": 50.0,
+      "corrected": true,
+      "pass": true
+     },
+     "BG14_failed": [],
+     "calibration": {
+      "1000": {
+       "constant_us": 1000.0299794794599,
+       "valid": true,
+       "valid_protocol": null,
+       "blocked_by": null
+      },
+      "2000": {
+       "constant_us": 500.0414386136236,
+       "valid": true,
+       "valid_protocol": null,
+       "blocked_by": null
+      }
+     }
+    }
+   }
+  },
+  "vendor_16ch_path_common_clock": {
+   "injected": "the documented pieeg-core 16-ch start-up (chip 1 started by opcode, chip 2 reset, configured and started 10.5-12.5 ms later) with an ASSUMED board-level common clock; START opcodes decoded from simulated SPI",
+   "expected": "FAIL at step 2 (COMMON_CLOCK_PHASE_VARIES); step 6 BLOCKED; step 7 on the raw offset",
+   "result": {
+    "schema": "gesture-os/timing-sequence-report@1",
+    "status": "PROPOSED (architect directive M12 \u00a72). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+    "scope": {
+     "label": "FULL_16CH",
+     "channels_used": 16,
+     "chips": 2,
+     "acquired_channels": 16,
+     "counts_towards": {
+      "12ch": true,
+      "16ch": true
+     },
+     "inter_chip_timing_applicable": true,
+     "note": null
+    },
+    "steps": [
+     {
+      "step": 1,
+      "id": "S1-clock-relation",
+      "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+      "status": "PASS",
+      "evidence": {
+       "instrument_LA0": {
+        "pass": true,
+        "checks": {
+         "spi_decode": {
+          "value": 0,
+          "bytes": 1000000,
+          "pass": true
+         },
+         "continuous_capture": {
+          "value_s": 130.0,
+          "dropped": 0,
+          "pass": true
+         },
+         "channel_skew": {
+          "value_samples": 1,
+          "pass": true
+         },
+         "sample_rate": {
+          "value_hz": 24000000.0,
+          "spi_decode_min_hz": 16000000.0,
+          "pass": true
+         }
+        },
+        "why": null
+       },
+       "clock_class": {
+        "1000": {
+         "1000-C0": "COMMON_CLOCK",
+         "1000-C1": "COMMON_CLOCK",
+         "1000-C2": "COMMON_CLOCK"
+        },
+        "2000": {
+         "2000-C0": "COMMON_CLOCK",
+         "2000-C1": "COMMON_CLOCK",
+         "2000-C2": "COMMON_CLOCK"
+        }
+       },
+       "relative_ppm": {
+        "1000": {
+         "1000-C0": -1.2777556790410927e-06,
+         "1000-C1": -1.2777556790410927e-06,
+         "1000-C2": -1.2773115898312426e-06
+        },
+        "2000": {
+         "2000-C0": -9.440226378387706e-07,
+         "2000-C1": -9.440226378387706e-07,
+         "2000-C2": -9.440226378387706e-07
+        }
+       }
+      }
+     },
+     {
+      "step": 2,
+      "id": "S2-start-drdy",
+      "title": "Determine how START and DRDY operate on both devices",
+      "status": "FAIL",
+      "evidence": {
+       "start_relation": {
+        "1000": {
+         "class": "VARIES_PER_RESTART",
+         "restarts": 3,
+         "phases_us": {
+          "1000-C0": 140.37499999999997,
+          "1000-C1": 154.37499999999997,
+          "1000-C2": 265.625
+         },
+         "spread_us": 125.25000000000006,
+         "limit_us": 20.0,
+         "circular_mean_us": 185.97326925907376
+        },
+        "2000": {
+         "class": "VARIES_PER_RESTART",
+         "restarts": 3,
+         "phases_us": {
+          "2000-C0": 212.33299999999997,
+          "2000-C1": 67.16599999999998,
+          "2000-C2": 220.20799999999994
+         },
+         "spread_us": 153.04199999999997,
+         "limit_us": 20.0,
+         "circular_mean_us": 175.54418350813296
+        }
+       },
+       "start_opcodes": {
+        "1000": {
+         "1000-C0": {
+          "start_gap_us": 24140.333,
+          "predicted_phase_us": 140.333,
+          "measured_phase_us": 140.37499999999997,
+          "difference_us": 0.04199999999997317,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.962,
+           502.004
+          ]
+         },
+         "1000-C1": {
+          "start_gap_us": 24154.333,
+          "predicted_phase_us": 154.333,
+          "measured_phase_us": 154.37499999999997,
+          "difference_us": 0.04199999999997317,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.964,
+           502.006
+          ]
+         },
+         "1000-C2": {
+          "start_gap_us": 22265.583,
+          "predicted_phase_us": 265.583,
+          "measured_phase_us": 265.625,
+          "difference_us": 0.04199999999997317,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.983,
+           502.025
+          ]
+         }
+        },
+        "2000": {
+         "2000-C0": {
+          "start_gap_us": 12212.292,
+          "predicted_phase_us": 212.292,
+          "measured_phase_us": 212.33299999999997,
+          "difference_us": 0.040999999999968395,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.988,
+           502.029
+          ]
+         },
+         "2000-C1": {
+          "start_gap_us": 10567.125,
+          "predicted_phase_us": 67.125,
+          "measured_phase_us": 67.16599999999998,
+          "difference_us": 0.04099999999999682,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.962,
+           502.003
+          ]
+         },
+         "2000-C2": {
+          "start_gap_us": 11720.208,
+          "predicted_phase_us": 220.208,
+          "measured_phase_us": 220.20799999999994,
+          "difference_us": -5.684341886080802e-14,
+          "follows_start_gap": true,
+          "settle_us": [
+           501.989,
+           501.989
+          ]
+         }
+        }
+       },
+       "start_opcodes_follow_gap": {
+        "1000": true,
+        "2000": true
+       },
+       "start_pin": {
+        "1000": null,
+        "2000": null
+       }
+      }
+     },
+     {
+      "step": 3,
+      "id": "S3-conversion-readout",
+      "title": "Independently measure conversion and readout timing",
+      "status": "PASS",
+      "evidence": {
+       "per_rate": {
+        "1000": {
+         "readout_overruns": 0,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 0.0
+        },
+        "2000": {
+         "readout_overruns": 0,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 0.0
+        }
+       }
+      }
+     },
+     {
+      "step": 4,
+      "id": "S4-fixed-skew",
+      "title": "Identify any fixed skew",
+      "status": "PASS",
+      "evidence": {
+       "constants": {
+        "1000": {
+         "constant_us": 154.3321011133228,
+         "whole_samples": 0,
+         "subsample_us": 154.3321011133228
+        },
+        "2000": {
+         "constant_us": 212.41128456152757,
+         "whole_samples": 0,
+         "subsample_us": 212.41128456152757
+        }
+       },
+       "BG14a": true,
+       "phase_minus_drdy_us": {
+        "1000": 13.969101113322807,
+        "2000": 0.10828456152756871
+       }
+      }
+     },
+     {
+      "step": 5,
+      "id": "S5-stability",
+      "title": "Verify correction stability across rates and restarts",
+      "status": "FAIL",
+      "evidence": {
+       "calibration_valid_by_protocol": {
+        "1000": false,
+        "2000": false
+       },
+       "independence": {
+        "run_ids": true,
+        "restarts": true
+       },
+       "BG14b_as_reported": false,
+       "BG14c": false
+      }
+     },
+     {
+      "step": 6,
+      "id": "S6-documented-correction",
+      "title": "Apply a documented correction without obscuring raw timing",
+      "status": "BLOCKED",
+      "evidence": {
+       "why": "no correction applied: architecture COMMON_CLOCK_PHASE_VARIES",
+       "raw_offset_reported_for_every_run": true
+      }
+     },
+     {
+      "step": 7,
+      "id": "S7-residual-gate",
+      "title": "Evaluate against the <= 50 us p99 gate",
+      "status": "FAIL",
+      "evidence": {
+       "BG7b": {
+        "value_us": 422.7864824307244,
+        "limit_us": 50.0,
+        "corrected": false,
+        "per_run": {
+         "1000-E0": 422.7864824307244,
+         "1000-E1": 170.00648811995904,
+         "1000-S0": 273.17740514254143,
+         "2000-E0": 224.4523664248729,
+         "2000-E1": 182.14948128886812,
+         "2000-S0": 192.83360697850375
+        }
+       },
+       "on_raw_offset": true
+      }
+     },
+     {
+      "step": 8,
+      "id": "S8-sustained",
+      "title": "Test sustained recording, dropped samples and drift",
+      "status": "FAIL",
+      "evidence": {
+       "BG14d": false,
+       "dropped_samples": {
+        "1000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        }
+       },
+       "sustained_clock_relation": {
+        "1000-S0": "COMMON_CLOCK",
+        "2000-S0": "COMMON_CLOCK"
+       },
+       "drift_ppm_upper": {
+        "1000-S0": 0.0017707740180588237,
+        "2000-S0": 0.0011610040222304852
+       }
+      }
+     }
+    ],
+    "correction_applied": false,
+    "bench_timing_pass": false,
+    "multi_chip_timing_demonstrated": false,
+    "summary": "FULL_16CH: stops at step 2 (FAIL: Determine how START and DRDY operate on both devices); sync verdict COMMON_CLOCK_PHASE_VARIES",
+    "sync": {
+     "per_rate": {
+      "1000": {
+       "verdict": "COMMON_CLOCK_PHASE_VARIES",
+       "clock_relation": {
+        "1000-C0": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -1.2777556790410927e-06,
+         "relative_ppm_se": 6.281945470005278e-07,
+         "projected_change_us_upper": 0.011384421552153634,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          3.306244167333716e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        },
+        "1000-C1": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -1.2777556790410927e-06,
+         "relative_ppm_se": 6.281945470005278e-07,
+         "projected_change_us_upper": 0.011384421552153634,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          3.306244167333716e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        },
+        "1000-C2": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -1.2773115898312426e-06,
+         "relative_ppm_se": 6.281944625980779e-07,
+         "projected_change_us_upper": 0.011382821919451714,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          3.3018032752352156e-07
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         }
+        }
+       },
+       "start_relation": {
+        "class": "VARIES_PER_RESTART",
+        "restarts": 3,
+        "phases_us": {
+         "1000-C0": 140.37499999999997,
+         "1000-C1": 154.37499999999997,
+         "1000-C2": 265.625
+        },
+        "spread_us": 125.25000000000006,
+        "limit_us": 20.0,
+        "circular_mean_us": 185.97326925907376
+       },
+       "start_opcodes": {
+        "1000-C0": {
+         "start_gap_us": 24140.333,
+         "predicted_phase_us": 140.333,
+         "measured_phase_us": 140.37499999999997,
+         "difference_us": 0.04199999999997317,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.962,
+          502.004
+         ]
+        },
+        "1000-C1": {
+         "start_gap_us": 24154.333,
+         "predicted_phase_us": 154.333,
+         "measured_phase_us": 154.37499999999997,
+         "difference_us": 0.04199999999997317,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.964,
+          502.006
+         ]
+        },
+        "1000-C2": {
+         "start_gap_us": 22265.583,
+         "predicted_phase_us": 265.583,
+         "measured_phase_us": 265.625,
+         "difference_us": 0.04199999999997317,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.983,
+          502.025
+         ]
+        }
+       },
+       "start_pin": null,
+       "start_opcodes_follow_gap": true
+      },
+      "2000": {
+       "verdict": "COMMON_CLOCK_PHASE_VARIES",
+       "clock_relation": {
+        "2000-C0": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -9.440226378387706e-07,
+         "relative_ppm_se": 4.440970527930888e-07,
+         "projected_change_us_upper": 0.008194729666384933,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -1.1102230246251565e-10
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        },
+        "2000-C1": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -9.440226378387706e-07,
+         "relative_ppm_se": 4.440970527930888e-07,
+         "projected_change_us_upper": 0.008194729666384933,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -1.1102230246251565e-10
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        },
+        "2000-C2": {
+         "class": "COMMON_CLOCK",
+         "why": "relative frequency indistinguishable from zero at the drift tolerance",
+         "relative_ppm": -9.440226378387706e-07,
+         "relative_ppm_se": 4.440970527930888e-07,
+         "projected_change_us_upper": 0.008194729666384933,
+         "projected_change_us_lower": 0.0,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -1.1102230246251565e-10
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         }
+        }
+       },
+       "start_relation": {
+        "class": "VARIES_PER_RESTART",
+        "restarts": 3,
+        "phases_us": {
+         "2000-C0": 212.33299999999997,
+         "2000-C1": 67.16599999999998,
+         "2000-C2": 220.20799999999994
+        },
+        "spread_us": 153.04199999999997,
+        "limit_us": 20.0,
+        "circular_mean_us": 175.54418350813296
+       },
+       "start_opcodes": {
+        "2000-C0": {
+         "start_gap_us": 12212.292,
+         "predicted_phase_us": 212.292,
+         "measured_phase_us": 212.33299999999997,
+         "difference_us": 0.040999999999968395,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.988,
+          502.029
+         ]
+        },
+        "2000-C1": {
+         "start_gap_us": 10567.125,
+         "predicted_phase_us": 67.125,
+         "measured_phase_us": 67.16599999999998,
+         "difference_us": 0.04099999999999682,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.962,
+          502.003
+         ]
+        },
+        "2000-C2": {
+         "start_gap_us": 11720.208,
+         "predicted_phase_us": 220.208,
+         "measured_phase_us": 220.20799999999994,
+         "difference_us": -5.684341886080802e-14,
+         "follows_start_gap": true,
+         "settle_us": [
+          501.989,
+          501.989
+         ]
+        }
+       },
+       "start_pin": null,
+       "start_opcodes_follow_gap": true
+      }
+     },
+     "verdict": "COMMON_CLOCK_PHASE_VARIES",
+     "correction_permitted": false,
+     "meaning": "common clock, but the conversion phase changes per restart (e.g. separate START opcodes): a constant correction is NOT permitted; a per-restart correction measured from DRDY edges would be a new method needing architect approval"
+    },
+    "m11b_summary": {
+     "BG7_median_us": {
+      "1000-C0": 140.48047389693446,
+      "1000-C1": 154.3321011133228,
+      "1000-C2": 265.58933058681436,
+      "1000-E0": 419.8468673731818,
+      "1000-E1": 168.21158308010467,
+      "1000-S0": 270.37286750624264,
+      "2000-C0": 212.41128456152757,
+      "2000-C1": 67.16004363566536,
+      "2000-C2": 220.17774402932693,
+      "2000-E0": 222.97788393767974,
+      "2000-E1": 180.31062187676523,
+      "2000-S0": 190.90756163880314
+     },
+     "BG7b": {
+      "value_us": 422.7864824307244,
+      "limit_us": 50.0,
+      "corrected": false,
+      "pass": false
+     },
+     "BG14_failed": [
+      "b_correction_validity",
+      "c_stability_restarts_rates",
+      "d_sustained"
+     ],
+     "calibration": {
+      "1000": {
+       "constant_us": 154.3321011133228,
+       "valid": false,
+       "valid_protocol": false,
+       "blocked_by": "synchronization architecture COMMON_CLOCK_PHASE_VARIES (steps 1-2): constant-skew correction not permitted"
+      },
+      "2000": {
+       "constant_us": 212.41128456152757,
+       "valid": false,
+       "valid_protocol": false,
+       "blocked_by": "synchronization architecture COMMON_CLOCK_PHASE_VARIES (steps 1-2): constant-skew correction not permitted"
+      }
+     }
+    }
+   }
+  },
+  "separate_oscillators_20ppm": {
+   "injected": "each chip on its own oscillator, chip 2 +20 ppm (illustrative; the ADS1299 oscillator tolerance was not verified here)",
+   "expected": "FAIL at step 1 (SEPARATE_CLOCKS)",
+   "result": {
+    "schema": "gesture-os/timing-sequence-report@1",
+    "status": "PROPOSED (architect directive M12 \u00a72). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+    "scope": {
+     "label": "FULL_16CH",
+     "channels_used": 16,
+     "chips": 2,
+     "acquired_channels": 16,
+     "counts_towards": {
+      "12ch": true,
+      "16ch": true
+     },
+     "inter_chip_timing_applicable": true,
+     "note": null
+    },
+    "steps": [
+     {
+      "step": 1,
+      "id": "S1-clock-relation",
+      "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+      "status": "FAIL",
+      "evidence": {
+       "instrument_LA0": {
+        "pass": true,
+        "checks": {
+         "spi_decode": {
+          "value": 0,
+          "bytes": 1000000,
+          "pass": true
+         },
+         "continuous_capture": {
+          "value_s": 130.0,
+          "dropped": 0,
+          "pass": true
+         },
+         "channel_skew": {
+          "value_samples": 1,
+          "pass": true
+         },
+         "sample_rate": {
+          "value_hz": 24000000.0,
+          "spi_decode_min_hz": 16000000.0,
+          "pass": true
+         }
+        },
+        "why": null
+       },
+       "clock_class": {
+        "1000": {
+         "1000-C0": "SEPARATE_CLOCKS",
+         "1000-C1": "SEPARATE_CLOCKS",
+         "1000-C2": "SEPARATE_CLOCKS"
+        },
+        "2000": {
+         "2000-C0": "SEPARATE_CLOCKS",
+         "2000-C1": "SEPARATE_CLOCKS",
+         "2000-C2": "SEPARATE_CLOCKS"
+        }
+       },
+       "relative_ppm": {
+        "1000": {
+         "1000-C0": 19.999999265163382,
+         "1000-C1": 19.999999220088327,
+         "1000-C2": 19.999998570607858
+        },
+        "2000": {
+         "2000-C0": 19.999999381070666,
+         "2000-C1": 19.999998755571013,
+         "2000-C2": 19.999999262498847
+        }
+       }
+      }
+     },
+     {
+      "step": 2,
+      "id": "S2-start-drdy",
+      "title": "Determine how START and DRDY operate on both devices",
+      "status": "FAIL",
+      "evidence": {
+       "start_relation": {
+        "1000": {
+         "class": "VARIES_PER_RESTART",
+         "restarts": 3,
+         "phases_us": {
+          "1000-C0": 9.832999999999997,
+          "1000-C1": 200.74999999999997,
+          "1000-C2": 943.7499999999998
+         },
+         "spread_us": 257.0000000000002,
+         "limit_us": 20.0,
+         "circular_mean_us": 46.11843827215404
+        },
+        "2000": {
+         "class": "VARIES_PER_RESTART",
+         "restarts": 3,
+         "phases_us": {
+          "2000-C0": 419.41599999999994,
+          "2000-C1": 378.833,
+          "2000-C2": 376.333
+         },
+         "spread_us": 43.082999999999885,
+         "limit_us": 20.0,
+         "circular_mean_us": 391.3824170158384
+        }
+       },
+       "start_opcodes": {
+        "1000": {
+         "1000-C0": {
+          "start_gap_us": 23209.791,
+          "predicted_phase_us": 209.791,
+          "measured_phase_us": 9.832999999999997,
+          "difference_us": -199.95799999999997,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.972,
+           501.972
+          ]
+         },
+         "1000-C1": {
+          "start_gap_us": 22400.667,
+          "predicted_phase_us": 400.667,
+          "measured_phase_us": 200.74999999999997,
+          "difference_us": -199.91700000000003,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.959,
+           502.0
+          ]
+         },
+         "1000-C2": {
+          "start_gap_us": 21143.667,
+          "predicted_phase_us": 143.667,
+          "measured_phase_us": 943.7499999999998,
+          "difference_us": -199.91700000000037,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.97,
+           502.011
+          ]
+         }
+        },
+        "2000": {
+         "2000-C0": {
+          "start_gap_us": 12119.375,
+          "predicted_phase_us": 119.375,
+          "measured_phase_us": 419.41599999999994,
+          "difference_us": -199.95900000000006,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.963,
+           502.004
+          ]
+         },
+         "2000-C1": {
+          "start_gap_us": 12078.75,
+          "predicted_phase_us": 78.75,
+          "measured_phase_us": 378.833,
+          "difference_us": -199.91699999999992,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.971,
+           502.012
+          ]
+         },
+         "2000-C2": {
+          "start_gap_us": 10576.292,
+          "predicted_phase_us": 76.292,
+          "measured_phase_us": 376.333,
+          "difference_us": -199.95899999999995,
+          "follows_start_gap": false,
+          "settle_us": [
+           501.998,
+           501.997
+          ]
+         }
+        }
+       },
+       "start_opcodes_follow_gap": {
+        "1000": false,
+        "2000": false
+       },
+       "start_pin": {
+        "1000": null,
+        "2000": null
+       }
+      }
+     },
+     {
+      "step": 3,
+      "id": "S3-conversion-readout",
+      "title": "Independently measure conversion and readout timing",
+      "status": "FAIL",
+      "evidence": {
+       "per_rate": {
+        "1000": {
+         "readout_overruns": 1,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 195.996
+        },
+        "2000": {
+         "readout_overruns": 1,
+         "readout_measured": [
+          "a",
+          "b"
+         ],
+         "conversion_offset_span_us": 196.00580000000002
+        }
+       }
+      }
+     },
+     {
+      "step": 4,
+      "id": "S4-fixed-skew",
+      "title": "Identify any fixed skew",
+      "status": "FAIL",
+      "evidence": {
+       "constants": {
+        "1000": {
+         "constant_us": 581.0413539817932,
+         "whole_samples": 1,
+         "subsample_us": -418.95864601820676
+        },
+        "2000": {
+         "constant_us": 320.3864868258399,
+         "whole_samples": 1,
+         "subsample_us": -179.61351317416012
+        }
+       },
+       "BG14a": true,
+       "phase_minus_drdy_us": {
+        "1000": 471.25635398179327,
+        "2000": -199.00951317416013
+       }
+      }
+     },
+     {
+      "step": 5,
+      "id": "S5-stability",
+      "title": "Verify correction stability across rates and restarts",
+      "status": "FAIL",
+      "evidence": {
+       "calibration_valid_by_protocol": {
+        "1000": false,
+        "2000": false
+       },
+       "independence": {
+        "run_ids": true,
+        "restarts": true
+       },
+       "BG14b_as_reported": false,
+       "BG14c": false
+      }
+     },
+     {
+      "step": 6,
+      "id": "S6-documented-correction",
+      "title": "Apply a documented correction without obscuring raw timing",
+      "status": "BLOCKED",
+      "evidence": {
+       "why": "no correction applied: architecture SEPARATE_CLOCKS",
+       "raw_offset_reported_for_every_run": true
+      }
+     },
+     {
+      "step": 7,
+      "id": "S7-residual-gate",
+      "title": "Evaluate against the <= 50 us p99 gate",
+      "status": "FAIL",
+      "evidence": {
+       "BG7b": {
+        "value_us": 1044.1364342926227,
+        "limit_us": 50.0,
+        "corrected": false,
+        "per_run": {
+         "1000-E0": 1040.0428103123625,
+         "1000-E1": 1039.4527120622395,
+         "1000-S0": 1044.1364342926227,
+         "2000-E0": 551.8968118333302,
+         "2000-E1": 546.7081004305954,
+         "2000-S0": 548.7703388388677
+        }
+       },
+       "on_raw_offset": true
+      }
+     },
+     {
+      "step": 8,
+      "id": "S8-sustained",
+      "title": "Test sustained recording, dropped samples and drift",
+      "status": "FAIL",
+      "evidence": {
+       "BG14d": false,
+       "dropped_samples": {
+        "1000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        }
+       },
+       "sustained_clock_relation": {
+        "1000-S0": "SEPARATE_CLOCKS",
+        "2000-S0": "SEPARATE_CLOCKS"
+       },
+       "drift_ppm_upper": {
+        "1000-S0": 0.4869148380135447,
+        "2000-S0": 0.03874183202387391
+       }
+      }
+     }
+    ],
+    "correction_applied": false,
+    "bench_timing_pass": false,
+    "multi_chip_timing_demonstrated": false,
+    "summary": "FULL_16CH: stops at step 1 (FAIL: Verify shared or otherwise synchronized ADC conversion clocks); sync verdict SEPARATE_CLOCKS",
+    "sync": {
+     "per_rate": {
+      "1000": {
+       "verdict": "SEPARATE_CLOCKS",
+       "clock_relation": {
+        "1000-C0": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999999265163382,
+         "relative_ppm_se": 1.1832158092281932e-06,
+         "projected_change_us_upper": 72000.01013331891,
+         "projected_change_us_lower": 71999.98457585744,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -19.999600220255154
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.996600084
+         }
+        },
+        "1000-C1": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999999220088327,
+         "relative_ppm_se": 1.183223333554229e-06,
+         "projected_change_us_upper": 72000.00997112998,
+         "projected_change_us_lower": 71999.98441350597,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -19.9996001751801
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.996600042
+         }
+        },
+        "1000-C2": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999998570607858,
+         "relative_ppm_se": 1.1832546786264079e-06,
+         "projected_change_us_upper": 72000.00763333881,
+         "projected_change_us_lower": 71999.98207503775,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.47131262307721e-07,
+          -19.99959952569963
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.999
+         },
+         "chip_b": {
+          "edges": 120000,
+          "missing_edges": 0,
+          "duration_s": 119.996600042
+         }
+        }
+       },
+       "start_relation": {
+        "class": "VARIES_PER_RESTART",
+        "restarts": 3,
+        "phases_us": {
+         "1000-C0": 9.832999999999997,
+         "1000-C1": 200.74999999999997,
+         "1000-C2": 943.7499999999998
+        },
+        "spread_us": 257.0000000000002,
+        "limit_us": 20.0,
+        "circular_mean_us": 46.11843827215404
+       },
+       "start_opcodes": {
+        "1000-C0": {
+         "start_gap_us": 23209.791,
+         "predicted_phase_us": 209.791,
+         "measured_phase_us": 9.832999999999997,
+         "difference_us": -199.95799999999997,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.972,
+          501.972
+         ]
+        },
+        "1000-C1": {
+         "start_gap_us": 22400.667,
+         "predicted_phase_us": 400.667,
+         "measured_phase_us": 200.74999999999997,
+         "difference_us": -199.91700000000003,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.959,
+          502.0
+         ]
+        },
+        "1000-C2": {
+         "start_gap_us": 21143.667,
+         "predicted_phase_us": 143.667,
+         "measured_phase_us": 943.7499999999998,
+         "difference_us": -199.91700000000037,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.97,
+          502.011
+         ]
+        }
+       },
+       "start_pin": null,
+       "start_opcodes_follow_gap": false
+      },
+      "2000": {
+       "verdict": "SEPARATE_CLOCKS",
+       "clock_relation": {
+        "2000-C0": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999999381070666,
+         "relative_ppm_se": 8.366724053280614e-07,
+         "projected_change_us_upper": 72000.00680791636,
+         "projected_change_us_lower": 71999.98873579243,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -19.999600333164835
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.997100042
+         }
+        },
+        "2000-C1": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999998755571013,
+         "relative_ppm_se": 8.366756804948105e-07,
+         "projected_change_us_upper": 72000.00455615298,
+         "projected_change_us_lower": 71999.9864839583,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -19.999599707665183
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.997100042
+         }
+        },
+        "2000-C2": {
+         "class": "SEPARATE_CLOCKS",
+         "why": "relative frequency differs from zero beyond the drift tolerance",
+         "relative_ppm": 19.999999262498847,
+         "relative_ppm_se": 8.366609181357364e-07,
+         "projected_change_us_upper": 72000.00638093376,
+         "projected_change_us_lower": 71999.98830905794,
+         "limit_us": 20.0,
+         "max_session_s": 3600,
+         "absolute_period_error_ppm": [
+          -9.441336601412331e-07,
+          -19.99960021470404
+         ],
+         "absolute_note": "absolute errors include the analyser's own time-base error (report only); the relative value does not",
+         "chip_a": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.9995
+         },
+         "chip_b": {
+          "edges": 240000,
+          "missing_edges": 0,
+          "duration_s": 119.997100042
+         }
+        }
+       },
+       "start_relation": {
+        "class": "VARIES_PER_RESTART",
+        "restarts": 3,
+        "phases_us": {
+         "2000-C0": 419.41599999999994,
+         "2000-C1": 378.833,
+         "2000-C2": 376.333
+        },
+        "spread_us": 43.082999999999885,
+        "limit_us": 20.0,
+        "circular_mean_us": 391.3824170158384
+       },
+       "start_opcodes": {
+        "2000-C0": {
+         "start_gap_us": 12119.375,
+         "predicted_phase_us": 119.375,
+         "measured_phase_us": 419.41599999999994,
+         "difference_us": -199.95900000000006,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.963,
+          502.004
+         ]
+        },
+        "2000-C1": {
+         "start_gap_us": 12078.75,
+         "predicted_phase_us": 78.75,
+         "measured_phase_us": 378.833,
+         "difference_us": -199.91699999999992,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.971,
+          502.012
+         ]
+        },
+        "2000-C2": {
+         "start_gap_us": 10576.292,
+         "predicted_phase_us": 76.292,
+         "measured_phase_us": 376.333,
+         "difference_us": -199.95899999999995,
+         "follows_start_gap": false,
+         "settle_us": [
+          501.998,
+          501.997
+         ]
+        }
+       },
+       "start_pin": null,
+       "start_opcodes_follow_gap": false
+      }
+     },
+     "verdict": "SEPARATE_CLOCKS",
+     "correction_permitted": false,
+     "meaning": "relative DRDY frequency differs from zero beyond the drift tolerance: offset drifts and samples slip; no correction permitted (fallback hierarchy)"
+    },
+    "m11b_summary": {
+     "BG7_median_us": {
+      "1000-C0": 581.0413539817932,
+      "1000-C1": 493.08305035993743,
+      "1000-C2": 613.5963664941,
+      "1000-E0": 460.9758409388346,
+      "1000-E1": 461.02218409570037,
+      "1000-S0": 560.5927455695861,
+      "2000-C0": 321.2816938093061,
+      "2000-C1": 320.3864868258399,
+      "2000-C2": 320.2158237898866,
+      "2000-E0": 273.1190420403356,
+      "2000-E1": 342.8672316723783,
+      "2000-S0": 309.8687714832902
+     },
+     "BG7b": {
+      "value_us": 1044.1364342926227,
+      "limit_us": 50.0,
+      "corrected": false,
+      "pass": false
+     },
+     "BG14_failed": [
+      "b_correction_validity",
+      "c_stability_restarts_rates",
+      "d_sustained",
+      "f_adc_conversion_timing"
+     ],
+     "calibration": {
+      "1000": {
+       "constant_us": 581.0413539817932,
+       "valid": false,
+       "valid_protocol": false,
+       "blocked_by": "synchronization architecture SEPARATE_CLOCKS (steps 1-2): constant-skew correction not permitted"
+      },
+      "2000": {
+       "constant_us": 320.3864868258399,
+       "valid": false,
+       "valid_protocol": false,
+       "blocked_by": "synchronization architecture SEPARATE_CLOCKS (steps 1-2): constant-skew correction not permitted"
+      }
+     }
+    }
+   }
+  },
+  "no_verified_analyser": {
+   "injected": "as synchronized_shared_clock, but no LA0 instrument-acceptance record",
+   "expected": "NOT_MEASURED at step 1; no correction",
+   "result": {
+    "schema": "gesture-os/timing-sequence-report@1",
+    "status": "PROPOSED (architect directive M12 \u00a72). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+    "scope": {
+     "label": "FULL_16CH",
+     "channels_used": 16,
+     "chips": 2,
+     "acquired_channels": 16,
+     "counts_towards": {
+      "12ch": true,
+      "16ch": true
+     },
+     "inter_chip_timing_applicable": true,
+     "note": null
+    },
+    "steps": [
+     {
+      "step": 1,
+      "id": "S1-clock-relation",
+      "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+      "status": "NOT_MEASURED",
+      "evidence": {
+       "instrument_LA0": {
+        "pass": false,
+        "why": "not measured: no LA0 instrument-acceptance record"
+       },
+       "clock_class": {
+        "1000": "NOT_MEASURED",
+        "2000": "NOT_MEASURED"
+       },
+       "relative_ppm": {}
+      }
+     },
+     {
+      "step": 2,
+      "id": "S2-start-drdy",
+      "title": "Determine how START and DRDY operate on both devices",
+      "status": "NOT_MEASURED",
+      "evidence": {
+       "start_relation": {},
+       "start_opcodes": {
+        "1000": null,
+        "2000": null
+       },
+       "start_opcodes_follow_gap": {
+        "1000": null,
+        "2000": null
+       },
+       "start_pin": {
+        "1000": null,
+        "2000": null
+       }
+      }
+     },
+     {
+      "step": 3,
+      "id": "S3-conversion-readout",
+      "title": "Independently measure conversion and readout timing",
+      "status": "NOT_MEASURED",
+      "evidence": {
+       "per_rate": {
+        "1000": {
+         "readout_overruns": null,
+         "readout_measured": null,
+         "conversion_offset_span_us": null
+        },
+        "2000": {
+         "readout_overruns": null,
+         "readout_measured": null,
+         "conversion_offset_span_us": null
+        }
+       }
+      }
+     },
+     {
+      "step": 4,
+      "id": "S4-fixed-skew",
+      "title": "Identify any fixed skew",
+      "status": "NOT_MEASURED",
+      "evidence": {
+       "constants": {
+        "1000": {
+         "constant_us": 1000.0299794794599,
+         "whole_samples": 1,
+         "subsample_us": 0.029979479459939284
+        },
+        "2000": {
+         "constant_us": 500.0414386136236,
+         "whole_samples": 1,
+         "subsample_us": 0.041438613623597575
+        }
+       },
+       "BG14a": true,
+       "phase_minus_drdy_us": {
+        "1000": null,
+        "2000": null
+       }
+      }
+     },
+     {
+      "step": 5,
+      "id": "S5-stability",
+      "title": "Verify correction stability across rates and restarts",
+      "status": "PASS",
+      "evidence": {
+       "calibration_valid_by_protocol": {
+        "1000": true,
+        "2000": true
+       },
+       "independence": {
+        "run_ids": true,
+        "restarts": true
+       },
+       "BG14b_as_reported": false,
+       "BG14c": true
+      }
+     },
+     {
+      "step": 6,
+      "id": "S6-documented-correction",
+      "title": "Apply a documented correction without obscuring raw timing",
+      "status": "BLOCKED",
+      "evidence": {
+       "why": "no correction applied: architecture NOT_MEASURED",
+       "raw_offset_reported_for_every_run": true
+      }
+     },
+     {
+      "step": 7,
+      "id": "S7-residual-gate",
+      "title": "Evaluate against the <= 50 us p99 gate",
+      "status": "FAIL",
+      "evidence": {
+       "BG7b": {
+        "value_us": 1002.7029440513884,
+        "limit_us": 50.0,
+        "corrected": false,
+        "per_run": {
+         "1000-E0": 1002.4727576440464,
+         "1000-E1": 1001.9834514038733,
+         "1000-S0": 1002.7029440513884,
+         "2000-E0": 501.3966585772453,
+         "2000-E1": 501.7475010247724,
+         "2000-S0": 501.7982370321138
+        }
+       },
+       "on_raw_offset": true
+      }
+     },
+     {
+      "step": 8,
+      "id": "S8-sustained",
+      "title": "Test sustained recording, dropped samples and drift",
+      "status": "FAIL",
+      "evidence": {
+       "BG14d": false,
+       "dropped_samples": {
+        "1000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "1000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-C2": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-E1": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        },
+        "2000-S0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        }
+       },
+       "sustained_clock_relation": {
+        "1000-S0": "COMMON_CLOCK",
+        "2000-S0": "COMMON_CLOCK"
+       },
+       "drift_ppm_upper": {
+        "1000-S0": 0.001818606388134734,
+        "2000-S0": 0.0012397612788685335
+       }
+      }
+     }
+    ],
+    "correction_applied": false,
+    "bench_timing_pass": false,
+    "multi_chip_timing_demonstrated": false,
+    "summary": "FULL_16CH: stops at step 1 (NOT_MEASURED: Verify shared or otherwise synchronized ADC conversion clocks); sync verdict NOT_MEASURED",
+    "sync": {
+     "per_rate": {
+      "1000": {
+       "verdict": "NOT_MEASURED",
+       "why": "instrument not verified (LA0)"
+      },
+      "2000": {
+       "verdict": "NOT_MEASURED",
+       "why": "instrument not verified (LA0)"
+      }
+     },
+     "verdict": "NOT_MEASURED",
+     "correction_permitted": false,
+     "meaning": "no verified logic-analyser record: no correction permitted"
+    },
+    "m11b_summary": {
+     "BG7_median_us": {
+      "1000-C0": 1000.0961537239335,
+      "1000-C1": 1000.026435398376,
+      "1000-C2": 1000.0299794794599,
+      "1000-E0": 1000.0808119110995,
+      "1000-E1": 1000.0831895000251,
+      "1000-S0": 999.9816538897295,
+      "2000-C0": 500.074853214685,
+      "2000-C1": 500.0414386136236,
+      "2000-C2": 500.00937078717334,
+      "2000-E0": 500.1348395524347,
+      "2000-E1": 499.9509024919327,
+      "2000-S0": 499.98583205511557
+     },
+     "BG7b": {
+      "value_us": 1002.7029440513884,
+      "limit_us": 50.0,
+      "corrected": false,
+      "pass": false
+     },
+     "BG14_failed": [
+      "b_correction_validity",
+      "d_sustained",
+      "f_adc_conversion_timing"
+     ],
+     "calibration": {
+      "1000": {
+       "constant_us": 1000.0299794794599,
+       "valid": false,
+       "valid_protocol": true,
+       "blocked_by": "synchronization architecture NOT_MEASURED (steps 1-2): constant-skew correction not permitted"
+      },
+      "2000": {
+       "constant_us": 500.0414386136236,
+       "valid": false,
+       "valid_protocol": true,
+       "blocked_by": "synchronization architecture NOT_MEASURED (steps 1-2): constant-skew correction not permitted"
+      }
+     }
+    }
+   }
+  },
+  "reduced_scope_8ch": {
+   "injected": "single chip, 8 channels, no sequence gaps",
+   "expected": "REDUCED_SCOPE_8CH: steps 1-7 NOT_APPLICABLE; never counts towards 12/16 channels",
+   "result": {
+    "schema": "gesture-os/timing-sequence-report@1",
+    "status": "PROPOSED (architect directive M12 \u00a72). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+    "scope": {
+     "label": "REDUCED_SCOPE_8CH",
+     "channels_used": 8,
+     "chips": 1,
+     "acquired_channels": 8,
+     "counts_towards": {
+      "12ch": false,
+      "16ch": false
+     },
+     "inter_chip_timing_applicable": false,
+     "note": "separately labelled reduced-scope experiment: does not demonstrate the 12- or 16-channel acquisition requirement or multi-chip synchronization"
+    },
+    "steps": [
+     {
+      "step": 1,
+      "id": "S1-clock-relation",
+      "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 2,
+      "id": "S2-start-drdy",
+      "title": "Determine how START and DRDY operate on both devices",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 3,
+      "id": "S3-conversion-readout",
+      "title": "Independently measure conversion and readout timing",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 4,
+      "id": "S4-fixed-skew",
+      "title": "Identify any fixed skew",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 5,
+      "id": "S5-stability",
+      "title": "Verify correction stability across rates and restarts",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 6,
+      "id": "S6-documented-correction",
+      "title": "Apply a documented correction without obscuring raw timing",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 7,
+      "id": "S7-residual-gate",
+      "title": "Evaluate against the <= 50 us p99 gate",
+      "status": "NOT_APPLICABLE",
+      "evidence": {
+       "why": "single chip: no inter-chip timing; nothing about multi-chip synchronization is demonstrated"
+      }
+     },
+     {
+      "step": 8,
+      "id": "S8-sustained",
+      "title": "Test sustained recording, dropped samples and drift",
+      "status": "PASS",
+      "evidence": {
+       "dropped_samples": {
+        "2000-R0": {
+         "missing": 0,
+         "duplicates": 0,
+         "pass": true
+        }
+       }
+      }
+     }
+    ],
+    "bench_timing_pass": null,
+    "multi_chip_timing_demonstrated": false,
+    "summary": "REDUCED_SCOPE_8CH: inter-chip timing not applicable; never counts towards the 12- or 16-channel requirement"
+   }
+  }
+ }
+}

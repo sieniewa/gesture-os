@@ -1,0 +1,84 @@
+{
+ "schema": "gesture-os/timing-sequence@1",
+ "status": "PROPOSED (architect directive M12 §2). The 50 us p99 corrected-residual limit is the architect's (provisional since M11b); every other tolerance is a PROPOSED engineering value. Supersedes nothing: the M11b gates (research/m11b/bench_timing_gates.json) are applied unchanged inside steps 4-8; this file adds the synchronization prerequisite (steps 1-3), the step order, the channel-scope labels and the fallback hierarchy.",
+ "evaluator": "python/gesture_os/rt/sync.py:evaluate_sequence; runner: python tools/m12_timing_sequence.py run --manifest <sequence.json>; R0 self-test: python tools/m12_timing_sequence.py selftest",
+ "spec": "docs/m12/timing-sync.md",
+ "principle": "A corrected inter-chip residual is approved only when the physical architecture permits defensible synchronization: a common (shared or locked) conversion clock AND a conversion phase that is reproducible across restarts, both MEASURED on DRDY edges with a verified logic analyser. Sequential SPI readout does not imply sequential (or simultaneous) ADC acquisition; neither is inferred from code. Without a verified architecture no constant-skew correction is applied and the residual is the raw offset. The raw offset is always reported.",
+ "steps": [
+  {"step": 1, "id": "S1-clock-relation", "title": "Verify shared or otherwise synchronized ADC conversion clocks",
+   "rule": "every logic-analyser record at every protocol rate: relative DRDY frequency (chip B vs chip A, one analyser time base) has |rel| + 3 SE projected over max_session_s <= sustained_change_us (COMMON_CLOCK); a record that is too short or too coarse is INDETERMINATE (fail)",
+   "needs": ["instrument acceptance LA0", "logic-analyser DRDY1 + DRDY2 record per calibration restart"]},
+  {"step": 2, "id": "S2-start-drdy", "title": "Determine how START and DRDY operate on both devices",
+   "rule": "conversion phase (chip-B DRDY minus nearest chip-A DRDY, circular) reproducible across >= min_restarts restarts per rate within start_phase_spread_us (DETERMINISTIC); START opcode timing (SPI decode) and START pin state reported when probed; when START opcodes are decoded, the measured phase is compared with the START gap modulo the sample period",
+   "needs": ["DRDY records over >= 3 restarts per rate", "optional: SCLK/MOSI/CS during start-up (START opcode decode)", "optional: START pin probe at a documented test point"]},
+  {"step": 3, "id": "S3-conversion-readout", "title": "Independently measure conversion and readout timing",
+   "rule": "per protocol rate: DRDY conversion offset and period jitter; CS readout latency on both chips with zero overruns, missed or repeated reads (M11b BG14f readout part)",
+   "needs": ["DRDY1, DRDY2, CS1, CS2 in one time base"]},
+  {"step": 4, "id": "S4-fixed-skew", "title": "Identify any fixed skew",
+   "rule": "per rate: calibration constant (phase method, M11b) with whole-sample and sub-sample parts; phase constant = paired whole samples + DRDY conversion offset within drdy_consistency_us (BG14f); raw offset determined (BG14a)",
+   "needs": ["T2 calibration runs", "DRDY record"]},
+  {"step": 5, "id": "S5-stability", "title": "Verify correction stability across rates and restarts",
+   "rule": "M11b BG14b (independent calibration: >= 3 restarts, disjoint from evaluation, one configuration) and BG14c (evaluation medians within calibration_spread_us of the per-rate constant, zero slips)",
+   "needs": ["calibration and evaluation restarts per rate"]},
+  {"step": 6, "id": "S6-documented-correction", "title": "Apply a documented correction without obscuring raw timing",
+   "rule": "a correction is applied only if steps 1, 2 and 5 pass; its parameters (whole samples, fraction, added latency, rows dropped) are reported per rate; BG7 raw offset is reported for every run; otherwise the step is BLOCKED and no correction is applied",
+   "needs": []},
+  {"step": 7, "id": "S7-residual-gate", "title": "Evaluate against the <= 50 us p99 gate",
+   "rule": "M11b BG7b on every evaluation and sustained run; on the raw offset when no correction is permitted",
+   "needs": ["evaluation and sustained runs"]},
+  {"step": 8, "id": "S8-sustained", "title": "Test sustained recording, dropped samples and drift",
+   "rule": "M11b BG14d (>= 1800 s per rate, zero slips, drift upper bound) AND zero sequence gaps / duplicates in every run AND, when a logic-analyser record of a sustained run exists, step-1 clock relation on it",
+   "needs": ["T3 sustained runs with per-sample sequence numbers"]}
+ ],
+ "tolerances": {
+  "sustained_change_us": 20.0,
+  "max_session_s": 3600,
+  "start_phase_spread_us": 20.0,
+  "start_gap_prediction_us": 20.0,
+  "min_restarts_per_rate": 3,
+  "min_record_s": 60.0,
+  "min_edges": 1000
+ },
+ "verdicts": {
+  "SYNCHRONIZED": "common clock on every record and reproducible conversion phase across restarts at every protocol rate: a constant per-rate correction may be calibrated (steps 4-5 still decide)",
+  "COMMON_CLOCK_PHASE_VARIES": "common clock, but the conversion phase changes per restart (e.g. separate START opcodes): a constant correction is NOT permitted; a per-restart correction measured from DRDY edges would be a new method needing architect approval",
+  "SEPARATE_CLOCKS": "relative DRDY frequency differs from zero beyond the drift tolerance: offset drifts and samples slip; no correction permitted (fallback hierarchy)",
+  "INDETERMINATE": "records too short, too few restarts, or the instrument resolution is insufficient: no correction permitted",
+  "NOT_MEASURED": "no verified logic-analyser record: no correction permitted"
+ },
+ "instrument_acceptance": {
+  "id": "LA0",
+  "rule": "before any step-1..3 record counts: (a) a known SPI byte pattern at the configuration's SCLK decoded with zero byte errors over >= min_bytes bytes; (b) a continuous capture of >= min_continuous_s at the sample rate used, with the analyser software reporting no dropped samples; (c) channel-to-channel skew <= max_channel_skew_samples on one GPIO edge fanned to two inputs; (d) the analyser sample rate meets the requirements in docs/reports/m12-logic-analyser-requirements.md",
+  "min_bytes": 1000000,
+  "min_continuous_s": 120.0,
+  "max_channel_skew_samples": 1,
+  "status": "PROPOSED; no analyser selected or purchased"
+ },
+ "channel_scope": {
+  "requirements": "H3 channel count >= 12 (target 16) and H4 >= 1 kHz with simultaneous sampling (docs/m9/hardware-requirements.md, PROPOSED)",
+  "labels": {
+   "FULL_16CH": "two chips, 16 channels used: may count towards H3 target 16 and minimum 12 if every gate passes",
+   "FULL_12CH": "two chips (16-channel acquisition, C4), 12 channels used: may count towards H3 minimum 12 only",
+   "REDUCED_SCOPE_8CH": "one chip, <= 8 channels: a separately labelled reduced-scope experiment; inter-chip timing NOT APPLICABLE and NOT demonstrated; never counts towards the 12- or 16-channel requirement",
+   "OTHER": "any other configuration: counts towards neither"
+  },
+  "rule": "the label is part of every bench report and summary line; an 8-channel result is never presented as passing the 12- or 16-channel acquisition requirement"
+ },
+ "fallback_hierarchy": [
+  {"rank": 1, "id": "F1-verify-b1", "option": "Verify (and, only if steps 1-5 pass, correct) B1 inter-chip synchronization on the stock board",
+   "status": "PREFERRED", "condition": "steps 1-8 pass at 12/16 channels and 1/2 kHz",
+   "documented_evidence": "PiEEG-core 0ff3003 configures both chips of PiEEG-16 with CONFIG1.CLK_EN = 0 and starts them with separate START opcodes, chip 2 configured (incl. RESET and a 10 ms wait) after chip 1 is already converting; PiEEG-24 explicitly enables CLK_EN on chip 1 for a shared CLK net and orders the starts. PiEEG-16 docs (2026-12-01): 'Two independent chips on one SPI bus ... (not daisy-chained)'; clock sharing and START pin wiring NOT STATED; no schematic in the PiEEG-16 repository (c4f0498). Expected regime from the code alone: a common clock is possible only via a board-level oscillator (undocumented); start phase likely varies per restart. Only the bench decides."},
+  {"rank": 2, "id": "F2-hardware-sync", "option": "Hardware clock / START synchronization, only if safely supported by documented board capabilities",
+   "status": "INVESTIGATE", "condition": "the supplier documents a shared CLK net or CLKSEL/CLK access and a common START line (schematic or written answer); any change is reviewed by the electrical-safety reviewer and labelled as a new device configuration",
+   "documented_evidence": "ADS1299 datasheet SBAS499C (search-result summary only; the datasheet could not be fetched from this environment): multiple devices can be synchronized with the START pin and one device's clock (CLK_EN = 1) can serve as the external clock of the others. A software-only variant (enable CLK_EN on chip 1 like PiEEG-24) is NOT possible without knowing that the CLK pins are connected and chip 2's CLKSEL selects the external clock. No board modification is authorized."},
+  {"rank": 3, "id": "F3-single-chip-8ch", "option": "Single-chip acquisition, <= 8 channels",
+   "status": "PERMITTED ONLY AS A SEPARATELY LABELLED REDUCED-SCOPE EXPERIMENT", "condition": "label REDUCED_SCOPE_8CH in every report; never counts towards the 12- or 16-channel acquisition requirement",
+   "documented_evidence": "pieeg-core supports 8, 16 or 24 channels (C4); an 8-channel acquisition uses one chip"},
+  {"rank": 4, "id": "F4-borrow", "option": "Borrow qualified research equipment (simultaneous-sampling multi-channel amplifier)",
+   "status": "PREFERRED ALTERNATIVE IF B1 FAILS", "condition": "loan agreement; equipment's own synchronization documented by its manufacturer; the same gates apply",
+   "documented_evidence": "docs/m11/borrowing-feasibility.md (loan request text ready; owner action)"},
+  {"rank": 5, "id": "F5-hackeeg-x2", "option": "Two HackEEG boards",
+   "status": "NOT APPROVED without its own synchronization proof", "condition": "a documented clock/START synchronization between the two boards and the same steps 1-8",
+   "documented_evidence": "docs/m10/cost-comparison.md (B2, 16-channel firmware needed; UNVERIFIED)"}
+ ]
+}
