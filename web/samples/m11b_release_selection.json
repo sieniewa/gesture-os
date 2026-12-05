@@ -1,0 +1,259 @@
+{
+ "selected": "env=0.025,n=5,q=0.05",
+ "config": {
+  "env_s": 0.025,
+  "n_below": 5,
+  "q_clutch": 0.05,
+  "q_rest": 0.95,
+  "hop_s": 0.01
+ },
+ "rule": "lowest development same-day p95 release latency (classifier OR detector) among configurations with premature stops <= classifier-only + 0.2/engaged min and no more missing stops",
+ "baseline_dev": {
+  "cycles": 120,
+  "engaged_at_release": 83,
+  "missing_within_1s": 0,
+  "latency_median_s": 0.16552734375,
+  "latency_p95_s": 0.22792968749999998,
+  "latency_max_s": 0.24658203125,
+  "premature_stops": 37,
+  "engaged_minutes": 1.8046223958333334,
+  "premature_stops_per_engaged_min": 20.502904145171183,
+  "share_over_100ms": 0.8554216867469879,
+  "stopped_by_detector": 0,
+  "hop_phase_s_median": 0.02294921875,
+  "extra_windows_hist": {
+   "0": 2,
+   "1": 10,
+   "2": 22,
+   "3": 31,
+   "4": 18
+  },
+  "clutch_fraction_at_flip_median": 0.17114914425427874,
+  "slowest": [
+   {
+    "participant": 6,
+    "hold_s": 1.5,
+    "latency_s": 0.24658203125,
+    "hop_phase_s": 0.04736328125,
+    "extra_windows": 4
+   },
+   {
+    "participant": 6,
+    "hold_s": 2.0,
+    "latency_s": 0.24169921875,
+    "hop_phase_s": 0.04248046875,
+    "extra_windows": 4
+   },
+   {
+    "participant": 5,
+    "hold_s": 1.0,
+    "latency_s": 0.23681640625,
+    "hop_phase_s": 0.03759765625,
+    "extra_windows": 4
+   },
+   {
+    "participant": 4,
+    "hold_s": 2.0,
+    "latency_s": 0.22802734375,
+    "hop_phase_s": 0.02880859375,
+    "extra_windows": 4
+   },
+   {
+    "participant": 5,
+    "hold_s": 2.0,
+    "latency_s": 0.22802734375,
+    "hop_phase_s": 0.02880859375,
+    "extra_windows": 4
+   }
+  ],
+  "first_indication_median_s": 0.02587890625,
+  "first_indication_p95_s": 0.04052734375,
+  "first_indication_available": 108,
+  "dispatch_s_median": 1.343e-06,
+  "dispatch_s_max": 2.997e-06
+ },
+ "candidates": {
+  "env=0.025,n=1,q=0.05": {
+   "latency_p95_s": 0.08955078124999971,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 25.490097045347955,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.025,n=1,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 21.611169234099354,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.025,n=2,q=0.05": {
+   "latency_p95_s": 0.08193359375000014,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 23.8276994119557,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.025,n=2,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.025,n=3,q=0.05": {
+   "latency_p95_s": 0.07431640624999986,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 22.16530177856344,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.025,n=3,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.025,n=5,q=0.05": {
+   "latency_p95_s": 0.08642578125,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.025,n=5,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.05,n=1,q=0.05": {
+   "latency_p95_s": 0.08193359375000014,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 23.8276994119557,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.05,n=1,q=0.01": {
+   "latency_p95_s": 0.20922851562499994,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 23.27356686749161,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.05,n=2,q=0.05": {
+   "latency_p95_s": 0.072265625,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.611169234099354,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.05,n=2,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.05,n=3,q=0.05": {
+   "latency_p95_s": 0.08203125,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.05,n=3,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.05,n=5,q=0.05": {
+   "latency_p95_s": 0.1015625,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.05,n=5,q=0.01": {
+   "latency_p95_s": 0.20849609375,
+   "latency_max_s": 0.24658203125,
+   "premature_stops_per_engaged_min": 20.502904145171183,
+   "missing_within_1s": 0,
+   "eligible": true
+  },
+  "env=0.1,n=1,q=0.05": {
+   "latency_p95_s": 0.110791015625,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=1,q=0.01": {
+   "latency_p95_s": 0.196728515625,
+   "latency_max_s": 0.22802734375,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=2,q=0.05": {
+   "latency_p95_s": 0.120556640625,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=2,q=0.01": {
+   "latency_p95_s": 0.196728515625,
+   "latency_max_s": 0.22802734375,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=3,q=0.05": {
+   "latency_p95_s": 0.12744140625,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=3,q=0.01": {
+   "latency_p95_s": 0.196728515625,
+   "latency_max_s": 0.22802734375,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=5,q=0.05": {
+   "latency_p95_s": 0.144970703125,
+   "latency_max_s": 0.18701171875,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  },
+  "env=0.1,n=5,q=0.01": {
+   "latency_p95_s": 0.196728515625,
+   "latency_max_s": 0.22802734375,
+   "premature_stops_per_engaged_min": 21.057036689635268,
+   "missing_within_1s": 0,
+   "eligible": false
+  }
+ },
+ "frozen_utc": "2026-12-04T21:34:35Z",
+ "participants": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "status": "PROVISIONAL replay selection; spliced (instantaneous) releases; not an E1 threshold"
+}
