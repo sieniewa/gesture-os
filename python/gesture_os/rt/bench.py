@@ -175,12 +175,13 @@ def duplicate_frames(x: np.ndarray, groups: list | None = None) -> dict:
 
 
 def interchip_slip(x: np.ndarray, fs: float, f0: float, ch_a: int, ch_b: int, sample_index: np.ndarray | None = None,
-                   win: int | None = None, tol_samples: float = 0.3) -> dict:
+                   win: int | None = None, tol_samples: float = 0.3, keep_offsets: bool = False) -> dict:
     """Track the sampling offset of chip B relative to chip A through a run (C5). offset_us_span is smoothed (rolling median).
 
     A common test sine on one channel of each chip. Per window, the phase difference gives the time offset of chip B. A constant
     offset is skew (BG7); a linear trend is drift between separate clocks; a step of about one sample period is a SLIP (a chip-B
-    sample skipped or repeated) that no sequence counter can show."""
+    sample skipped or repeated) that no sequence counter can show. keep_offsets=True adds the per-window trace (offsets_s, tmid_s;
+    M11b two-level timing protocol, gesture_os/rt/skew.py)."""
     x = np.asarray(x, float)
     idx = np.arange(len(x)) if sample_index is None else np.asarray(sample_index, np.int64)
     win = win or int(round(4 * fs / f0))
@@ -192,9 +193,10 @@ def interchip_slip(x: np.ndarray, fs: float, f0: float, ch_a: int, ch_b: int, sa
         off.append(np.angle(np.exp(1j * (pb - pa))) / (2 * np.pi * f0))    # s; positive = chip B samples later
         tmid.append((idx[s] + win / 2) / fs)
     off, tmid = np.array(off), np.array(tmid)
+    trace = {"offsets_s": off, "tmid_s": tmid} if keep_offsets else {}
     if len(off) < 3:
         return {"windows": int(len(off)), "slips": 0, "slip_samples_est": 0, "offset_us_median": float(np.median(off) * 1e6) if len(off) else 0.0,
-                "offset_us_span": 0.0, "drift_ppm": 0.0}
+                "offset_us_span": 0.0, "drift_ppm": 0.0, **trace}
     d = np.diff(off)
     base = np.median(d)
     resid = (d - base) * fs                                               # samples
@@ -206,7 +208,7 @@ def interchip_slip(x: np.ndarray, fs: float, f0: float, ch_a: int, ch_b: int, sa
     return {"windows": int(len(off)), "slips": events, "slip_samples_est": int(np.round(np.abs(resid[bad]).sum())) if bad.any() else 0,
             "offset_us_median": med * 1e6, "offset_samples_median": med * fs,
             "integer_sample_skew": bool(abs(med * fs - round(med * fs)) < 0.05 and round(med * fs) != 0),
-            "offset_us_span": _smoothed_span_us(off), "drift_ppm": drift_ppm}
+            "offset_us_span": _smoothed_span_us(off), "drift_ppm": drift_ppm, **trace}
 
 
 def _smoothed_span_us(off: np.ndarray, k: int = 9) -> float:

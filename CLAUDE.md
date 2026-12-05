@@ -39,6 +39,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `docs/m9/`, `gesture_os/rt/`, `gesture_os/sensing/gates.py`, `gesture_os/data_provenance.py`, `spec/data_manifests/`, `research/m9/` | M9 E1 rig design package (nothing purchased), real-time core (dispatcher DISABLED by default; recordings never in the repo), acceptance-gate evaluator (interval-based), research/product data manifests. |
 | `docs/m10/`, `research/m10/`, `spec/emg_layouts/`, `gesture_os/rt/{layout,bench,safeguards}.py`, `gesture_os/sensing/{transport,safety_gate,calibration,gates_v2}.py`, `python/tools/m10_*.py` | M10 acquisition verification (transport evidence table, costs/RFQs), safety-review package + software wear gate, layouts + recorder `emg-session@2`, bench protocol/analysis, calibration study, E1 evaluator v2, interaction safeguards. Nothing purchased; dispatcher `enabled` needs a reviewed E1b gate. |
 | `docs/m11/`, `research/m11/`, `bench/pieeg_capture/`, `gesture_os/rt/{activation,pieeg_import}.py`, `gesture_os/sensing/rejection.py`, `python/tools/m11_*.py` | M11 B1 bench readiness (B1-bench vs B1-wear package, PiEEG native-path caveats, licence registry, phantom-bench protocol v2 + capture tool, simulated self-test), activation strategies A–D, out-of-fold rejection + rest gate, calibration timing/feasibility, E1 statistics revision 2, go/no-go. Nothing purchased; B1 CANDIDATE; body contact and external commands NO-GO; REF/BIAS UNDECIDED. |
+| `docs/m11b/`, `research/m11b/`, `gesture_os/rt/{skew,release}.py`, `python/tools/m11b_*.py` | M11b: two-level inter-chip timing (BG7 report-only, BG7b corrected residual ≤ 50 µs PROVISIONAL, BG14a–f), unknown-gesture study (background class, open-set, combined D1/D2; not solved), release-latency decomposition + stop-only fast release detector (A6 NOT DEMONSTRATED), EXTENDED_CALIBRATION + lower-bound recognition rule + default-deny shadow mode, E1 statistics revision 3, final purchase request (NTE 1,600 USD). Nothing purchased; external commands and body contact NO-GO. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -64,6 +65,10 @@ python tools/m11_bench_run.py selftest                       # R0 phantom-bench 
 python tools/m11_activation_study.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <non-vocab> [--cache-dir D]   # frozen selection; --report-only
 python tools/m11_rejection_study.py --root <P1-10> --heldout-root <P11-20> --nonvocab-root <non-vocab> [--cache-dir D]
 python tools/m11_calibration_feasibility.py --root <P1-10> --heldout-root <P11-20> [--cache-dir D]
+python tools/m11_bench_run.py timing-selftest                # M11b inter-chip timing self-test (timing --manifest runs.json for real runs)
+python tools/m11b_unknown_study.py --root <P1-10> --heldout-root <P11-20> --unknown-root <M11b download> [--cache-dir D]   # frozen dev selection
+python tools/m11b_release_latency.py --root <P1-10> --heldout-root <P11-20>   # reuses the frozen detector selection; --report-only
+python tools/m11b_redonning_calibration.py --root <P1-10> --heldout-root <P11-20> [--cache-dir D]   # or --report-only
 
 # Browser Hand Lab
 cd web && npm install
@@ -115,6 +120,9 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
   Non-commercial datasets never feed product assets. Raw dataset files are never committed (attributed test subsets only).
 - Body-contact recordings (`contact="body"`) require `safety_gate.wear_permitted` (human-signed independent review + owner authorization);
   never fabricate or pre-fill a sign-off. External actions require a reviewed E1b gate record (`safeguards.e1b_permitted`).
+- Inter-chip timing: never infer simultaneous sampling from read order; correct a constant skew only after an independent
+  per-rate calibration (BG14b); BG7 raw offset is report-only, BG7b/BG14 decide. Post-re-donning recognition passes only via
+  the lower confidence bound (`recognition_status`); after every calibration the session starts in shadow mode.
 - Product-track data and checkpoints must pass `gesture_os.data_provenance.check_manifests`. Never connect improvised,
   unisolated electronics to the body; body-side rig electronics are battery-only until a safety review signs off (docs/m9/safety-power.md).
 

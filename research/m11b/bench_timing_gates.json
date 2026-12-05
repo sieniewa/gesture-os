@@ -1,0 +1,103 @@
+{
+ "schema": "gesture-os/bench-timing-gates@1",
+ "status": "PROPOSED (architect directive M11b §1). Corrected-residual limit 50 us is PROVISIONAL. Supersedes the M11 per-session BG7-skew / BG7b-skew-stability / BG14-chip-slip rules for bench decisions; research/m11/bench_matrix.json and the M11 self-test report are kept unchanged as history.",
+ "evaluator": "python/gesture_os/rt/skew.py:evaluate_timing; runner: python tools/m11_bench_run.py timing --manifest <runs.json>",
+ "spec": "docs/m11b/timing-spec.md",
+ "timing_layers": {
+  "adc_conversion": "DRDY falling edges of each ADS1299 (logic analyser, one time base): the sampling instants",
+  "spi_readout": "CS/SCLK transfers after each DRDY: read order and readout delay; overrun = transfer not finished before the next DRDY",
+  "host_receive": "capture batches.bin host monotonic ns: transport jitter, latency budget only",
+  "timestamp_reconstruction": "t = (seq - seq0) / fs from the per-sample sequence counter; never per-frame wall clock (C8)"
+ },
+ "levels": {
+  "raw_offset": "measured per run and per window from a common test sine; reported with its variation; never inferred from the read order",
+  "constant_skew_correction": "allowed only after an independent calibration (disjoint runs and restarts, same exact configuration, >= 3 restarts per rate, agreeing medians, slip- and drift-free); applied to the data",
+  "corrected_residual": "re-measured on corrected evaluation and sustained runs; without a valid calibration the residual is the raw offset"
+ },
+ "gates": {
+  "BG7": {
+   "id": "BG7-raw-offset",
+   "kind": "report",
+   "metric": "raw offset per run: median, p1, p99, smoothed span, whole-sample and sub-sample parts"
+  },
+  "BG7b": {
+   "id": "BG7b-corrected-residual",
+   "metric": "p99 |corrected residual| on every evaluation and sustained run",
+   "op": "<=",
+   "limit_us": 50.0,
+   "status": "PROVISIONAL"
+  },
+  "BG14": {
+   "id": "BG14-timing-validity",
+   "kind": "composite: every sub-check must pass; a missing measurement fails",
+   "subchecks": {
+    "a_raw_offset_determined": "every run: per-window resolution <= resolution_us, >= min_windows windows, within-chip control pair |median| <= control_pair_us",
+    "b_correction_validity": "per protocol rate: calibration valid; calibration run ids AND restarts disjoint from evaluation; one device configuration; >= evaluation.min_restarts_per_rate evaluation restarts",
+    "c_stability_restarts_rates": "every evaluation run median within calibration_spread_us of its rate's constant; zero slips in every run; every protocol rate calibrated (per-rate constants allowed; sub-sample consistency across rates reported)",
+    "d_sustained": "per protocol rate >= 1 run of >= sustained.min_duration_s: zero slips, first->last change and smoothed span within tolerance, drift projected over sustained.max_session_s within sustained_change_us, corrected p99 within BG7b",
+    "e_timing_budget": "raw offset <= max_raw_offset_samples (excessive delay fails); alignment latency <= alignment_latency_s; loopback p95 (T8/BG10) + alignment latency <= acquisition_transport_s (H18); a fractional correction keeps chip-B gain >= min_interpolation_gain at its frequency",
+    "f_adc_conversion_timing": "per protocol rate: logic-analyser DRDY record; phase constant = paired whole samples + DRDY conversion offset within drdy_consistency_us; DRDY offset span within within_run_span_us; SPI readout measured on both chips with zero overruns"
+   }
+  }
+ },
+ "tolerances": {
+  "calibration_spread_us": 20.0,
+  "within_run_span_us": 20.0,
+  "integer_only_tol_us": 10.0,
+  "resolution_us": 10.0,
+  "control_pair_us": 10.0,
+  "sustained_change_us": 20.0,
+  "max_raw_offset_samples": 2.0,
+  "drdy_consistency_us": 20.0
+ },
+ "protocol": {
+  "rates_hz": [
+   1000,
+   2000
+  ],
+  "tones": {
+   "coarse_hz": 7.3,
+   "fine_hz": 100.0,
+   "note": "T2 already drives both; the fine tone gives ~14x the timing precision, the coarse tone resolves its ambiguity (+-5 ms at 100 Hz)"
+  },
+  "min_windows": 20,
+  "calibration": {
+   "min_restarts_per_rate": 3,
+   "min_duration_s": 120,
+   "test": "T2 (repeated after full acquisition restarts / power cycles)"
+  },
+  "evaluation": {
+   "min_restarts_per_rate": 2,
+   "test": "T2 on further restarts, never reused for calibration"
+  },
+  "sustained": {
+   "min_duration_s": 1800,
+   "max_session_s": 3600,
+   "test": "T3 (>= 30 min per configuration)"
+  }
+ },
+ "budget": {
+  "acquisition_transport_s": 0.05,
+  "alignment_latency_s": 0.002,
+  "bipolar_error_frequencies_hz": [
+   50,
+   150,
+   450
+  ],
+  "source": "docs/m9/hardware-requirements.md H18 (acquisition + transport <= 50 ms); alignment latency limit PROPOSED",
+  "min_interpolation_gain": {
+   "f_hz": 450,
+   "gain": 0.9,
+   "status": "PROPOSED",
+   "note": "a linear-interpolation fractional correction must not attenuate chip-B content by more than 10 % at 450 Hz (fractions ~0.13-0.87 at 2 kHz, ~0.05-0.95 at 1 kHz fail); larger stable sub-sample skews need a decision (higher-order fractional-delay filter with latency, or hardware synchronisation)"
+  }
+ },
+ "instrumentation": {
+  "required": [
+   "two-tone test signal (7.3 Hz + 100 Hz) into one channel of each chip and two channels of chip 1 (control pair)",
+   "logic analyser (>= 8 channels, >= 4 MS/s, one time base) on DRDY1, DRDY2, CS1, CS2 (optionally SCLK, START)",
+   "capture tool per-sample sequence numbers and batches.bin host receive times"
+  ],
+  "logic_analyser_record": "CSV of transitions: first column time in seconds, one column per probed signal (Saleae Logic 2 / sigrok export); column names mapped in the run manifest"
+ }
+}

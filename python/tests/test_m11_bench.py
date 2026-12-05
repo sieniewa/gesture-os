@@ -57,8 +57,15 @@ def test_simulated_chain_clean_and_impaired(tmp_path):
     rep = PI.capture_to_session(cap, tmp_path / "s_clean")
     assert rep["sequence_available"] and rep["simulated"] is True
     a = R.analyze_session(tmp_path / "s_clean", ladder=True)
-    assert a["failed"] == ["BG7-skew"]                            # one-sample skew by construction (pieeg-core reader, C5)
+    assert a["failed"] == [] and a["timing_rules"] == "m11b"       # M11b: raw offset reported, BG7b/BG14 need the timing protocol
+    assert a["pending"] == ["BG7b-corrected-residual", "BG14-timing-validity"]
+    g7 = next(g for g in a["gates"] if g["gate"] == "BG7-raw-offset")
+    assert g7["pass"] is None and g7["whole_samples"] == 1
     assert a["interchip"]["integer_sample_skew"] and round(a["interchip"]["offset_samples_median"]) == 1
+    h = R.analyze_session(tmp_path / "s_clean", ladder=True, timing_rules="m11")
+    assert h["failed"] == ["BG7-skew"] and h["pending"] == []     # historical M11 rule: one-sample skew by construction (C5)
+    with pytest.raises(ValueError):
+        R.analyze_session(tmp_path / "s_clean", timing_rules="raw")
     scen = {"seconds": 40, "ladder": True, "seed": 3, "ring_overflow": [[10000, 20]], "kernel_overflow": [[30000, 5]],
             "late_reads": [[50000, 2]], "chip2_ppm": 60.0, "bad_chip1": [15000]}
     p, cap = _cap(tmp_path, scen, name="imp")
@@ -87,7 +94,7 @@ def test_12ch_layout_from_16ch_acquisition(tmp_path):
     rep = PI.capture_to_session(cap, tmp_path / "s12")
     assert rep["acquired_channels"] == 16 and rep["kept_channels"] == list(range(6)) + list(range(8, 14))
     a = R.analyze_session(tmp_path / "s12", ladder=True)
-    assert a["channels"] == 12 and a["channel_order"]["order_ok"] and a["failed"] == ["BG7-skew"]
+    assert a["channels"] == 12 and a["channel_order"]["order_ok"] and a["failed"] == []
 
 
 def test_stock_csv_has_no_sequence(tmp_path):

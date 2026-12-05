@@ -14,6 +14,18 @@ M11: an optional activation strategy (activation.py: A sustained confirmation, B
 replaces the built-in DISARMED -> ARMED rule (D, the control). `post_activation_quiet` makes the ARMED state ignore everything
 until a rest/reject window, so the gesture that completed the activation cannot also start a command or the clutch.
 `update(d, imu_event)` forwards IMU confirmation events to the strategy.
+
+M11b: `command_confirmation="release"` turns a confirmed discrete gesture into a PENDING command (event "pending:<label>")
+that is issued only when the user releases to rest/reject: the command fires on the first quiet window after confirmation,
+if the gesture was not held longer than `command_max_hold_s` after confirmation and no more than
+`command_transition_windows` windows of another label came before the quiet window. Otherwise it is cancelled
+("cancelled:<why>") and nothing is accepted until a quiet window. This blocks commands from prolonged or wandering
+movements (e.g. unknown gestures misread as a command), at the cost of brief commands and added latency (hold + release).
+`command_confirmation="gesture"` additionally requires an explicit confirmation gesture after the release:
+`command_confirm_label` (default hand_open, which has no meaning while ARMED) held for `command_confirm_windows` windows within
+`command_confirm_within_s` of the release. The command is issued at the confirmation. One more movement per command.
+The clutch is never confirmed: continuous control starts and stops as before. Events are logged in `events`.
+`external_release(t)` lets an independent fast release detector stop continuous control at its own time (M11b §5).
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -40,6 +52,12 @@ class InteractionConfig:
     activation_requires_quiet_s: float = 0.0                  # M10: rest/reject run required right before the activation hold
     auto_disarm_after_actions: int | None = None              # M10: 1 = one-shot
     post_activation_quiet: bool = False                       # M11: ignore all windows after arming until rest/reject
+    command_confirmation: str = "none"                        # M11b: "none" | "release" | "gesture"
+    command_confirm_label: object = "hand_open"               # M11b: confirmation gesture ("gesture" mode)
+    command_confirm_windows: int = 3                          # M11b
+    command_confirm_within_s: float = 2.0                     # M11b: from the release to the completed confirmation
+    command_max_hold_s: float = 1.5                           # M11b: max hold after confirmation (release mode)
+    command_transition_windows: int = 3                       # M11b: other-label windows tolerated before the release
 
 
 @dataclass
@@ -59,7 +77,11 @@ class InteractionManager:
         self._act_start = None; self._run_label = None; self._run_n = 0
         self._last_action_dev = None; self._last_activity_dev = None; self._clutch_miss = 0
         self._quiet_start = None; self._pre_quiet_s = 0.0; self._n_actions = 0
+        self._pending = None
         self.log: list[dict] = []
+        self.events: list[tuple[int, str]] = []
+        if cfg.command_confirmation not in ("none", "release", "gesture"):
+            raise ValueError(f"unknown command_confirmation {cfg.command_confirmation!r}")
 
     def _transition(self, new, d, why, out):
         self.log.append({"from": self.state, "to": new, "why": why, "t_device_ns": d.t_window_end_device_ns, "t_host_ns": now_ns()})
@@ -113,6 +135,9 @@ class InteractionManager:
             if quiet:
                 self._await_quiet = False
             return out
+        if self._pending is not None:                                          # M11b command confirmation
+            self._pending_update(d, quiet, out)
+            return out
         if quiet or not conf_ok:
             return out
         if c.clutch_label is not None and d.label == c.clutch_label and self._run_n >= c.confirm_windows:
@@ -122,9 +147,72 @@ class InteractionManager:
             return out
         refractory = self._last_action_dev is not None and (d.t_window_end_device_ns - self._last_action_dev) / 1e9 < c.refractory_s
         if d.label in c.gesture_actions and self._run_n == c.confirm_windows and not refractory:
-            out.append(Command("action", c.gesture_actions[d.label], now_ns(), d.t_window_end_device_ns, d.label, d.confidence))
-            self._last_action_dev = self._last_activity_dev = d.t_window_end_device_ns
-            self._n_actions += 1
-            if c.auto_disarm_after_actions and self._n_actions >= c.auto_disarm_after_actions:
-                self._transition("DISARMED", d, "auto-disarm after actions", out)
+            if c.command_confirmation in ("release", "gesture"):
+                self._pending = {"label": d.label, "t0": d.t_window_end_device_ns, "n_other": 0, "phase": "hold",
+                                 "t_release": None, "n_confirm": 0}
+                self._last_activity_dev = d.t_window_end_device_ns
+                self.events.append((d.t_window_end_device_ns, f"pending:{d.label}"))
+                return out
+            self._issue(d.label, d, out)
         return out
+
+    def _issue(self, label, d: WindowDecision, out: list) -> None:
+        c = self.cfg
+        out.append(Command("action", c.gesture_actions[label], now_ns(), d.t_window_end_device_ns, label, d.confidence))
+        self._last_action_dev = self._last_activity_dev = d.t_window_end_device_ns
+        self._n_actions += 1
+        if c.auto_disarm_after_actions and self._n_actions >= c.auto_disarm_after_actions:
+            self._transition("DISARMED", d, "auto-disarm after actions", out)
+
+    def _pending_update(self, d: WindowDecision, quiet: bool, out: list) -> None:
+        c, P, t = self.cfg, self._pending, d.t_window_end_device_ns
+        if P["phase"] == "hold":
+            if quiet:
+                if c.command_confirmation == "release":
+                    self._pending = None
+                    self._issue(P["label"], d, out)
+                else:
+                    P.update(phase="confirm", t_release=t, n_other=0)
+                    self.events.append((t, f"awaiting_confirmation:{P['label']}"))
+            elif d.label == P["label"]:
+                if (t - P["t0"]) / 1e9 > c.command_max_hold_s:
+                    self._cancel_pending(t, "held too long")
+            else:
+                P["n_other"] += 1
+                if P["n_other"] > c.command_transition_windows:
+                    self._cancel_pending(t, "other gesture before release")
+            return
+        # phase "confirm" (gesture mode): the confirmation gesture must complete within the window after the release
+        if (t - P["t_release"]) / 1e9 > c.command_confirm_within_s:
+            self._cancel_pending(t, "no confirmation")
+            return
+        if d.label == c.command_confirm_label:
+            P["n_confirm"] += 1
+            if P["n_confirm"] >= c.command_confirm_windows:
+                self._pending = None
+                self._issue(P["label"], d, out)
+                self._await_quiet = True                    # the confirmation gesture cannot start anything else
+        elif quiet:
+            P["n_confirm"] = 0
+        else:
+            P["n_other"] += 1
+            if P["n_other"] > c.command_transition_windows:
+                self._cancel_pending(t, "other gesture instead of confirmation")
+
+    def external_release(self, t_device_ns: int, why: str = "fast release detector") -> list[Command]:
+        """M11b: an independent release detector (rt/release.py) stops continuous control IMMEDIATELY, at its own time, without
+        waiting for the next classifier window. It can only stop. Afterwards the clutch re-engages only after a quiet window
+        (the user must release and re-grip), so a still-misread clutch cannot restart control at once."""
+        out: list[Command] = []
+        if self.state != "ENGAGED":
+            return out
+        d = WindowDecision(None, 0.0, t_device_ns, 0, {})
+        out.append(Command("stop", self.cfg.continuous_action, now_ns(), t_device_ns, None, 0.0))
+        self._transition("ARMED", d, f"clutch released ({why})", out)
+        self._last_activity_dev = t_device_ns
+        self._clutch_miss, self._await_quiet = 0, True
+        return out
+
+    def _cancel_pending(self, t_ns: int, why: str) -> None:
+        self.events.append((t_ns, f"cancelled:{why}"))
+        self._pending, self._await_quiet = None, True

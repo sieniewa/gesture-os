@@ -13,6 +13,7 @@ The initial model may be a stale model (the user's previous session) or a sessio
 optionally plus the user's earlier sessions). No hyperparameter is chosen here; selection is done on development data only.
 """
 from __future__ import annotations
+import math
 import numpy as np
 
 
@@ -82,3 +83,71 @@ def label_calibration(total_s: float, target_s: float = QUICK_TARGET_S) -> str:
     """'quick' when total_s <= target_s. Otherwise 'extended': allowed for E1a first-day setup, but it must be labelled as such
     and never reported as meeting the quick re-calibration target."""
     return "quick" if total_s <= target_s else "extended"
+
+
+# M11b (directive §6): 65 s is approved as "EXTENDED_CALIBRATION" for E1a and diagnostic E1b sessions; <= 60 s remains the
+# PROPOSED quick re-calibration target. Longer procedures are not approved for any session type without a new decision.
+EXTENDED_CALIBRATION_MAX_S = 65.0
+
+
+def calibration_class(total_s: float, quick_s: float = QUICK_TARGET_S, extended_s: float = EXTENDED_CALIBRATION_MAX_S) -> str:
+    """'QUICK' (<= 60 s, the proposed quick target), 'EXTENDED_CALIBRATION' (<= 65 s: E1a and diagnostic E1b only, always
+    labelled) or 'NOT_APPROVED' (> 65 s). The class describes time only; it says nothing about recognition quality, which
+    must be demonstrated separately (lower confidence bound >= the target, never a point estimate).
+
+    Times are compared in whole seconds (half up), the precision at which M11 reported, and the architect approved, the 65 s
+    figure: the M11 configuration (k = 1, 5 s holds, 8 prompts, central ASSUMED overheads, container processing) computes to
+    65.1 s. A measured E1a procedure that takes 65.5 s or longer is NOT_APPROVED."""
+    t = math.floor(total_s + 0.5)
+    if t <= quick_s:
+        return "QUICK"
+    return "EXTENDED_CALIBRATION" if t <= extended_s else "NOT_APPROVED"
+
+
+# ---------------------------------------------------------------- M11b (directive §6): post-re-donning recognition rule
+RECOGNITION_TARGET = 0.90      # P2 post-re-donning recognition target (approved target; retained by the M11b directive)
+
+
+def recognition_status(correct: int, trials: int, target: float = RECOGNITION_TARGET, conf: float = 0.95) -> dict:
+    """Post-re-donning recognition against the target with a two-sided Clopper-Pearson interval.
+
+    status: 'DEMONSTRATED' only when the LOWER bound >= target; 'POINT_ESTIMATE_ONLY' when the point estimate reaches the
+    target but the lower bound does not (NOT a pass: "a point estimate of 90 % without a sufficient confidence lower bound is
+    not a demonstrated pass"); 'BELOW_TARGET'; 'NO_DATA'. Trials are assumed independent with a common success probability;
+    that assumption is stated, never inferred."""
+    from .gates import clopper_pearson
+    from .gates_v2 import trials_needed_given_failures
+    correct, trials = int(correct), int(trials)
+    if trials <= 0:
+        return {"correct": correct, "trials": trials, "value": None, "ci": [math.nan, math.nan], "status": "NO_DATA",
+                "trials_needed_given_failures": trials_needed_given_failures(target, 0, conf)}
+    lo, hi = clopper_pearson(correct, trials, conf)
+    v = correct / trials
+    status = "DEMONSTRATED" if lo >= target else ("POINT_ESTIMATE_ONLY" if v >= target else "BELOW_TARGET")
+    return {"correct": correct, "trials": trials, "value": v, "ci": [lo, hi], "status": status,
+            "trials_needed_given_failures": trials_needed_given_failures(target, trials - correct, conf)}
+
+
+def interaction_mode_after_calibration(recognition: dict | None, calibration_s: float | None,
+                                       quality_warning: bool | None) -> dict:
+    """Default-deny decision after a (re-)calibration. It never enables external actions by itself.
+
+    'shadow' unless recognition is DEMONSTRATED (lower bound), the calibration time is recorded and approved (QUICK or
+    EXTENDED_CALIBRATION), and a calibration-quality check ran without a warning. 'eligible_for_e1b_gate' only means the
+    calibration does not block; the dispatcher still requires a reviewed E1b gate record (safeguards.e1b_permitted).
+    Uncertain quality (missing data, POINT_ESTIMATE_ONLY, no quality check) stays in shadow mode."""
+    reasons = []
+    if not recognition or recognition.get("status") != "DEMONSTRATED":
+        st = (recognition or {}).get("status", "NO_DATA")
+        reasons.append(f"post-re-donning recognition {st}: lower confidence bound not >= target")
+    cls = None if calibration_s is None else calibration_class(calibration_s)
+    if cls is None:
+        reasons.append("calibration time not recorded")
+    elif cls == "NOT_APPROVED":
+        reasons.append(f"calibration time {calibration_s:.1f} s exceeds the approved {EXTENDED_CALIBRATION_MAX_S:.0f} s")
+    if quality_warning is None:
+        reasons.append("calibration quality not assessed")
+    elif quality_warning:
+        reasons.append("calibration-quality warning")
+    return {"mode": "shadow" if reasons else "eligible_for_e1b_gate", "calibration_class": cls, "reasons": reasons,
+            "note": "never enables external actions; the dispatcher additionally needs a reviewed E1b gate record"}

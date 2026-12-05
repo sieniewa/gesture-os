@@ -1,0 +1,289 @@
+{
+ "schema": "gesture-os/b1min-purchase-request@2",
+ "status": "OWNER APPROVAL REQUEST (final draft). Not sent; nothing purchased; no supplier contacted. Approval is requested for a NOT-TO-EXCEED amount; payment only after the conditions below. Prices are public listings or estimates, not quotations.",
+ "milestone": "M11b",
+ "supersedes": "research/m11/b1min_package.json (B1-bench section; kept unchanged)",
+ "accessed": "2026-12-05",
+ "currency": "USD",
+ "configuration": "B1-bench",
+ "device_config_draft_from": "b1-bench-draft-b69699d087",
+ "purpose": "E1a phantom/bench verification only (T1-T14). No electrodes on skin, no body contact, no participant.",
+ "items": [
+  {
+   "id": "pieeg16",
+   "item": "PiEEG-16 shield (2 x ADS1299; 16 ch + REF + BIAS); revision to be confirmed in writing for the supplied unit",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "listing",
+    "low": 450,
+    "high": 450,
+    "source": "https://www.elecrow.com/pieeg-16.html",
+    "note": "re-checked 2026-12-05: '$450.00', 'Availability: In stock', sold by PiEEG (United Kingdom), 'Package includes: 1 x PiEEG-16 shield'; no revision marking on the listing. pieeg.com is not reachable from this environment; a search-engine snippet showing 390 USD there is UNVERIFIED and not used"
+   }
+  },
+  {
+   "id": "rpi4",
+   "item": "Raspberry Pi 4 Model B 4 GB (8 GB option 135 USD); Pi 5 is also documented but its price could not be verified",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "listing",
+    "low": 85,
+    "high": 135,
+    "source": "https://www.elecrow.com/pieeg-16.html",
+    "note": "M11 Elecrow add-on prices (4 GB 85, 8 GB 135); 2026-12-05 retail listings for the 4 GB board found by search: SparkFun and Adafruit 120 USD, RS UK 91.95 GBP ex VAT (https://www.sparkfun.com/raspberry-pi-4-model-b-4-gb.html, https://uk.rs-online.com/web/p/raspberry-pi/1822096); range kept"
+   }
+  },
+  {
+   "id": "storage",
+   "item": "microSD 32 GB (A2) for Raspberry Pi OS 64-bit + captures (vendor minimum 16 GB)",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 10,
+    "high": 20,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "cooling",
+   "item": "heatsinks/fan or open frame compatible with a HAT (sustained 2 kHz capture under load)",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 10,
+    "high": 30,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "power_banks",
+   "item": "5 V / 3 A power banks, up to 10,000 mAh (vendor spec); two, so one charges away from the rig",
+   "qty": 2,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 50,
+    "high": 120,
+    "source": null,
+    "note": "pair"
+   }
+  },
+  {
+   "id": "usb_cable",
+   "item": "short, thick USB cable(s) for the power bank (vendor troubleshooting advice)",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 5,
+    "high": 15,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "signal_source",
+   "item": "battery-powered test-signal source (sine/chirp/square; low-frequency 7.3 Hz continuity tone and 10-600 Hz steps); must output the T2 two-tone signal (7.3 Hz + 100 Hz summed), or two sources with a passive summing network",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 30,
+    "high": 250,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "phantoms",
+   "item": "passive phantoms: precision 1000:1 attenuator, amplitude-coded divider ladder (channel order), shorting jumpers to REF (noise floor), electrode-skin RC models, metal enclosure",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 50,
+    "high": 160,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "wiring",
+   "item": "2.54 mm jumper leads, headers, perfboard; GPIO-to-phantom loopback lead with series resistor (latency test)",
+   "qty": 1,
+   "required": true,
+   "price": {
+    "type": "estimate",
+    "low": 10,
+    "high": 25,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "logic_analyser",
+   "item": "USB logic analyser, 8 channels, 24 MS/s, sigrok/PulseView compatible (FX2-class), for DRDY1/DRDY2/CS1/CS2 capture (BG14f, docs/m11b/timing-spec.md). Bench only, phantom only, no person attached. Example listing, not a selection",
+   "qty": 1,
+   "required": true,
+   "decision": "owner may strike it; without it BG14f fails as 'not measured' and the bench timing gate cannot pass",
+   "price": {
+    "type": "listing",
+    "low": 10,
+    "high": 45,
+    "source": "https://www.sparkfun.com/usb-logic-analyzer-24mhz-8-channel.html",
+    "note": "2026-12-05 search results: SparkFun TOL-18627 26.95 USD; clones 9-44 USD (Jameco closeout, Newegg); quality of clones varies"
+   }
+  },
+  {
+   "id": "multimeter",
+   "item": "multimeter (resistor/attenuator verification)",
+   "qty": 1,
+   "required": false,
+   "price": {
+    "type": "estimate",
+    "low": 0,
+    "high": 40,
+    "source": null,
+    "note": "0 if available"
+   }
+  },
+  {
+   "id": "scope",
+   "item": "battery-powered oscilloscope or borrowed lab scope (bench only)",
+   "qty": 1,
+   "required": false,
+   "price": {
+    "type": "estimate",
+    "low": 0,
+    "high": 600,
+    "source": null,
+    "note": "0 if borrowed"
+   }
+  },
+  {
+   "id": "imu",
+   "item": "I2C IMU breakout on the Pi clock (T11 sync; example, not a selection)",
+   "qty": 1,
+   "required": false,
+   "price": {
+    "type": "estimate",
+    "low": 15,
+    "high": 40,
+    "source": null,
+    "note": null
+   }
+  },
+  {
+   "id": "laptop",
+   "item": "existing laptop for SSH over WiFi (bench: no person attached)",
+   "qty": 1,
+   "required": false,
+   "price": {
+    "type": "existing",
+    "low": 0,
+    "high": 0,
+    "source": null,
+    "note": "existing"
+   }
+  }
+ ],
+ "totals": {
+  "required": {
+   "low": 710,
+   "high": 1250
+  },
+  "optional_high": 680,
+  "contingency_fraction": 0.25,
+  "contingency_covers": [
+   "shipping",
+   "taxes, VAT and import duties",
+   "price changes up to the quote"
+  ],
+  "not_to_exceed": 1600,
+  "not_to_exceed_rule": "ceil(required high x (1 + contingency), to 100 USD); includes shipping and taxes; excludes optional items, the safety review (not needed for a bench-only purchase) and engineering time"
+ },
+ "sequence": [
+  {
+   "step": 1,
+   "action": "university equipment loan request (template: docs/m11/borrowing-feasibility.md)",
+   "owner_action": true,
+   "if_yes": "borrow a research-grade amplifier for the bench stage and defer this purchase; the PiEEG-specific tests (C1-C12) still need the PiEEG"
+  },
+  {
+   "step": 2,
+   "action": "request written quotations (Elecrow / PiEEG) with the supplier questions",
+   "owner_action": true
+  },
+  {
+   "step": 3,
+   "action": "pay only if PP1, PP2 and PP6 are closed and the quoted total <= not_to_exceed; otherwise return to the architect",
+   "owner_action": true
+  }
+ ],
+ "pre_payment_checklist": [
+  {
+   "id": "PP1",
+   "status": "PARTIAL",
+   "evidence": "Elecrow listing re-checked 2026-12-05 (450 USD, in stock); no written quotation",
+   "closes_with": "written quotation incl. shipping, taxes, delivery, warranty (owner)"
+  },
+  {
+   "id": "PP2",
+   "status": "OPEN",
+   "evidence": "listing shows no revision; docs intro page (last updated 2026-12-01) shows no revision marking",
+   "closes_with": "supplier states the revision in writing; silkscreen photo on delivery"
+  },
+  {
+   "id": "PP3",
+   "status": "DOCUMENTED",
+   "evidence": "Pi 4 and Pi 5 named as hosts by Elecrow and docs.pieeg.com (2026-12-05)",
+   "closes_with": "bench confirmation"
+  },
+  {
+   "id": "PP4",
+   "status": "DOCUMENTED_WITH_CAVEATS",
+   "evidence": "research/m11/pieeg_native_path.json",
+   "closes_with": "bench T3"
+  },
+  {
+   "id": "PP5",
+   "status": "DONE",
+   "evidence": "item list incl. logic analyser for BG14f",
+   "closes_with": null
+  },
+  {
+   "id": "PP6",
+   "status": "OPEN",
+   "evidence": "docs/m11/borrowing-feasibility.md",
+   "closes_with": "loan answer (owner)"
+  },
+  {
+   "id": "PP7",
+   "status": "OPEN",
+   "evidence": "docs/m11/safety-review-pathway.md",
+   "closes_with": "needed before ANY body contact, not for this bench purchase"
+  }
+ ],
+ "supplier_questions": [
+  "Which PiEEG-16 board revision ships today (V1.1?), and how is it marked on the PCB?",
+  "Do the two ADS1299 share one clock (CLKSEL/CLK net) and are they started synchronously? (Native code starts them separately; C5)",
+  "Series current limiting / protection on electrode, SRB1 and BIAS lines? Schematic available to an independent safety reviewer under NDA?",
+  "Measured drop rate of pieeg-core NativeAcquisition at 16 ch x 2 kSPS on Pi 4 and Pi 5 with SCHED_FIFO?",
+  "Is the decode scale 4.5 V/(2^24-1) per count intended at gain 1 (datasheet LSB is 2*VREF/gain/2^24)? (C12)",
+  "Commercial licence terms for pieeg-core (if ever needed in a product)?",
+  "Written quotation incl. shipping to the owner's country, taxes, delivery time, warranty and returns.",
+  "Are DRDY and CS of both ADS1299 accessible on test points or headers for a logic analyser, and is START shared between the two chips?",
+  "Which revision is printed on the PCB of units shipping now, and has anything changed since the published V1.1 documentation?"
+ ],
+ "statements": [
+  "Procurement readiness is not acquisition verification: nothing about the board's timing, noise or drop rate is verified until bench tests T1-T14 run.",
+  "No human contact with PiEEG-16 unless a qualified independent reviewer has assessed the exact configuration, the required electrical verification is complete, and the owner separately approves it.",
+  "B1 remains CANDIDATE; this request selects no component for the product."
+ ]
+}
