@@ -36,7 +36,7 @@ from collections import deque
 from dataclasses import dataclass, field
 
 from .interaction import Command, InteractionConfig, InteractionManager
-from .pipeline import WindowDecision
+from .decision import WindowDecision
 
 # action -> (unit, hard cap per step). Destructive or open-ended actions are absent by construction.
 C1_ALLOWED = {
