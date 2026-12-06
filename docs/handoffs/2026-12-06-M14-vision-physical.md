@@ -222,7 +222,7 @@ failed, with raw evidence and no body contact.
 - `python tools/gen_fixtures.py --check`: fresh (exit 0)
 - `cd web && npm run typecheck && npx vitest run && npm run build`: typecheck clean; vitest 7 files, **276 passed**; build OK
 
-**CI:** pending; recorded in the follow-up commit.
+**CI** (`.github/workflows/ci.yml`: pytest, fixture check, typecheck, vitest, build): **success** for 8b7cdfc, both push and pull_request runs (PR sieniewa/gesture-os#19).
 
 ## 10. Recommendation for the next execution step
 
