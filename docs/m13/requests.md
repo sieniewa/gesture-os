@@ -1,5 +1,7 @@
 # M13 request texts: send-ready (the owner sends; nothing has been sent)
 
+> Superseded for sending by `docs/m14/outreach.md` (same questions, shorter, with sender blocks). Kept as history.
+
 **State of every request below: DRAFT.**
 
 - These texts supersede `docs/m12/requests.md` (kept as history). R2 now asks for the complete clock topology, timing access

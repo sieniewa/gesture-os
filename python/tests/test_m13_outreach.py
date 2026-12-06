@@ -108,3 +108,14 @@ def test_send_ready_texts_carry_the_m13_questions():
     for q in ("Clock topology", "CLKSEL", "CLK_EN", "START wiring", "Schematic", "Timing access", "Acquisition software",
               "Decode scale", "Protection and limitations", "no patient isolation", "Do not order a logic analyser"):
         assert q in t, q
+
+
+def test_m14_outreach_package_keeps_the_questions_and_the_draft_rule():
+    t = (ROOT / "docs/m14/outreach.md").read_text()
+    assert "State of every request below: DRAFT" in t and "never marks a request as sent" in t
+    for q in ("Clock topology", "CLKSEL", "CLK_EN", "START wiring", "Schematic", "Timing access", "Acquisition software",
+              "Decode scale", "Protection and limitations", "no patient isolation", "Do not order a logic analyser",
+              "not approved spending"):
+        assert q in t, q
+    rec = json.loads((ROOT / "research/m13/outreach_status.json").read_text())
+    assert all(r["text"].startswith("docs/m14/outreach.md") and r["state"] == "DRAFT" for r in rec["requests"])
