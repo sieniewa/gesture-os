@@ -212,14 +212,14 @@ failed, with raw evidence and no body contact.
 | 2e0477c | ADR-001, `rt/decision.py`, `rt/e1b_gate.py`, re-exports, `test_m14_layering.py` |
 | 25c1157 | outreach package, record pointers, M13 requests marked superseded, outreach test |
 | f133e73 | vision, generations, RD1–RD5, product experiments, business strategy, physical milestone, decisions and risks |
-| (this) | README, ROADMAP generations + M14 entry, DECISIONS (7 rows), CHANGELOG [M14], CLAUDE.md map row + layering convention, handoff |
+| 8b7cdfc | README, ROADMAP generations + M14 entry, DECISIONS (7 rows), CHANGELOG [M14], CLAUDE.md map row + layering convention, handoff |
 
 **Unchanged:** behaviour, hand model, fixtures, gate targets, statistical plans 1–5, M8–M13 outputs.
 
 **Tests run locally (2026-12-06):**
 
-- `cd python && python -m pytest -q`: running at commit time; result recorded in the follow-up commit
-- `python tools/gen_fixtures.py --check`: recorded in the follow-up commit
+- `cd python && python -m pytest -q`: **659 passed** (127 s)
+- `python tools/gen_fixtures.py --check`: fresh (exit 0)
 - `cd web && npm run typecheck && npx vitest run && npm run build`: typecheck clean; vitest 7 files, **276 passed**; build OK
 
 **CI:** pending; recorded in the follow-up commit.
