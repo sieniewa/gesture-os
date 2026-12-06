@@ -2,6 +2,25 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M14] — 2026-12-06 — strategic vision, interface audit, roadmap generations, outreach package (documents + behaviour-neutral refactor; model unchanged; nothing sent, purchased or measured)
+### Added
+- `gesture_os/rt/decision.py` (`WindowDecision`, sensor-agnostic) and `gesture_os/rt/e1b_gate.py` (`E1B_SCHEMA`, `E1B_CHECKS`,
+  `e1b_permitted`, moved unchanged); `tests/test_m14_layering.py` (the interaction layer must not import sensor-specific modules;
+  re-export identity).
+- `docs/m14/`: README, ADR-001 platform interfaces, vision (smallest V1 hypothesis), generations G0–G5, research directions
+  RD1–RD5, product experiments A–C + sensor-free pilot (specifications), business strategy ([V]/[H]/[S]), physical milestone
+  H0 → H1, decisions and risks, send-ready outreach package `outreach.md` with owner checklist.
+- `ROADMAP.md`: product generations section; M14 entry with the open physical part.
+- `test_m13_outreach.py`: the M14 package keeps the R2 questions and the DRAFT rule.
+### Changed
+- `pipeline.WindowDecision` and `safeguards.{E1B_SCHEMA, E1B_CHECKS, e1b_permitted}` are re-exports (same objects); `interaction`,
+  `bounded`, `safeguards`, `actions` import from the new modules.
+- `research/m13/outreach_status.json`: request `text` pointers now name `docs/m14/outreach.md` (states unchanged: all DRAFT);
+  `docs/m13/requests.md` marked superseded.
+### Unchanged
+- Behaviour of every module, hand model, fixtures, gate targets, statistical plans (revisions 1–5), M8–M13 outputs;
+  dispatcher disabled; external actions and body contact NO-GO; no hardware evidence.
+
 ## [M13] — 2026-12-05 — owner-mediated outreach readiness, C1 bounded steps, statistics revision 5 (research only; model unchanged; nothing sent, purchased or measured)
 ### Added
 - Outreach record `research/m13/outreach_status.json` (`h0-procurement-status@2`: DRAFT/SENT/REPLIED/VERIFIED with evidence,

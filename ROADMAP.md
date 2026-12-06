@@ -1,6 +1,19 @@
 # Roadmap
 
-Software-only phase. No hardware selection, no sensor-model training.
+Software-only phase so far. No hardware selected or purchased, no sensor-model training on own data. M14 moves the priority
+to physical hardware evidence (owner actions first).
+
+## Product generations (M14; capability view, no dates)
+Milestones below stay the engineering history. Details, exit criteria and risks: `docs/m14/generations.md`.
+
+| gen | name | status |
+|---|---|---|
+| G0 | Scientific foundation | largely done (M0–M13); M7 items open (Phase-A capture, abduction-resolving data) |
+| G1 | Physical sensor demonstrator | **blocked at H0**: outreach R1–R4 DRAFT; then acquisition authorization, H1 bench, H2 review |
+| G2 | Gesture controller | not started (needs G1 incl. H2; E1 gates; receiver; reviewed E1b gate) |
+| G3 | Personal interface platform | not started |
+| G4 | Multimodal wearable | not started |
+| G5 | Personal motor interface | vision |
 
 ## M0 — Persistent foundation ✅ (v0.3.0)
 Repository, shared model spec, Python reference, browser Hand Lab, parity tests, CI.
@@ -86,15 +99,19 @@ cluster-aware bound + background exposure, P2 population-pooled report, A1 equal
 correction research evaluator (proposal only), go/no-go (`docs/m13/go-no-go.md`). Not physical validation.
 Handoff: `docs/handoffs/2026-12-05-M13-bench-outreach.md`.
 
-## M14 — Proposed (needs owner actions)
-1. Owner: send R1–R4 and record SENT / REPLIED / VERIFIED with evidence; cost review of verified itemized quotes; separate
-   acquisition authorization.
-2. Depending on R2: clock topology and test points decide the analyser purchase and the sync path (constant skew, per-restart
-   research, or fallback F3/F4).
-3. H1 bench on the exact configuration: LA0, T1–T14 at 12/16 ch × 1/2 kHz, timing steps 1–8 (and the per-restart criteria if
-   the phase varies); raw data kept; configuration classified VERIFIED or failed.
-4. H2 with the qualified reviewer (S12.1, REF/BIAS, current paths, pre-wear verification); H3/H4 only afterwards, under a
-   registered revision-5 plan; external commands disabled until a separately reviewed E1b gate.
+## M14 — Strategic vision and physical execution ✅ documents + outreach package; physical part OPEN (branch `m14-vision-physical`)
+Product vision, ADR-001 (interface audit; interaction layer kept sensor-agnostic, enforced by a test), generations G0–G5,
+research directions RD1–RD5, product experiments A–C (specifications only), initial business strategy, decisions and risks,
+send-ready outreach package with owner checklist (`docs/m14/`). Nothing sent, purchased, borrowed or measured.
+Handoff: `docs/handoffs/2026-12-06-M14-vision-physical.md`.
+
+**Physical part (next, G1; `docs/m14/physical-milestone.md`):**
+1. Owner sends R1–R4 and records SENT / REPLIED / VERIFIED.
+2. R2 decides the analyser and the sync path; loans preferred over purchase.
+3. Verified quotes → owner cost review → separate acquisition authorization.
+4. H1 bench on the exact configuration (LA0, T1–T14, timing), raw evidence kept; VERIFIED or failed (F3/F4).
+5. H2 with a qualified reviewer before any body contact (S12.1, REF/BIAS, current paths, pre-wear verification); H3/H4 only
+   afterwards, under a registered revision-5 plan; external commands disabled until a separately reviewed E1b gate.
 
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),

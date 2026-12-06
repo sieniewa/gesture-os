@@ -2,7 +2,7 @@
 
 **Status:** strategic direction from the owner's M14 directive, written down by engineering. It is a direction, not a
 claim. **What has been demonstrated today:** software, models, evaluation tools and replay studies on public datasets. No
-physical sensor measurement, no human sEMG recording and no product capability exists yet (`go-no-go.md`).
+physical sensor measurement, no human sEMG recording and no product capability exists yet (`docs/m13/go-no-go.md`, `physical-milestone.md`).
 
 ## What Gesture OS is becoming
 
