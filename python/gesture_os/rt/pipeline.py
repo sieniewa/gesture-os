@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .streams import Block, now_ns
+from .decision import WindowDecision  # noqa: F401  (re-exported; defined sensor-agnostically since M14)
 from ..sensing.emg_baseline import td_features, ShrinkLDA
 
 
@@ -64,15 +65,6 @@ class Windower:
         keep = self.win                     # samples needed for the next window
         self.buf, self.t = self.buf[-keep:], self.t[-keep:]
         return out
-
-
-@dataclass
-class WindowDecision:
-    label: object
-    confidence: float
-    t_window_end_device_ns: int
-    t_decided_host_ns: int
-    probabilities: dict
 
 
 class EmgDecoder:

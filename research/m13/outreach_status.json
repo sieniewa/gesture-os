@@ -24,7 +24,7 @@
   {
    "id": "R1-loan",
    "what": "university equipment loan / bench access (research-grade EMG system, or an ADS1299 board, plus bench instruments)",
-   "text": "docs/m13/requests.md §1",
+   "text": "docs/m14/outreach.md R1 (supersedes docs/m13/requests.md §1)",
    "recipient_role": "university laboratory (EMG / biomedical engineering / neuroscience)",
    "state": "DRAFT",
    "sent": null,
@@ -37,7 +37,7 @@
   {
    "id": "R2-quote-pieeg",
    "what": "written itemized quotation for PiEEG-16 with the supplier questions: board revision, complete clock topology (oscillator, CLK pins, CLKSEL, CLK_EN), START wiring, schematic availability, timing access (test points), supported acquisition software, decode scale, protection and limitations",
-   "text": "docs/m13/requests.md §2",
+   "text": "docs/m14/outreach.md R2 (supersedes docs/m13/requests.md §2)",
    "recipient_role": "PiEEG supplier (official contact or authorised distributor)",
    "state": "DRAFT",
    "sent": null,
@@ -55,7 +55,7 @@
   {
    "id": "R3-quote-other",
    "what": "written quotations or saved priced listings for the remaining required items not covered by owned or borrowed equipment",
-   "text": "docs/m13/requests.md §3",
+   "text": "docs/m14/outreach.md R3 (supersedes docs/m13/requests.md §3)",
    "recipient_role": "component suppliers for the remaining required items",
    "state": "DRAFT",
    "sent": null,
@@ -68,7 +68,7 @@
   {
    "id": "R4-reviewer",
    "what": "intake request to candidate independent electrical-safety reviewers, including the independent assessment of the missing patient isolation (S12.1)",
-   "text": "docs/m13/requests.md §4",
+   "text": "docs/m14/outreach.md R4 (supersedes docs/m13/requests.md §4)",
    "recipient_role": "qualified independent electrical-safety reviewer (categories: docs/m11/safety-review-pathway.md §2)",
    "state": "DRAFT",
    "sent": null,

@@ -15,7 +15,7 @@ from __future__ import annotations
 from typing import Callable
 
 from .interaction import Command
-from .safeguards import e1b_permitted
+from .e1b_gate import e1b_permitted
 from .streams import now_ns
 
 NON_DESTRUCTIVE_EXAMPLES = ("next_slide", "previous_slide", "media_play_pause", "volume_up", "volume_down", "scroll_up", "scroll_down",

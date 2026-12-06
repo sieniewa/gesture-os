@@ -42,6 +42,7 @@ tests, documents, and reports with an engineering handoff (format in `docs/HANDO
 | `docs/m11b/`, `research/m11b/`, `gesture_os/rt/{skew,release}.py`, `python/tools/m11b_*.py` | M11b: two-level inter-chip timing (BG7 report-only, BG7b corrected residual ≤ 50 µs PROVISIONAL, BG14a–f), unknown-gesture study (background class, open-set, combined D1/D2; not solved), release-latency decomposition + stop-only fast release detector (A6 NOT DEMONSTRATED), EXTENDED_CALIBRATION + lower-bound recognition rule + default-deny shadow mode, E1 statistics revision 3, final purchase request (NTE 1,600 USD). Nothing purchased; external commands and body contact NO-GO. |
 | `docs/m12/`, `research/m12/`, `gesture_os/rt/sync.py`, `gesture_os/sensing/hgates.py`, `python/tools/m12_*.py` | M12 acquisition preparation: H0 procurement status (requests DRAFT until the owner sends), H0–H4 gate sequence, inter-chip sync prerequisite (8-step timing sequence, sync verdicts, LA0, channel-scope labels, fallbacks F1–F5), safety addendum S12, E1 statistics revision 4 (report `@5`), session-separability gate, stored-result re-reading, PROPOSED clutch redesign. Nothing purchased; no equipment used; external actions NO-GO. |
 | `docs/m13/`, `research/m13/`, `gesture_os/rt/bounded.py`, `python/tools/m13_outreach.py` | M13 outreach readiness: outreach record DRAFT/SENT/REPLIED/VERIFIED with evidence (`hgates.validate_outreach`, confirmed cost only from VERIFIED quotes), send-ready R1–R4 (clock topology, test points), C1 bounded discrete steps (`C1Guard`, dispatcher `require_bounded`), E1 statistics revision 5 (report `@6`) + DRAFT protocols, per-restart correction evaluator (`sync.per_restart_assessment`, proposal only). Nothing sent, purchased or measured; not physical validation. |
+| `docs/m14/`, `gesture_os/rt/{decision,e1b_gate}.py`, `python/tests/test_m14_layering.py` | M14 strategy: vision + smallest V1 (hypothesis), ADR-001 platform interfaces (six layers mapped to existing code; deferred Q1/S1/S2/P1/M1), product generations G0–G5 (no dates), research directions RD1–RD5 (= directive R1–R5), product experiments A–C (specifications), business strategy ([V]/[H]/[S]), physical milestone H0 → H1, send-ready outreach `outreach.md` (supersedes `docs/m13/requests.md`). Nothing sent, purchased or measured. |
 | `REQUIREMENTS.md` | Index of approved requirement IDs (I01–I08, NF01–NF18, GOS-Hand-1, GOS-Bench-1, SR01–SR12). Detailed text lives with the user; do not invent it. |
 
 ## Commands
@@ -137,6 +138,10 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
   rate limits, default-deny, audit log, dispatcher `require_bounded`); C1 never enables external actions. No automatic resume after an
   uncertain release (C3). A per-restart timing correction is only ever proposed (`per_restart_assessment`), never applied automatically;
   no board clock wiring change without a separate reviewed decision. E1 statistics revision 5 governs new plans (revision 4 unchanged).
+- Layering (M14, ADR-001): the interaction layer (`rt.decision`, `rt.interaction`, `rt.bounded`, `rt.actions`, `rt.activation`,
+  `rt.e1b_gate`) never imports sensor-specific modules (pipeline, sources, sync, skew, layout, recorder, EMG feature/decoder code,
+  kinematics); enforced by `test_m14_layering.py`. New sensors and models plug in below `WindowDecision`; never claim hardware or
+  trained models upgrade without redesign. Research directions are RD1–RD5 (R1–R4 = outreach, R0–R2 = evidence levels).
 - Product-track data and checkpoints must pass `gesture_os.data_provenance.check_manifests`. Never connect improvised,
   unisolated electronics to the body; body-side rig electronics are battery-only until a safety review signs off (docs/m9/safety-power.md).
 
@@ -151,5 +156,5 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
 - Commit with clear messages; push to `main` only when authorised (default: feature branch + PR).
 
 ## Current priorities
-See `ROADMAP.md` and the latest handoff in `docs/handoffs/`. Blockers: no measured reference data (validation plan),
+See `ROADMAP.md` (product generations G0–G5 + milestones) and the latest handoff in `docs/handoffs/`. M14 priority: physical execution (owner sends R1–R4; H0 → H1). Blockers: no measured reference data (validation plan),
 uncalibrated thumb axes/coupling, anatomical ROM undecided. Do not promote variant Ec (criteria in docs/candidate-model-Ec.md).

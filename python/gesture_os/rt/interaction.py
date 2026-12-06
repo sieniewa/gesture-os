@@ -45,7 +45,7 @@ unchanged; C1 uses it so that the activation hold cannot run straight into a com
 from __future__ import annotations
 from dataclasses import dataclass, field
 
-from .pipeline import WindowDecision
+from .decision import WindowDecision
 from .streams import now_ns
 
 
