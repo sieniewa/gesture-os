@@ -50,7 +50,7 @@
   unchanged.
 - **Self-tests (R0, not evidence):** `tools/m11_bench_run.py selftest` and `tools/m12_timing_sequence.py selftest` both
   pass.
-- **CI on PR #20:** see section 7.
+- **CI on PR #20:** green on push and pull_request for bf5d0b5 (section 7).
 
 ## 4. Integration checklist (nothing merged)
 
@@ -141,4 +141,11 @@
 
 ## 7. CI on PR #20
 
-Recorded after the push.
+Commit bf5d0b5:
+
+| run | python job (pytest, fixture check) | web job (npm ci, typecheck, vitest, build) |
+|---|---|---|
+| push (run 47927463809) | success | success |
+| pull_request (run 47927474015) | success | success |
+
+The follow-up commit with this record changes documentation only.

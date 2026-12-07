@@ -18,7 +18,7 @@
 | #17 M12 | `m12-acquisition-prep` → `m11b-unknown-rejection` | 8569b18 | success | clean |
 | #18 M13 | `m13-bench-outreach` → `m12-acquisition-prep` | 55ef0c7 | success | clean |
 | #19 M14 | `m14-vision-physical` → `m13-bench-outreach` | 0650560 | success | clean |
-| #20 M14a | `m14a-fail-closed-audit` → `m14-vision-physical` | latest commit of this PR | success (recorded in the handoff) | clean |
+| #20 M14a | `m14a-fail-closed-audit` → `m14-vision-physical` | bf5d0b5 + documentation-only follow-up | success | clean |
 | #11 M7 | `m7-chirality-uncertainty` → `main` | 9c81a9a | – | separate (plan below) |
 
 `main` = cd36f06 (M6 merge), CI success.
