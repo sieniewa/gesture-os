@@ -62,8 +62,12 @@ None and confidence 0. The interaction manager treats them as signal loss:
 
 ## B. Supervision independent of incoming decisions (`rt/supervisor.py`)
 
-**Before M14a:** `C1Guard.tick` and the arm timeout ran only when a caller delivered a decision. If decisions stopped, no
-watchdog fired.
+**Before M14a:**
+
+- The `InteractionManager` arm timeout ran only when a caller delivered a decision.
+- `C1Guard.tick(t_device_ns)` could in principle be called periodically. However, it measured gaps in device time, which
+  stops advancing when acquisition freezes, and only `update` called it.
+- If decisions stopped, no watchdog fired.
 
 **Now:** `Supervisor` is the single, locked entry point to the interaction target (an `InteractionManager` or a `C1Guard`).
 It checks deadlines on the host monotonic clock, either in its own thread (`start()`) or through explicit `check(now)`

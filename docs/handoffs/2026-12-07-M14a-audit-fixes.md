@@ -16,7 +16,7 @@
 | finding | verdict | evidence in the code before M14a |
 |---|---|---|
 | A. invalid acquisition can enter decisions | **confirmed** | `Pipeline.process` filtered and windowed every block as it arrived. Missing, repeated or late blocks, timestamp jumps and bad electrodes went straight into the analysis windows. `RingBuffer` only counted sequence gaps. `WindowDecision` had no way to say "no usable observation". |
-| B. the watchdog depends on incoming decisions | **confirmed** | `C1Guard.tick` and the `InteractionManager` arm timeout ran only inside `update(decision)`. If decisions stopped (frozen acquisition or decoder), nothing timed out. No STOP acknowledgement was tracked. |
+| B. the watchdog depends on incoming decisions | **confirmed, with one qualification** | The `InteractionManager` arm timeout ran only inside `update(decision)`. `C1Guard.tick(t_device_ns)` was documented as callable periodically, but it measured gaps in **device** time, which stops when acquisition freezes, and nothing except `update` called it. In practice nothing timed out when decisions stopped. No STOP acknowledgement was tracked. |
 | C. a future enabled dispatcher could bypass C1 | **confirmed** | `require_bounded` was optional and checked only name, unit and cap. `'enabled'` checked only that the gate's `interaction_config_id` string matched. Nothing tied the gate to the configuration actually running, and the dispatcher did not check one action per activation, rate limits, target sessions or a kill switch itself. |
 | D. revision-5 clustered intervals are not exact | **qualified** | The code does what revision 5 documents: Kish design effect and Clopper-Pearson on effective counts. That is a moment-matching **approximation**. Its coverage has not been demonstrated, and the P2 text called it "conservative" without evidence. Not a computational bug, so the values are kept and only the label changes. |
 | E. PR ancestry; stale statements | **confirmed** | Linear stack `main ⊂ #12 ⊂ … ⊂ #19`; M7 (#11) separate. README said model 0.4.0; `spec/hand_model.json` is 0.5.0. CLAUDE.md lacked the M14a modules. |
@@ -80,7 +80,7 @@ python tools/gen_fixtures.py --check
 - `python tools/gen_fixtures.py --check`: passed.
 - Web code is unchanged; CI runs the web suite.
 
-**CI:** see section 9.
+**CI:** green on push and pull_request (section 9).
 
 ## 5. Risks that cannot be tested without hardware
 
@@ -149,4 +149,11 @@ python tools/gen_fixtures.py --check
 
 ## 9. CI
 
-Recorded after the push (section updated in a follow-up commit).
+PR sieniewa/gesture-os#20 (`m14a-fail-closed-audit` → `m14-vision-physical`), commit e3640d2:
+
+| run | python job (pytest, fixture check) | web job (npm ci, typecheck, vitest, build) |
+|---|---|---|
+| push (run 47916923919) | success | success |
+| pull_request (run 47916972147) | success | success |
+
+The follow-up commit with this record changes documentation only.
