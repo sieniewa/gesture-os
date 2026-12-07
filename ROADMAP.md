@@ -113,6 +113,18 @@ Handoff: `docs/handoffs/2026-12-06-M14-vision-physical.md`.
 5. H2 with a qualified reviewer before any body contact (S12.1, REF/BIAS, current paths, pre-wear verification); H3/H4 only
    afterwards, under a registered revision-5 plan; external commands disabled until a separately reviewed E1b gate.
 
+## M14a — Independent audit fixes ✅ software only (branch `m14a-fail-closed-audit`; NOT a physical milestone)
+Audit findings A–E from the architect's code inspection of `m14-vision-physical` @ 0650560: fail-closed acquisition
+(continuity checks, invalid decisions, recovery interval), host-clock supervisor (freeze / timeout / lost STOP ack / kill switch,
+no automatic reactivation), final C1 action boundary bound to the reviewed configuration, APPROXIMATE labels on clustered
+intervals + proposed coverage study, PR integration strategy (`docs/m14a/`). Gates unchanged: H0 OPEN, H1/H2 BLOCKED.
+Architect review 2026-12-07: CONDITIONALLY ACCEPTED. Targeted corrections in the same PR (#20): single supervisor send
+pathway with receiver acknowledgements (STOP unconfirmed ≠ stopped), malformed acquisition input fails closed, live pipeline
+forced onto `LIVE_POLICY` with faults written to the session event log, authorization-scope and revision-6 notes,
+integration checklist (`docs/m14a/integration-checklist.md`; #12 CI blocker noted). Still software only.
+Next major milestone: **G1a physical phantom bench** (real acquisition evidence), starting when R2 or a laboratory replies;
+no new broad software milestone while outreach is pending.
+
 ## M3a — (original proposal, superseded)
 Constrained solver, pad-radius and threshold sensitivity, CMC-axis semantics for B/E, candidate-model spec (not adopted),
 v0.2 archive and parity, reference-data preparation.

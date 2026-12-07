@@ -41,6 +41,14 @@ cancels any pending command, stops continuous control if running and returns to 
 `Command.params` carries the bound of a bounded step (None for every earlier command). `post_activation_quiet` now also applies
 to the built-in activation rule (D): no historical tool combined the two (they set it False for D), so earlier results are
 unchanged; C1 uses it so that the activation hold cannot run straight into a command.
+
+M14a (audit finding A): a decision with `valid=False` (acquisition fault, recovery interval, bad or unknown signal quality;
+pipeline.py) is signal loss. If anything is armed, pending or engaged, the manager calls `force_disarm` (pending command
+cancelled, continuous control stopped, DISARMED). In every state it restarts all timing runs (activation hold, confirmation
+run, the quiet period required before an activation, the activation strategy), so nothing observed before the fault can count
+afterwards: after a fault the user must make a NEW deliberate activation, preceded by a new quiet period. Invalid decisions
+never confirm, start or complete anything. Events: "invalid:<fault>" at the start of an invalid episode, "valid_again" at its
+end. Valid decisions behave exactly as before.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -86,6 +94,7 @@ class Command:
     label: object = None
     confidence: float = 0.0
     params: dict | None = None    # M13: bounded-step parameters (magnitude, unit, bounded=True); None otherwise
+    ack_token: str | None = None  # M14a review: receiver acknowledgement token set by the Supervisor's send pathway
 
 
 class InteractionManager:
@@ -97,6 +106,7 @@ class InteractionManager:
         self._quiet_start = None; self._pre_quiet_s = 0.0; self._n_actions = 0
         self._pending = None
         self._release_cal = None
+        self._invalid_active = False
         self.log: list[dict] = []
         self.events: list[tuple[int, str]] = []
         if cfg.command_confirmation not in ("none", "release", "gesture"):
@@ -108,6 +118,11 @@ class InteractionManager:
         self.state = new
 
     def update(self, d: WindowDecision, imu_event: bool = False) -> list[Command]:
+        if getattr(d, "valid", True) is False:
+            return self._invalid_decision(d)
+        if self._invalid_active:
+            self._invalid_active = False
+            self.events.append((d.t_window_end_device_ns, "valid_again"))
         c, out = self.cfg, []
         conf_ok = d.confidence >= c.min_conf
         quiet = d.label in (c.rest_label, c.reject_label)
@@ -276,6 +291,20 @@ class InteractionManager:
             self._transition("DISARMED", d, why, out)
         self._act_start, self._clutch_miss, self._await_quiet = None, 0, False
         self.events.append((t_device_ns, f"force_disarm:{why}"))
+        return out
+
+    def _invalid_decision(self, d: WindowDecision) -> list[Command]:
+        """M14a: an invalid decision is signal loss. Disarm if anything is active; restart every timing run in all states."""
+        t, why = d.t_window_end_device_ns, f"invalid acquisition ({d.fault or 'unspecified'})"
+        out: list[Command] = []
+        if not self._invalid_active:
+            self.events.append((t, f"invalid:{d.fault or 'unspecified'}"))
+        if self.state != "DISARMED" or self._pending is not None:
+            out = self.force_disarm(t, why)
+        self._invalid_active = True
+        self._act_start, self._run_label, self._run_n, self._quiet_start, self._pre_quiet_s = None, None, 0, None, 0.0
+        if self.activation is not None and hasattr(self.activation, "reset"):
+            self.activation.reset()
         return out
 
     def _cancel_pending(self, t_ns: int, why: str) -> None:

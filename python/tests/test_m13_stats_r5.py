@@ -6,7 +6,7 @@ import copy
 import json
 from pathlib import Path
 
-from gesture_os.sensing.gates_v2 import REPORT_SCHEMA_R4, REPORT_SCHEMA_R5, evaluate_v2, sha256_bytes
+from gesture_os.sensing.gates_v2 import REPORT_SCHEMA_R4, REPORT_SCHEMA_R5_1, evaluate_v2, sha256_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN5 = json.loads((ROOT / "research/m13/e1_statistical_plan.json").read_text())
@@ -93,7 +93,7 @@ def test_plan_revision_5_contents_and_revision_4_kept():
 def test_icc_floor_raises_the_episodes_needed():
     # 600 zero-event episodes in 10 clusters of 60: with ICC floor 0.05 the design effect is 3.95 -> n_eff 152 < 299
     rep, g = run(obs5(), results5(obs5()))
-    assert rep["schema"] == REPORT_SCHEMA_R5
+    assert rep["schema"] == REPORT_SCHEMA_R5_1          # M14a: @7 = @6 values + APPROXIMATE labels on clustered intervals
     u = g["U1-unknown-screening"]
     assert u["episodes"] == 600 and u["episodes_with_command"] == 0 and u["upper_one_sided_95_naive"] < 0.01
     assert abs(u["cluster_adjustment"]["deff"] - 3.95) < 1e-9 and u["upper_one_sided_95_cluster_aware"] > 0.01

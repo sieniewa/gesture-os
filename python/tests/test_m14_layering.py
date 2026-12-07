@@ -7,8 +7,8 @@ from pathlib import Path
 from gesture_os.rt import decision, e1b_gate, pipeline, safeguards
 
 PKG = Path(__file__).resolve().parents[1] / "gesture_os"
-INTERACTION_LAYER = ("rt.decision", "rt.interaction", "rt.bounded", "rt.actions", "rt.activation", "rt.e1b_gate")
-SENSOR_SPECIFIC = ("rt.pipeline", "rt.sources", "rt.pieeg_import", "rt.skew", "rt.sync", "rt.layout", "rt.release", "rt.recorder",
+INTERACTION_LAYER = ("rt.decision", "rt.interaction", "rt.bounded", "rt.actions", "rt.activation", "rt.e1b_gate", "rt.supervisor")
+SENSOR_SPECIFIC = ("rt.pipeline", "rt.continuity", "rt.sources", "rt.pieeg_import", "rt.skew", "rt.sync", "rt.layout", "rt.release", "rt.recorder",
                    "rt.bench", "rt.safeguards", "sensing.emg_baseline", "sensing.rejection", "sensing.calibration", "kinematics",
                    "spec", "effective_axes", "thumb_variants")
 

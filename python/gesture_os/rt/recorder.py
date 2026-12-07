@@ -124,6 +124,20 @@ class SessionRecorder:
             files[3].write(q.astype("<i8").tobytes())
         self._n[block.stream] += len(x)
 
+    def write_or_log(self, block: Block) -> bool:
+        """M14a review: record a block for a live session. A block that cannot be stored in the binary layout (malformed shape,
+        counters or timestamps) is not written, but its references and the reason are recorded in events.jsonl
+        ("unrecordable_block"), so the diagnostic evidence is not lost. Returns True when the samples were written."""
+        try:
+            self.write(block)
+            return True
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError) as e:
+            shape = getattr(getattr(block, "samples", None), "shape", None)
+            self.event("unrecordable_block", stream=str(getattr(block, "stream", None)), seq=repr(getattr(block, "seq", None)),
+                       t0_device_ns=repr(getattr(block, "t0_device_ns", None)), host_rx_ns=repr(getattr(block, "host_rx_ns", None)),
+                       shape=None if shape is None else list(shape), reason=f"{type(e).__name__}: {e}")
+            return False
+
     def event(self, kind: str, **fields) -> None:
         self._ev.write(json.dumps({"kind": kind, **fields}, default=str) + "\n")
 

@@ -2,6 +2,54 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M14a review] — 2026-12-07 — targeted corrections after the architect's review of PR #20 (software only; model unchanged; not a physical milestone)
+### Added
+- `Supervisor` single send pathway (`_send`): automatic acknowledgement registration with `receiver_id` (`Command.ack_token`,
+  unique `<nonce>:<epoch>:<n>` tokens), `acknowledge(token, receiver_id, outcome)`, transport-accepted vs receiver-confirmed,
+  `stop_status`, `unconfirmed`, `healthy`, `event_sink`; latched faults for wrong-receiver / mismatched acknowledgements,
+  dispatch failure, undeliverable STOP, interaction error, supervision-thread error; stale-decision and non-live-decision refusal.
+- `ContinuityMonitor`: malformed-input checks (quality schema, rate, empty block, shapes, non-numeric, sample counters,
+  timestamps, block counter malformed or stalled), evidence source per fault and full fault records (`BlockCheck.entry`);
+  `REPLAY_POLICY`, `ContinuityPolicy.live_strength`.
+- `Pipeline(live=True, events=...)` (forces `LIVE_POLICY`, requires an event sink, writes `acquisition_fault` events);
+  `WindowDecision.acquisition`; `SessionRecorder.write_or_log` (`unrecordable_block` events).
+- `tests/test_m14a_review_corrections.py` (32); `docs/m14a/integration-checklist.md`.
+### Changed
+- `ActionDispatcher.dispatch` returns its outcome (callers that ignore it are unaffected).
+- `Supervisor.sent()` removed (manual registration); `acknowledge` now requires the receiver id and outcome. M14a tests migrated.
+- `Pipeline` rejects non-finite / non-positive rates and non-positive window or hop; fault records carry more fields.
+- One M14a test fixture corrected (an in-block counter gap built with one counter too few is now, correctly, `sample_seq_malformed`).
+- Docs: runtime-safety (review A/B/C, C0 lease requirement), clustered-intervals (candidates, evaluation requirements),
+  DECISIONS (architect decisions 1–7), CLAUDE.md, ROADMAP.
+### Unchanged
+- Recording schema `emg-session@2`; statistical plans and values; gate targets; outreach (all DRAFT); H0–H4; no external action
+  enabled; nothing purchased, measured or worn.
+
+## [M14a] — 2026-12-07 — independent audit fixes: fail-closed acquisition, supervision, action boundary, statistics labels (software only; model unchanged; not a physical milestone)
+### Added
+- `gesture_os/rt/continuity.py` (`ContinuityMonitor`, `ContinuityPolicy`, `LIVE_POLICY`); `Block.quality`; `WindowDecision.valid`
+  and `.fault`; `StreamingFilter.reset` / `settle_samples`; `Pipeline` continuity checks, recovery interval (`recovery_s`),
+  `reconnect()`, `faults`.
+- `gesture_os/rt/supervisor.py` (`Supervisor`, `SupervisorConfig`): host-clock deadlines, background thread, receiver
+  acknowledgements, kill switch, operator reset.
+- `ActionDispatcher` final C1 boundary (`c1_policy`, `interaction_config`, `open_session` / `close_session`, `kill` / `clear_kill`,
+  `TargetSession`); `bounded.c1_config_fingerprint`.
+- `gates_v2.CLUSTERED_INTERVAL_STATUS`, `REPORT_SCHEMA_R5_1 = gesture-os/e1-gate-report@7`.
+- Tests: `test_m14a_fail_closed.py` (20), `test_m14a_dispatch_boundary.py` (10), `test_m14a_stats_labels.py` (2).
+- `docs/m14a/` (README, runtime-safety, clustered-intervals, integration-strategy), handoff.
+### Changed
+- `InteractionManager.update`: an invalid decision disarms whatever is active and restarts all timing runs.
+- `ActionDispatcher('enabled')` requires the C1 boundary and a gate bound to the configuration SHA-256 (the unbounded enabled path,
+  never used, is refused; two M9/M10 tests now assert the refusal).
+- Revision-5 gate reports: `@7` with APPROXIMATE labels on clustered intervals (values identical to `@6`); the P2 method text no
+  longer says "conservative".
+- README status (model 0.5.0, research-stage modules, no physical validation); CLAUDE.md map row + conventions; layering test
+  covers `rt.supervisor` and treats `rt.continuity` as acquisition layer.
+### Unchanged
+- Hand model, fixtures, statistical plans (revisions 1–5), gate targets, outreach record (all DRAFT), H0–H4 state; decisions on
+  clean contiguous streams; disabled / dry-run dispatch without a C1 policy; no external action enabled; nothing purchased,
+  measured or worn.
+
 ## [M14] — 2026-12-06 — strategic vision, interface audit, roadmap generations, outreach package (documents + behaviour-neutral refactor; model unchanged; nothing sent, purchased or measured)
 ### Added
 - `gesture_os/rt/decision.py` (`WindowDecision`, sensor-agnostic) and `gesture_os/rt/e1b_gate.py` (`E1B_SCHEMA`, `E1B_CHECKS`,
