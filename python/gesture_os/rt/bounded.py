@@ -103,6 +103,31 @@ class C1Policy:
         return InteractionConfig(**cfg)
 
 
+def _canon(x):
+    """Canonical JSON-able form: dataclasses -> dicts, dict keys -> repr (so label 1 and "1" differ), tuples -> lists."""
+    import dataclasses
+    if dataclasses.is_dataclass(x) and not isinstance(x, type):
+        return {f.name: _canon(getattr(x, f.name)) for f in dataclasses.fields(x)}
+    if isinstance(x, dict):
+        return {repr(k): _canon(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple, set, frozenset)):
+        vals = [_canon(v) for v in x]
+        return sorted(vals, key=repr) if isinstance(x, (set, frozenset)) else vals
+    return x if isinstance(x, (str, int, float, bool, type(None))) else repr(x)
+
+
+def c1_config_fingerprint(policy: "C1Policy", cfg: InteractionConfig | None = None) -> str:
+    """M14a: SHA-256 of the C1 configuration that actually runs (policy incl. steps and rates, the InteractionConfig, and the
+    C1_ALLOWED caps compiled into this code). An E1b gate binds to it via scope.interaction_config_sha256, so any change to
+    the policy, the interaction configuration or the caps invalidates the review."""
+    import hashlib
+    import json
+    doc = {"schema": "gesture-os/c1-config@1", "policy": _canon(policy),
+           "interaction_config": _canon(cfg if cfg is not None else policy.interaction_config()),
+           "c1_allowed": _canon(C1_ALLOWED), "pointer_directions": list(POINTER_DIRECTIONS)}
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
 def check_c1_config(c: InteractionConfig) -> list[str]:
     """Reasons an InteractionConfig is not a C1 configuration (empty list = C1)."""
     why = []
@@ -121,7 +146,8 @@ def check_c1_config(c: InteractionConfig) -> list[str]:
     return why
 
 
-_EVENT_MAP = {"pending": "pending", "cancelled": "cancellation", "clutch_refused": "refusal", "force_disarm": "default_deny"}
+_EVENT_MAP = {"pending": "pending", "cancelled": "cancellation", "clutch_refused": "refusal", "force_disarm": "default_deny",
+              "invalid": "invalid_acquisition", "valid_again": "valid_again"}
 
 
 @dataclass

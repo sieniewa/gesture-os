@@ -99,6 +99,9 @@ REPORT_SCHEMA_R2 = "gesture-os/e1-gate-report@3"
 REPORT_SCHEMA_R3 = "gesture-os/e1-gate-report@4"
 REPORT_SCHEMA_R4 = "gesture-os/e1-gate-report@5"
 REPORT_SCHEMA_R5 = "gesture-os/e1-gate-report@6"
+# M14a (audit finding D): revision-5 reports carry an explicit APPROXIMATE label on the clustered intervals (U1, P2). Values
+# are computed exactly as in @6; only the labels are new, hence a new report version. No @6 report was ever stored.
+REPORT_SCHEMA_R5_1 = "gesture-os/e1-gate-report@7"
 
 
 def distribution(v, target: float | None = None, bin_s: float = 0.025) -> dict:
@@ -613,6 +616,20 @@ U1_FAMILIES_R5 = ("deliberate_unknown_and_near_miss", "everyday_activities", "in
 A1_POSTURES_R5 = ("seated_desk", "standing_neutral", "arm_raised")
 
 
+CLUSTERED_INTERVAL_STATUS = {
+    "status": "APPROXIMATE",
+    "coverage_demonstrated": False,
+    "why": ["Clopper-Pearson guarantees coverage only for independent Bernoulli trials; dividing counts by a Kish design effect "
+            "(effective sample, non-integer counts) is an approximation for clustered binary outcomes",
+            "the intraclass correlation is estimated (one-way ANOVA) or set by the registered floor; its uncertainty is not "
+            "propagated into the bound",
+            "with zero or very few events the ICC is not estimable from the data and the registered floor determines the "
+            "design effect"],
+    "use": "report and screen only; do not describe as an exact or guaranteed-conservative confidence bound until a "
+           "pre-registered coverage study (docs/m14a/clustered-intervals.md) has been run for the registered design",
+}
+
+
 def _upper_one_sided(k: float, n: float, q: float = 0.95) -> float:
     """Clopper-Pearson one-sided upper bound; k and n may be effective (non-integer) counts."""
     if n <= 0:
@@ -682,7 +699,9 @@ def _p2_rev5(G: dict, conf: float, P: dict, observation: dict) -> tuple[dict, li
         hi = float(_beta.ppf(1 - (1 - conf) / 2, ke + 1, ne - ke)) if kk < nn else 1.0
         aware = {"value": kk / nn, "n": nn, "deff_used": deff, "n_eff": ne, "ci": [lo, hi], "demonstrated": lo >= t,
                  "method": "Clopper-Pearson on the effective sample with the LARGER Kish design effect of participant and "
-                           "participant x session clustering (participant-aware, conservative)"}
+                           "participant x session clustering (participant-aware; APPROXIMATE, coverage not demonstrated)",
+                 "interval_method": {"name": "Kish design-effect effective-sample Clopper-Pearson (two-sided)",
+                                     **CLUSTERED_INTERVAL_STATUS}}
         if reg.get("claim") == "population_pooled" and not aware["demonstrated"]:
             reasons.append("participant-aware pooled lower bound below 90 %")
     elif reg.get("claim") == "population_pooled":
@@ -818,6 +837,8 @@ def _u1_rev5(G: dict, conf: float, observation: dict, results: dict, P: dict, a1
             "registered_categories": {str(c): v.get("family") for c, v in cats.items()},
             "episodes": N, "episodes_with_command": K, "potential_commands": PC, "value": K / N if N else None,
             "upper_one_sided_95_naive": ub_naive, "upper_one_sided_95_cluster_aware": ub,
+            "interval_method": {"name": "Kish design-effect effective-sample Clopper-Pearson (one-sided upper), "
+                                        "max(observed ICC, registered icc_floor)", **CLUSTERED_INTERVAL_STATUS},
             "cluster_adjustment": {"clusters": len(clusters), "participants": len(parts), "icc_observed": de["icc"],
                                    "icc_floor_registered": icc_floor, "icc_used": icc_used, "deff": deff, "n_eff": n_eff,
                                    "note": "with zero events the ICC is not estimable; the registered floor then sets the design effect"},
@@ -858,7 +879,7 @@ def evaluate_v2(plan: dict, observation: dict, observation_bytes: bytes, results
     ab_plan = {(b["participant"], b["block_id"]): b for b in observation.get("activation_blocks", [])}
     mp_plan = {(m["participant"], m["period_id"]): m for m in observation.get("monitoring_periods", [])}
 
-    out = {"schema": REPORT_SCHEMA_R5 if rev >= 5 else REPORT_SCHEMA_R4 if rev >= 4 else REPORT_SCHEMA_R3 if rev >= 3 else REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
+    out = {"schema": REPORT_SCHEMA_R5_1 if rev >= 5 else REPORT_SCHEMA_R4 if rev >= 4 else REPORT_SCHEMA_R3 if rev >= 3 else REPORT_SCHEMA_R2 if rev >= 2 else REPORT_SCHEMA, "plan_revision": rev, "confidence": conf, "n_participants": len(P), "dispatcher_mode": mode,
            "integrity_errors": integrity, "general_assumptions": plan.get("general_assumptions", []),
            "interpretation": plan.get("interpretation"), "gates": []}
 

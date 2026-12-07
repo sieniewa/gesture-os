@@ -133,8 +133,5 @@ def test_dispatcher_shadow_counts_and_e1b_gate():
     ok, why = e1b_permitted(bad, "cfg-test", "2027-01-01")
     assert not ok and any("human" in r for r in why) and any("E1B-2" in r for r in why)
     assert not e1b_permitted(e1b_fixture(), "cfg-test", "2028-06-01")[0]          # expired
-    calls = []
-    d2 = ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")
-    d2.register("next_slide", lambda c: calls.append(c))
-    d2.dispatch(Command("action", "next_slide", 0, 0)); d2.dispatch(Command("action", "volume_up", 0, 0))
-    assert d2.counts()["executed_external_actions"] == 1 and d2.counts()["shadow_actions"] == 1 and len(calls) == 1
+    with pytest.raises(PermissionError, match="C1 boundary"):          # M14a: a valid gate alone no longer enables (unbounded path)
+        ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")

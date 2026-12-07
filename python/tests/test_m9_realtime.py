@@ -145,11 +145,9 @@ def test_dispatcher_defaults_and_allowlist():
     with pytest.raises(PermissionError):                               # M10: 'enabled' needs a reviewed E1b gate record
         ActionDispatcher("enabled")
     from test_m10_safeguards import e1b_fixture
-    d2 = ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")
-    d2.register("next_slide", lambda c: calls.append(c))
-    from gesture_os.rt.interaction import Command
-    d2.dispatch(Command("action", "next_slide", 0, 0)); d2.dispatch(Command("stop", "pointer_move", 0, 0))
-    assert d2.external_actions == 1 and len(calls) == 1 and len(d2.latency["safe_stop_s"]) == 1
+    with pytest.raises(PermissionError, match="C1 boundary"):          # M14a: the unbounded 'enabled' path is refused
+        ActionDispatcher("enabled", e1b_gate=e1b_fixture(), interaction_config_id="cfg-test", today="2027-01-01")
+    # the bound 'enabled' path (C1 policy + configuration SHA-256 in the gate scope) is tested in test_m14a_dispatch_boundary.py
 
 
 def test_end_to_end_synthetic_chain():

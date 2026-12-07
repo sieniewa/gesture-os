@@ -35,6 +35,7 @@ class Block:
     t_device_ns: np.ndarray | None = None
     seq: int = 0                   # block sequence number (gap detection)
     sample_seq: np.ndarray | None = None   # per-sample device sequence counter (e.g. ADC frame index), if the device has one
+    quality: dict | None = None            # M14a: adapter signal-quality record {"valid": bool, "reason": ...}; None = unknown
 
     def times_device_ns(self) -> np.ndarray:
         if self.t_device_ns is not None:
