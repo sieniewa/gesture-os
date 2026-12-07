@@ -55,13 +55,19 @@ In both gates the design effect is the Kish design effect, and the ICC comes fro
 
 ## 3. Proposed analysis for real participant data (revision 6, for registration; PROPOSED)
 
+**Architect review, 2026-12-07:**
+
+- The research direction is approved.
+- Beta-binomial and logit-normal mixed models are **candidates**, not approved primary acceptance methods.
+- Implementation and the coverage simulation are **deferred** until the actual E1 design is ready. Nothing is implemented now.
+
 The analysis must be registered **before** any acceptance data, together with the coverage study in §4 for the registered
 design.
 
 | item | U1 (rare unintended commands, one-sided) | P2 (accuracy after re-donning, pooled) |
 |---|---|---|
 | unit of analysis | armed unknown episode, clustered in participant × session within participant | evaluation trial, clustered in session within participant |
-| primary model | beta-binomial (participant random effect), profile-likelihood one-sided upper bound on the population mean rate | logit-normal GLMM with participant and session random intercepts; population-average accuracy with a profile-likelihood or parametric-bootstrap interval |
+| candidate primary model (not approved) | beta-binomial (participant random effect), profile-likelihood one-sided upper bound on the population mean rate | logit-normal GLMM with participant and session random intercepts; population-average accuracy with a profile-likelihood or parametric-bootstrap interval |
 | zero-event rule | upper bound from the beta-binomial with the registered ICC floor as a sensitivity bound; the floor is justified from pilot or literature values, not chosen after the data | not applicable (high accuracy, but the same floor logic applies if a participant has no errors) |
 | robustness (registered) | (a) current Kish/Clopper-Pearson approximation; (b) cluster bootstrap over participants (only with ≥ 15 participants) | (a) current approximation; (b) cluster bootstrap over participants; (c) GEE with a small-sample-corrected sandwich estimator (Mancl–DeRouen) |
 | decision rule | demonstrated only if the primary bound and every registered robustness bound meet the target | as U1 |
@@ -72,6 +78,26 @@ design.
 - Beta-binomial and logit-normal models describe the between-participant spread explicitly.
 - The robustness set makes the conclusion independent of one modelling choice.
 - Requiring every registered bound to meet the target keeps the claim from depending on the most favourable method.
+
+### Evaluation requirements for any revision-6 method (architect review)
+
+Before a method can be registered as primary, the evaluation must cover:
+
+1. **Nested dependence:** participant and session-within-participant; the episode or trial is never treated as independent.
+2. **Zero-event inference:** the upper confidence bound when no unintended command is observed. State whether it relies on a
+   registered ICC floor, and report the floor's failure region.
+3. **Boundary cases and identifiability:** variance components at or near zero, all-success or all-failure participants, too
+   few clusters to estimate a random effect. Each with a registered fallback, never chosen after the data.
+4. **Participant heterogeneity:** between-participant spread reported with its interval. The pooled claim supports only the
+   tested population mixture.
+5. **Model misspecification:** data generated from a different model (e.g. logit-normal with session effects analysed as
+   beta-binomial).
+6. **Coverage under the registered sampling design:** the actual participant, session and episode counts, including
+   unbalanced sizes.
+7. **Monte Carlo uncertainty of the simulated coverage:** report the Monte-Carlo standard error per cell and use it in the
+   acceptance rule.
+
+Historical results stay reproducible. The revision-5 U1/P2 clustered intervals stay labelled APPROXIMATE.
 
 ## 4. Proposed coverage-validation study (to run before registering a design; not run)
 
@@ -91,14 +117,15 @@ covers the true population value at least at the nominal rate.
 **Procedure and metrics:**
 
 - At least 10,000 replications per cell. The Monte-Carlo standard error of a 95 % coverage estimate is then about 0.2
-  percentage points.
+  percentage points. It is reported per cell.
 - Metrics: coverage, one-sided non-coverage, median interval width, and probability of "demonstrated" at the target and at
   the true value.
 
 **Acceptance:**
 
 - A method may be used as the primary method only where its coverage is ≥ 94.5 % in every cell plausible for the
-  registered design.
+  registered design, with the Monte-Carlo standard error taken into account: the lower 95 % Monte-Carlo bound of the
+  estimated coverage must be ≥ 94.5 %.
 - Cells where the true ICC exceeds the registered floor are reported as the floor's failure region.
 - The study code, seeds and outputs are versioned and labelled R0 (synthetic). It validates a statistical method and says
   nothing about Gesture OS performance.

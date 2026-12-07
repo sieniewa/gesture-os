@@ -2,6 +2,29 @@
 
 All notable changes. Model version = `spec/hand_model.json:model_version`.
 
+## [M14a review] — 2026-12-07 — targeted corrections after the architect's review of PR #20 (software only; model unchanged; not a physical milestone)
+### Added
+- `Supervisor` single send pathway (`_send`): automatic acknowledgement registration with `receiver_id` (`Command.ack_token`,
+  unique `<nonce>:<epoch>:<n>` tokens), `acknowledge(token, receiver_id, outcome)`, transport-accepted vs receiver-confirmed,
+  `stop_status`, `unconfirmed`, `healthy`, `event_sink`; latched faults for wrong-receiver / mismatched acknowledgements,
+  dispatch failure, undeliverable STOP, interaction error, supervision-thread error; stale-decision and non-live-decision refusal.
+- `ContinuityMonitor`: malformed-input checks (quality schema, rate, empty block, shapes, non-numeric, sample counters,
+  timestamps, block counter malformed or stalled), evidence source per fault and full fault records (`BlockCheck.entry`);
+  `REPLAY_POLICY`, `ContinuityPolicy.live_strength`.
+- `Pipeline(live=True, events=...)` (forces `LIVE_POLICY`, requires an event sink, writes `acquisition_fault` events);
+  `WindowDecision.acquisition`; `SessionRecorder.write_or_log` (`unrecordable_block` events).
+- `tests/test_m14a_review_corrections.py` (32); `docs/m14a/integration-checklist.md`.
+### Changed
+- `ActionDispatcher.dispatch` returns its outcome (callers that ignore it are unaffected).
+- `Supervisor.sent()` removed (manual registration); `acknowledge` now requires the receiver id and outcome. M14a tests migrated.
+- `Pipeline` rejects non-finite / non-positive rates and non-positive window or hop; fault records carry more fields.
+- One M14a test fixture corrected (an in-block counter gap built with one counter too few is now, correctly, `sample_seq_malformed`).
+- Docs: runtime-safety (review A/B/C, C0 lease requirement), clustered-intervals (candidates, evaluation requirements),
+  DECISIONS (architect decisions 1–7), CLAUDE.md, ROADMAP.
+### Unchanged
+- Recording schema `emg-session@2`; statistical plans and values; gate targets; outreach (all DRAFT); H0–H4; no external action
+  enabled; nothing purchased, measured or worn.
+
 ## [M14a] — 2026-12-07 — independent audit fixes: fail-closed acquisition, supervision, action boundary, statistics labels (software only; model unchanged; not a physical milestone)
 ### Added
 - `gesture_os/rt/continuity.py` (`ContinuityMonitor`, `ContinuityPolicy`, `LIVE_POLICY`); `Block.quality`; `WindowDecision.valid`

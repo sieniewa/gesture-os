@@ -189,7 +189,10 @@ class ActionDispatcher:
                          "t_decided_host_ns": cmd.t_decided_host_ns, "t_window_end_device_ns": cmd.t_window_end_device_ns})
 
     # ------------------------------------------------------------------ dispatch
-    def dispatch(self, cmd: Command) -> None:
+    def dispatch(self, cmd: Command) -> str:
+        """Returns the outcome (M14a review, for the Supervisor's send pathway): "state", "refused_boundary",
+        "refused_unbounded", "suppressed", "would_execute", "no_handler", "handler_error" or "executed" (the handler returned:
+        the transport accepted the command; the receiver's own confirmation is a separate step)."""
         if cmd.kind == "state":
             if cmd.name == "ARMED":
                 self._armed, self._epoch_actions = not self.killed, 0
@@ -198,19 +201,19 @@ class ActionDispatcher:
             self.log.append({"kind": "state", "name": cmd.name, "t_host_ns": now_ns()})
             if self.feedback:
                 self.feedback(cmd)
-            return
+            return "state"
         if self.c1_policy is not None:
             why = self._boundary(cmd)
             if why:
                 self._refuse(cmd, "refused_boundary", why)
                 self._armed = False                       # fail closed: a new deliberate activation is needed
-                return
+                return "refused_boundary"
             if cmd.kind == "action":
                 self._epoch_actions += 1
                 self._permitted.append(self.clock())
         elif self.require_bounded and (cmd.kind == "start_continuous" or (cmd.kind == "action" and not _bounded_ok(cmd))):
             self._refuse(cmd, "refused_unbounded")
-            return
+            return "refused_unbounded"
         outcome = "suppressed" if self.mode == "disabled" else "would_execute" if self.mode == "dry_run" else "no_handler"
         if self.mode == "enabled" and cmd.name in self.handlers:
             try:
@@ -219,7 +222,7 @@ class ActionDispatcher:
                 self.kill(f"handler error in {cmd.name}: {type(e).__name__}")
                 self.log.append({"kind": cmd.kind, "name": cmd.name, "outcome": "handler_error", "error": type(e).__name__,
                                  "t_decided_host_ns": cmd.t_decided_host_ns, "t_window_end_device_ns": cmd.t_window_end_device_ns})
-                return
+                return "handler_error"
             outcome = "executed"
             if cmd.kind in ("action", "start_continuous"):
                 self.external_actions += 1
@@ -234,7 +237,9 @@ class ActionDispatcher:
             self.feedback(cmd)
             self.latency["feedback_s"].append((now_ns() - cmd.t_decided_host_ns) / 1e9)
         self.log.append({"kind": cmd.kind, "name": cmd.name, "outcome": outcome, "label": str(cmd.label), "confidence": cmd.confidence,
-                         "t_decided_host_ns": cmd.t_decided_host_ns, "t_done_host_ns": t_done, "t_window_end_device_ns": cmd.t_window_end_device_ns})
+                         "t_decided_host_ns": cmd.t_decided_host_ns, "t_done_host_ns": t_done, "t_window_end_device_ns": cmd.t_window_end_device_ns,
+                         **({"ack_token": cmd.ack_token} if cmd.ack_token else {})})
+        return outcome
 
     def counts(self) -> dict:
         out = {"mode": self.mode, "interaction_config_id": self.interaction_config_id, "executed_external_actions": self.external_actions,

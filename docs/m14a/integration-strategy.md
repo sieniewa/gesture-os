@@ -16,7 +16,7 @@
 | #17 | `m12-acquisition-prep` → `m11b-unknown-rejection` | 8569b18 | open |
 | #18 | `m13-bench-outreach` → `m12-acquisition-prep` | 55ef0c7 | open |
 | #19 | `m14-vision-physical` → `m13-bench-outreach` | 0650560 | open |
-| M14a (this PR) | `m14a-fail-closed-audit` → `m14-vision-physical` | – | open |
+| #20 M14a | `m14a-fail-closed-audit` → `m14-vision-physical` | see PR | open |
 
 - Every link `main ⊂ m8 ⊂ m9 ⊂ … ⊂ m14` was verified as an ancestor relation.
 - `m7` and `m14` share only `main` (merge base cd36f06).
@@ -41,6 +41,9 @@ to them.
 - `spec/datasets.json`: M7 also re-serialised the file with literal Unicode characters instead of `\u` escapes. Resolve
   semantically: a union of the BHaM `committed_derivatives` and `downloaded` entries plus the stack's new GRABMyo and other
   entries, then one consistent serialisation. Validate with the registry tests.
+
+**Step-by-step checklist:** `integration-checklist.md`. It also records one blocker found on 2026-12-07: CI on #12 alone is
+red because of a known fixture float-noise flake whose fix is only on M9 and above.
 
 ## Proposed order (owner approval for every merge)
 

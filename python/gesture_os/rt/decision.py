@@ -10,6 +10,10 @@ M14a: `valid=False` marks a decision that carries no usable observation (acquisi
 bad or unknown signal quality). Its label is None and its confidence 0. The interaction layer treats it as signal loss
 (default-deny): it never confirms, starts or completes anything. The two new fields have defaults, so every existing
 construction is unchanged.
+
+M14a review: `acquisition` records how the observation was acquired: "live" (a `Pipeline(live=True)` under LIVE_POLICY),
+"replay" (historical replay policy) or "unspecified" (built by hand). The live entry point (`rt.supervisor.Supervisor`)
+accepts only "live", so a live session cannot run on the permissive replay policy by accident.
 """
 from __future__ import annotations
 
@@ -25,3 +29,4 @@ class WindowDecision:
     probabilities: dict
     valid: bool = True             # M14a: False = no usable observation (acquisition fault, recovery interval, unknown quality)
     fault: str | None = None       # M14a: why the decision is invalid (continuity/quality fault kinds); None when valid
+    acquisition: str = "unspecified"   # M14a review: "live" | "replay" | "unspecified" (see module docstring)

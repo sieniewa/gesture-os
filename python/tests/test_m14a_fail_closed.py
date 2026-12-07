@@ -97,7 +97,7 @@ def test_sample_counter_gap_between_blocks_and_inside_a_block():
     run(p, shifted)
     assert p.faults[0]["faults"] == ["sample_gap:7"] and p.faults[0]["action"] == "discontinuity"   # timestamps alone would miss it
     # (2) frames dropped inside one block: the block is invalid and never analysed
-    bad = copy(with_seq[30], sample_seq=np.r_[with_seq[30].sample_seq[:5], with_seq[30].sample_seq[6:] + 1])
+    bad = copy(with_seq[30], sample_seq=np.r_[with_seq[30].sample_seq[:5], with_seq[30].sample_seq[5:] + 1])   # one counter skipped
     p2, dec2 = pipe()
     out2 = run(p2, with_seq[:30] + [bad] + with_seq[31:])
     assert p2.faults[0]["action"] == "invalid" and "sample_gap_in_block" in p2.faults[0]["faults"]
@@ -119,7 +119,9 @@ def test_duplicate_block_is_dropped_without_changing_the_output():
     ref = [(d.label, d.t_window_end_device_ns) for d in run(p0, bl)]
     p, _ = pipe()
     out = run(p, bl[:60] + [bl[59]] + bl[60:])
-    assert p.faults == [{"seq": 59, "t0_device_ns": bl[59].t0_device_ns, "action": "drop", "faults": ["duplicate_block"]}]
+    assert len(p.faults) == 1 and {k: p.faults[0][k] for k in ("seq", "t0_device_ns", "action", "faults")} == \
+        {"seq": 59, "t0_device_ns": bl[59].t0_device_ns, "action": "drop", "faults": ["duplicate_block"]}
+    assert p.faults[0]["evidence"] == [{"fault": "duplicate_block", "source": "block_seq"}] and p.faults[0]["expected_seq"] == 60
     assert [(d.label, d.t_window_end_device_ns) for d in out] == ref and all(d.valid for d in out)
 
 
@@ -188,11 +190,13 @@ class Feed:
     def __init__(self, target):
         self.g, self.t, self.out = target, 0, []
 
+    def decision(self, label, conf, valid):
+        return WindowDecision(label, conf, self.t, 0, {}) if valid else WindowDecision(None, 0.0, self.t, 0, {}, valid=False, fault="missing_blocks:3")
+
     def feed(self, label, n, valid=True, conf=0.95):
         for _ in range(n):
             self.t += HOP
-            d = WindowDecision(label, conf, self.t, 0, {}) if valid else WindowDecision(None, 0.0, self.t, 0, {}, valid=False, fault="missing_blocks:3")
-            self.out += self.g.update(d)
+            self.out += self.g.update(self.decision(label, conf, valid))
         return self
 
     def activate(self):
@@ -258,17 +262,27 @@ class Clock:
         self.t += int(s * 1e9)
 
 
-def supervised(target=None, **cfg):
+def supervised(target=None, receiver_id=None, **cfg):
     clk = Clock()
     sent = []
-    sup = Supervisor(target or C1Guard(c1_policy()), SupervisorConfig(**cfg), dispatch=sent.append, clock=clk)
+    sup = Supervisor(target or C1Guard(c1_policy()), SupervisorConfig(**cfg), dispatch=sent.append, clock=clk, receiver_id=receiver_id)
     return sup, clk, sent
+
+
+def live(label, t_dev, t_host, conf=0.95, valid=True):
+    """A decision as a live pipeline produces it (acquisition="live", decided on the host clock)."""
+    if not valid:
+        return WindowDecision(None, 0.0, t_dev, t_host, {}, valid=False, fault="missing_blocks:3", acquisition="live")
+    return WindowDecision(label, conf, t_dev, t_host, {}, acquisition="live")
 
 
 class SupFeed(Feed):
     def __init__(self, sup, clk):
         super().__init__(sup)
         self.clk = clk
+
+    def decision(self, label, conf, valid):
+        return live(label, self.t, self.clk(), conf, valid)
 
     def feed(self, label, n, valid=True, conf=0.95, blocks_alive=True):
         for _ in range(n):
@@ -313,7 +327,7 @@ def test_stale_backlog_during_acquisition_fault_is_not_forwarded():
     assert sup.state == "FAULT"
     for _ in range(30):                                                 # decoder flushes a backlog, still no blocks
         clk.advance(0.01)
-        sup.update(WindowDecision("hand_open", 0.99, 10**10, 0, {}))
+        sup.update(live("hand_open", 10**10, clk(), 0.99))
     assert sup.dropped_during_fault == 30 and sup.target.manager.state == "DISARMED"
 
 
@@ -329,13 +343,17 @@ def test_lost_stop_ack_latches_until_operator_reset_and_kills_the_dispatcher():
             self.killed = why
     m = InteractionManager(InteractionConfig(activation_label="open", clutch_label="grip"))
     clk, disp = Clock(), Disp()
-    sup = Supervisor(m, SupervisorConfig(), dispatcher=disp, clock=clk)
+    sup = Supervisor(m, SupervisorConfig(), dispatcher=disp, clock=clk, receiver_id="rx-1")
     s = SupFeed(sup, clk).feed("rest", 2).feed("open", 10).feed("rest", 20).feed("grip", 4)
-    stop = [c for c in s.feed("rest", 1).out if c.kind == "stop"][0]
-    tok = sup.sent(stop)
+    start = [c for c in disp.cmds if c.kind == "start_continuous"][0]
+    assert sup.acknowledge(start.ack_token, "rx-1", "executed")        # the receiver confirms the continuous start
+    s.feed("rest", 1)                                                   # clutch released -> STOP, registered automatically
+    stop = [c for c in disp.cmds if c.kind == "stop"][0]
+    assert stop.ack_token and sup.stop_status == "PENDING"
     clk.advance(0.15); sup.check()
-    assert sup.state == "LATCHED" and "lost STOP acknowledgement" in sup.fault and disp.killed
-    assert sup.acknowledge(tok) is False                                # a late ack does not clear anything
+    assert sup.state == "LATCHED" and sup.fault.startswith("stop unconfirmed") and disp.killed
+    assert sup.stop_status == "UNCONFIRMED" and sup.unconfirmed[-1]["kind"] == "stop"
+    assert sup.acknowledge(stop.ack_token, "rx-1", "stopped") is False  # a late ack does not clear anything
     s.feed("rest", 12).feed("open", 12)                                 # a valid activation is NOT forwarded while latched
     assert m.state == "DISARMED" and sup.dropped_while_latched >= 24
     with pytest.raises(ValueError):
@@ -346,12 +364,13 @@ def test_lost_stop_ack_latches_until_operator_reset_and_kills_the_dispatcher():
 
 
 def test_receiver_timeout_for_an_action_latches_and_acknowledged_commands_do_not():
-    sup, clk, _ = supervised()
+    sup, clk, sent = supervised(receiver_id="rx-1")
     s = SupFeed(sup, clk).activate().feed("fist", 4).feed("rest", 2)
-    act = s.actions()[0]
-    tok = sup.sent(act); clk.advance(0.05)
-    assert sup.acknowledge(tok) and sup.check() == [] and sup.state == "OK"
-    sup.sent(act); clk.advance(0.2); sup.check()
+    act = [c for c in sent if c.kind == "action"][0]
+    clk.advance(0.05)
+    assert sup.acknowledge(act.ack_token, "rx-1", "executed") and sup.check() == [] and sup.state == "OK"
+    s.activate().feed("fist", 4).feed("rest", 2)                        # a second action, never confirmed
+    clk.advance(0.2); sup.check()
     assert sup.state == "LATCHED" and sup.fault.startswith("receiver timeout")
 
 
@@ -362,7 +381,7 @@ def test_supervisor_thread_disarms_on_the_host_clock_without_decisions():
         nonlocal t
         t += HOP
         sup.note_block()
-        sup.update(WindowDecision(label, 0.95, t, 0, {}))
+        sup.update(WindowDecision(label, 0.95, t, time.perf_counter_ns(), {}, acquisition="live"))
     for lab, n in (("rest", 12), ("hand_open", 10), ("rest", 16), ("fist", 4)):
         for _ in range(n):
             d(lab)

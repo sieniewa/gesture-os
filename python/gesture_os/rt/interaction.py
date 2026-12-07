@@ -94,6 +94,7 @@ class Command:
     label: object = None
     confidence: float = 0.0
     params: dict | None = None    # M13: bounded-step parameters (magnitude, unit, bounded=True); None otherwise
+    ack_token: str | None = None  # M14a review: receiver acknowledgement token set by the Supervisor's send pathway
 
 
 class InteractionManager:

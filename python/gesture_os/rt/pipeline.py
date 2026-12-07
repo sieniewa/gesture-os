@@ -18,13 +18,26 @@ Missing samples are never interpolated and an invalid window never reaches the d
 output is identical to the pre-M14a pipeline (the stream start is not treated as a fault unless
 `ContinuityPolicy(settle_on_start=True)`, part of `LIVE_POLICY`). `faults` lists every detected fault; raw blocks are recorded
 unchanged by the recorder.
+
+M14a review corrections:
+  - `Pipeline(..., live=True, events=recorder.event)` is the only way to build a pipeline for live acquisition. It uses
+    `LIVE_POLICY` (a weaker policy is refused) and needs an event sink: every detected fault is written at once to the
+    session event log (`events.jsonl`, kind "acquisition_fault") with its evidence source, block/sample references and
+    timestamps, so no diagnostic evidence is lost. emg-session@2 is unchanged (no storage redesign).
+  - Every decision carries `acquisition` = "live" or "replay". The live interaction entry point (`rt.supervisor.Supervisor`)
+    refuses decisions that were not produced under the live policy, so a live session cannot run on the permissive replay
+    policy by accident.
+  - The recovery interval is computed from the configured filter and window (`recovery_s`), never hard-coded: 0.304 s holds
+    only for 2 kHz, 20-450 Hz order 4 and a 0.2 s window, and is recomputed for any other configuration.
 """
 from __future__ import annotations
+import math
 from dataclasses import dataclass
+from typing import Callable
 import numpy as np
 
 from .streams import Block, now_ns
-from .continuity import ContinuityMonitor, ContinuityPolicy
+from .continuity import LIVE_POLICY, REPLAY_POLICY, ContinuityMonitor, ContinuityPolicy
 from .decision import WindowDecision  # noqa: F401  (re-exported; defined sensor-agnostically since M14)
 from ..sensing.emg_baseline import td_features, ShrinkLDA
 
@@ -116,14 +129,26 @@ class Pipeline:
     """Block -> continuity check -> filtered -> montage -> windows -> decisions. Records host compute time per block."""
 
     def __init__(self, rate_hz: float, n_in: int, montage: Montage, decoder: EmgDecoder | None, win_s: float = 0.2, hop_s: float = 0.05,
-                 continuity: ContinuityPolicy | None = None):
+                 continuity: ContinuityPolicy | None = None, live: bool = False, events: Callable[..., None] | None = None):
+        if not (isinstance(rate_hz, (int, float)) and not isinstance(rate_hz, bool) and math.isfinite(rate_hz) and rate_hz > 0):
+            raise ValueError("rate_hz must be a finite positive number")
+        if not (win_s > 0 and hop_s > 0):
+            raise ValueError("win_s and hop_s must be positive")
+        if live:
+            continuity = LIVE_POLICY if continuity is None else continuity
+            if not continuity.live_strength:
+                raise ValueError("a live pipeline needs LIVE_POLICY-strength checks (unknown quality invalid, finite check, "
+                                 "start transient excluded); the replay policy is never used for live acquisition")
+            if events is None:
+                raise ValueError("a live pipeline needs an event sink (e.g. SessionRecorder.event) so no fault evidence is lost")
+        self.live, self.acquisition, self.events = bool(live), ("live" if live else "replay"), events
         self.filter = StreamingFilter(rate_hz, n_in)
         self.montage, self.decoder = montage, decoder
         self._n_out = len(montage.rings[0]) if montage.kind == "bipolar" else len(sum(montage.rings, []))
         self._win, self._hop = int(round(win_s * rate_hz)), int(round(hop_s * rate_hz))
         self.windower = Windower(self._win, self._hop, self._n_out)
         self.compute_ns: list[int] = []
-        self.monitor = ContinuityMonitor(n_in, continuity or ContinuityPolicy())
+        self.monitor = ContinuityMonitor(n_in, continuity or REPLAY_POLICY, rate_hz=float(rate_hz))
         self.rate_hz = rate_hz
         self.faults: list[dict] = []
         self._settle_left = self.filter.settle_samples if self.monitor.policy.settle_on_start else 0
@@ -145,24 +170,26 @@ class Pipeline:
         self._seg_windows, self._settle_left, self._segment_fault = 0, self.filter.settle_samples, fault
 
     def _invalid(self, t_end_ns: int, fault: str) -> WindowDecision:
-        return WindowDecision(None, 0.0, int(t_end_ns), now_ns(), {}, valid=False, fault=fault)
+        return WindowDecision(None, 0.0, int(t_end_ns), now_ns(), {}, valid=False, fault=fault, acquisition=self.acquisition)
 
     def process(self, block: Block) -> list[WindowDecision]:
         t0 = now_ns()
         chk = self.monitor.check(block)
         out: list[WindowDecision] = []
         if chk.faults:
-            self.faults.append({"seq": int(block.seq), "t0_device_ns": int(block.t0_device_ns), "action": chk.action, "faults": chk.faults})
+            self.faults.append(chk.entry)
+            if self.events is not None:                  # session event log: evidence source, block/sample refs, timestamps
+                self.events("acquisition_fault", **chk.entry)
         if chk.action == "drop":
             self.compute_ns.append(now_ns() - t0)
             return out
-        t = block.times_device_ns()
         if chk.action in ("discontinuity", "invalid"):
             self._reset(chk.fault)
-            out.append(self._invalid(t[-1] if len(t) else block.t0_device_ns, chk.fault))
+            out.append(self._invalid(chk.t_ref_device_ns, chk.fault))
             if chk.action == "invalid":                  # samples of an invalid block are never analysed
                 self.compute_ns.append(now_ns() - t0)
                 return out
+        t = block.times_device_ns()
         y = self.montage.apply(self.filter.process(block.samples))
         for w, t_end in self.windower.push(y, t):
             start_in_segment = self._seg_windows * self._hop      # the windower is fresh per segment: k-th window starts at k*hop
@@ -171,6 +198,8 @@ class Pipeline:
                 out.append(self._invalid(t_end, f"recovering after {self._segment_fault}"))
                 continue
             if self.decoder is not None:
-                out.append(self.decoder.decide(w, t_end))
+                d = self.decoder.decide(w, t_end)
+                d.acquisition = self.acquisition
+                out.append(d)
         self.compute_ns.append(now_ns() - t0)
         return out

@@ -1,6 +1,12 @@
 """E1b gate record check for external actions (M10; moved here from safeguards.py in M14, ADR-001, unchanged).
 
-A software block only: it certifies nothing. `safeguards.e1b_permitted` is the same function (re-exported)."""
+A software block only: it certifies nothing. `safeguards.e1b_permitted` is the same function (re-exported).
+
+M14a review: this checker is an ADMINISTRATIVE software gate. It checks the shape and fields of a dictionary; it is not
+independent proof that a genuine human signed anything. Before any future external-action test, an independently reviewed
+deployment record is required, bound to the exact receiver and target permissions, the immutable interaction-configuration
+fingerprint, the actual C1 policy, the runtime supervisor, the reviewed handler implementation and the actual safety-review
+evidence (docs/m14a/runtime-safety.md, review C). No production authorization system is built before it is needed."""
 from __future__ import annotations
 import datetime as _dt
 

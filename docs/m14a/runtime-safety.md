@@ -5,7 +5,8 @@
 - Software only, evidence level R0. No physical measurement, no hardware, no external action enabled.
 - The tests show software behaviour on synthetic inputs. They do **not** demonstrate physical safe-stop timing:
   receiver-side stop latency (A6) must be measured on real hardware.
-- Deadlines marked PROPOSED are engineering defaults, not approved values.
+- Supervisor deadlines are **PROVISIONAL** (approved as such by the architect review, 2026-12-07): engineering settings,
+  not measured safe-stop guarantees.
 
 ## A. Invalid acquisition fails closed (`rt/continuity.py`, `rt/pipeline.py`, `rt/interaction.py`)
 
@@ -73,13 +74,13 @@ None and confidence 0. The interaction manager treats them as signal loss:
 It checks deadlines on the host monotonic clock, either in its own thread (`start()`) or through explicit `check(now)`
 calls (deterministic tests).
 
-| fault | condition (PROPOSED deadline) | class | effect |
+| fault | condition (PROVISIONAL deadline) | class | effect |
 |---|---|---|---|
 | acquisition freeze | no `note_block()` for > 0.25 s | transient | force disarm; decisions not forwarded until blocks and a valid decision return |
 | decoder freeze / missing or invalid decisions | no valid decision for > 0.25 s while armed, pending or engaged | transient | force disarm |
 | pending command during disconnect | either of the above while a command is pending | transient | pending command cancelled; it never completes after reconnection |
-| receiver timeout | an action registered with `sent()` not acknowledged within 0.1 s | latched | force disarm; dispatcher kill switch; decisions ignored until `operator_reset(by)` |
-| lost STOP acknowledgement | a stop registered with `sent()` not acknowledged within 0.1 s | latched | as above; a late acknowledgement does not clear it |
+| receiver timeout | an action sent to the receiver not confirmed within 0.1 s | latched | force disarm; dispatcher kill switch; decisions ignored until `operator_reset(by)` |
+| stop unconfirmed | a STOP not confirmed ("stopped") within 0.1 s, not deliverable, or rejected | latched | as above; a late acknowledgement does not clear it. **Never treated as proof of stopping** |
 | kill switch | `kill(why)` | latched | as above |
 | reconnection after a fault | blocks and valid decisions resume | – | transient fault clears; the target stays DISARMED |
 
@@ -125,3 +126,122 @@ independently of the guard and manager.
 | `tests/test_m14a_fail_closed.py` (20) | A: clean stream unchanged; missing block; sample gaps between and inside blocks; timestamp jump; duplicate; out-of-order; reconnect; counter restart; bad / unknown quality; NaN; irregular timestamps. Propagation: pending command cancelled by a fault and never completed; activation hold and quiet period restart; continuous control stopped; end-to-end gap through the pipeline. B: acquisition freeze; decoder freeze; invalid decisions; stale backlog during a fault; lost STOP acknowledgement latched until operator reset; receiver timeout; real supervisor thread disarming on the host clock; kill switch never re-arming |
 | `tests/test_m14a_dispatch_boundary.py` (10) | C: fingerprint sensitivity; enabled binding; session and handler requirements; allowlist, bounds, units, directions; one per activation; rate limits; session permission and expiry; kill switch and stops; failing handler; guard + boundary together; legacy paths unchanged |
 | `tests/test_m14a_stats_labels.py` (2) | D: APPROXIMATE labels, unchanged values, report `@7`, revision 4 untouched |
+
+## Review corrections (architect review of PR #20, 2026-12-07)
+
+M14a was conditionally accepted. These are the targeted corrections it asked for before live integration. Software only
+(R0). No gate opens.
+
+### A. Supervisor-to-receiver acknowledgement wiring (`rt/supervisor.py`, `rt/actions.py`, `rt/interaction.py`)
+
+**Before:** `Supervisor.sent()` had to be called by hand, so a command could reach a receiver without being tracked.
+
+**Now:**
+
+| requirement | implementation |
+|---|---|
+| single controlled send pathway | `Supervisor._send` is the only call to `dispatch`; every command from the target or from a disarm goes through it; `sent()` is removed |
+| automatic registration | with `receiver_id` set, every action, continuous start and STOP is registered **before** dispatch with a unique token `<nonce>:<epoch>:<n>` carried on `Command.ack_token` (the handler sends it to the receiver) |
+| transport accepted vs executed | `ActionDispatcher.dispatch` now returns its outcome. `"executed"` (or `None` from a plain callable) = the transport accepted it, logged as `transport_accepted`; only `acknowledge(token, receiver_id, outcome)` from the receiver clears the deadline (`"stopped"` for a STOP; `"executed"` or `"rejected"` for an action). Outcomes where nothing left the host (`suppressed`, `would_execute`, `refused_*`) expect no acknowledgement |
+| token matches receiver and command | acknowledgement from another receiver, or an outcome that does not fit the command → LATCHED protocol fault |
+| stale acknowledgements | tokens are never reused; unknown, repeated, expired or previous-epoch tokens are rejected and clear nothing; `operator_reset` starts a new epoch |
+| dispatch failure | `dispatch` raising, outcome `handler_error`, or a STOP with no handler → LATCHED (`stop unconfirmed: …` for a STOP) |
+| supervision thread exception | the thread latches (`supervisor error (…)`), records the error and stops; `healthy` is False; decisions are refused; `operator_reset` refuses: a new `Supervisor` must be built |
+| interaction error | the target raising on a decision → LATCHED |
+| explicit operator recovery | every latched receiver fault is cleared only by `operator_reset(by=name)`; outstanding commands are recorded as unconfirmed |
+| missing STOP acknowledgement | `stop_status = "UNCONFIRMED"` and an entry in `unconfirmed`; the fault text says "stop unconfirmed". It is never treated as proof of stopping |
+
+**Continuous control (C0): design requirement, not implemented.** Continuous control stays disabled. Before it could be
+considered, the receiver must stop by itself. Two options:
+
+- a receiver-enforced **command lease**: every continuous command carries a short lease, and the receiver stops when it is not
+  renewed;
+- an **independent safe-stop path** that does not depend on the host.
+
+A host-side acknowledgement timeout alone is not enough, because a missing acknowledgement cannot stop a receiver that no
+longer hears the host.
+
+### B. Continuity edge cases (`rt/continuity.py`, `rt/pipeline.py`, `rt/recorder.py`)
+
+Malformed input never raises in `ContinuityMonitor.check` and never produces a valid decision:
+
+| input | fault | evidence source |
+|---|---|---|
+| quality record not a dict / `valid` missing or not exactly True | `bad_quality:malformed` / `bad_quality[:reason]` | adapter_quality (the record itself is logged) |
+| block rate zero, negative, NaN, inf / different from the stream rate | `rate_invalid` / `rate_mismatch:<rate>` | block_rate |
+| empty block | `empty_block` | samples |
+| samples not 2-D, zero channels, channel count changed (locked to the configured or first block) | `shape_mismatch` | samples |
+| non-numeric samples | `non_numeric` | samples |
+| `sample_seq` not one integer per sample | `sample_seq_malformed` | sample_seq |
+| `t_device_ns` not one finite integer per sample, inconsistent with `t0_device_ns`; `t0_device_ns` not an integer | `timestamps_malformed` | device_timestamps |
+| block `seq` not an integer | `block_seq_malformed` | block_seq |
+| block `seq` not advancing while timestamps or sample counters show new data (an adapter that never sets it) | `block_seq_stalled` | block_seq |
+
+A reference that cannot be trusted (time, sample counter) is forgotten rather than guessed. A true duplicate (same `seq`,
+same timestamps) is still dropped.
+
+**Live entry point.** No live adapter exists yet: the PiEEG path records raw files and analyses them offline. To keep the
+first live integration from using the permissive replay policy by accident:
+
+- `Pipeline(..., live=True, events=recorder.event)` is the only way to build a live pipeline. It uses `LIVE_POLICY` and
+  refuses any weaker policy or a missing event sink.
+- Every decision carries `acquisition` (`"live"` / `"replay"` / `"unspecified"`).
+- `Supervisor`, the live interaction entry point, latches on any decision that is not `"live"`.
+- `REPLAY_POLICY` is named explicitly for historical replay.
+- Pipeline construction rejects a non-finite or non-positive rate and non-positive window or hop.
+
+**Stale backlogs and reconnects.** After a fault or reset, the supervisor drops decisions decided before it, and decisions
+decided before one already forwarded (host decision time, because device time may restart after a device reconnect). The
+pipeline resets on every reconnect, so no pre-fault window can be emitted afterwards.
+
+**Recovery interval.** It is computed from the configured filter and window (`recovery_s`). The 304 ms figure
+(207 + 400 samples at 2 kHz) holds only for 2 kHz, 20–450 Hz order 4 and a 0.2 s window. It is recomputed for any other
+configuration (test: 1 kHz and a 0.1 s window).
+
+**Diagnostic evidence (decision 6, no storage redesign).** `emg-session@2` is unchanged.
+
+- Every detected fault is written at once to the session's `events.jsonl` as `acquisition_fault` with:
+  - stream, block `seq`, `t0_device_ns`, `host_rx_ns`;
+  - action and faults, with the evidence source of each fault;
+  - sample count, first and last device time and sample counter;
+  - the expected next block number, device time and sample counter;
+  - the adapter's quality record for quality faults.
+- Supervisor events go to the same log through `event_sink` (kind `supervisor`).
+- A block too malformed for the binary layout is not lost silently: `SessionRecorder.write_or_log` records
+  `unrecordable_block` with its references and the reason.
+- Raw samples of every storable block, including bad-quality ones, are written unchanged.
+
+### C. Runtime authorization scope (documentation only)
+
+The C1 dispatcher boundary is kept. **The E1b gate checker (`rt/e1b_gate.py`) is an administrative software gate. It is not
+independent proof of a genuine human signature.**
+
+Before any future external-action test, an independently reviewed **deployment record** is required, bound to:
+
+- the exact receiver and its target permissions;
+- the immutable interaction-configuration fingerprint (`c1_config_fingerprint`);
+- the actual C1 policy;
+- the runtime supervisor and its configuration;
+- the reviewed handler implementation;
+- the actual safety-review evidence.
+
+No production authorization system is built before it is needed.
+
+### Tests
+
+`tests/test_m14a_review_corrections.py` (32):
+
+- 20 malformed-block cases;
+- unreliable block counter;
+- live entry point;
+- recovery recomputation;
+- session event log, including an unrecordable block;
+- single send pathway;
+- transport vs receiver confirmation;
+- nothing-sent case;
+- wrong receiver, mismatched, repeated, unknown and previous-epoch acknowledgements;
+- dispatch failure and undeliverable STOP;
+- supervision-thread error;
+- interaction error and stale decisions;
+- dispatcher outcomes.
+

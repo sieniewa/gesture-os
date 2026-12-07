@@ -150,6 +150,13 @@ CI (`.github/workflows/ci.yml`) runs pytest, the fixture check, typecheck, vites
   (`c1_policy` + `interaction_config`) and a gate whose `scope.interaction_config_sha256` equals `c1_config_fingerprint`. Software
   tests never demonstrate physical safe-stop timing. Revision-5 clustered intervals are APPROXIMATE (report `@7`) until a
   pre-registered coverage study (`docs/m14a/clustered-intervals.md`) supports them.
+- M14a review: live pipelines are built only as `Pipeline(..., live=True, events=recorder.event)` (forces `LIVE_POLICY`, faults go
+  to `events.jsonl` with evidence source/references/timestamps); `REPLAY_POLICY` is for historical replay only; the Supervisor
+  latches on decisions whose `acquisition != "live"`. Every command leaves through `Supervisor._send` (no manual registration);
+  with a `receiver_id`, actions/starts/STOPs need `acknowledge(token, receiver_id, outcome)` from the receiver — transport
+  acceptance is not confirmation, and a missing STOP acknowledgement is "stop unconfirmed", never proof of stopping. C0 continuous
+  control stays disabled (needs a receiver-enforced lease or independent safe-stop). The E1b checker is an administrative gate,
+  not proof of a human signature. Supervisor deadlines are PROVISIONAL. `emg-session@3` is deferred.
 - Product-track data and checkpoints must pass `gesture_os.data_provenance.check_manifests`. Never connect improvised,
   unisolated electronics to the body; body-side rig electronics are battery-only until a safety review signs off (docs/m9/safety-power.md).
 

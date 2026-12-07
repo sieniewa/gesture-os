@@ -20,6 +20,18 @@
 | E. PR ancestry and stale statements | confirmed linear stack #12–#19, M7 separate; README model version fixed | `integration-strategy.md` | `README.md`, `CLAUDE.md` |
 | F. physical execution stays the priority | unchanged: next engineering work is G1a phantom-bench acquisition once hardware information arrives | `../m14/physical-milestone.md` | – |
 
+**Architect review (2026-12-07): conditionally accepted.** Targeted corrections (same PR):
+
+- the supervisor's single send pathway and receiver acknowledgements;
+- malformed acquisition input fails closed;
+- the live entry point is forced onto `LIVE_POLICY`;
+- fault evidence goes to the session event log;
+- authorization-scope and revision-6 notes;
+- the integration checklist.
+
+Details: `runtime-safety.md` ("Review corrections"), `clustered-intervals.md` §3, `integration-checklist.md`; handoff
+`docs/handoffs/2026-12-07-M14a-review-corrections.md`.
+
 **Gate state (unchanged by M14a):**
 
 - H0 OPEN, 9 items open.
@@ -28,6 +40,6 @@
 
 ```bash
 cd python
-python -m pytest -q tests/test_m14a_fail_closed.py tests/test_m14a_dispatch_boundary.py tests/test_m14a_stats_labels.py
+python -m pytest -q tests/test_m14a_fail_closed.py tests/test_m14a_dispatch_boundary.py tests/test_m14a_stats_labels.py tests/test_m14a_review_corrections.py
 python -m pytest -q tests/test_m14_layering.py   # the supervisor stays in the sensor-agnostic interaction layer
 ```
